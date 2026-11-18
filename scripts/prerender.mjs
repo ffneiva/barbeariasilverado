@@ -86,6 +86,10 @@ for (const { arquivo, rel, url } of alvos) {
   writeFileSync(arquivo, original.replace('<div id="root"></div>', `<div id="root" data-pre="">${html}</div>`))
   const palavras = html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length
   console.log(`prerender: /${rel}${rel && rel !== '404' ? '/' : ''} (${palavras} palavras)`)
+  // A tela de erro do ErrorBoundary tem ~40 palavras e um <h1>: passava pelo
+  // validar-seo. Já aconteceu com o build rodado de `d:\` minúsculo no Windows
+  // (o Vite carrega duas cópias do React). Página rala assim não é conteúdo.
+  if (palavras < 100) throw new Error(`prerender: /${rel} saiu com ${palavras} palavras; o app quebrou ao renderizar?`)
   total++
 }
 

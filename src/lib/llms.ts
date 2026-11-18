@@ -1,5 +1,5 @@
 import { BUSINESS, CUTS, PRODUCTS, SCHEDULE_SUMMARY, SERVICES } from './business.ts'
-import { PAGINAS_CORTE, PAGINAS_SERVICO, PERGUNTAS_CHEGAR, PERGUNTAS_GERAIS, precoTexto } from './paginas.ts'
+import { PAGINAS_CORTE, PAGINAS_SERVICO, PERGUNTAS_CHEGAR, PERGUNTAS_CORTES, PERGUNTAS_GERAIS, PERGUNTAS_GOIANIA, precoTexto } from './paginas.ts'
 
 /**
  * llms.txt: o resumo que assistentes de IA (ChatGPT, Claude, Perplexity,
@@ -41,7 +41,8 @@ export function gerarLlmsTxt(): string {
     '',
     `- [Início](${U}/): a barbearia, serviços, cortes, avaliações e localização`,
     `- [Serviços e preços](${U}/servicos): tabela com preço e duração de cada serviço`,
-    `- [Cortes](${U}/cortes): degradê, fades, social, militar, americano, mullet e degradê com V`,
+    `- [Tipos de corte masculino](${U}/cortes): o que é cada corte (degradê, low fade, mid fade, skin fade, militar, social, americano, mullet), para quem combina e de quanto em quanto tempo retocar`,
+    `- [Onde cortar cabelo masculino em Goiânia](${U}/barbearia-em-goiania): endereço, preço, horário e o que a casa faz`,
     `- [Agendar](${U}/agendar): escolher serviço, dia e hora e enviar o pedido no WhatsApp`,
     `- [Produtos](${U}/produtos): pomadas, minoxidil manipulado, derma roller e óleo de barba`,
     `- [Perguntas frequentes](${U}/perguntas-frequentes): respostas diretas sobre preço, horário e atendimento`,
@@ -78,7 +79,12 @@ export function gerarLlmsFullTxt(): string {
     ]),
     '## Cortes',
     '',
-    ...PAGINAS_CORTE.map((p) => `- ${p.corte.name} (${p.corte.family}): ${p.corte.blurb} ${U}${p.path}`),
+    ...PAGINAS_CORTE.flatMap((p) => [
+      `### ${p.corte.name} (${p.corte.family})`,
+      '',
+      `${p.guia.oque} Para quem combina: ${p.guia.combina} Manutenção: ${p.guia.manutencao} Como pedir: ${p.guia.pedir} Página: ${U}${p.path}`,
+      '',
+    ]),
     '',
     `Todos os cortes saem pelo preço do corte (${precoTexto(SERVICES[0])}). ${CUTS.length} modelos no cardápio, e qualquer outro pela foto de referência.`,
     '',
@@ -88,6 +94,6 @@ export function gerarLlmsFullTxt(): string {
     '',
     '## Perguntas frequentes',
     '',
-    ...[...PERGUNTAS_GERAIS, ...PERGUNTAS_CHEGAR.slice(0, 3)].flatMap((p) => [`### ${p.q}`, '', p.a, '']),
+    ...[...PERGUNTAS_GERAIS, ...PERGUNTAS_CHEGAR.slice(0, 3), ...PERGUNTAS_CORTES.slice(0, 3), ...PERGUNTAS_GOIANIA.slice(0, 1)].flatMap((p) => [`### ${p.q}`, '', p.a, '']),
   ].join('\n')
 }

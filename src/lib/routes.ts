@@ -107,9 +107,9 @@ export const ROUTES: Route[] = [
   ...PAGINAS_SERVICO.map((p) => ({ path: p.path, title: p.titulo, description: limitar(p.descricao) })),
   {
     path: '/cortes',
-    title: 'Cortes masculinos · Barbearia Silverado, Goiânia',
+    title: 'Tipos de corte masculino · Barbearia Silverado, Goiânia',
     description:
-      'Degradê, low fade, mid fade, skin fade, militar, social, americano, mullet e degradê com V: os cortes feitos na Barbearia Silverado, no Jardim América.',
+      'Degradê, low fade, mid fade, skin fade, militar, social, americano e mullet: o que é cada corte, para quem combina e onde fazer em Goiânia.',
   },
   ...PAGINAS_CORTE.map((p) => ({
     path: p.path,
@@ -122,6 +122,12 @@ export const ROUTES: Route[] = [
     title: 'Perguntas frequentes · Barbearia Silverado, Goiânia',
     description:
       'Preço do corte, horário, se precisa agendar, onde fica, formas de pagamento: as respostas diretas sobre a Barbearia Silverado, no Jardim América.',
+  },
+  {
+    path: '/barbearia-em-goiania',
+    title: 'Onde cortar cabelo masculino em Goiânia · Silverado',
+    description:
+      'Barbearia em Goiânia para degradê, fade, social e barba, com acabamento na navalha. Corte R$ 40, seg a sáb. Na divisa do Jardim América com o Setor Bueno.',
   },
   {
     path: '/como-chegar',

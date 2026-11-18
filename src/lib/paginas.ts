@@ -109,12 +109,79 @@ export const PAGINAS_SERVICO: PaginaServico[] = SERVICES.map((s) => {
   }
 })
 
+/** O que explicar de cada corte: é isso que a pessoa pergunta antes de escolher. */
+export type GuiaCorte = { oque: string; combina: string; manutencao: string; pedir: string }
+
+/**
+ * Guia de cada corte. Existe porque a conversa costuma começar por "que tipos
+ * de corte masculino existem?" e só depois chegar em "onde eu corto em
+ * Goiânia?": a página precisa responder a primeira pergunta para ser lembrada
+ * na segunda. Os prazos são faixas de manutenção, não promessa.
+ */
+export const GUIA_CORTE: Record<string, GuiaCorte> = {
+  degrade: {
+    oque: 'Degradê é o corte em que o cabelo vai diminuindo aos poucos das laterais e da nuca até o topo, sem nenhuma linha marcando onde um comprimento termina e o outro começa. É o nome brasileiro do fade.',
+    combina: 'Funciona em cabelo liso, ondulado, cacheado e crespo. Em rosto redondo, as laterais baixas com volume em cima ajudam a alongar.',
+    manutencao: 'A transição perde a nitidez em 15 a 20 dias. Quem gosta dele sempre marcado volta a cada 2 ou 3 semanas.',
+    pedir: 'Diga em que altura a transição deve começar (baixa, média ou alta), se ela desce até a pele ou para na máquina, e quanto manter em cima.',
+  },
+  americano: {
+    oque: 'O americano tem laterais e nuca curtas na máquina, com uma transição suave para o topo, que fica mais comprido e penteado de lado ou para cima. Na Silverado ele sai com a risca marcada.',
+    combina: 'É o corte de quem quer algo arrumado sem o contraste forte do degradê. Vai bem em cabelo liso e ondulado e em qualquer idade.',
+    manutencao: 'Segura a forma por 3 a 4 semanas. A risca marcada na navalha pede retoque antes disso.',
+    pedir: 'Avise de que lado você penteia, se quer a risca feita na navalha ou só no pente, e a altura do topo.',
+  },
+  'low-fade': {
+    oque: 'Low fade é o degradê baixo: a transição começa logo acima da orelha e contorna a nuca, deixando o resto da lateral mais cheio.',
+    combina: 'É o mais discreto dos fades, bom para o primeiro degradê e para quem trabalha em ambiente formal. Combina com topo médio ou comprido.',
+    manutencao: 'De 2 a 3 semanas. Como a parte raspada é pequena, ele cresce de forma mais disfarçada que os fades altos.',
+    pedir: 'Peça degradê baixo e diga se a base vai na pele ou na máquina. Mostrar onde você quer que a transição termine evita surpresa.',
+  },
+  militar: {
+    oque: 'O militar é o corte rente na máquina na cabeça toda, ou com o topo só um pouco maior que as laterais, e a testa desenhada.',
+    combina: 'Para quem quer praticidade: não precisa de pente nem de pomada. Disfarça bem entradas e cabelo ralo. Como mostra o formato da cabeça, vale conversar com o barbeiro antes.',
+    manutencao: 'Cresce por igual e dura de 3 a 4 semanas. O contorno da testa e da nuca perde o desenho antes, em cerca de 15 dias.',
+    pedir: 'Diga o número do pente nas laterais e no topo, ou mostre o comprimento com os dedos. Quanto menor o número, mais rente.',
+  },
+  'degrade-v': {
+    oque: 'É o degradê com a nuca terminada em V, desenhado na navalha. O corte é o mesmo; o que muda é o acabamento de trás.',
+    combina: 'Para quem já usa degradê e quer um detalhe que aparece de costas. Fica mais nítido em cabelo escuro e denso.',
+    manutencao: 'O desenho do V começa a fechar em cerca de 2 semanas. O acabamento pezinho mantém o contorno entre um corte e outro.',
+    pedir: 'Diga se quer o V mais aberto ou mais fechado e a altura do degradê nas laterais.',
+  },
+  'skin-fade': {
+    oque: 'Skin fade é o degradê que começa na pele: a base é raspada no zero ou na navalha e sobe até o volume sem nenhum degrau.',
+    combina: 'É o fade de maior contraste. O efeito aparece mais em cabelo escuro e cheio. Como o couro cabeludo fica à mostra, avise se tiver cicatriz ou pele sensível.',
+    manutencao: 'É o que perde a nitidez mais rápido: de 10 a 15 dias.',
+    pedir: 'Diga a altura em que a pele deve aparecer (baixa, média ou alta) e quanto manter no topo.',
+  },
+  'mid-fade': {
+    oque: 'Mid fade é o degradê médio: a transição começa na altura da têmpora, no meio da lateral.',
+    combina: 'É o meio-termo entre o low fade discreto e o fade alto, e por isso funciona em quase todo formato de rosto e tipo de cabelo.',
+    manutencao: 'De 2 a 3 semanas para manter a transição limpa.',
+    pedir: 'Peça degradê médio e diga se a base vai na pele ou na máquina. Depois, só o comprimento do topo.',
+  },
+  mullet: {
+    oque: 'O mullet é curto na frente e nas laterais e comprido na nuca. A versão de agora costuma ter as laterais em degradê.',
+    combina: 'Cabelo ondulado e cacheado dão movimento à parte de trás. No liso, o barbeiro cria textura na tesoura para não ficar chapado.',
+    manutencao: 'De 4 a 6 semanas. As laterais pedem retoque antes, se forem em degradê.',
+    pedir: 'Diga quanto comprimento quer na nuca e se as laterais vão em degradê ou na tesoura. Foto ajuda muito neste corte.',
+  },
+  social: {
+    oque: 'O social é feito na tesoura ou na máquina alta, sem degradê marcado: laterais curtas e alinhadas e topo proporcional, penteado de lado.',
+    combina: 'É o corte para ambiente formal e para quem não quer chamar atenção. Vai bem em cabelo liso e ondulado, em qualquer idade.',
+    manutencao: 'De 3 a 4 semanas. Cresce sem perder a forma de uma vez.',
+    pedir: 'Diga se prefere as laterais na tesoura ou na máquina alta e de que lado fica a risca.',
+  },
+}
+
 export type PaginaCorte = {
   corte: Cut
   path: string
   titulo: string
   h1: string
   descricao: string
+  guia: GuiaCorte
   perguntas: Pergunta[]
 }
 
@@ -126,7 +193,16 @@ export const PAGINAS_CORTE: PaginaCorte[] = CUTS.map((c) => ({
   titulo: `Corte ${c.name} em Goiânia · ${BUSINESS.shortName}`,
   h1: `Corte ${c.name}`,
   descricao: `${c.name} na ${BUSINESS.shortName}, Jardim América, Goiânia. ${c.blurb} Corte ${precoTexto(corte)}.`,
+  guia: GUIA_CORTE[c.id],
   perguntas: [
+    {
+      q: `Onde fazer o corte ${c.name} em Goiânia?`,
+      a: `Na Barbearia Silverado: ${ENDERECO}, na divisa com o Setor Bueno. A casa abre ${HORARIO}, e o ${c.name} sai pelo preço do corte, ${precoTexto(corte)}.`,
+    },
+    {
+      q: `De quanto em quanto tempo retocar o ${c.name}?`,
+      a: GUIA_CORTE[c.id].manutencao,
+    },
     {
       q: `Quanto custa o corte ${c.name}?`,
       a: `O ${c.name} entra no preço do corte: ${precoTexto(corte)}, com o contorno terminado na navalha. Com a barba junto, o combo sai R$ 70.`,
@@ -184,5 +260,75 @@ export const PERGUNTAS_CHEGAR: Pergunta[] = [
   {
     q: 'Preciso agendar antes de ir?',
     a: 'Não é obrigatório: dá para chegar e fazer o encaixe. Mandar mensagem no WhatsApp antes só evita espera.',
+  },
+]
+
+/** Guia de /cortes: as dúvidas de quem ainda está escolhendo o corte. */
+export const COMO_ESCOLHER: { titulo: string; texto: string }[] = [
+  {
+    titulo: 'Degradê e fade são o mesmo corte',
+    texto:
+      'Fade é o nome em inglês do degradê. O que muda de um para o outro é a altura em que a transição começa (low, mid ou high) e até onde ela desce: na máquina ou na pele, que é o skin fade. Dá para combinar os dois, como um low fade na pele.',
+  },
+  {
+    titulo: 'Com ou sem degradê',
+    texto:
+      'Social, americano e militar são os cortes sem contraste forte nas laterais: crescem de forma discreta e pedem menos retoque. Os fades ficam mais marcados e precisam de manutenção a cada 2 ou 3 semanas.',
+  },
+  {
+    titulo: 'O que pesa na escolha',
+    texto:
+      'Tipo de cabelo, formato do rosto, quanto tempo você quer gastar arrumando de manhã e de quanto em quanto tempo consegue voltar à barbearia. É a conversa que o barbeiro faz antes de ligar a máquina.',
+  },
+]
+
+export const PERGUNTAS_CORTES: Pergunta[] = [
+  {
+    q: 'Qual a diferença entre low fade, mid fade e skin fade?',
+    a: 'Low e mid dizem onde o degradê começa: o low fade logo acima da orelha, o mid fade na altura da têmpora. Skin fade diz até onde ele desce: até a pele. Por isso existe low skin fade e mid skin fade.',
+  },
+  {
+    q: 'Qual corte masculino dá menos trabalho?',
+    a: 'O militar, que não precisa de pente nem de produto, e o social, que cresce sem perder a forma. Os fades são os que mais pedem retoque.',
+  },
+  {
+    q: 'Não sei que corte combina comigo. O que eu faço?',
+    a: 'Leve fotos do que você gosta, mesmo que sejam de cortes diferentes. O barbeiro olha o tipo de cabelo e o formato do rosto e diz o que funciona antes de começar.',
+  },
+  {
+    q: 'Onde fazer esses cortes em Goiânia?',
+    a: `Na Barbearia Silverado: ${ENDERECO}, na divisa com o Setor Bueno. Todos saem pelo preço do corte, ${precoTexto(corte)}, e a casa abre ${HORARIO}.`,
+  },
+  {
+    q: 'Posso pedir um corte que não está na lista?',
+    a: 'Pode. Os nove modelos são os mais pedidos; qualquer outro é feito pela foto de referência, pelo mesmo preço.',
+  },
+]
+
+/** Página da cidade: "onde cortar cabelo masculino em Goiânia". */
+export const PERGUNTAS_GOIANIA: Pergunta[] = [
+  {
+    q: 'Onde cortar cabelo masculino em Goiânia?',
+    a: `A Barbearia Silverado fica na ${ENDERECO}, na divisa com o Setor Bueno. Faz degradê, low fade, mid fade, skin fade, militar, social, americano e mullet, com o contorno terminado na navalha.`,
+  },
+  {
+    q: 'Quanto custa um corte masculino na Silverado?',
+    a: `O corte custa ${precoTexto(corte)} e a barba, R$ 40. Os dois juntos saem por R$ 70. O preço é o mesmo para qualquer modelo de corte.`,
+  },
+  {
+    q: 'Tem barbearia aberta no sábado em Goiânia?',
+    a: `A Silverado abre ${HORARIO}.`,
+  },
+  {
+    q: 'Qual barbearia em Goiânia faz degradê e skin fade?',
+    a: 'Degradê é o corte mais pedido da Silverado, em todas as alturas e também na pele (skin fade). Cada modelo tem uma página com foto em barbeariasilverado.com.br/cortes.',
+  },
+  {
+    q: 'Precisa agendar?',
+    a: 'Não é obrigatório: dá para chegar e fazer o encaixe. Mandar mensagem no WhatsApp antes evita espera.',
+  },
+  {
+    q: 'Fica longe para quem não mora no Jardim América?',
+    a: 'A barbearia está na continuação da Avenida T-7, a cerca de 300 metros da Igreja Videira Bueno e a poucos minutos do Setor Bueno, do Marista, do Setor Oeste e do Jardim Goiás.',
   },
 ]

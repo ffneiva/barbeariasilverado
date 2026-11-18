@@ -6,10 +6,13 @@ import { Reveal } from '@/components/Reveal'
 import { BUSINESS, CUTS, SERVICES, whatsappUrl } from '@/lib/business'
 import { cutMessage } from '@/lib/booking'
 import {
+  COMO_ESCOLHER,
   PAGINAS_CORTE,
   PAGINAS_SERVICO,
   PERGUNTAS_CHEGAR,
+  PERGUNTAS_CORTES,
   PERGUNTAS_GERAIS,
+  PERGUNTAS_GOIANIA,
   type Pergunta,
   precoTexto,
 } from '@/lib/paginas'
@@ -223,8 +226,8 @@ export function Cortes() {
       <PageHero
         compacto
         eyebrow="Barbearia Silverado · Jardim América, Goiânia"
-        title="Cortes masculinos"
-        lead={`Os modelos mais pedidos na casa. Qualquer um deles sai pelo preço do corte, ${precoTexto(SERVICES[0])}, com o contorno terminado na navalha.`}
+        title="Tipos de corte masculino"
+        lead={`O que é cada corte, para quem combina e de quanto em quanto tempo retocar. Na Silverado, em Goiânia, qualquer um deles sai pelo preço do corte, ${precoTexto(SERVICES[0])}, com o contorno terminado na navalha.`}
       >
         <Chamada mensagem="Olá! Queria agendar um corte na Silverado." />
       </PageHero>
@@ -248,6 +251,22 @@ export function Cortes() {
           ))}
         </ul>
       </section>
+      <section className={cls.secao} aria-labelledby="escolher">
+        <div className="container-x">
+          <h2 id="escolher" className="text-3xl text-steel-100 sm:text-4xl">
+            Como escolher
+          </h2>
+          <div className="mt-8 grid gap-x-12 gap-y-8 border-t border-steel-900 pt-8 lg:grid-cols-3">
+            {COMO_ESCOLHER.map((b) => (
+              <div key={b.titulo}>
+                <h3 className="text-lg font-medium text-steel-100">{b.titulo}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-steel-400 sm:text-base">{b.texto}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <Respostas itens={PERGUNTAS_CORTES} titulo="Dúvidas de quem está escolhendo" />
     </main>
   )
 }
@@ -274,14 +293,20 @@ export function Corte({ path }: { path: string }) {
             />
           </div>
           <div>
-            <h2 className="text-3xl text-steel-100 sm:text-4xl">Como pedir o {c.name}</h2>
-            <p className="mt-5 leading-relaxed text-steel-300">
-              Traga uma foto de referência ou só a ideia. O barbeiro olha o formato do rosto, o tipo de cabelo e
-              quanto você quer manter antes de começar, e termina o contorno e a nuca na navalha. Preço do corte:{' '}
+            <h2 className="text-3xl text-steel-100 sm:text-4xl">O que é o {c.name}</h2>
+            <p className="mt-5 leading-relaxed text-steel-300">{p.guia.oque}</p>
+            <h2 className="mt-10 text-2xl text-steel-100">Para quem combina</h2>
+            <p className="mt-3 leading-relaxed text-steel-400">{p.guia.combina}</p>
+            <h2 className="mt-10 text-2xl text-steel-100">De quanto em quanto tempo retocar</h2>
+            <p className="mt-3 leading-relaxed text-steel-400">{p.guia.manutencao}</p>
+            <h2 className="mt-10 text-2xl text-steel-100">Como pedir o {c.name}</h2>
+            <p className="mt-3 leading-relaxed text-steel-400">
+              {p.guia.pedir} Uma foto de referência resolve o resto: o barbeiro confere o formato do rosto e o tipo
+              de cabelo antes de começar e termina o contorno e a nuca na navalha. Preço do corte:{' '}
               <a href="/servicos/corte" className={cls.link}>
                 {precoTexto(SERVICES[0])}
               </a>
-              .
+              . Veja <a href="/barbearia-em-goiania" className={cls.link}>onde a barbearia fica em Goiânia</a>.
             </p>
             <h2 className="mt-12 text-2xl text-steel-100">Outros cortes</h2>
             <ul className="mt-4 flex flex-wrap gap-2">
@@ -388,6 +413,70 @@ export function ComoChegar() {
         </p>
       </section>
       <Respostas itens={PERGUNTAS_CHEGAR} titulo="Antes de sair de casa" />
+    </main>
+  )
+}
+
+// ── Em Goiânia ──────────────────────────────────────────────────────────────
+
+/**
+ * Página da cidade. Quem pergunta "onde cortar cabelo em Goiânia" não cita
+ * bairro; esta página responde no nível da cidade, com o que a casa faz.
+ */
+export function EmGoiania() {
+  return (
+    <main id="conteudo">
+      <Trilha itens={[['Início', '/'], ['Barbearia em Goiânia']]} />
+      <PageHero
+        compacto
+        eyebrow="Barbearia Silverado · Goiânia"
+        title="Onde cortar cabelo masculino em Goiânia"
+        lead={`Na Barbearia Silverado, na Avenida C-4, nº 73, divisa do Jardim América com o Setor Bueno. Corte ${precoTexto(SERVICES[0])}, de segunda a sábado, com o contorno terminado na navalha.`}
+      >
+        <Chamada mensagem="Olá! Queria agendar um corte na Silverado." />
+      </PageHero>
+      <section className={cls.secao}>
+        <div className="container-x grid gap-x-16 gap-y-12 lg:grid-cols-2">
+          <div>
+            <h2 className="text-3xl text-steel-100 sm:text-4xl">O que a casa faz</h2>
+            <p className="mt-5 leading-relaxed text-steel-300">
+              Corte masculino em todos os modelos, barba, sobrancelha, pintura de barba e de cabelo, hidratação,
+              selagem e botox capilar. A <a href="/servicos" className={cls.link}>tabela de serviços</a> tem o preço
+              e a duração de cada um.
+            </p>
+            <ul className="mt-6 divide-y divide-steel-900 border-y border-steel-900">
+              {PAGINAS_CORTE.map(({ corte: c, path }) => (
+                <li key={c.id}>
+                  <a href={path} className="group flex items-baseline justify-between gap-6 py-3">
+                    <span className="text-steel-100 transition-colors group-hover:text-steel-50">{c.name}</span>
+                    <span className="text-right text-sm text-steel-500">{c.family}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className="text-3xl text-steel-100 sm:text-4xl">Como é o atendimento</h2>
+            <p className="mt-5 leading-relaxed text-steel-300">
+              Você chega com a foto de referência ou só com a ideia. O barbeiro escuta, confere o formato do rosto e
+              o tipo de cabelo e só então começa. O corte termina quando bate com o que foi combinado, e o contorno
+              e a nuca são fechados na navalha.
+            </p>
+            <h2 className="mt-12 text-2xl text-steel-100">Onde fica</h2>
+            <p className="mt-3 leading-relaxed text-steel-400">
+              {BUSINESS.address.street}, {BUSINESS.address.district}, {BUSINESS.address.city}/{BUSINESS.address.state}.
+              É a continuação da Avenida T-7, a cerca de 300 metros da Igreja Videira Bueno. O caminho está em{' '}
+              <a href="/como-chegar" className={cls.link}>como chegar</a>.
+            </p>
+            <h2 className="mt-12 text-2xl text-steel-100">Ainda escolhendo o corte</h2>
+            <p className="mt-3 leading-relaxed text-steel-400">
+              O guia de <a href="/cortes" className={cls.link}>tipos de corte masculino</a> explica a diferença
+              entre degradê, low fade, mid fade e skin fade, e diz qual pede menos manutenção.
+            </p>
+          </div>
+        </div>
+      </section>
+      <Respostas itens={PERGUNTAS_GOIANIA} titulo="Perguntas de quem procura barbearia em Goiânia" />
     </main>
   )
 }

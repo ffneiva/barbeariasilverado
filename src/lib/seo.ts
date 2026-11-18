@@ -1,5 +1,5 @@
 import { BUSINESS, CUTS, FAQ, GOOGLE_PROFILE, PRODUCTS, SCHEDULE, SERVICES, type Product } from './business.ts'
-import { PAGINAS_CORTE, PAGINAS_SERVICO, PERGUNTAS_CHEGAR, PERGUNTAS_GERAIS, type Pergunta } from './paginas.ts'
+import { PAGINAS_CORTE, PAGINAS_SERVICO, PERGUNTAS_CHEGAR, PERGUNTAS_CORTES, PERGUNTAS_GERAIS, PERGUNTAS_GOIANIA, type Pergunta } from './paginas.ts'
 import { canonicalFor, routeFor } from './routes.ts'
 
 /**
@@ -216,8 +216,11 @@ function nosDaRota(caminho: string) {
           name: p.corte.name,
         })),
       },
+      faq(PERGUNTAS_CORTES),
     ]
   }
+
+  if (rota.path === '/barbearia-em-goiania') return [trilha, pagina(), faq(PERGUNTAS_GOIANIA)]
 
   if (rota.path === '/perguntas-frequentes') return [trilha, pagina(), faq(PERGUNTAS_GERAIS)]
 

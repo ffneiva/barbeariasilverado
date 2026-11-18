@@ -17,6 +17,7 @@ const PAGES = [
   { path: '/produtos', label: 'Produtos' },
   { path: '/perguntas-frequentes', label: 'Perguntas frequentes' },
   { path: '/como-chegar', label: 'Como chegar' },
+  { path: '/barbearia-em-goiania', label: 'Barbearia em Goiânia' },
 ]
 
 const NAV = [

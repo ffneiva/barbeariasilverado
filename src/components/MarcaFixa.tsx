@@ -16,7 +16,7 @@ const P = (x: number, y: number, s: number, ry: number, op: number, extra: Parti
   x,
   y,
   s,
-  rx: 0.06,
+  rx: 0,
   ry,
   rz: 0,
   op,
@@ -39,7 +39,7 @@ const tamanhoPortal = (w: number, h: number) => (Math.min(h * 0.46, w * 0.62) / 
  */
 const POSES: [string, Pose, Pose, Partial<Ancora>?][] = [
   // No celular o lugar sai do `data-marca-alvo` do herói (em cima do título).
-  ['inicio', P(0.52, 0, 0.66, -0.35, 1, { rx: 0.12 }), P(0, 0.45, 0.24, -0.28, 1, { rx: 0.08 })],
+  ['inicio', P(0.52, 0, 0.66, 0, 1), P(0, 0.45, 0.24, 0, 1)],
   ['portal', P(0, 0, 0.46, 0, 1, { rx: 0 }), P(0, 0, 0.29, 0, 1, { rx: 0 }), { sDaTela: tamanhoPortal, frenteAntes: 0.85 }],
   ['portal', P(0, 0, 0.46, 0, 0, { rx: 0 }), P(0, 0, 0.29, 0, 0, { rx: 0 }), { sDaTela: tamanhoPortal, adiante: 0.18 }],
   // Última seção antes do fecho: a peça espera fora da tela, embaixo.

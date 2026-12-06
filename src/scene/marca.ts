@@ -1,19 +1,13 @@
 import {
-  AdditiveBlending,
-  BufferAttribute,
-  BufferGeometry,
   CanvasTexture,
   Color,
-  CylinderGeometry,
   ExtrudeGeometry,
   Group,
   Mesh,
   MeshMatcapMaterial,
   Path,
   PerspectiveCamera,
-  Points,
   Scene,
-  ShaderMaterial,
   Shape,
   SRGBColorSpace,
   Vector2,
@@ -28,7 +22,11 @@ import { marcaNaTela } from './estado'
  * O contorno é o da logo oficial (extraído do wordmark em 2112 px, ver
  * lib/navalha-contorno.json), extrudado em LÂMINAS que se juntam: na abertura,
  * as lâminas chegam separadas e se fecham numa peça só; no fecho da página,
- * abrem e se fecham de novo. Um ponto de luz corre pelo contorno.
+ * abrem e se fecham de novo.
+ *
+ * Parada, a peça é a LOGO: de frente, câmera quase sem perspectiva, furo
+ * vazado, sem enfeite no contorno (06/12/2026, "a lâmina não é exatamente a
+ * logo em 3D"). A espessura só aparece quando gira (abertura, arrasto, fecho).
  *
  * Uma cena só, fixa atrás do conteúdo. Cada seção da home tem uma POSE (onde a
  * peça fica, tamanho, giro); a rolagem interpola entre elas. Desempenho:
@@ -155,47 +153,17 @@ function formato(): Shape {
   return s
 }
 
-/** Pontos ao longo do contorno, com a posição (0–1) no perímetro. */
-function pontosDoContorno(qtd: number) {
-  const pts = contorno.contorno
-  const seg: number[] = []
-  let total = 0
-  for (let i = 0; i < pts.length; i++) {
-    const [ax, ay] = pts[i]
-    const [bx, by] = pts[(i + 1) % pts.length]
-    const d = Math.hypot(bx - ax, by - ay)
-    seg.push(d)
-    total += d
-  }
-  const pos = new Float32Array(qtd * 3)
-  const t = new Float32Array(qtd)
-  let i = 0
-  let acum = 0
-  for (let k = 0; k < qtd; k++) {
-    const alvo = (k / qtd) * total
-    while (acum + seg[i] < alvo) acum += seg[i++]
-    const f = (alvo - acum) / seg[i]
-    const [ax, ay] = pts[i]
-    const [bx, by] = pts[(i + 1) % pts.length]
-    pos[k * 3] = lerp(ax, bx, f)
-    pos[k * 3 + 1] = lerp(ay, by, f)
-    pos[k * 3 + 2] = 0
-    t[k] = k / qtd
-  }
-  return { pos, t }
-}
-
 export class CenaMarca {
   private renderer: WebGLRenderer
   private cena = new Scene()
-  private camera = new PerspectiveCamera(30, 1, 0.1, 50)
+  // Teleobjetiva: de frente, a face sai igual à logo 2D, sem deformar nas bordas.
+  private camera = new PerspectiveCamera(12, 1, 0.1, 80)
   private peca = new Group()
   private laminas: Mesh[] = []
   /** A peça inteira, sem fatias: é a que aparece quando as lâminas estão fechadas. */
   private solida: Mesh
   private material: MeshMatcapMaterial
   private lateral: MeshMatcapMaterial
-  private luzFio: ShaderMaterial
   private ancoras: Ancora[] = []
   private medidas: Medida[] = []
   private largura = 1
@@ -234,7 +202,8 @@ export class CenaMarca {
     this.renderer = new WebGLRenderer({
       canvas,
       alpha: true,
-      antialias: !opts.compacto,
+      // Borda lisa também no celular: parada, a peça não redesenha sozinha.
+      antialias: true,
       powerPreference: 'high-performance',
     })
     this.renderer.setClearColor(0x000000, 0)
@@ -254,7 +223,7 @@ export class CenaMarca {
       bevelEnabled: true,
       // Chanfro largo: é ele que pega a luz quando a peça gira e dá o volume.
       bevelThickness: fatia * 0.16,
-      bevelSize: 0.009,
+      bevelSize: 0.003,
       bevelSegments: opts.compacto ? 2 : 3,
       curveSegments: 4,
     })
@@ -269,64 +238,17 @@ export class CenaMarca {
     // Fechada, a peça é UMA só: as cinco fatias juntas mostravam riscas na
     // lateral, como chapas empilhadas (06/12/2026, "não consegui gostar do 3D").
     const geoSolida = new ExtrudeGeometry(formato(), {
-      depth: PROFUNDIDADE * 0.8,
+      depth: PROFUNDIDADE * 0.9,
       bevelEnabled: true,
-      bevelThickness: PROFUNDIDADE * 0.1,
-      bevelSize: 0.012,
+      // Chanfro fino: de frente, a silhueta é a da logo, sem aro escuro em volta.
+      bevelThickness: PROFUNDIDADE * 0.05,
+      bevelSize: 0.003,
       bevelSegments: opts.compacto ? 3 : 5,
       curveSegments: 4,
     })
-    geoSolida.translate(0, 0, -PROFUNDIDADE * 0.4)
+    geoSolida.translate(0, 0, -PROFUNDIDADE * 0.45)
     this.solida = new Mesh(geoSolida, [this.material, this.lateral])
     this.peca.add(this.solida)
-
-    // O pino da navalha, atravessando as lâminas.
-    const pino = new Mesh(
-      new CylinderGeometry(0.019, 0.019, PROFUNDIDADE * 1.3, 20),
-      new MeshMatcapMaterial({ matcap, color: '#8d939c' }),
-    )
-    pino.rotation.x = Math.PI / 2
-    pino.position.set(contorno.pivo[0], contorno.pivo[1], 0)
-    this.peca.add(pino)
-
-    // Luz que corre pelo contorno, na face da frente.
-    const { pos, t } = pontosDoContorno(opts.compacto ? 260 : 420)
-    const fio = new BufferGeometry()
-    fio.setAttribute('position', new BufferAttribute(pos, 3))
-    fio.setAttribute('t', new BufferAttribute(t, 1))
-    this.luzFio = new ShaderMaterial({
-      transparent: true,
-      depthWrite: false,
-      blending: AdditiveBlending,
-      uniforms: {
-        cabeca: { value: 0 },
-        forca: { value: 0 },
-        tamanho: { value: 5 },
-        z: { value: PROFUNDIDADE / 2 + 0.004 },
-      },
-      vertexShader: /* glsl */ `
-        attribute float t;
-        uniform float cabeca, tamanho, z;
-        varying float vLuz;
-        void main() {
-          float d = fract(cabeca - t);          // distância atrás da cabeça
-          vLuz = exp(-d * 9.0) + 0.9 * exp(-fract(t - cabeca) * 60.0);
-          vec4 mv = modelViewMatrix * vec4(position.xy, z, 1.0);
-          gl_Position = projectionMatrix * mv;
-          gl_PointSize = max(2.5, tamanho * (0.45 + vLuz) * (6.0 / -mv.z));
-        }`,
-      fragmentShader: /* glsl */ `
-        uniform float forca;
-        varying float vLuz;
-        void main() {
-          vec2 c = gl_PointCoord - 0.5;
-          float r = length(c);
-          if (r > 0.5) discard;
-          float disco = smoothstep(0.5, 0.18, r);
-          gl_FragColor = vec4(vec3(1.0, 0.97, 0.92) * vLuz * forca * disco, 1.0);
-        }`,
-    })
-    this.peca.add(new Points(fio, this.luzFio))
 
     this.cena.add(this.peca)
 
@@ -357,8 +279,8 @@ export class CenaMarca {
     if (w !== this.largura || h !== this.altura) {
       this.largura = w
       this.altura = h
-      const teto = this.opts.compacto ? 0.75e6 : 1.5e6
-      const dpr = Math.min(window.devicePixelRatio || 1, this.opts.compacto ? 1 : 1.5, Math.sqrt(teto / (w * h)))
+      const teto = this.opts.compacto ? 1.2e6 : 1.5e6
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(teto / (w * h)))
       this.renderer.setPixelRatio(dpr)
       this.renderer.setSize(w, h, false)
       this.camera.aspect = w / h
@@ -534,7 +456,7 @@ export class CenaMarca {
       Math.abs(gr.y - Math.round(gr.y / (Math.PI * 2)) * Math.PI * 2) > 0.002 ||
       Math.abs(gr.x - Math.round(gr.x / (Math.PI * 2)) * Math.PI * 2) > 0.002
 
-    // Celular parado: meio quadro (a luz do fio continua, mais barata).
+    // Celular parado: meio quadro.
     const parado = agora - this.paradoDesde > 400
     this.quadro++
     const pular = this.opts.compacto && parado && this.quadro % 2 === 1
@@ -562,20 +484,24 @@ export class CenaMarca {
       pt.iy = lerp(pt.iy, pt.y, 0.06)
 
       const solta = this.solta
-      const flutua = calmo ? 0 : Math.sin(seg * 0.9) * 0.05 * solta
-      // Parada, a peça balança devagar: é o reflexo andando no metal que
-      // faz ela parecer um objeto, e não um desenho.
-      const balanco = calmo ? 0 : Math.sin(seg * 0.55) * 0.13 * solta
+      const flutua = calmo || this.opts.compacto ? 0 : Math.sin(seg * 0.9) * 0.05 * solta
+      // Parada, a peça NÃO inclina (nem balanço, nem mouse): de frente ela é a
+      // logo; a espessura aparece só no giro.
       const escala = (p.s * 2 * this.meiaAltura) / 1
       const g = this.peca
       g.scale.setScalar(escala * (1 - intro * 0.25))
       // O ponteiro desloca a peça um pouco para o lado oposto (profundidade).
       const px = p.x - pt.ix * 0.025 * solta
       const py = p.y + pt.iy * 0.03 * solta + (flutua * escala) / this.meiaAltura
-      g.position.set(px * this.meiaAltura * this.camera.aspect, py * this.meiaAltura, 0)
+      const gx = px * this.meiaAltura * this.camera.aspect
+      const gy = py * this.meiaAltura
+      g.position.set(gx, gy, 0)
+      // Fora do centro, a perspectiva mostra a lateral. A face vira um pouco
+      // para a câmera e continua de frente, como a logo 2D.
+      const cz = this.camera.position.z
       g.rotation.set(
-        p.rx + pt.iy * 0.22 * solta + intro * 0.6 + gr.x,
-        p.ry + balanco + pt.ix * 0.34 * solta - intro * 2.4 + gr.y,
+        p.rx + Math.atan2(gy, cz) + intro * 0.6 + gr.x,
+        p.ry + Math.atan2(-gx, cz) - intro * 2.4 + gr.y,
         p.rz,
       )
       marcaNaTela.x = px
@@ -607,20 +533,13 @@ export class CenaMarca {
       this.material.color.setScalar(1 + flash)
       this.lateral.color.setRGB(0.76 + flash, 0.78 + flash, 0.82 + flash)
 
-      // Luz que corre pelo contorno.
-      this.luzFio.uniforms.cabeca.value = calmo ? 0.15 : (seg * 0.16 + this.scrollY * 0.00012) % 1
-      // No celular, a luz do fio só corre com a peça grande (abertura e
-      // fecho); no emblema do canto ela não aparece e não força quadros.
-      const fioLigado = !this.opts.compacto || p.s > 0.13
-      this.luzFio.uniforms.forca.value = fioLigado ? (calmo ? 0.35 : 0.85) * (1 - intro) : 0
-      this.luzFio.uniforms.tamanho.value = this.opts.compacto ? 4 : 5.5
-
       this.renderer.render(this.cena, this.camera)
     }
 
     // No modo calmo (e no celular com o emblema pequeno) nada se move sozinho:
     // só renderiza quando algo muda.
-    const fioCorre = !this.opts.compacto || this.atual.s > 0.13
+    // No celular a peça parada não se mexe sozinha: só desenha quando algo muda.
+    const vivo = !calmo && !this.opts.compacto
     const assentando =
       this.falta > 0.0015 ||
       girando ||
@@ -629,7 +548,7 @@ export class CenaMarca {
       this.montagem < 1 ||
       agora - this.flashEm < 1300
     // Com a peça invisível (meio da página) não há o que animar.
-    if ((!calmo && fioCorre && this.atual.op > 0.01) || assentando) this.pedir()
+    if ((vivo && this.atual.op > 0.01) || assentando) this.pedir()
   }
 
   dispose() {
@@ -649,7 +568,6 @@ export class CenaMarca {
     this.material.matcap?.dispose()
     this.material.dispose()
     this.lateral.dispose()
-    this.luzFio.dispose()
     this.renderer.dispose()
   }
 }

@@ -69,7 +69,8 @@ try {
     }
 
     // Segue só os módulos do próprio projeto; node_modules não interessa aqui.
-    for (const m of code.matchAll(/from\s+"(\/src\/[^"]+)"/g)) {
+    // Inclui import() dinâmico: a entrada (main.tsx) carrega o app assim.
+    for (const m of code.matchAll(/(?:from\s+|import\(\s*)"(\/src\/[^"]+)"/g)) {
       queue.push(m[1].split('?')[0])
     }
   }

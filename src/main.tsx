@@ -1,19 +1,12 @@
-import { StrictMode } from 'react'
-import { Montado } from './components/Montado'
-import { createRoot } from 'react-dom/client'
-import App from './App'
-import { ErrorBoundary } from './components/ErrorBoundary'
 import './index.css'
 
-// O JSON-LD não é montado aqui: um plugin do Vite (ver vite.config.ts) o gera a
-// partir de src/lib/seo.ts e o grava direto no index.html durante o build, para
-// que o dado estruturado chegue no HTML mesmo a crawlers que não executam JS.
-
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <ErrorBoundary>
-      <App />
-      <Montado />
-    </ErrorBoundary>
-  </StrictMode>,
-)
+/**
+ * Entrada mínima. O app (React e o resto) chega num arquivo à parte.
+ *
+ * Com o app aqui dentro, o navegador baixava o bundle junto com o HTML e o
+ * EXECUTAVA antes de pintar a primeira tela: no primeiro acesso, num celular
+ * médio, ~1,5 s de tela preta mesmo com o herói já pronto no HTML
+ * pré-renderizado (06/12/2026). Com o import dinâmico, a primeira tela pinta
+ * enquanto o app ainda está chegando pela rede.
+ */
+import('./iniciar')

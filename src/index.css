@@ -371,11 +371,14 @@
    JavaScript: no primeiro acesso, sem cache, o bundle levava ~1,6 s para
    rodar num celular médio e a tela ficava preta (06/12/2026). O resto da
    página e o "aberto/fechado" (calculado no build, não na hora) esperam. */
-#root[data-pre=''] {
-  visibility: hidden;
-}
+/* `display: none` e não `visibility: hidden`: o texto continua no HTML para
+   os robôs, mas o navegador nem calcula o layout dele. O HTML da home tem
+   ~230 kB, e só o layout do que ninguém via atrasava a primeira tela. */
+#root[data-pre=''],
 #root[data-pre='home'] main > :not(:first-child),
-#root[data-pre='home'] footer,
+#root[data-pre='home'] footer {
+  display: none;
+}
 #root[data-pre='home'] [data-badge] {
   visibility: hidden;
 }

@@ -3,9 +3,11 @@ type Item = { nome: string; total: number }
 type Totais = Record<string, number>
 export const CONTATOS: Set<string>
 export function horaLocal(iso: string): { dia: string; hora: number; semana: number }
-export function origemDe(referrer: string, utm?: Record<string, string>): string
+export function origemDe(referrer: string, utm?: Record<string, string>, hosts?: string[]): string
+export function canalDe(origem?: string): string
+export function lugarDe(cab?: Record<string, string>, segredo?: string): { cidade?: string; uf?: string; regiao?: string; pais?: string }
 export function aparelhoDe(ua?: string): string
-export function validarEvento(corpo: unknown, ua: string | undefined, agora?: string): Record<string, unknown> | null
+export function validarEvento(corpo: unknown, ua: string | undefined, lugar?: Record<string, string>, agora?: string, hosts?: string[]): Record<string, unknown> | null
 export function indicadores(
   eventos: Record<string, unknown>[],
   dias: number,
@@ -17,4 +19,4 @@ export function hashSenha(senha: string, sal?: string): { sal: string; hash: str
 export function confere(senha: string, sal: string, hash: string): boolean
 export function handler(evento: unknown): Promise<{ statusCode: number; body?: string }>
 export const PAPEIS: Set<string>
-export function senhaAleatoria(): string
+export function senhaAleatoria(n?: number): string

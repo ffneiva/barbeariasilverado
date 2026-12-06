@@ -10,16 +10,20 @@
  * marcados no painel como "não contar".
  */
 
-export const API_PAINEL = 'https://r33bfjwsmkpfx4pts7ue36kjmy0gxgxq.lambda-url.us-east-2.on.aws'
+// Mesmo domínio: o CloudFront manda /api/* para a Lambda do painel e acrescenta
+// cidade e estado do visitante (cabeçalhos CloudFront-Viewer-*), sem o IP.
+export const API_PAINEL = '/api'
 
 const CHAVE_VISITANTE = 'slv.v'
 export const CHAVE_NAO_CONTAR = 'slv.nao-contar'
 const CHAVE_ORIGEM = 'slv.origem'
 
 type Evento = {
-  t: 'visita' | 'whatsapp' | 'agendamento' | 'telefone' | 'mapa' | 'instagram'
+  t: 'visita' | 'leitura' | 'whatsapp' | 'agendamento' | 'telefone' | 'mapa' | 'instagram'
   c?: string
-  s?: string
+  s?: string | number
+  l?: number
+  w?: string
   d?: string
   h?: string
 }
@@ -79,14 +83,60 @@ function desligado(): boolean {
   )
 }
 
-export function registrar(evento: Evento): void {
+export function registrar(evento: Evento, caminho = window.location.pathname): void {
   if (desligado()) return
   const v = visitante()
-  const corpo = JSON.stringify({ ...evento, v: v.id, n: v.novo, p: window.location.pathname, ...origem() })
+  const corpo = JSON.stringify({ ...evento, v: v.id, n: v.novo, p: caminho, ...origem() })
   // text/plain não dispara preflight de CORS, e o sendBeacon sobrevive à saída
   // da página (o clique no WhatsApp abre outra aba ou outro app).
   const blob = new Blob([corpo], { type: 'text/plain' })
   if (!navigator.sendBeacon?.(`${API_PAINEL}/e`, blob)) {
     fetch(`${API_PAINEL}/e`, { method: 'POST', body: corpo, keepalive: true, mode: 'no-cors' }).catch(() => {})
   }
+}
+
+// ── Leitura: segundos com a página visível e até onde foi rolada ────────────
+// O site troca de rota sem recarregar: a cada troca, manda a leitura da página
+// que ficou para trás (paginaNova, chamada junto com a visita).
+let caminhoAtual = ''
+let desde = 0
+let acumulado = 0
+let maxRolagem = 0
+let ligado = false
+
+function medir() {
+  const alto = document.documentElement.scrollHeight - window.innerHeight
+  const r = alto > 0 ? Math.min(100, Math.round((window.scrollY / alto) * 100)) : 100
+  if (r > maxRolagem) maxRolagem = r
+}
+
+function enviarLeitura() {
+  if (desde) {
+    acumulado += performance.now() - desde
+    desde = document.visibilityState === 'visible' ? performance.now() : 0
+  }
+  const s = Math.round(acumulado / 1000)
+  if (s >= 2 && caminhoAtual) registrar({ t: 'leitura', s, l: maxRolagem }, caminhoAtual)
+  acumulado = 0
+}
+
+/** Chamar a cada página aberta (depois de trocar a rota). */
+export function paginaNova(): void {
+  if (desligado()) return
+  if (!ligado) {
+    ligado = true
+    desde = document.visibilityState === 'visible' ? performance.now() : 0
+    window.addEventListener('scroll', medir, { passive: true })
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') enviarLeitura()
+      else desde = performance.now()
+    })
+    window.addEventListener('pagehide', enviarLeitura)
+  }
+  if (caminhoAtual && caminhoAtual !== window.location.pathname) {
+    enviarLeitura()
+    maxRolagem = 0
+  }
+  caminhoAtual = window.location.pathname
+  window.requestAnimationFrame(medir)
 }

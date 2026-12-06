@@ -1,0 +1,21 @@
+/* Cores e letras da Silverado no painel canônico (só variáveis). Escuro sempre,
+   como o site; prata como cor principal e âmbar para os contatos. */
+@font-face { font-family: 'Bebas Neue'; font-weight: 400; font-display: swap; src: url(/fonts/bebas-neue-latin-400.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 300 700; font-display: swap; src: url(/fonts/inter-latin-300_700.woff2) format('woff2'); }
+:root, :root:not([data-theme='light']) {
+  color-scheme: dark;
+  --papel: #0b0b0d; --papel-2: #17171b; --papel-3: #232329;
+  --tinta: #ecebe8; --tinta-2: #bdbcb7; --tinta-3: #8d8c88;
+  --linha: rgba(236, 235, 232, 0.10); --linha-forte: rgba(236, 235, 232, 0.36);
+  --serie-1: #b9bcc4; --serie-2: #d9902b; --serie-3: #4fae86; --cinza-serie: #5f5f66; --anterior: #4d4d55;
+  --area: rgba(185, 188, 196, 0.12);
+  --bom: #5cc28a; --ruim: #f07a6e; --bom-fundo: rgba(92, 194, 138, 0.12); --ruim-fundo: rgba(240, 122, 110, 0.12);
+  --calor: 185, 188, 196;
+  --tip-fundo: #ecebe8; --tip-tinta: #0b0b0d; --tip-tinta-2: #4a4a50;
+  --titulo: 'Bebas Neue', Impact, sans-serif;
+  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+.bloco h2, .login h1 { letter-spacing: 0.02em; }
+.bloco h2 { font-size: 1.6rem; }
+.botao:hover { color: #0b0b0d; }
+.selo-whats { background: rgba(217, 144, 43, 0.16); color: #f0b766; }

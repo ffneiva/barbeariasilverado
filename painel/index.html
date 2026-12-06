@@ -2,14 +2,15 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
     <title>Painel · Barbearia Silverado</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#030304" />
+    <meta name="theme-color" content="#0b0b0d" />
   </head>
-  <body>
-    <div id="painel"></div>
-    <script type="module" src="/src/painel/main.tsx"></script>
+  <body class="painel">
+    <div id="app" aria-live="polite"></div>
+    <script type="module" src="/src/painel/painel.ts"></script>
   </body>
 </html>

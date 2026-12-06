@@ -13,7 +13,8 @@ type Props = {
 
 export function SectionHeading({ eyebrow, title, lead, align = 'left', className }: Props) {
   return (
-    <div className={cn('max-w-3xl', align === 'center' && 'mx-auto text-center', className)}>
+    // data-px: o título fica um pouco para trás do conteúdo da seção (lib/profundidade).
+    <div data-px="0.07" className={cn('max-w-3xl', align === 'center' && 'mx-auto text-center', className)}>
       <Reveal>
         <span className={cn('label-mono flex items-center gap-3', align === 'center' && 'justify-center')}>
           <span aria-hidden className="h-px w-8 bg-steel-700" />

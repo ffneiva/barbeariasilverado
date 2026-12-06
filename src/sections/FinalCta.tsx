@@ -17,7 +17,8 @@ export function FinalCta() {
     <section id="fecho" className="relative overflow-hidden border-t border-steel-900 py-28 sm:py-36">
       <div
         aria-hidden
-        className="absolute inset-0 -z-10"
+        data-px="-0.18"
+        className="absolute -inset-y-24 inset-x-0 -z-10"
         style={{ background: 'radial-gradient(ellipse 55% 60% at 50% 100%, rgba(211,215,222,0.07), transparent 70%)' }}
       />
 
@@ -31,7 +32,7 @@ export function FinalCta() {
           <Logo variant="wordmark" className="w-52 opacity-80 sm:w-72" />
         </div>
 
-        <h2 className="max-w-3xl text-[clamp(2.2rem,6vw,4.25rem)] text-steel-100">
+        <h2 data-px="0.06" className="max-w-3xl text-[clamp(2.2rem,6vw,4.25rem)] text-steel-100">
           Seu próximo <span className="chrome">corte</span> está a
           <br className="hidden sm:block" /> uma mensagem de distância
         </h2>

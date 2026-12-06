@@ -148,9 +148,10 @@ export function Portal() {
     <section ref={secao} id="portal" aria-label="A barbearia por dentro" className="relative h-[280vh]">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <Picture
-          name="hero-shop"
-          alt="Barbeiro e cliente na cadeira da Barbearia Silverado"
+          name="cliente-degrade"
+          alt="Cliente na cadeira da Barbearia Silverado, com degradê e barba recém-feitos"
           className="absolute inset-0 h-full w-full"
+          imgClassName="object-[36%_52%]"
           sizes="100vw"
         />
         <div aria-hidden className="absolute inset-0 bg-linear-to-t from-void/85 via-void/10 to-void/30" />

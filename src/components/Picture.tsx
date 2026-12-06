@@ -14,6 +14,10 @@ type Props = {
   /** Atributo `sizes` — quanto mais honesto, menos byte o browser baixa. */
   sizes?: string
   priority?: boolean
+  /** Parallax do quadro (lib/profundidade). */
+  'data-px'?: string
+  'data-px-min'?: string
+  'data-mx'?: string
 }
 
 /**
@@ -24,7 +28,7 @@ type Props = {
  * "revela" em vez de aparecer sobre um retângulo cinza. Como ele já vem no
  * bundle JS, não custa nenhuma requisição extra.
  */
-export function Picture({ name, alt, className, imgClassName, sizes = '100vw', priority = false }: Props) {
+export function Picture({ name, alt, className, imgClassName, sizes = '100vw', priority = false, ...dados }: Props) {
   const [loaded, setLoaded] = useState(false)
   const entry = IMAGES[name]
 
@@ -39,6 +43,7 @@ export function Picture({ name, alt, className, imgClassName, sizes = '100vw', p
 
   return (
     <div
+      {...dados}
       className={cn('relative overflow-hidden bg-steel-900', className)}
       style={{
         backgroundImage: loaded ? undefined : `url(${entry.lqip})`,

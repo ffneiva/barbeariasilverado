@@ -44,7 +44,7 @@ export function Location() {
           </Reveal>
 
           {/* Ficha */}
-          <div className="grid gap-4">
+          <div data-px="-0.06" data-px-min="1024" className="grid gap-4">
             <Reveal className="border border-steel-800 bg-white/[0.02] p-7 sm:p-8">
               <OpenBadge />
 

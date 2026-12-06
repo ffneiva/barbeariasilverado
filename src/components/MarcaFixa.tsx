@@ -4,9 +4,8 @@ import { type Ancora, CenaMarca, type Pose } from '@/scene/marca'
 /**
  * A navalha-S em 3D, fixa atrás do conteúdo da home (ver scene/marca.ts).
  *
- * Cada seção tem uma pose. No desktop a peça corre pelas laterais, onde não há
- * texto; no celular fica atrás do conteúdo, bem discreta, e só aparece inteira
- * na abertura e no fecho. Onde a seção tem um "pouso" (`data-marca-alvo`), a
+ * A peça aparece na abertura e no fecho, e é dela que sai o fogo preto
+ * (components/FogoFixo). Onde a seção tem um "pouso" (`data-marca-alvo`), a
  * peça se encaixa exatamente ali.
  *
  * Só depende de WebGL: com "reduzir movimento" ligado (muito Windows vem assim
@@ -28,29 +27,20 @@ const P = (x: number, y: number, s: number, ry: number, op: number, extra: Parti
 const VOLTA = Math.PI * 2
 
 /**
- * No celular, entre a abertura e o fecho, a peça vira um emblema pequeno no
- * canto de cima, girando com a rolagem: acompanha a página sem passar por
- * trás do texto (que ocupa a largura toda).
+ * id da seção → pose no desktop e no celular. A ordem é a da página.
+ *
+ * A peça aparece em dois momentos: na abertura (onde pega fogo e some dentro
+ * do portal) e no fecho, onde volta girando e pousa. No meio da página ela
+ * não existe: passeando atrás do conteúdo, só disputava atenção com o texto.
  */
-const canto = (voltas: number) => P(0.72, 0.73, 0.1, VOLTA * voltas, 0.9, { rx: 0.1 })
-
-/** id da seção → pose no desktop e no celular. A ordem é a da página. */
 const POSES: [string, Pose, Pose][] = [
   ['inicio', P(0.52, 0, 0.66, -0.35, 1, { rx: 0.12 }), P(0.62, 0.63, 0.15, -0.3, 1, { rx: 0.1 })],
   // A peça vai para o centro e some exatamente onde o recorte do portal abre.
   ['portal', P(0, 0, 0.46, 0, 0, { rx: 0 }), P(0, 0, 0.29, 0, 0, { rx: 0 })],
-  ['manifesto', P(0.74, -0.05, 0.42, VOLTA * 0.3, 0.5, { rz: 0.12 }), canto(0.5)],
-  ['numeros', P(-0.74, 0.1, 0.4, VOLTA * 0.55, 0.42), canto(1)],
-  // Seções com grade de cartões na largura toda: a peça só espia pela borda.
-  ['servicos', P(0.98, -0.05, 0.6, VOLTA * 0.85, 0.22, { rz: -0.2 }), canto(1.5)],
-  ['agendar', P(-0.82, 0, 0.55, VOLTA * 1.15, 0.3), canto(2)],
-  ['cortes', P(0, 0.9, 0.3, VOLTA * 1.4, 0), canto(2.5)],
-  ['depoimentos', P(0.95, 0.15, 0.5, VOLTA * 1.7, 0.36), canto(3)],
-  ['loja', P(0.98, -0.1, 0.55, VOLTA * 2, 0.22), canto(3.5)],
-  ['duvidas', P(0.8, 0, 0.55, VOLTA * 2.3, 0.32), canto(4)],
-  ['localizacao', P(0.86, 0.1, 0.45, VOLTA * 2.6, 0.3, { abre: 0.2 }), canto(4.5)],
+  // Última seção antes do fecho: a peça espera fora da tela, embaixo.
+  ['localizacao', P(0, -1.3, 0.3, VOLTA * 2.2, 0, { abre: 0.6 }), P(0, -1.3, 0.3, VOLTA * 2.2, 0, { abre: 0.6 })],
   // O fecho tem pouso: x/y/s vêm do elemento `data-marca-alvo="fecho"`.
-  ['fecho', P(0, 0.3, 0.3, VOLTA * 3, 1, { rx: 0 }), P(0, 0.3, 0.3, VOLTA * 5, 1, { rx: 0 })],
+  ['fecho', P(0, 0.3, 0.3, VOLTA * 3, 1, { rx: 0 }), P(0, 0.3, 0.3, VOLTA * 3, 1, { rx: 0 })],
 ]
 
 function temWebGL(): boolean {

@@ -330,7 +330,7 @@ export function buildJsonLd(caminho = '/') {
         email: BUSINESS.email,
         image: [
           `${BUSINESS.url}/og.jpg`,
-          `${BUSINESS.url}/images/hero-shop.jpg`,
+          `${BUSINESS.url}/images/cliente-degrade.jpg`,
           ...CUTS.slice(0, 3).map((c) => `${BUSINESS.url}/images/${c.image}-1280.webp`),
         ],
         logo: `${BUSINESS.url}/images/logo-wordmark.png`,

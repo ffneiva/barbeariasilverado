@@ -58,7 +58,9 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
             <Picture
               name={product.image!}
               alt={`${product.name}, ${product.size}`}
-              className="h-full w-full"
+              data-px="-0.09"
+              data-px-min="640"
+              className="-top-[9%] h-[118%] w-full"
               imgClassName="transition-transform duration-[900ms] ease-[var(--ease-blade)] group-hover:scale-105"
               sizes="(min-width: 640px) 22rem, 5rem"
             />

@@ -1,4 +1,20 @@
 {
+  "cliente-barba": {
+    "widths": [
+      960,
+      1440
+    ],
+    "aspect": 0.75,
+    "lqip": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAABwBQCdASoUABsAPu1kqU4ppaOiMAgBMB2JYgC06CG7g68OricbHdf81WOGcyq4PExsXtygAP7tSFgYqv9l4U+KWc+QOHCGOIU18gReBilvhG8FQiwZKzE9+kcVm7X6PMKRXeGIHlGRM4mZYc3HCLjC15IVgjU0hm4Ku249ihmg6KSnETEwLS2EMAA="
+  },
+  "cliente-degrade": {
+    "widths": [
+      960,
+      1440
+    ],
+    "aspect": 1,
+    "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADQBACdASoUABQAPu1cqE2ppKQiN/VYATAdiWMAzBwNrIlmZhoJBk5JZz6IiaDgQAD+05ZqTKSBJvPTAwLob/IC0vALOSyF7T59TJYNItPPCAFQhaC4PyLKvPDzUboeAAA="
+  },
   "corte-americano": {
     "widths": [
       640,
@@ -79,15 +95,6 @@
     ],
     "aspect": 1.5018,
     "lqip": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAABwAwCdASoUAA0APu1iqU2ppaQiMAgBMB2JZwAAW+qrD63t/wAA/tjdWHFqerEuDUrC3OjzWam7OXugAAA="
-  },
-  "hero-shop": {
-    "widths": [
-      960,
-      1440,
-      1920
-    ],
-    "aspect": 1.784,
-    "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4WAoAAAAQAAAAEwAACgAAQUxQSBcAAAABF9D/iAgYZBupB7n353mCiP7HVQ2eAQBWUDggPgAAAHADAJ0BKhQACwA+7WSpTamlpCIwCAEwHYlpAABSXcAFumMLsAD3JrYa35pKv1w0G6YTsC2OoBfvam0KAAAA"
   },
   "leather": {
     "widths": [

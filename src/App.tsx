@@ -23,10 +23,12 @@ import { Loja } from '@/pages/Loja'
 import { ComoChegar, Corte, Cortes, EmGoiania, Guia, Guias, Perguntas, Servico, Servicos } from '@/pages/Conteudo'
 import { routeFor } from '@/lib/routes'
 import { sem } from '@/lib/utils'
+import { iniciarProfundidade } from '@/lib/profundidade'
 
 // three.js só chega depois da abertura, quando a thread fica livre: o texto do
 // herói pinta antes. Fora da home não é baixado.
 const MarcaFixa = lazy(() => import('@/components/MarcaFixa'))
+const FogoFixo = lazy(() => import('@/components/FogoFixo'))
 
 function useOcioso(liberado: boolean) {
   const [ok, setOk] = useState(false)
@@ -116,6 +118,13 @@ export default function App() {
   const [ready, setReady] = useState(!showPreloader)
   const onDone = useCallback(() => setReady(true), [])
   const montarMarca = useOcioso(ready && isHome && !sem('marca'))
+  // Parallax de rolagem e de mouse da home (lib/profundidade). `?sem=px` desliga.
+  useEffect(() => {
+    if (!ready || !isHome || sem('px')) return
+    return iniciarProfundidade()
+  }, [ready, isHome])
+
+  const montarFogo = useOcioso(ready && isHome && !sem('fogo') && !sem('marca'))
 
   /**
    * Leva a uma seção da home a partir de qualquer rota.
@@ -179,6 +188,12 @@ export default function App() {
       {isHome && montarMarca && (
         <Suspense fallback={null}>
           <MarcaFixa />
+        </Suspense>
+      )}
+
+      {isHome && montarFogo && (
+        <Suspense fallback={null}>
+          <FogoFixo />
         </Suspense>
       )}
 

@@ -20,6 +20,7 @@ import {
   WebGLRenderer,
 } from 'three'
 import contorno from '@/lib/navalha-contorno.json'
+import { marcaNaTela } from './estado'
 
 /**
  * A navalha-S da marca em cromo, acompanhando a página.
@@ -60,7 +61,7 @@ export type Ancora = {
 type Medida = { chave: number; pose: Pose }
 
 const LAMINAS = 5
-const PROFUNDIDADE = 0.2
+const PROFUNDIDADE = 0.26
 const VAZIO: Pose = { x: 0, y: 0, s: 0.5, rx: 0, ry: 0, rz: 0, op: 0, abre: 0 }
 
 const suave = (t: number) => t * t * (3 - 2 * t)
@@ -231,9 +232,10 @@ export class CenaMarca {
     const geo = new ExtrudeGeometry(formato(), {
       depth: fatia * 0.82,
       bevelEnabled: true,
-      bevelThickness: fatia * 0.09,
-      bevelSize: 0.0045,
-      bevelSegments: opts.compacto ? 1 : 2,
+      // Chanfro largo: é ele que pega a luz quando a peça gira e dá o volume.
+      bevelThickness: fatia * 0.16,
+      bevelSize: 0.009,
+      bevelSegments: opts.compacto ? 2 : 3,
       curveSegments: 4,
     })
     geo.translate(0, 0, -fatia * 0.41)
@@ -451,19 +453,25 @@ export class CenaMarca {
       pt.iy = lerp(pt.iy, pt.y, 0.06)
 
       const flutua = calmo ? 0 : Math.sin(seg * 0.9) * 0.05
+      // Parada, a peça balança devagar: é o reflexo andando no metal que
+      // faz ela parecer um objeto, e não um desenho.
+      const balanco = calmo ? 0 : Math.sin(seg * 0.55) * 0.13
       const escala = (p.s * 2 * this.meiaAltura) / 1
       const g = this.peca
       g.scale.setScalar(escala * (1 - intro * 0.25))
-      g.position.set(
-        p.x * this.meiaAltura * this.camera.aspect,
-        p.y * this.meiaAltura + flutua * escala,
-        0,
-      )
+      // O ponteiro desloca a peça um pouco para o lado oposto (profundidade).
+      const px = p.x - pt.ix * 0.025
+      const py = p.y + pt.iy * 0.03 + (flutua * escala) / this.meiaAltura
+      g.position.set(px * this.meiaAltura * this.camera.aspect, py * this.meiaAltura, 0)
       g.rotation.set(
-        p.rx + pt.iy * 0.18 + intro * 0.6,
-        p.ry + pt.ix * 0.28 - intro * 2.4,
+        p.rx + pt.iy * 0.22 + intro * 0.6,
+        p.ry + balanco + pt.ix * 0.34 - intro * 2.4,
         p.rz,
       )
+      marcaNaTela.x = px
+      marcaNaTela.y = py
+      marcaNaTela.s = p.s
+      marcaNaTela.op = p.op * (1 - intro)
       const abre = Math.max(p.abre, intro)
       for (let i = 0; i < LAMINAS; i++) {
         const l = this.laminas[i]
@@ -503,11 +511,13 @@ export class CenaMarca {
       Math.abs(this.ponteiro.ix - this.ponteiro.x) > 0.002 ||
       this.montagem < 1 ||
       agora - this.flashEm < 1300
-    if ((!calmo && fioCorre) || assentando) this.pedir()
+    // Com a peça invisível (meio da página) não há o que animar.
+    if ((!calmo && fioCorre && this.atual.op > 0.01) || assentando) this.pedir()
   }
 
   dispose() {
     this.ativo = false
+    marcaNaTela.op = 0
     cancelAnimationFrame(this.raf)
     this.ro.disconnect()
     clearTimeout(this.medirAgendado)

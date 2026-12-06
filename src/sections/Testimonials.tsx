@@ -69,6 +69,9 @@ export function Testimonials() {
                   className="w-[82vw] shrink-0 snap-center sm:w-[58vw] md:w-auto md:shrink"
                 >
                 <figure
+                  // Colunas em profundidades diferentes: a grade deixa de ser um bloco só.
+                  data-px={[0.05, -0.04, 0.08, -0.02][i % 4]}
+                  data-px-min="768"
                   className={cn(
                     'flex h-full flex-col gap-5 border border-steel-900 bg-white/[0.015] p-5 sm:gap-6 sm:p-7',
                     'transition-colors duration-500 hover:border-steel-700',

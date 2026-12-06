@@ -72,10 +72,12 @@ export function Hero({ ready }: { ready: boolean }) {
           Via <Picture> para sair em AVIF — a versão .jpg crua pesava 268 kB,
           dez vezes mais, para um resultado idêntico a 28% de opacidade. */}
       <div aria-hidden className="absolute inset-0 -z-20">
+        {/* O couro é a camada mais funda: anda contra o mouse (data-mx) e por isso sobra 3% de cada lado. */}
         <Picture
           name="leather"
           alt=""
-          className="h-full w-full opacity-[0.28]"
+          data-mx="-10"
+          className="-top-[3%] -left-[3%] h-[106%] w-[106%] max-w-none opacity-[0.28]"
           sizes="100vw"
         />
         <div className="absolute inset-0 bg-linear-to-b from-void via-void/70 to-void" />
@@ -89,7 +91,7 @@ export function Hero({ ready }: { ready: boolean }) {
           fixa (-z-10, components/MarcaFixa) e o texto, acima dela. O pouso da
           navalha no desktop é este quadro à direita. */}
       {/* Letreiro vazado gigante, atrás de tudo: desliza com a rolagem. */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-[6%] z-[-15] overflow-hidden">
+      <div aria-hidden data-mx="-26" className="pointer-events-none absolute -inset-x-8 bottom-[6%] z-[-15] overflow-hidden">
         <div
           ref={letreiroRef}
           className="font-display text-[31vw] leading-[0.8] whitespace-nowrap text-transparent uppercase select-none [-webkit-text-stroke:1px_rgba(178,184,194,0.13)]"
@@ -105,7 +107,7 @@ export function Hero({ ready }: { ready: boolean }) {
       />
 
       <div ref={parallaxRef} className="container-x relative flex flex-1 flex-col justify-center">
-        <div className="max-w-4xl">
+        <div data-mx="9" className="max-w-4xl">
           <div data-hero-fade className="mb-7 flex flex-wrap items-center gap-4">
             <OpenBadge />
           </div>

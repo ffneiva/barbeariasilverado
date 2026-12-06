@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Mail, Navigation, Phone } from 'lucide-react'
 import { InstagramIcon } from '@/components/BrandIcons'
 import { Section, SectionHeading } from '@/components/SectionHeading'
@@ -11,13 +12,15 @@ import { cn } from '@/lib/utils'
 /**
  * Onde fica, quando abre e como falar.
  *
- * O iframe do Google carrega junto com a seção, mas com `loading="lazy"`: o
- * navegador só busca o mapa quando ele chega perto da viewport, então quem
- * nunca rola até aqui não paga por ele. Como a seção fica no fim da página,
- * isso já mantém o mapa fora do carregamento inicial.
+ * O mapa é uma IMAGEM (scripts/mapa-estatico.mjs, tiles do OpenStreetMap):
+ * aparece na hora, como uma foto. O mapa embutido do Google pesava ~1 MB de
+ * JavaScript e demorava a pintar no celular (06/12/2026). Ele continua a um
+ * toque: "Mapa interativo" troca a imagem pelo iframe; tocar na imagem abre
+ * a rota no app de mapas.
  */
 export function Location() {
   const today = todayIndex()
+  const [interativo, setInterativo] = useState(false)
 
   return (
     <Section id="localizacao">
@@ -30,17 +33,53 @@ export function Location() {
 
         <div className="mt-10 grid gap-3 sm:mt-14 sm:gap-4 lg:grid-cols-[1.15fr_1fr]">
           {/* Mapa */}
-          <Reveal className="relative min-h-[22rem] border border-steel-800 lg:min-h-[30rem]">
-            <iframe
-              title={`Mapa: ${BUSINESS.name}`}
-              src={BUSINESS.mapsEmbed}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-              // Dessaturado e com mais contraste para o mapa não brigar com a
-              // paleta monocromática do resto da página.
-              className="absolute inset-0 h-full w-full grayscale-[0.4] contrast-[1.15] brightness-[0.92]"
-            />
+          <Reveal className="relative min-h-[22rem] overflow-hidden border border-steel-800 bg-steel-900 lg:min-h-[30rem]">
+            {interativo ? (
+              <iframe
+                title={`Mapa: ${BUSINESS.name}`}
+                src={BUSINESS.mapsEmbed}
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+                // Dessaturado e com mais contraste para o mapa não brigar com a
+                // paleta monocromática do resto da página.
+                className="absolute inset-0 h-full w-full grayscale-[0.4] contrast-[1.15] brightness-[0.92]"
+              />
+            ) : (
+              <>
+                <a
+                  href={BUSINESS.mapsLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Abrir a rota até a ${BUSINESS.name} no app de mapas`}
+                  className="absolute inset-0"
+                >
+                  <picture>
+                    <source
+                      type="image/webp"
+                      srcSet="/images/mapa-720.webp 720w, /images/mapa-1200.webp 1200w"
+                      sizes="(min-width: 1024px) 55vw, 100vw"
+                    />
+                    <img
+                      src="/images/mapa.jpg"
+                      alt={`Mapa: a ${BUSINESS.name} na Avenida C-4, perto da Igreja Videira Bueno`}
+                      loading="lazy"
+                      decoding="async"
+                      width={1200}
+                      height={900}
+                      className="h-full w-full object-cover"
+                    />
+                  </picture>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setInterativo(true)}
+                  className="absolute right-3 bottom-3 border border-steel-700 bg-void/85 px-4 py-2.5 font-mono text-[0.65rem] tracking-[0.18em] text-steel-200 uppercase transition-colors hover:border-steel-400 hover:text-steel-50"
+                >
+                  Mapa interativo
+                </button>
+                <span className="absolute bottom-3 left-3 bg-void/70 px-1.5 py-0.5 text-[0.6rem] text-steel-400">© OpenStreetMap</span>
+              </>
+            )}
           </Reveal>
 
           {/* Ficha */}

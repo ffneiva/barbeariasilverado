@@ -125,9 +125,11 @@ void main(){
   float cm = (corpo(vUv) * 2. + corpo(vUv + dx) + corpo(vUv - dx) + corpo(vUv + dy) + corpo(vUv - dy)) / 6.;
   float massa = smoothstep(.34, .7, cm);
   float coroa = smoothstep(.03, .26, cm) * (1. - smoothstep(.3, .62, cm));
-  vec3 c = mix(vec3(.3, .34, .44), vec3(.9, .93, 1.), pow(coroa, 1.6)) * coroa * .6;
+  vec3 c = mix(vec3(.3, .34, .44), vec3(.9, .93, 1.), pow(coroa, 1.6)) * coroa * .48;
   c += (h(vUv * uRes + uTempo) - .5) * coroa * .04;
-  float a = clamp(max(massa * .95, coroa * .7), 0., 1.);
+  // Faixa do cabeçalho: a coroa clara atrás do menu apagava os links.
+  c *= 1. - .85 * smoothstep(.84, .95, vUv.y);
+  float a = clamp(max(massa * .95, coroa * .6), 0., 1.);
   cor = vec4(c, a);
 }`,
 }

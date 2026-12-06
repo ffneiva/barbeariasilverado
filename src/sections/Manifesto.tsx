@@ -123,10 +123,10 @@ export function Manifesto() {
           <Reveal className="relative">
             <div data-manifesto-photo className="relative aspect-4/5 overflow-hidden sm:aspect-square">
               <Picture
-                name="cliente-barba"
-                alt="Barba desenhada na navalha, na cadeira da Barbearia Silverado"
+                name="cliente-degrade"
+                alt="Cliente na cadeira da Barbearia Silverado, com degradê e barba recém-feitos"
                 className="h-full w-full"
-                imgClassName="object-[50%_58%]"
+                imgClassName="object-[38%_50%]"
                 sizes="(min-width: 1024px) 52vw, 100vw"
               />
               <div aria-hidden className="absolute inset-0 bg-linear-to-t from-void/70 via-transparent to-transparent" />

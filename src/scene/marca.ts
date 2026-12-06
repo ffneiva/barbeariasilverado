@@ -56,9 +56,19 @@ export type Ancora = {
   pose: Pose
   /** Se presente, x/y/s saem deste elemento (onde a peça "pousa"). */
   alvo?: HTMLElement
+  /** Desloca o ponto da pose para depois do topo da seção, em alturas de tela. */
+  adiante?: number
+  /** Tamanho calculado pela tela (o recorte do portal depende de largura e altura). */
+  sDaTela?: (w: number, h: number) => number
+  /**
+   * A peça passa para a FRENTE do conteúdo a partir desta distância (em alturas
+   * de tela) antes da pose, até a pose seguinte. É o que deixa a navalha
+   * pousar sobre a tela preta do portal e virar o recorte da foto.
+   */
+  frenteAntes?: number
 }
 
-type Medida = { chave: number; pose: Pose }
+type Medida = { chave: number; pose: Pose; frenteAntes?: number }
 
 const LAMINAS = 5
 const PROFUNDIDADE = 0.26
@@ -181,6 +191,8 @@ export class CenaMarca {
   private camera = new PerspectiveCamera(30, 1, 0.1, 50)
   private peca = new Group()
   private laminas: Mesh[] = []
+  /** A peça inteira, sem fatias: é a que aparece quando as lâminas estão fechadas. */
+  private solida: Mesh
   private material: MeshMatcapMaterial
   private lateral: MeshMatcapMaterial
   private luzFio: ShaderMaterial
@@ -206,6 +218,14 @@ export class CenaMarca {
   private opCanvas = -1
   /** Quanto a peça ainda falta andar até a pose da rolagem. */
   private falta = 1
+  /** Giro dado pela mão (arrastar), com inércia. */
+  private giro = { x: 0, y: 0, vx: 0, vy: 0, mao: false, ultimo: -1e9, t: 0 }
+  /** Faixas de rolagem em que o canvas fica na frente do conteúdo. */
+  private faixasFrente: [number, number][] = []
+  private naFrente = false
+  /** 1 = peça solta (balança, segue o mouse); 0 = alinhada para virar o recorte. */
+  private solta = 1
+  private ultimoQuadro = performance.now()
   private opts: { compacto: boolean; calmo: boolean }
 
   constructor(canvas: HTMLCanvasElement, opts: { compacto: boolean; calmo: boolean }) {
@@ -242,9 +262,23 @@ export class CenaMarca {
     for (let i = 0; i < LAMINAS; i++) {
       const m = new Mesh(geo, [this.material, this.lateral])
       m.userData.z = (i - (LAMINAS - 1) / 2) * fatia
+      m.visible = false
       this.laminas.push(m)
       this.peca.add(m)
     }
+    // Fechada, a peça é UMA só: as cinco fatias juntas mostravam riscas na
+    // lateral, como chapas empilhadas (06/12/2026, "não consegui gostar do 3D").
+    const geoSolida = new ExtrudeGeometry(formato(), {
+      depth: PROFUNDIDADE * 0.8,
+      bevelEnabled: true,
+      bevelThickness: PROFUNDIDADE * 0.1,
+      bevelSize: 0.012,
+      bevelSegments: opts.compacto ? 3 : 5,
+      curveSegments: 4,
+    })
+    geoSolida.translate(0, 0, -PROFUNDIDADE * 0.4)
+    this.solida = new Mesh(geoSolida, [this.material, this.lateral])
+    this.peca.add(this.solida)
 
     // O pino da navalha, atravessando as lâminas.
     const pino = new Mesh(
@@ -333,17 +367,19 @@ export class CenaMarca {
     }
 
     const y0 = window.scrollY
-    this.medidas = this.ancoras.map(({ el, pose, alvo }) => {
+    this.medidas = this.ancoras.map(({ el, pose: pose0, alvo, adiante = 0, sDaTela, frenteAntes }) => {
       const r = el.getBoundingClientRect()
       const topo = r.top + y0
       // A pose vale quando a seção está centrada na tela (ou no topo, se for
       // mais alta que a tela e começar no 0).
-      const chave = Math.max(0, topo + Math.min(r.height, h) / 2 - h / 2)
-      if (!alvo) return { chave, pose }
+      const chave = Math.max(0, topo + Math.min(r.height, h) / 2 - h / 2) + adiante * h
+      const pose = sDaTela ? { ...pose0, s: sDaTela(w, h) } : pose0
+      if (!alvo) return { chave, pose, frenteAntes }
       const a = alvo.getBoundingClientRect()
       const cy = a.top + y0 + a.height / 2 - chave
       return {
         chave,
+        frenteAntes,
         pose: {
           ...pose,
           x: ((a.left + a.width / 2) / w) * 2 - 1,
@@ -352,6 +388,47 @@ export class CenaMarca {
         },
       }
     })
+    this.faixasFrente = []
+    this.medidas.forEach((m, i) => {
+      if (m.frenteAntes === undefined) return
+      const fim = this.medidas[i + 1]?.chave ?? m.chave
+      this.faixasFrente.push([m.chave - m.frenteAntes * h, fim])
+    })
+    this.pedir()
+  }
+
+  /** Começo de um arrasto (mouse ou dedo sobre a peça). */
+  pegar() {
+    this.giro.mao = true
+    this.giro.vx = this.giro.vy = 0
+    this.giro.t = performance.now()
+    this.pedir()
+  }
+
+  /**
+   * Arrasto em pixels. A superfície acompanha a mão: arrastar para a direita
+   * leva a face da frente para a direita (rotation.y += dx); para baixo, leva
+   * para baixo (rotation.x += dy). Ver a memória "arrasto 3D".
+   */
+  arrastar(dx: number, dy: number) {
+    const k = 0.011
+    const agora = performance.now()
+    const dt = Math.max(8, agora - this.giro.t) / 1000
+    this.giro.t = agora
+    this.giro.y += dx * k
+    this.giro.x += dy * k
+    // Velocidade suavizada, para a inércia ao soltar.
+    this.giro.vy = lerp(this.giro.vy, (dx * k) / dt, 0.5)
+    this.giro.vx = lerp(this.giro.vx, (dy * k) / dt, 0.5)
+    this.giro.ultimo = agora
+    this.pedir()
+  }
+
+  soltar() {
+    this.giro.mao = false
+    // Sem movimento no fim do gesto, não sai girando sozinho.
+    if (performance.now() - this.giro.t > 80) this.giro.vx = this.giro.vy = 0
+    this.giro.ultimo = performance.now()
     this.pedir()
   }
 
@@ -424,6 +501,38 @@ export class CenaMarca {
     this.raf = 0
     const calmo = this.opts.calmo
     const seg = (agora - this.inicio) / 1000
+    const dtQ = Math.min(0.05, (agora - this.ultimoQuadro) / 1000)
+    this.ultimoQuadro = agora
+
+    // Na frente do conteúdo só na faixa do portal (o resto da página fica por cima).
+    const y = this.scrollY
+    const frente = this.faixasFrente.some(([a, b]) => y >= a && y <= b)
+    if (frente !== this.naFrente) {
+      this.naFrente = frente
+      this.canvas.style.zIndex = frente ? '20' : ''
+    }
+    // Perto do portal a peça para de balançar e alinha com o recorte.
+    this.solta = lerp(this.solta, frente ? 0 : 1, 1 - Math.exp(-dtQ * 6))
+
+    // Giro da mão: inércia e, depois de um tempo parada, volta à pose (pela
+    // volta inteira mais próxima, sem "desenrolar").
+    const gr = this.giro
+    if (!gr.mao) {
+      gr.y += gr.vy * dtQ
+      gr.x += gr.vx * dtQ
+      const atrito = Math.exp(-dtQ * 2.6)
+      gr.vx *= atrito
+      gr.vy *= atrito
+      if (agora - gr.ultimo > 1600 || frente) {
+        const volta = Math.PI * 2
+        const k = 1 - Math.exp(-dtQ * (frente ? 6 : 2.4))
+        gr.y = lerp(gr.y, Math.round(gr.y / volta) * volta, k)
+        gr.x = lerp(gr.x, Math.round(gr.x / volta) * volta, k)
+      }
+    }
+    const girando = gr.mao || Math.abs(gr.vx) + Math.abs(gr.vy) > 0.01 ||
+      Math.abs(gr.y - Math.round(gr.y / (Math.PI * 2)) * Math.PI * 2) > 0.002 ||
+      Math.abs(gr.x - Math.round(gr.x / (Math.PI * 2)) * Math.PI * 2) > 0.002
 
     // Celular parado: meio quadro (a luz do fio continua, mais barata).
     const parado = agora - this.paradoDesde > 400
@@ -452,29 +561,35 @@ export class CenaMarca {
       pt.ix = lerp(pt.ix, pt.x, 0.06)
       pt.iy = lerp(pt.iy, pt.y, 0.06)
 
-      const flutua = calmo ? 0 : Math.sin(seg * 0.9) * 0.05
+      const solta = this.solta
+      const flutua = calmo ? 0 : Math.sin(seg * 0.9) * 0.05 * solta
       // Parada, a peça balança devagar: é o reflexo andando no metal que
       // faz ela parecer um objeto, e não um desenho.
-      const balanco = calmo ? 0 : Math.sin(seg * 0.55) * 0.13
+      const balanco = calmo ? 0 : Math.sin(seg * 0.55) * 0.13 * solta
       const escala = (p.s * 2 * this.meiaAltura) / 1
       const g = this.peca
       g.scale.setScalar(escala * (1 - intro * 0.25))
       // O ponteiro desloca a peça um pouco para o lado oposto (profundidade).
-      const px = p.x - pt.ix * 0.025
-      const py = p.y + pt.iy * 0.03 + (flutua * escala) / this.meiaAltura
+      const px = p.x - pt.ix * 0.025 * solta
+      const py = p.y + pt.iy * 0.03 * solta + (flutua * escala) / this.meiaAltura
       g.position.set(px * this.meiaAltura * this.camera.aspect, py * this.meiaAltura, 0)
       g.rotation.set(
-        p.rx + pt.iy * 0.22 + intro * 0.6,
-        p.ry + balanco + pt.ix * 0.34 - intro * 2.4,
+        p.rx + pt.iy * 0.22 * solta + intro * 0.6 + gr.x,
+        p.ry + balanco + pt.ix * 0.34 * solta - intro * 2.4 + gr.y,
         p.rz,
       )
       marcaNaTela.x = px
       marcaNaTela.y = py
       marcaNaTela.s = p.s
-      marcaNaTela.op = p.op * (1 - intro)
+      // Virada de lado pela mão, a silhueta não bate com a máscara do fogo:
+      // a chama baixa junto.
+      marcaNaTela.op = p.op * (1 - intro) * Math.abs(Math.cos(gr.y)) * Math.abs(Math.cos(gr.x))
       const abre = Math.max(p.abre, intro)
+      const fatiada = abre > 0.015
+      this.solida.visible = !fatiada
       for (let i = 0; i < LAMINAS; i++) {
         const l = this.laminas[i]
+        l.visible = fatiada
         const lado = i - (LAMINAS - 1) / 2
         l.position.z = l.userData.z * (1 + abre * 5)
         l.position.x = lado * abre * 0.05
@@ -508,6 +623,8 @@ export class CenaMarca {
     const fioCorre = !this.opts.compacto || this.atual.s > 0.13
     const assentando =
       this.falta > 0.0015 ||
+      girando ||
+      Math.abs(this.solta - (this.naFrente ? 0 : 1)) > 0.01 ||
       Math.abs(this.ponteiro.ix - this.ponteiro.x) > 0.002 ||
       this.montagem < 1 ||
       agora - this.flashEm < 1300

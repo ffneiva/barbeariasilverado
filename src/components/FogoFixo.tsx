@@ -121,12 +121,12 @@ export default function FogoFixo() {
         dx = Math.max(-36, Math.min(36, dx))
         dy = Math.max(-36, Math.min(36, dy))
         const forca = celular ? 7 : 5
-        fogo.splat(px / w, 1 - py / h, dx * forca, -dy * forca, [0.07, 0, 0], celular ? 0.004 : 0.003)
+        fogo.splat(px / w, 1 - py / h, dx * forca, -dy * forca, [0.05, 0, 0], 0.003)
         dx = dy = 0
       }
 
       // A rolagem dá um sopro no fluido, sem tinta: só mexe o que já existe.
-      if (Math.abs(dRolagem) > 1 && !calmo) {
+      if (Math.abs(dRolagem) > 1 && !calmo && !celular) {
         const sopro = Math.max(-80, Math.min(80, dRolagem)) * 12
         fogo.splat(0.2 + Math.random() * 0.6, 0.45, 0, sopro, [0, 0, 0], 0.08)
       }
@@ -170,10 +170,9 @@ export default function FogoFixo() {
     const aoPonteiro = (e: PointerEvent) => {
       if (e.pointerType === 'mouse') mover(e.clientX, e.clientY)
     }
-    const aoToque = (e: TouchEvent) => {
-      const t = e.touches[0]
-      if (t) mover(t.clientX, t.clientY)
-    }
+    // No celular o dedo NÃO risca a fumaça: rolando, ele passava o fogo por
+    // trás do texto da página inteira (atrapalhava a leitura) e mantinha a
+    // simulação rodando durante toda a rolagem (quadros perdidos).
     const aoSoltar = () => {
       px = py = -1
     }
@@ -207,7 +206,6 @@ export default function FogoFixo() {
     }
 
     window.addEventListener('pointermove', aoPonteiro, { passive: true })
-    window.addEventListener('touchmove', aoToque, { passive: true })
     window.addEventListener('touchend', aoSoltar, { passive: true })
     window.addEventListener('scroll', aoRolar, { passive: true })
     window.addEventListener('resize', aoRedimensionar)
@@ -218,7 +216,6 @@ export default function FogoFixo() {
       cancelAnimationFrame(raf)
       clearTimeout(lote)
       window.removeEventListener('pointermove', aoPonteiro)
-      window.removeEventListener('touchmove', aoToque)
       window.removeEventListener('touchend', aoSoltar)
       window.removeEventListener('scroll', aoRolar)
       window.removeEventListener('resize', aoRedimensionar)

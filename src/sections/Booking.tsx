@@ -81,7 +81,7 @@ export function Booking({ showHeading = true }: { showHeading?: boolean } = {}) 
       <div className="container-x">
         {showHeading && (
         <SectionHeading
-          eyebrow="03 · Agendamento"
+          eyebrow="02 · Agendamento"
           title="Escolha e mande no WhatsApp"
           lead="Monte o pedido aqui e a mensagem chega pronta no WhatsApp do barbeiro. Ele confirma o horário e está fechado."
           align="center"

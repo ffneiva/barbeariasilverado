@@ -32,6 +32,9 @@ type Item = {
 
 export function iniciarProfundidade(): () => void {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {}
+  // No celular, não: o dedo já é o movimento, e cada escrita por rolagem
+  // disputava quadro com o 3D (pedido de 06/12/2026: site mais rápido, foco no celular).
+  if (!matchMedia('(min-width: 768px)').matches) return () => {}
 
   const itens = new Map<HTMLElement, Item>()
   const temMouse = matchMedia('(hover: hover) and (pointer: fine)').matches

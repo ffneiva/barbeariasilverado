@@ -10,9 +10,9 @@ import { useScrolledPast } from '@/hooks/useScroll'
 
 const LINKS = [
   { id: 'manifesto', label: 'A casa' },
+  { id: 'agendar', label: 'Agendar' },
   { id: 'servicos', label: 'Serviços' },
   { id: 'cortes', label: 'Cortes' },
-  { id: 'agendar', label: 'Agendar' },
   { id: 'loja', label: 'Produtos' },
   { id: 'localizacao', label: 'Onde estamos' },
 ]

@@ -4,7 +4,9 @@ import contorno from '@/lib/navalha-contorno.json'
 
 /**
  * O "portal": logo depois do herói, a tela escurece e a navalha-S da marca
- * vira um recorte que mostra a barbearia lá dentro. A rolagem dá zoom no
+ * vira um recorte que mostra a barbearia lá dentro. A navalha 3D pousa
+ * exatamente sobre o recorte ainda fechado (components/MarcaFixa), some, e o
+ * recorte abre no mesmo lugar: a logo vira a janela. A rolagem dá zoom no
  * recorte (em volta do ponto mais grosso do traço) até a pessoa "atravessar"
  * a marca e estar na cadeira.
  *
@@ -74,7 +76,9 @@ export function Portal() {
       const p = Math.min(1, Math.max(0, (y - topo) / curso))
       if (p === ultimo) return
       ultimo = p
-      // 0–0,12: a marca parada; 0,12–0,78: o zoom atravessa; depois, a foto.
+      // 0–0,1: a navalha 3D some e o recorte abre no lugar dela;
+      // 0,12–0,78: o zoom atravessa; depois, a foto.
+      const abre = suave(faixa(p, 0.02, 0.09))
       const z = suave(faixa(p, 0.12, 0.78))
       const base = Math.min(h * 0.46, w * 0.62)
       const escala = base * (1 + z * z * 46)
@@ -92,10 +96,11 @@ export function Portal() {
         ctx.translate(cx, cy)
         ctx.scale(escala, escala)
         ctx.globalCompositeOperation = 'destination-out'
-        ctx.fill(forma, 'evenodd')
+        ctx.globalAlpha = abre
+        if (abre > 0) ctx.fill(forma, 'evenodd')
         // Fio cromado em volta do recorte, enquanto ele ainda é pequeno.
         ctx.globalCompositeOperation = 'source-over'
-        ctx.globalAlpha = Math.max(0, 1 - z * 4)
+        ctx.globalAlpha = Math.max(0, 1 - z * 4) * abre
         ctx.lineWidth = 1.4 / escala
         ctx.strokeStyle = '#d3d7de'
         ctx.stroke(forma)
@@ -106,7 +111,7 @@ export function Portal() {
       frases.current.forEach((f, i) => {
         if (!f) return
         // Uma frase por vez: a próxima só entra depois que a anterior saiu.
-        const s = 0.06 + i * 0.24
+        const s = 0.09 + i * 0.23
         const a = faixa(p, s, s + 0.06) * (1 - faixa(p, s + 0.16, s + 0.22))
         f.style.opacity = String(a)
         f.style.transform = `translate3d(0, ${(1 - a) * 18}px, 0)`
@@ -148,10 +153,10 @@ export function Portal() {
     <section ref={secao} id="portal" aria-label="A barbearia por dentro" className="relative h-[280vh]">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <Picture
-          name="cliente-degrade"
-          alt="Cliente na cadeira da Barbearia Silverado, com degradê e barba recém-feitos"
+          name="cliente-barba"
+          alt="Barba desenhada na navalha, na cadeira da Barbearia Silverado"
           className="absolute inset-0 h-full w-full"
-          imgClassName="object-[36%_52%]"
+          imgClassName="object-[50%_52%]"
           sizes="100vw"
         />
         <div aria-hidden className="absolute inset-0 bg-linear-to-t from-void/85 via-void/10 to-void/30" />

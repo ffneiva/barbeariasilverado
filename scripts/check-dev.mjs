@@ -20,7 +20,6 @@ const PORT = 5199
 /** Módulos que precisam necessariamente aparecer resolvidos no grafo. */
 const MUST_RESOLVE = [
   '/src/App.tsx',
-  '/src/components/Preloader.tsx',
   '/src/sections/Hero.tsx',
   '/src/lib/business.ts',
 ]

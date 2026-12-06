@@ -24,6 +24,7 @@
  * e vive em tracking.ts para que as duas plataformas nunca divirjam sobre o que
  * conta como contato.
  */
+import { depoisDaAbertura } from './adiar'
 
 /** ID da conta do Google Ads. */
 export const ADS_ID = 'AW-18389994298'
@@ -75,22 +76,22 @@ function ensureGtag(): void {
   window.gtag('js', new Date())
   window.gtag('config', ADS_ID)
 
-  const script = document.createElement('script')
-  script.async = true
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${ADS_ID}`
-  document.head.appendChild(script)
+  // A fila acima já recebe eventos; o script de verdade vem depois da abertura.
+  depoisDaAbertura(() => {
+    const script = document.createElement('script')
+    script.async = true
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${ADS_ID}`
+    document.head.appendChild(script)
+  })
 }
 
-/** Carrega a tag assim que a página estiver ociosa. Idempotente. */
+/**
+ * Cria a fila do gtag na hora (conversões disparadas cedo não se perdem) e
+ * baixa o script depois da abertura (lib/adiar). Idempotente.
+ */
 export function loadAds(): void {
   if (typeof window === 'undefined' || loading) return
-
-  const start = () => ensureGtag()
-  if (typeof window.requestIdleCallback === 'function') {
-    window.requestIdleCallback(start, { timeout: 2000 })
-  } else {
-    window.setTimeout(start, 1200)
-  }
+  ensureGtag()
 }
 
 /**

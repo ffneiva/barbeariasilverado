@@ -23,9 +23,9 @@ const PAGES = [
 
 const NAV = [
   { id: 'manifesto', label: 'A casa' },
+  { id: 'agendar', label: 'Agendar' },
   { id: 'servicos', label: 'Serviços' },
   { id: 'cortes', label: 'Cortes' },
-  { id: 'agendar', label: 'Agendar' },
   { id: 'depoimentos', label: 'Depoimentos' },
   { id: 'loja', label: 'Produtos' },
   { id: 'duvidas', label: 'Dúvidas' },

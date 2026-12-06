@@ -64,7 +64,7 @@ export function Hero({ ready }: { ready: boolean }) {
       ref={rootRef}
       id="inicio"
       className={cn(
-        'relative flex min-h-[100svh] flex-col justify-between overflow-hidden pt-28 pb-8',
+        'relative flex min-h-[100svh] flex-col justify-between overflow-hidden pt-22 pb-6 sm:pt-28 sm:pb-8',
         heroClasses,
       )}
     >
@@ -108,7 +108,14 @@ export function Hero({ ready }: { ready: boolean }) {
 
       <div ref={parallaxRef} className="container-x relative flex flex-1 flex-col justify-center">
         <div data-mx="9" className="max-w-4xl">
-          <div data-hero-fade className="mb-7 flex flex-wrap items-center gap-4">
+          {/* Celular: a navalha 3D tem lugar próprio, acima do título. No
+              canto, ela ficava pequena e o fogo subia por trás do texto. Sem
+              WebGL (ou antes de o 3D chegar), fica a marca em 2D aqui. */}
+          <div data-marca-alvo="inicio" className="mx-auto mb-3 aspect-[0.955] h-[23svh] max-h-56 lg:hidden">
+            <Logo variant="mark" className="h-full [.marca-3d_&]:invisible" />
+          </div>
+
+          <div data-hero-fade className="mb-4 flex flex-wrap items-center gap-4 sm:mb-7">
             <OpenBadge />
           </div>
 
@@ -118,7 +125,7 @@ export function Hero({ ready }: { ready: boolean }) {
           <h1 className="text-[clamp(3.2rem,12.5vw,10.5rem)] leading-[0.85]">
             {/* O que a casa é e onde fica, dentro do <h1>: é a frase que as
                 pessoas digitam no Google. A linha de cromo sozinha não dizia. */}
-            <span data-hero-fade className="label-mono mb-6 block leading-normal sm:mb-7">
+            <span data-hero-fade className="label-mono mb-4 block leading-normal sm:mb-7">
               Barbearia no Jardim América,{' '}
               {/* No celular a cidade desce: a linha inteira passava por baixo da navalha. */}
               <span className="block sm:inline">Goiânia</span>
@@ -140,22 +147,24 @@ export function Hero({ ready }: { ready: boolean }) {
             ))}
           </h1>
 
-          <div data-hero-rule className="hairline mt-9 max-w-lg origin-left" />
+          <div data-hero-rule className="hairline mt-9 hidden max-w-lg origin-left sm:block" />
 
-          <p data-hero-fade className="mt-7 max-w-xl text-base leading-relaxed text-steel-400 sm:text-lg">
+          <p data-hero-fade className="mt-5 max-w-xl text-base leading-relaxed text-steel-400 sm:mt-7 sm:text-lg">
             Degradê, fade, barba e sobrancelha no Jardim América. Você chega com a
             referência na cabeça, ou só com uma ideia, e sai com o corte que pediu.
           </p>
 
-          <div data-hero-fade className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+          <div data-hero-fade className="mt-6 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:items-center sm:gap-4">
             <Button size="lg" onClick={() => scrollToSection('agendar')} magnetic={isDesktop} external={false}>
               Marcar meu horário
             </Button>
+            {/* No celular o WhatsApp já está no botão flutuante: aqui só ocupava a primeira tela. */}
             <Button
               size="lg"
               variant="outline"
               href={whatsappUrl(WHATSAPP_DEFAULT_MESSAGE)}
               magnetic={isDesktop}
+              className="hidden sm:inline-flex"
             >
               <MessageCircle className="h-4 w-4" strokeWidth={1.6} />
               Chamar no WhatsApp
@@ -166,7 +175,7 @@ export function Hero({ ready }: { ready: boolean }) {
 
       {/* Rodapé do Hero: endereço, logotipo e a seta de rolagem. */}
       <div data-hero-fade className="container-x relative">
-        <div className="hairline mb-6" />
+        <div className="hairline mb-4 sm:mb-6" />
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <a
             href={BUSINESS.mapsLink}
@@ -189,7 +198,7 @@ export function Hero({ ready }: { ready: boolean }) {
           <button
             type="button"
             onClick={() => scrollToSection('manifesto')}
-            className="flex items-center gap-3 self-start font-mono text-[0.65rem] tracking-[0.28em] text-steel-600 uppercase transition-colors hover:text-steel-200 sm:self-auto"
+            className="hidden items-center gap-3 self-start font-mono text-[0.65rem] tracking-[0.28em] text-steel-600 uppercase transition-colors hover:text-steel-200 sm:flex sm:self-auto"
           >
             <span className="flex h-9 w-9 items-center justify-center rounded-full border border-steel-800">
               <ArrowDown className="h-3.5 w-3.5 animate-bounce" strokeWidth={1.5} />

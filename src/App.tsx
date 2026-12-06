@@ -1,5 +1,4 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
-import { Preloader } from '@/components/Preloader'
 import { Nav } from '@/components/Nav'
 import { Footer } from '@/components/Footer'
 import { Cursor } from '@/components/Cursor'
@@ -103,28 +102,27 @@ export default function App() {
   useSmoothScroll()
   const { alvoRef, aviso } = useRouteAnnounce(route)
 
-  /**
-   * O preloader só existe para a primeira visita à home.
-   *
-   * A decisão é congelada no estado inicial (avaliado uma única vez) e não
-   * derivada de `path`: quem cai direto em /agendar vindo de um anúncio não
-   * pode esperar uma cortina antes de ver o agendamento, e quem navega entre
-   * as rotas depois não vê a abertura de novo.
-   */
-  const [showPreloader] = useState(() => routeFor(window.location.pathname).path === '/')
+  // Sem cortina de abertura (06/12/2026, "tá meio lento"): eram 2,4 s de espera
+  // antes do conteúdo. A entrada do herói começa na hora; a montagem da
+  // navalha 3D (as lâminas se fechando) já faz o papel de abertura.
+  const ready = true
 
-  // `ready` libera a coreografia de entrada do Hero. Sem preloader não há o que
-  // esperar — e sem isto o <h1> ficaria preso no translateY inicial, invisível.
-  const [ready, setReady] = useState(!showPreloader)
-  const onDone = useCallback(() => setReady(true), [])
-  const montarMarca = useOcioso(ready && isHome && !sem('marca'))
+  // A home monta em duas etapas: herói, portal e "a casa" na hora; o resto
+  // numa brecha ociosa logo depois. No celular a primeira montagem da página
+  // inteira era uma tarefa de ~0,5 s só de layout. Quem chega com #âncora ou
+  // clica num link da navegação recebe tudo na hora.
+  const [tudoPedido, setTudoPedido] = useState(() => Boolean(window.location.hash))
+  const tudoOcioso = useOcioso(isHome)
+  const tudo = tudoPedido || tudoOcioso
+  // A navalha precisa das âncoras do fecho: só monta depois da segunda etapa.
+  const montarMarca = useOcioso(ready && isHome && tudo && !sem('marca'))
   // Parallax de rolagem e de mouse da home (lib/profundidade). `?sem=px` desliga.
   useEffect(() => {
     if (!ready || !isHome || sem('px')) return
     return iniciarProfundidade()
   }, [ready, isHome])
 
-  const montarFogo = useOcioso(ready && isHome && !sem('fogo') && !sem('marca'))
+  const montarFogo = useOcioso(ready && isHome && tudo && !sem('fogo') && !sem('marca'))
 
   /**
    * Leva a uma seção da home a partir de qualquer rota.
@@ -140,6 +138,7 @@ export default function App() {
         scrollToSection(id)
         return
       }
+      setTudoPedido(true)
       navigate('/')
       requestAnimationFrame(() => requestAnimationFrame(() => scrollToSection(id)))
     },
@@ -148,8 +147,6 @@ export default function App() {
 
   return (
     <>
-      {showPreloader && <Preloader onDone={onDone} />}
-
       <Cursor />
       <Grain />
       <ScrollProgress />
@@ -202,14 +199,19 @@ export default function App() {
           <Hero ready={ready} />
           <Portal />
           <Manifesto />
-          <Services />
-          <Booking />
-          <Cuts />
-          <Testimonials />
-          <Products />
-          <Faq />
-          <Location />
-          <FinalCta />
+          {tudo && (
+            <>
+              {/* Agendamento antes dos serviços (pedido de 06/12/2026). */}
+              <Booking />
+              <Services />
+              <Cuts />
+              <Testimonials />
+              <Products />
+              <Faq />
+              <Location />
+              <FinalCta />
+            </>
+          )}
         </main>
       )}
       </div>

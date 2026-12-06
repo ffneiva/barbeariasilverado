@@ -104,7 +104,7 @@ export function Services() {
     <Section id="servicos">
       <div className="container-x">
         <SectionHeading
-          eyebrow="02 · Serviços"
+          eyebrow="03 · Serviços"
           title="O que a gente faz"
           lead={
             <>

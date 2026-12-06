@@ -16,6 +16,7 @@
  * um evento antes de o script terminar de baixar: quem clica no WhatsApp dois
  * segundos depois de abrir a página não perde o evento.
  */
+import { depoisDaAbertura } from './adiar'
 
 /** ID do pixel da conta da barbearia. */
 export const PIXEL_ID = '1025893443765598'
@@ -68,22 +69,20 @@ function ensurePixel(): void {
   if (carregando) return
   carregando = true
 
-  const script = document.createElement('script')
-  script.async = true
-  script.src = 'https://connect.facebook.net/en_US/fbevents.js'
-  document.head.appendChild(script)
+  depoisDaAbertura(() => {
+    const script = document.createElement('script')
+    script.async = true
+    script.src = 'https://connect.facebook.net/en_US/fbevents.js'
+    document.head.appendChild(script)
+  })
 }
 
-/** Carrega o pixel assim que a thread principal ficar ociosa. Idempotente. */
+/** Cria a fila do pixel na hora e baixa o fbevents.js depois da abertura. Idempotente. */
 export function loadPixel(): void {
   if (typeof window === 'undefined' || carregando) return
 
-  const iniciar = () => ensurePixel()
-  if (typeof window.requestIdleCallback === 'function') {
-    window.requestIdleCallback(iniciar, { timeout: 2000 })
-  } else {
-    window.setTimeout(iniciar, 1200)
-  }
+  // A fila (fbq) nasce na hora; o fbevents.js vem depois da abertura.
+  ensurePixel()
 }
 
 /**

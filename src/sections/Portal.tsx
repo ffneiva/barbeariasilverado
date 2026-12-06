@@ -1,6 +1,9 @@
 import { useEffect, useRef } from 'react'
 import { Picture } from '@/components/Picture'
 import contorno from '@/lib/navalha-contorno.json'
+import manifesto from '@/lib/image-manifest.json'
+
+const PREVIA = (manifesto as Record<string, { lqip: string }>)['cliente-barba'].lqip
 
 /**
  * O "portal": logo depois do herói, a tela escurece e a navalha-S da marca
@@ -152,12 +155,26 @@ export function Portal() {
   return (
     <section ref={secao} id="portal" aria-label="A barbearia por dentro" className="relative h-[280vh]">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
+        {/* A foto aparece INTEIRA (contain): cortada para encher a tela, só
+            sobrava o rosto (Lucas, 06/12/2026: "mais afastada, pra ver a barba
+            cerrada"). As sobras ficam com a própria foto desfocada (a prévia de
+            poucos bytes do manifesto, ampliada), sem custo de filtro por quadro. */}
+        <div
+          aria-hidden
+          className="absolute -inset-[8%] opacity-45"
+          style={{
+            backgroundImage: `url(${PREVIA})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            filter: 'blur(28px)',
+          }}
+        />
         <Picture
           name="cliente-barba"
           alt="Barba desenhada na navalha, na cadeira da Barbearia Silverado"
-          className="absolute inset-0 h-full w-full"
-          imgClassName="object-[50%_52%]"
-          sizes="100vw"
+          className="absolute inset-0 h-full w-full bg-transparent!"
+          imgClassName="object-contain!"
+          sizes="(min-aspect-ratio: 3/4) 75vh, 100vw"
         />
         <div aria-hidden className="absolute inset-0 bg-linear-to-t from-void/85 via-void/10 to-void/30" />
         <canvas ref={tela} aria-hidden className="absolute inset-0 h-full w-full" />

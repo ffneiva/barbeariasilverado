@@ -28,7 +28,7 @@ export function Agendar({ onNavigate }: { onNavigate: (path: string) => void }) 
         lead={
           <>
             Escolha o serviço, o dia e a hora. A mensagem chega pronta no WhatsApp do barbeiro:
-            ele confirma e está fechado. Corte R$ 40, corte + barba R$ 70.
+            ele confirma e está fechado. Corte R$ 47, corte + barba R$ 80.
           </>
         }
       >

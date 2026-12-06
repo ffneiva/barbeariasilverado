@@ -74,14 +74,14 @@ export const ROUTES: Route[] = [
     path: '/',
     title: 'Barbearia no Jardim América, Goiânia · Barbearia Silverado',
     description:
-      'Barbearia no Jardim América, Goiânia: degradê, fade, barba e sobrancelha com acabamento na navalha. Corte R$ 40. Seg a sáb, 9h às 19h. Agende pelo WhatsApp.',
+      'Barbearia no Jardim América, Goiânia: degradê, fade, barba e sobrancelha com acabamento na navalha. Corte R$ 47. Seg a sáb, 9h às 19h. Agende pelo WhatsApp.',
     adsConversion: PAGEVIEW.home,
   },
   {
     path: '/agendar',
     title: 'Agendar horário · Barbearia Silverado, Goiânia',
     description:
-      'Escolha o serviço, o dia e a hora, e a mensagem chega pronta no WhatsApp da Barbearia Silverado. Corte R$ 40, corte + barba R$ 70. Jardim América, Goiânia.',
+      'Escolha o serviço, o dia e a hora, e a mensagem chega pronta no WhatsApp da Barbearia Silverado. Corte R$ 47, corte + barba R$ 80. Jardim América, Goiânia.',
     adsConversion: PAGEVIEW.agendar,
   },
   {
@@ -103,7 +103,7 @@ export const ROUTES: Route[] = [
     path: '/servicos',
     title: 'Serviços e preços · Barbearia Silverado, Goiânia',
     description:
-      'Tabela de serviços e preços da Barbearia Silverado no Jardim América, Goiânia: corte R$ 40, barba R$ 40, corte + barba R$ 70, sobrancelha, pintura e mais.',
+      'Tabela de serviços e preços da Barbearia Silverado no Jardim América, Goiânia: corte R$ 47, barba R$ 47, corte + barba R$ 80, sobrancelha, pintura e mais.',
   },
   ...PAGINAS_SERVICO.map((p) => ({ path: p.path, title: p.titulo, description: limitar(p.descricao) })),
   {
@@ -135,7 +135,7 @@ export const ROUTES: Route[] = [
     path: '/barbearia-em-goiania',
     title: 'Onde cortar cabelo masculino em Goiânia · Silverado',
     description:
-      'Barbearia em Goiânia para degradê, fade, social e barba, com acabamento na navalha. Corte R$ 40, seg a sáb. Na divisa do Jardim América com o Setor Bueno.',
+      'Barbearia em Goiânia para degradê, fade, social e barba, com acabamento na navalha. Corte R$ 47, seg a sáb. Na divisa do Jardim América com o Setor Bueno.',
   },
   {
     path: '/como-chegar',

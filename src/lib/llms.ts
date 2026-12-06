@@ -23,7 +23,7 @@ function fatos(): string[] {
     `- WhatsApp e telefone: ${TELEFONE} (https://wa.me/${BUSINESS.whatsapp})`,
     `- Horário: ${SCHEDULE_SUMMARY.map((r) => `${r.days}: ${r.hours}${r.lunch ? ` (${r.lunch})` : ''}`).join('; ')}`,
     `- Agendamento: pelo WhatsApp ou em ${U}/agendar; também atende por encaixe, sem hora marcada`,
-    `- Preços: corte ${precoTexto(SERVICES[0])}, barba R$ 40, corte + barba R$ 70 (tabela completa em ${U}/servicos)`,
+    `- Preços: corte ${precoTexto(SERVICES[0])}, barba R$ 47, corte + barba R$ 80 (tabela completa em ${U}/servicos)`,
     `- Pagamento: Pix, dinheiro, cartão de débito e de crédito`,
     `- Instagram: ${BUSINESS.instagram}`,
     `- Como chegar: ${BUSINESS.mapsLink}`,

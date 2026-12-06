@@ -83,7 +83,9 @@ for (const { arquivo, rel, url } of alvos) {
   await p.close()
   const original = readFileSync(arquivo, 'utf8')
   if (!original.includes('<div id="root"></div>')) throw new Error(`prerender: #root vazio não encontrado em ${arquivo}`)
-  writeFileSync(arquivo, original.replace('<div id="root"></div>', `<div id="root" data-pre="">${html}</div>`))
+  // "home": a primeira tela da home aparece antes do JavaScript (ver index.css).
+  const pre = rel === '' ? 'home' : ''
+  writeFileSync(arquivo, original.replace('<div id="root"></div>', `<div id="root" data-pre="${pre}">${html}</div>`))
   const palavras = html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length
   console.log(`prerender: /${rel}${rel && rel !== '404' ? '/' : ''} (${palavras} palavras)`)
   // A tela de erro do ErrorBoundary tem ~40 palavras e um <h1>: passava pelo

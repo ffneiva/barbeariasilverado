@@ -29,7 +29,7 @@ const DETALHE: Record<string, string> = {
   barba:
     'A barba é aparada e desenhada no formato do seu rosto, com o contorno da bochecha e do pescoço fechado na navalha aberta. Serve tanto para manter uma barba cheia quanto para deixar só o desenho limpo.',
   'corte-barba':
-    'Cabelo e barba na mesma cadeira, os dois terminados na lâmina. É o serviço completo da casa e sai R$ 10 mais barato que fazer os dois separados.',
+    'Cabelo e barba na mesma cadeira, os dois terminados na lâmina. É o serviço completo da casa e sai R$ 14 mais barato que fazer os dois separados.',
   pezinho:
     'O pezinho é a manutenção do contorno entre um corte e outro: nuca, lateral e costeleta alinhadas de novo, para o corte continuar com cara de feito na semana.',
   sobrancelha:
@@ -39,13 +39,13 @@ const DETALHE: Record<string, string> = {
   'pintura-cabelo':
     'Tinta profissional no cabelo para cobrir o branco e igualar a cor, sem mexer no corte. Também procurada como pigmentação de cabelo.',
   'pintura-barba-cabelo':
-    'Pintura de barba e de cabelo na mesma sessão, com a cor igualada nos dois. Sai R$ 10 mais barato que fazer separado.',
+    'Pintura de barba e de cabelo na mesma sessão, com a cor igualada nos dois.',
   hidratacao:
     'Tratamento que repõe a hidratação que o sol, o boné e a máquina tiram, e deixa o fio mais macio e fácil de arrumar.',
   selagem:
     'Selagem ou progressiva para reduzir o volume e alinhar o fio. O valor final depende do comprimento do cabelo e é combinado antes de começar.',
   botox:
-    'Botox capilar para preencher o fio danificado e devolver o brilho, sem alisar. O valor depende do comprimento e é combinado antes de começar.',
+    'Botox capilar para preencher o fio danificado e devolver o brilho, sem alisar.',
   depilacao:
     'Depilação de nariz e orelha com cera quente, feita no fim do atendimento. É rápida e entra junto com o corte ou a barba.',
 }
@@ -205,7 +205,7 @@ export const PAGINAS_CORTE: PaginaCorte[] = CUTS.map((c) => ({
     },
     {
       q: `Quanto custa o corte ${c.name}?`,
-      a: `O ${c.name} entra no preço do corte: ${precoTexto(corte)}, com o contorno terminado na navalha. Com a barba junto, o combo sai R$ 70.`,
+      a: `O ${c.name} entra no preço do corte: ${precoTexto(corte)}, com o contorno terminado na navalha. Com a barba junto, o combo sai R$ 80.`,
     },
     {
       q: `Como pedir o ${c.name} do jeito que eu quero?`,
@@ -223,7 +223,7 @@ export const PERGUNTAS_GERAIS: Pergunta[] = [
   ...FAQ.map((f) => ({ q: f.q, a: f.a })),
   {
     q: 'Quanto custa um corte masculino na Barbearia Silverado?',
-    a: `O corte custa ${precoTexto(corte)}; corte e barba juntos, R$ 70. A tabela completa está em barbeariasilverado.com.br/servicos.`,
+    a: `O corte custa ${precoTexto(corte)}; corte e barba juntos, R$ 80. A tabela completa está em barbeariasilverado.com.br/servicos.`,
   },
   {
     q: 'A Barbearia Silverado abre sábado?',
@@ -313,7 +313,7 @@ export const PERGUNTAS_GOIANIA: Pergunta[] = [
   },
   {
     q: 'Quanto custa um corte masculino na Silverado?',
-    a: `O corte custa ${precoTexto(corte)} e a barba, R$ 40. Os dois juntos saem por R$ 70. O preço é o mesmo para qualquer modelo de corte.`,
+    a: `O corte custa ${precoTexto(corte)} e a barba, R$ 47. Os dois juntos saem por R$ 80. O preço é o mesmo para qualquer modelo de corte.`,
   },
   {
     q: 'Tem barbearia aberta no sábado em Goiânia?',

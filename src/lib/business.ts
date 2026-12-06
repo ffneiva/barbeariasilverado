@@ -103,7 +103,7 @@ export const SERVICES: Service[] = [
     name: 'Corte',
     description:
       'Degradê, fade, social ou o modelo da foto que você trouxer. Máquina, tesoura e o contorno finalizado na navalha.',
-    price: 40,
+    price: 47,
     minutes: 40,
     tag: 'Mais pedido',
     highlight: true,
@@ -112,7 +112,7 @@ export const SERVICES: Service[] = [
     id: 'barba',
     name: 'Barba',
     description: 'Aparo, desenho no formato do seu rosto e acabamento com navalha aberta.',
-    price: 40,
+    price: 47,
     minutes: 30,
     highlight: true,
   },
@@ -120,8 +120,8 @@ export const SERVICES: Service[] = [
     id: 'corte-barba',
     name: 'Corte + Barba',
     description:
-      'Cabelo e barba na mesma sessão, os dois terminados na lâmina. Sai R$ 10 mais barato que separado.',
-    price: 70,
+      'Cabelo e barba na mesma sessão, os dois terminados na lâmina. Sai R$ 14 mais barato que separado.',
+    price: 80,
     minutes: 70,
     tag: 'Melhor custo',
     highlight: true,
@@ -130,14 +130,14 @@ export const SERVICES: Service[] = [
     id: 'pezinho',
     name: 'Acabamento pezinho',
     description: 'Manutenção do contorno entre um corte e outro. Entra e sai.',
-    price: 10,
+    price: 15,
     minutes: 15,
   },
   {
     id: 'sobrancelha',
     name: 'Sobrancelha',
     description: 'Alinhamento no traço natural: limpa o excesso sem tirar a sua expressão.',
-    price: 10,
+    price: 15,
     minutes: 15,
   },
   // "Pintura", e não "pigmentação", de propósito.
@@ -153,7 +153,7 @@ export const SERVICES: Service[] = [
     name: 'Pintura de barba',
     description:
       'Tinta profissional para cobrir o branco e fechar as falhas da barba. É o que muita gente chama de pigmentação.',
-    price: 20,
+    price: 25,
     minutes: 30,
   },
   {
@@ -161,13 +161,13 @@ export const SERVICES: Service[] = [
     name: 'Pintura de cabelo',
     description:
       'Cobre o branco e iguala a cor sem mexer no corte. Também chamada de pigmentação.',
-    price: 20,
+    price: 25,
     minutes: 30,
   },
   {
     id: 'pintura-barba-cabelo',
     name: 'Pintura de barba e cabelo',
-    description: 'As duas na mesma sessão. Sai R$ 10 mais barato que separado.',
+    description: 'As duas na mesma sessão, com a cor igualada na barba e no cabelo.',
     price: 30,
     minutes: 45,
   },
@@ -175,23 +175,22 @@ export const SERVICES: Service[] = [
     id: 'hidratacao',
     name: 'Hidratação capilar',
     description: 'Repõe o que o sol, o boné e a máquina tiram. Deixa o fio mais macio de manejar.',
-    price: 25,
+    price: 30,
     minutes: 30,
   },
   {
     id: 'selagem',
     name: 'Selagem / Progressiva',
     description: 'Reduz o volume e alinha o fio. O valor final depende do comprimento do cabelo.',
-    price: 90,
+    price: 100,
     fromPrice: true,
     minutes: 120,
   },
   {
     id: 'botox',
     name: 'Botox capilar',
-    description: 'Preenche o fio danificado e devolve brilho, sem alisar. Valor conforme o comprimento.',
-    price: 60,
-    fromPrice: true,
+    description: 'Preenche o fio danificado e devolve brilho, sem alisar.',
+    price: 80,
     minutes: 90,
   },
   {
@@ -268,7 +267,7 @@ export const PRODUCT_GROUPS: Array<{ title: string; blurb: string; items: Produc
         brand: 'Ultra Brasil',
         name: 'Minoxidil manipulado 5%',
         size: '60 ml',
-        price: 80,
+        price: 90,
         description:
           'Manipulado na farmácia Ultra Brasil, não industrializado. Uso externo, na rotina de crescimento de barba. O resultado varia de pessoa para pessoa.',
         image: 'produto-minoxidil',
@@ -277,7 +276,7 @@ export const PRODUCT_GROUPS: Array<{ title: string; blurb: string; items: Produc
         id: 'derma-roller',
         name: 'Derma roller',
         size: 'unidade',
-        price: 40,
+        price: 45,
         description: 'Acompanha o minoxidil: prepara a pele antes da aplicação.',
         image: 'produto-derma-roller',
       },
@@ -311,7 +310,7 @@ export const PRODUCT_GROUPS: Array<{ title: string; blurb: string; items: Produc
         brand: 'Classic Barber',
         name: 'Pomada Infinity Classic',
         size: '80 g',
-        price: 40,
+        price: 45,
         description: 'Modeladora, para quem quer o topo firme o dia inteiro.',
         image: 'produto-pomada-infinity',
       },
@@ -320,7 +319,7 @@ export const PRODUCT_GROUPS: Array<{ title: string; blurb: string; items: Produc
         brand: 'Classic Barber',
         name: 'Pomada Infinity Classic',
         size: '160 g',
-        price: 70,
+        price: 80,
         description: 'A mesma pomada no pote grande: sai mais barato por grama.',
         image: 'produto-pomada-infinity',
       },
@@ -373,7 +372,7 @@ export const GOOGLE_REVIEWS = { count: 71, rating: 5 }
 export const STATS = [
   { value: 9, prefix: '', suffix: '', label: 'modelos de corte no cardápio' },
   { value: 54, prefix: '', suffix: 'h', label: 'de atendimento por semana' },
-  { value: 40, prefix: 'R$ ', suffix: '', label: 'a partir de' },
+  { value: 47, prefix: 'R$ ', suffix: '', label: 'a partir de' },
   // Sem número de avaliações: é dado que envelhece (fica errado em meses).
   { value: 6, prefix: '', suffix: '', label: 'dias por semana, de segunda a sábado' },
 ]
@@ -500,7 +499,7 @@ export const FAQ = [
   },
   {
     q: 'Vocês fazem pigmentação?',
-    a: 'Fazemos pintura de barba e de cabelo: tinta que cobre o branco e fecha as falhas. R$ 20 cada uma, ou R$ 30 as duas na mesma sessão. O que não fazemos é o pó que disfarça o degradê: aqui o degradê sai com o efeito natural, sem nada por cima.',
+    a: 'Fazemos pintura de barba e de cabelo: tinta que cobre o branco e fecha as falhas. R$ 25 cada uma, ou R$ 30 as duas na mesma sessão. O que não fazemos é o pó que disfarça o degradê: aqui o degradê sai com o efeito natural, sem nada por cima.',
   },
   {
     q: 'Vocês trabalham com plano ou mensalidade?',
@@ -520,11 +519,11 @@ export const FAQ = [
   },
   {
     q: 'Quanto custa o corte?',
-    a: 'O corte de cabelo sai R$ 40 e o corte com barba, R$ 70. A tabela inteira está na seção Serviços, com o preço de cada item.',
+    a: 'O corte de cabelo sai R$ 47 e o corte com barba, R$ 80. A tabela inteira está na seção Serviços, com o preço de cada item.',
   },
   {
     q: 'Vocês vendem os produtos usados no atendimento?',
-    a: 'Vendemos. Pomada Vision (R$ 30), Pomada Infinity (R$ 40 ou R$ 70), óleo para barba Classe A (R$ 40), minoxidil manipulado (R$ 80) e derma roller (R$ 40). A lista completa está na página de produtos: barbeariasilverado.com.br/produtos.',
+    a: 'Vendemos. Pomada Vision (R$ 30), Pomada Infinity (R$ 45 ou R$ 80), óleo para barba Classe A (R$ 40), minoxidil manipulado (R$ 90) e derma roller (R$ 45). A lista completa está na página de produtos: barbeariasilverado.com.br/produtos.',
   },
 ]
 

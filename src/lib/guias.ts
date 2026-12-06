@@ -45,7 +45,7 @@ export const GUIAS: Guia[] = [
     titulo: 'Corte masculino na tesoura em Goiânia · Silverado',
     h1: 'Corte masculino na tesoura',
     descricao:
-      'O que muda entre o corte na tesoura e o corte na máquina, para quem ele serve, quanto tempo leva e onde fazer em Goiânia. Corte R$ 40 na Silverado.',
+      'O que muda entre o corte na tesoura e o corte na máquina, para quem ele serve, quanto tempo leva e onde fazer em Goiânia. Corte R$ 47 na Silverado.',
     lead: 'Tesoura é o forte da casa. É o corte que dá mais trabalho de aprender e o que melhor acompanha o cabelo conforme ele cresce.',
     secoes: [
       {
@@ -131,7 +131,7 @@ export const GUIAS: Guia[] = [
       {
         titulo: 'Na Silverado',
         paragrafos: [
-          `Cabelo médio e comprido é corte de tesoura, o forte da casa. Sai pelo preço do corte, ${precoTexto(corte)}. Para recuperar fio ressecado há hidratação capilar, R$ 25, e botox capilar, com o valor combinado antes conforme o comprimento.`,
+          `Cabelo médio e comprido é corte de tesoura, o forte da casa. Sai pelo preço do corte, ${precoTexto(corte)}. Para recuperar fio ressecado há hidratação capilar, R$ 30, e botox capilar, R$ 80.`,
         ],
       },
     ],
@@ -246,7 +246,7 @@ export const GUIAS: Guia[] = [
         titulo: 'A Silverado',
         paragrafos: [
           'O Lucas, barbeiro e dono da casa, cresceu dentro de barbearia tradicional e trabalha do mesmo jeito até hoje. O forte dele é tesoura e barba: cabelo médio e comprido, cortes clássicos e barba desenhada na navalha. Degradê também sai da casa todos os dias.',
-          `A tabela é uma só: corte ${precoTexto(corte)}, barba R$ 40, os dois juntos R$ 70.`,
+          `A tabela é uma só: corte ${precoTexto(corte)}, barba R$ 47, os dois juntos R$ 80.`,
         ],
       },
     ],
@@ -305,7 +305,7 @@ export const GUIAS: Guia[] = [
       {
         titulo: 'Na Silverado',
         paragrafos: [
-          `Barba é um dos fortes da casa. Custa R$ 40, ou R$ 70 junto com o corte (${precoTexto(corte)} separado). O óleo para barba usado na cadeira fica à venda no balcão.`,
+          `Barba é um dos fortes da casa. Custa R$ 47, ou R$ 80 junto com o corte (${precoTexto(corte)} separado). O óleo para barba usado na cadeira fica à venda no balcão.`,
         ],
       },
     ],

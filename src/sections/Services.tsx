@@ -108,8 +108,8 @@ export function Services() {
           title="O que a gente faz"
           lead={
             <>
-              Preço fechado, igual ao da tabela na parede. Só selagem, progressiva e botox
-              variam com o comprimento, e nesses o valor é combinado{' '}
+              Preço fechado, igual ao da tabela na parede. Só a selagem e a progressiva
+              variam com o comprimento, e nelas o valor é combinado{' '}
               <em className="text-steel-200 not-italic">antes</em> de começar.
             </>
           }

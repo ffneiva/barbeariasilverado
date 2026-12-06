@@ -5,16 +5,23 @@ import { Logo } from '@/components/Logo'
 import { OpenBadge } from '@/components/OpenBadge'
 import { Picture } from '@/components/Picture'
 import { BUSINESS, whatsappUrl, WHATSAPP_DEFAULT_MESSAGE } from '@/lib/business'
-import { useIsDesktop, useReducedMotion } from '@/hooks/useMediaQuery'
+import { useReducedMotion } from '@/hooks/useMediaQuery'
 import { scrollToSection } from '@/hooks/useSmoothScroll'
 import { cn } from '@/lib/utils'
+
+/**
+ * A primeira tela já apareceu pelo HTML pré-renderizado (ver index.css,
+ * `data-pre='home'`), na posição final. Animar a entrada por cima faria o
+ * título sumir e voltar: nesse caso o herói monta parado.
+ */
+const JA_PINTADO =
+  typeof document !== 'undefined' && document.getElementById('root')?.getAttribute('data-pre') === 'home'
 
 export function Hero({ ready }: { ready: boolean }) {
   const rootRef = useRef<HTMLElement>(null)
   const parallaxRef = useRef<HTMLDivElement>(null)
   const letreiroRef = useRef<HTMLDivElement>(null)
   const reduced = useReducedMotion()
-  const isDesktop = useIsDesktop()
 
   // A entrada e o parallax do Hero são CSS (ver index.css). O React só decide
   // QUANDO liberar: `hero-armed` esconde os elementos enquanto o preloader
@@ -23,7 +30,7 @@ export function Hero({ ready }: { ready: boolean }) {
   // A ordem importa e já custou um bug: se o estado escondido morasse no
   // markup sem depender de `hero-armed`, uma falha em liberar deixaria o <h1>
   // invisível para sempre. Sem a classe, nada é escondido.
-  const heroClasses = reduced ? '' : ready ? 'hero-armed hero-ready' : 'hero-armed'
+  const heroClasses = reduced || JA_PINTADO ? '' : ready ? 'hero-armed hero-ready' : 'hero-armed'
 
   // Parallax de saída: o conteúdo sobe mais devagar que a página e desvanece,
   // o que faz a próxima seção parecer passar "por trás" do Hero.
@@ -155,7 +162,9 @@ export function Hero({ ready }: { ready: boolean }) {
           </p>
 
           <div data-hero-fade className="mt-6 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:items-center sm:gap-4">
-            <Button size="lg" onClick={() => scrollToSection('agendar')} magnetic={isDesktop} external={false}>
+            {/* Sem efeito magnético: o HTML pré-renderizado (que aparece antes do
+                JavaScript) e o do React precisam ser iguais, senão os botões pulam. */}
+            <Button size="lg" onClick={() => scrollToSection('agendar')} magnetic={false} external={false}>
               Marcar meu horário
             </Button>
             {/* No celular o WhatsApp já está no botão flutuante: aqui só ocupava a primeira tela. */}
@@ -163,8 +172,8 @@ export function Hero({ ready }: { ready: boolean }) {
               size="lg"
               variant="outline"
               href={whatsappUrl(WHATSAPP_DEFAULT_MESSAGE)}
-              magnetic={isDesktop}
-              className="hidden sm:inline-flex"
+              magnetic={false}
+              className="max-sm:hidden"
             >
               <MessageCircle className="h-4 w-4" strokeWidth={1.6} />
               Chamar no WhatsApp

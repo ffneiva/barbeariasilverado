@@ -334,7 +334,7 @@ export function buildJsonLd(caminho = '/') {
           ...CUTS.slice(0, 3).map((c) => `${BUSINESS.url}/images/${c.image}-1280.webp`),
         ],
         logo: `${BUSINESS.url}/images/logo-wordmark.png`,
-        priceRange: 'R$ 10 a R$ 90',
+        priceRange: 'R$ 15 a R$ 100',
         currenciesAccepted: 'BRL',
         paymentAccepted: 'Pix, Dinheiro, Cartão de débito, Cartão de crédito',
         address: {
@@ -391,7 +391,7 @@ export function buildJsonLd(caminho = '/') {
             ...(service.price !== null && {
               price: service.price.toFixed(2),
               priceCurrency: 'BRL',
-              // A tabela marca selagem e botox como piso; o schema tem um campo
+              // A tabela marca a selagem como piso; o schema tem um campo
               // próprio para isso, e usá-lo evita anunciar um preço que pode subir.
               ...(service.fromPrice
                 ? {

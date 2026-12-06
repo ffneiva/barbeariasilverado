@@ -80,8 +80,8 @@ const corte = SERVICES.find((s) => s.id === 'corte')!       // 40 min
 const combo = SERVICES.find((s) => s.id === 'corte-barba')! // 70 min
 
 // Os preços vêm da tabela da parede — se alguém mexer sem querer, o teste acusa.
-check('corte custa R$ 40', corte.price, 40)
-check('combo custa R$ 70', combo.price, 70)
+check('corte custa R$ 47', corte.price, 47)
+check('combo custa R$ 80', combo.price, 80)
 check('selagem é "a partir de"', SERVICES.find((s) => s.id === 'selagem')!.fromPrice, true)
 check('corte NÃO é "a partir de"', corte.fromPrice, undefined)
 
@@ -131,7 +131,7 @@ const msg = draftToMessage({
   name: 'Rafael',
   notes: 'degradê mais baixo',
 })
-check('cita serviço, duração e preço', msg.includes('Corte + Barba (70 min · R$ 70)'), true)
+check('cita serviço, duração e preço', msg.includes('Corte + Barba (70 min · R$ 80)'), true)
 check('cita a data por extenso', msg.includes('quarta-feira, 26 de agosto'), true)
 check('cita o horário', msg.includes('15:30'), true)
 check('cita a observação', msg.includes('degradê mais baixo'), true)

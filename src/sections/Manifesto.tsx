@@ -121,12 +121,12 @@ export function Manifesto() {
       <Section id="numeros" className="pt-16 sm:pt-20 lg:pt-24">
         <div className="container-x grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-20">
           <Reveal className="relative">
-            <div data-manifesto-photo className="relative aspect-4/5 overflow-hidden sm:aspect-square">
+            <div data-manifesto-photo className="relative aspect-square overflow-hidden">
               <Picture
                 name="cliente-degrade"
                 alt="Cliente na cadeira da Barbearia Silverado, com degradê e barba recém-feitos"
                 className="h-full w-full"
-                imgClassName="object-[38%_50%]"
+                imgClassName="object-center"
                 sizes="(min-width: 1024px) 52vw, 100vw"
               />
               <div aria-hidden className="absolute inset-0 bg-linear-to-t from-void/70 via-transparent to-transparent" />

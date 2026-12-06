@@ -15,11 +15,8 @@ import { Products } from '@/sections/Products'
 import { Location } from '@/sections/Location'
 import { Faq } from '@/sections/Faq'
 import { FinalCta } from '@/sections/FinalCta'
-import { Privacy } from '@/pages/Privacy'
 import { NaoEncontrada } from '@/pages/NaoEncontrada'
 import { Agendar } from '@/pages/Agendar'
-import { Loja } from '@/pages/Loja'
-import { ComoChegar, Corte, Cortes, EmGoiania, Guia, Guias, Perguntas, Servico, Servicos } from '@/pages/Conteudo'
 import { routeFor } from '@/lib/routes'
 import { sem } from '@/lib/utils'
 import { iniciarProfundidade } from '@/lib/profundidade'
@@ -28,6 +25,21 @@ import { iniciarProfundidade } from '@/lib/profundidade'
 // herói pinta antes. Fora da home não é baixado.
 const MarcaFixa = lazy(() => import('@/components/MarcaFixa'))
 const FogoFixo = lazy(() => import('@/components/FogoFixo'))
+
+// Páginas internas em arquivo próprio: o texto delas (guias, cortes, serviços)
+// pesava no bundle que a home precisa rodar antes de aparecer (06/12/2026).
+const Privacy = lazy(() => import('@/pages/Privacy').then((m) => ({ default: m.Privacy })))
+const Loja = lazy(() => import('@/pages/Loja').then((m) => ({ default: m.Loja })))
+const conteudo = () => import('@/pages/Conteudo')
+const Servicos = lazy(() => conteudo().then((m) => ({ default: m.Servicos })))
+const Servico = lazy(() => conteudo().then((m) => ({ default: m.Servico })))
+const Cortes = lazy(() => conteudo().then((m) => ({ default: m.Cortes })))
+const Corte = lazy(() => conteudo().then((m) => ({ default: m.Corte })))
+const Guias = lazy(() => conteudo().then((m) => ({ default: m.Guias })))
+const Guia = lazy(() => conteudo().then((m) => ({ default: m.Guia })))
+const Perguntas = lazy(() => conteudo().then((m) => ({ default: m.Perguntas })))
+const ComoChegar = lazy(() => conteudo().then((m) => ({ default: m.ComoChegar })))
+const EmGoiania = lazy(() => conteudo().then((m) => ({ default: m.EmGoiania })))
 
 function useOcioso(liberado: boolean) {
   const [ok, setOk] = useState(false)
@@ -169,6 +181,7 @@ export default function App() {
           navegação por teclado recomeçar do início do conteúdo novo. */}
       <div ref={alvoRef} tabIndex={-1} className="outline-none">
       {route.path === '/agendar' && <Agendar onNavigate={navigate} />}
+      <Suspense fallback={null}>
       {(route.path === '/produtos' || route.path === '/loja') && <Loja onNavigate={navigate} />}
       {route.path === '/politica-de-privacidade' && <Privacy onBack={() => navigate('/')} />}
       {route.path === '/servicos' && <Servicos />}
@@ -180,6 +193,7 @@ export default function App() {
       {route.path === '/perguntas-frequentes' && <Perguntas />}
       {route.path === '/como-chegar' && <ComoChegar />}
       {route.path === '/barbearia-em-goiania' && <EmGoiania />}
+      </Suspense>
       {route.path === '/404' && <NaoEncontrada onNavigate={navigate} />}
 
       {isHome && montarMarca && (

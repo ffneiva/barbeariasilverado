@@ -1,4 +1,5 @@
 import { BUSINESS } from './business.ts'
+import { GUIAS } from './guias.ts'
 import { PAGINAS_CORTE, PAGINAS_SERVICO } from './paginas.ts'
 
 /**
@@ -117,6 +118,13 @@ export const ROUTES: Route[] = [
     description: limitar(p.descricao),
     og: `/images/${p.corte.image}-1280.webp`,
   })),
+  {
+    path: '/guias',
+    title: 'Guias de corte, barba e cabelo · Barbearia Silverado',
+    description:
+      'Corte na tesoura, cabelo longo masculino, cortes clássicos, barba desenhada e low taper, explicados por uma barbearia clássica de Goiânia.',
+  },
+  ...GUIAS.map((g) => ({ path: g.path, title: g.titulo, description: g.descricao })),
   {
     path: '/perguntas-frequentes',
     title: 'Perguntas frequentes · Barbearia Silverado, Goiânia',

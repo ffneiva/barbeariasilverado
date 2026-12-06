@@ -1,4 +1,5 @@
 import { BUSINESS, CUTS, PRODUCTS, SCHEDULE_SUMMARY, SERVICES } from './business.ts'
+import { GUIAS } from './guias.ts'
 import { PAGINAS_CORTE, PAGINAS_SERVICO, PERGUNTAS_CHEGAR, PERGUNTAS_CORTES, PERGUNTAS_GERAIS, PERGUNTAS_GOIANIA, precoTexto } from './paginas.ts'
 
 /**
@@ -48,6 +49,10 @@ export function gerarLlmsTxt(): string {
     `- [Perguntas frequentes](${U}/perguntas-frequentes): respostas diretas sobre preço, horário e atendimento`,
     `- [Como chegar](${U}/como-chegar): na divisa do Jardim América com o Setor Bueno, a cerca de 300 metros da Igreja Videira Bueno`,
     '',
+    '## Guias',
+    '',
+    ...GUIAS.map((g) => `- [${g.h1}](${U}${g.path}): ${g.lead}`),
+    '',
     '## Serviços',
     '',
     ...PAGINAS_SERVICO.map((p) => `- [${p.servico.name}](${U}${p.path}): ${precoTexto(p.servico)}, cerca de ${p.servico.minutes} min`),
@@ -88,6 +93,18 @@ export function gerarLlmsFullTxt(): string {
     '',
     `Todos os cortes saem pelo preço do corte (${precoTexto(SERVICES[0])}). ${CUTS.length} modelos no cardápio, e qualquer outro pela foto de referência.`,
     '',
+    '## Guias',
+    '',
+    ...GUIAS.flatMap((g) => [
+      `### ${g.h1}`,
+      '',
+      g.lead,
+      '',
+      ...g.secoes.flatMap((s) => [`#### ${s.titulo}`, '', ...s.paragrafos.flatMap((p) => [p, '']),]),
+      ...g.perguntas.flatMap((p) => [`#### ${p.q}`, '', p.a, '']),
+      `Página: ${U}${g.path}`,
+      '',
+    ]),
     '## Produtos à venda no balcão',
     '',
     ...PRODUCTS.map((p) => `- ${p.name} ${p.size}: R$ ${p.price}. ${p.description}`),

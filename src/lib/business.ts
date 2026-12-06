@@ -403,6 +403,41 @@ export type Testimonial = {
 
 export const TESTIMONIALS: Testimonial[] = [
   {
+    name: 'Joel Lopes',
+    handle: 'Low taper · Local Guide no Google',
+    rating: 5,
+    text:
+      'Quem diria que uma indicação do GPT fosse me surpreender tanto. O cara é incrível, te ' +
+      'convence com meia dúzia de palavras, mas são coisas que vc quer ouvir, sobre o visual que ' +
+      'tu quer e ainda te proporciona uma boa conversa com uma inteligência de futuro absurda. ' +
+      'Nota 1000 pra esse cara e com muita certeza virei cliente.',
+  },
+  {
+    name: 'Guilherme Andrade',
+    handle: 'Corte com tesoura · Local Guide no Google',
+    rating: 5,
+    text:
+      'Gostei muito do atendimento na Silverado! Luca é muito gente boa, ambiente agradável e ' +
+      'serviço muito bem feito. Tanto o corte de cabelo quanto a barba ficaram do jeito que eu ' +
+      'queria. Dá pra ver o cuidado e o capricho no trabalho. Recomendo demais!',
+  },
+  {
+    name: 'Rafael Silva Barros',
+    handle: 'Avaliação no Google',
+    rating: 5,
+    text:
+      'Ficou muito bom ser louco barbeiro sabe entender agente e o jeito que agente quer, não ' +
+      'igual a uns que só faz do jeito que eles gostam não do jeito que o cliente gosta e 5 estrelas',
+  },
+  {
+    name: 'Emilson M O Segundo',
+    handle: 'Avaliação no Google',
+    rating: 5,
+    text:
+      'Lucas é solícito e segue o pedido conforme a gnt pede! Excelente atendimento e custo ' +
+      'benefício mais que diferenciado',
+  },
+  {
     name: 'Tiago Silva',
     handle: 'Avaliação no Google',
     rating: 5,
@@ -428,36 +463,10 @@ export const TESTIMONIALS: Testimonial[] = [
       'chegou perto do que ele faz!!!',
   },
   {
-    name: 'kal ly',
-    handle: 'Degradê · atendido por Lucas',
-    rating: 5,
-    text: 'Melhor barbearia da região, corte rápido e bem feito! ✅',
-  },
-  {
-    name: 'Halys Andrade Jr',
-    handle: 'Local Guide no Google',
-    rating: 5,
-    text: 'Fiquei satisfeito com o corte. Lucas foi atencioso. Recomendo cortar com ele.',
-  },
-  {
-    name: 'Regis Lima',
-    handle: 'Corte, barba e sobrancelha',
-    rating: 5,
-    text: 'Atendimento excelente, ambiente agradável, o corte saiu do jeito que eu pedi.',
-  },
-  {
     name: 'Fabio Ferreira',
     handle: 'Corte em degradê e barba',
     rating: 5,
     text: 'O melhor de Goiânia!! Só corto meu cabelo com ele!',
-  },
-  {
-    name: 'Leonardo Diniz Alencar',
-    handle: 'Corte de cabelo',
-    rating: 5,
-    text:
-      'Excelente atendimento, barbeiro muito simpático e super educado, ficou ótimo meu corte ' +
-      'de cabelo…. Super indico 👍👍',
   },
 ]
 

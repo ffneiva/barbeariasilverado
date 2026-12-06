@@ -1,4 +1,5 @@
 import { BUSINESS, CUTS, FAQ, GOOGLE_PROFILE, PRODUCTS, SCHEDULE, SERVICES, type Product } from './business.ts'
+import { GUIAS } from './guias.ts'
 import { PAGINAS_CORTE, PAGINAS_SERVICO, PERGUNTAS_CHEGAR, PERGUNTAS_CORTES, PERGUNTAS_GERAIS, PERGUNTAS_GOIANIA, type Pergunta } from './paginas.ts'
 import { canonicalFor, routeFor } from './routes.ts'
 
@@ -217,6 +218,43 @@ function nosDaRota(caminho: string) {
         })),
       },
       faq(PERGUNTAS_CORTES),
+    ]
+  }
+
+  if (rota.path === '/guias') {
+    return [
+      trilha,
+      pagina(),
+      {
+        '@type': 'ItemList',
+        '@id': `${url}#lista`,
+        name: 'Guias da Barbearia Silverado',
+        itemListElement: GUIAS.map((g, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          url: `${BUSINESS.url}${g.path}`,
+          name: g.h1,
+        })),
+      },
+    ]
+  }
+
+  const guia = GUIAS.find((g) => g.path === rota.path)
+  if (guia) {
+    return [
+      trilha3(['Guias', '/guias'], guia.h1),
+      pagina(),
+      {
+        '@type': 'Article',
+        '@id': `${url}#artigo`,
+        headline: guia.h1,
+        description: guia.descricao,
+        inLanguage: 'pt-BR',
+        mainEntityOfPage: url,
+        author: { '@id': ID_NEGOCIO },
+        publisher: { '@id': ID_NEGOCIO },
+      },
+      faq(guia.perguntas),
     ]
   }
 

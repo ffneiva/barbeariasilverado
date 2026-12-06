@@ -5,6 +5,7 @@ import { Picture } from '@/components/Picture'
 import { Reveal } from '@/components/Reveal'
 import { BUSINESS, CUTS, SERVICES, whatsappUrl } from '@/lib/business'
 import { cutMessage } from '@/lib/booking'
+import { GUIAS } from '@/lib/guias'
 import {
   COMO_ESCOLHER,
   PAGINAS_CORTE,
@@ -266,6 +267,14 @@ export function Cortes() {
           </div>
         </div>
       </section>
+      <section className={cls.secao} aria-labelledby="guias">
+        <div className="container-x">
+          <h2 id="guias" className="text-3xl text-steel-100 sm:text-4xl">
+            Para ir mais fundo
+          </h2>
+          <ListaGuias />
+        </div>
+      </section>
       <Respostas itens={PERGUNTAS_CORTES} titulo="Dúvidas de quem está escolhendo" />
     </main>
   )
@@ -468,6 +477,12 @@ export function EmGoiania() {
               É a continuação da Avenida T-7, a cerca de 300 metros da Igreja Videira Bueno. O caminho está em{' '}
               <a href="/como-chegar" className={cls.link}>como chegar</a>.
             </p>
+            <h2 className="mt-12 text-2xl text-steel-100">Tesoura e barba</h2>
+            <p className="mt-3 leading-relaxed text-steel-400">
+              São o forte da casa. Os guias de <a href="/guias/corte-na-tesoura" className={cls.link}>corte na tesoura</a>,{' '}
+              <a href="/guias/cabelo-longo-masculino" className={cls.link}>cabelo longo masculino</a> e{' '}
+              <a href="/guias/barba-desenhada" className={cls.link}>barba desenhada</a> explicam como a casa trabalha.
+            </p>
             <h2 className="mt-12 text-2xl text-steel-100">Ainda escolhendo o corte</h2>
             <p className="mt-3 leading-relaxed text-steel-400">
               O guia de <a href="/cortes" className={cls.link}>tipos de corte masculino</a> explica a diferença
@@ -477,6 +492,96 @@ export function EmGoiania() {
         </div>
       </section>
       <Respostas itens={PERGUNTAS_GOIANIA} titulo="Perguntas de quem procura barbearia em Goiânia" />
+    </main>
+  )
+}
+
+// ── Guias ───────────────────────────────────────────────────────────────────
+
+function ListaGuias({ fora }: { fora?: string }) {
+  return (
+    <ul className="mt-8 divide-y divide-steel-900 border-y border-steel-900">
+      {GUIAS.filter((g) => g.id !== fora).map((g) => (
+        <li key={g.id}>
+          <a href={g.path} className="group grid gap-2 py-6 sm:grid-cols-[0.9fr_1.1fr] sm:gap-10">
+            <span className="text-xl text-steel-100 transition-colors group-hover:text-steel-50 sm:text-2xl">
+              {g.h1}
+            </span>
+            <span className="text-sm leading-relaxed text-steel-400 sm:text-base">{g.lead}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+export function Guias() {
+  return (
+    <main id="conteudo">
+      <Trilha itens={[['Início', '/'], ['Guias']]} />
+      <PageHero
+        compacto
+        eyebrow="Barbearia Silverado · Goiânia"
+        title="Guias de corte, barba e cabelo"
+        lead="O que a casa aprendeu na cadeira, por escrito: tesoura, cabelo comprido, cortes clássicos e barba. Para ler antes de escolher o corte e onde fazer."
+      >
+        <Chamada mensagem="Olá! Queria agendar um horário na Silverado." />
+      </PageHero>
+      <section className={cls.secao}>
+        <div className="container-x">
+          <ListaGuias />
+        </div>
+      </section>
+    </main>
+  )
+}
+
+export function Guia({ path }: { path: string }) {
+  const g = GUIAS.find((x) => x.path === path)
+  if (!g) return null
+  return (
+    <main id="conteudo">
+      <Trilha itens={[['Início', '/'], ['Guias', '/guias'], [g.h1]]} />
+      <PageHero compacto eyebrow="Guia · Barbearia Silverado, Goiânia" title={g.h1} lead={g.lead}>
+        <Chamada mensagem={`Olá! Li o guia "${g.h1}" no site e queria agendar um horário.`} />
+      </PageHero>
+      <article className={cls.secao}>
+        <div className="container-x divide-y divide-steel-900 border-y border-steel-900">
+          {g.secoes.map((s) => (
+            <section key={s.titulo} className="grid gap-4 py-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+              <h2 className="text-2xl text-steel-100 sm:text-3xl">{s.titulo}</h2>
+              <div className="space-y-4">
+                {s.paragrafos.map((p) => (
+                  <p key={p} className="leading-relaxed text-steel-300">
+                    {p}
+                  </p>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+        <p className="container-x mt-8 text-sm leading-relaxed text-steel-400 sm:text-base">
+          Continue por aqui:{' '}
+          {g.links.map(([rotulo, href], i) => (
+            <span key={href}>
+              {i > 0 && ', '}
+              <a href={href} className={cls.link}>
+                {rotulo}
+              </a>
+            </span>
+          ))}
+          .
+        </p>
+      </article>
+      <Respostas itens={g.perguntas} titulo="Perguntas sobre o assunto" />
+      <section className={cls.secao} aria-labelledby="outros-guias">
+        <div className="container-x">
+          <h2 id="outros-guias" className="text-3xl text-steel-100 sm:text-4xl">
+            Outros guias
+          </h2>
+          <ListaGuias fora={g.id} />
+        </div>
+      </section>
     </main>
   )
 }

@@ -14,6 +14,7 @@ const PAGES = [
   { path: '/agendar', label: 'Agendar horário' },
   { path: '/servicos', label: 'Serviços e preços' },
   { path: '/cortes', label: 'Cortes' },
+  { path: '/guias', label: 'Guias' },
   { path: '/produtos', label: 'Produtos' },
   { path: '/perguntas-frequentes', label: 'Perguntas frequentes' },
   { path: '/como-chegar', label: 'Como chegar' },

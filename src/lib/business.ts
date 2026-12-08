@@ -11,8 +11,8 @@ export const BUSINESS = {
   shortName: 'Silverado',
   tagline: 'O talento da lâmina',
   description:
-    'Barbearia no Jardim América, em Goiânia. Degradê, fade, barba e sobrancelha, ' +
-    'com acabamento na navalha. Você explica o corte que quer e sai com ele. ' +
+    'Barbearia clássica no Jardim América, em Goiânia. Corte na tesoura, degradê, ' +
+    'cabelo comprido e barba desenhada na navalha. Você explica o corte que quer e sai com ele. ' +
     'Agendamento pelo WhatsApp.',
 
   url: 'https://barbeariasilverado.com.br',
@@ -217,7 +217,7 @@ export type Cut = {
 }
 
 export const CUTS: Cut[] = [
-  { id: 'degrade', name: 'Degradê', image: 'corte-degrade', family: 'Fade', blurb: 'A transição limpa que virou a marca da casa. Volume no topo, névoa nas laterais.' },
+  { id: 'degrade', name: 'Degradê', image: 'corte-degrade', family: 'Fade', blurb: 'A transição limpa, da nuca ao topo, sem linha marcando. Volume em cima, névoa nas laterais.' },
   { id: 'americano', name: 'Americano', image: 'corte-americano', family: 'Clássico', blurb: 'Risca marcada e topo penteado. O clássico que nunca sai do lugar.' },
   { id: 'low-fade', name: 'Low Fade', image: 'corte-low-fade', family: 'Fade', blurb: 'Degradê baixo, discreto. Para quem quer estilo sem chamar atenção.' },
   { id: 'militar', name: 'Militar', image: 'corte-militar', family: 'Clássico', blurb: 'Máquina rente, testa desenhada. Praticidade com acabamento impecável.' },
@@ -520,6 +520,10 @@ export const FAQ = [
   {
     q: 'Quanto custa o corte?',
     a: 'O corte de cabelo sai R$ 47 e o corte com barba, R$ 80. A tabela inteira está na seção Serviços, com o preço de cada item.',
+  },
+  {
+    q: 'Vocês fazem os cortes da moda, como mullet, flow e side part?',
+    a: 'Fazem, pelo mesmo preço do corte. Como esses cortes pedem camada e comprimento, saem na tesoura, que é o forte da casa. O guia de tendências explica cada um: barbeariasilverado.com.br/guias/tendencias-cortes-masculinos-2027.',
   },
   {
     q: 'Vocês vendem os produtos usados no atendimento?',

@@ -300,6 +300,10 @@ export const PERGUNTAS_CORTES: Pergunta[] = [
     a: `Na Barbearia Silverado: ${ENDERECO}, na divisa com o Setor Bueno. Todos saem pelo preço do corte, ${precoTexto(corte)}, e a casa abre ${HORARIO}.`,
   },
   {
+    q: 'Quais cortes masculinos estão em alta para 2027?',
+    a: 'Os de comprimento médio, com textura e movimento: flow, shag, mullet moderno, curto com textura e side part. O degradê continua, mais baixo, como o taper. O guia de tendências explica cada um: barbeariasilverado.com.br/guias/tendencias-cortes-masculinos-2027.',
+  },
+  {
     q: 'Posso pedir um corte que não está na lista?',
     a: 'Pode. Os nove modelos são os mais pedidos; qualquer outro é feito pela foto de referência, pelo mesmo preço.',
   },
@@ -309,7 +313,7 @@ export const PERGUNTAS_CORTES: Pergunta[] = [
 export const PERGUNTAS_GOIANIA: Pergunta[] = [
   {
     q: 'Onde cortar cabelo masculino em Goiânia?',
-    a: `A Barbearia Silverado fica na ${ENDERECO}, na divisa com o Setor Bueno. Faz degradê, low fade, mid fade, skin fade, militar, social, americano e mullet, com o contorno terminado na navalha.`,
+    a: `A Barbearia Silverado fica na ${ENDERECO}, na divisa com o Setor Bueno. É uma barbearia clássica: o forte é o corte na tesoura, o cabelo comprido e a barba desenhada na navalha. Também faz degradê em todas as alturas, militar, social, americano e os cortes em alta, como mullet moderno, flow e side part.`,
   },
   {
     q: 'Quanto custa um corte masculino na Silverado?',

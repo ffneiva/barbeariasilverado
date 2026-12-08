@@ -157,7 +157,7 @@ export function Hero({ ready }: { ready: boolean }) {
           <div data-hero-rule className="hairline mt-9 hidden max-w-lg origin-left sm:block" />
 
           <p data-hero-fade className="mt-5 max-w-xl text-base leading-relaxed text-steel-400 sm:mt-7 sm:text-lg">
-            Degradê, fade, barba e sobrancelha no Jardim América. Você chega com a
+            Corte na tesoura, degradê e barba na navalha, no Jardim América. Você chega com a
             referência na cabeça, ou só com uma ideia, e sai com o corte que pediu.
           </p>
 

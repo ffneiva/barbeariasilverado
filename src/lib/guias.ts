@@ -95,6 +95,7 @@ export const GUIAS: Guia[] = [
     links: [
       ['Corte social', '/cortes/social'],
       ['Cabelo longo masculino', '/guias/cabelo-longo-masculino'],
+      ['Shag masculino', '/guias/shag-masculino'],
       ['Serviço de corte e preço', '/servicos/corte'],
     ],
   }),
@@ -152,7 +153,8 @@ export const GUIAS: Guia[] = [
     ],
     links: [
       ['Corte na tesoura', '/guias/corte-na-tesoura'],
-      ['Mullet', '/cortes/mullet'],
+      ['Cabelo flow masculino', '/guias/cabelo-flow-masculino'],
+      ['Mullet moderno e baby mullet', '/guias/mullet-moderno'],
       ['Hidratação capilar', '/servicos/hidratacao'],
       ['Pomadas e produtos', '/produtos'],
     ],
@@ -216,6 +218,7 @@ export const GUIAS: Guia[] = [
       ['Corte social', '/cortes/social'],
       ['Corte americano', '/cortes/americano'],
       ['Corte militar', '/cortes/militar'],
+      ['Side part', '/guias/side-part'],
       ['Corte na tesoura', '/guias/corte-na-tesoura'],
     ],
   }),
@@ -442,6 +445,545 @@ export const GUIAS: Guia[] = [
       ['Tipos de corte masculino', '/cortes'],
       ['Cortes clássicos masculinos', '/guias/cortes-classicos-masculinos'],
       ['Barba para cada rosto', '/guias/barba-desenhada'],
+    ],
+  }),
+
+  // ── Tendências 2027 ──────────────────────────────────────────────────────
+  // Lista do Macoy (08/12/2026), conferida antes de virar texto. Ficaram de
+  // fora os nomes sem nenhuma fonte que diga o que são ("Jit Fade", "Mood
+  // Cutz", "Autum Cut"): descrever corte inventado seria pior que não falar.
+  // Maracá, surf flow, slick flow e flow cut são o mesmo cabelo médio com
+  // movimento e viraram uma página só.
+
+  guia({
+    id: 'tendencias-cortes-masculinos-2027',
+    titulo: 'Tendências de cortes masculinos 2027 · Silverado',
+    h1: 'Tendências de cortes masculinos para 2027',
+    descricao:
+      'Os cortes masculinos em alta para 2027, dos mais novos a quem passou dos 30: textura, flow, mullet, side part, shag e tesoura. Onde fazer em Goiânia.',
+    lead: 'A virada de 2027 é o cabelo crescendo de novo: mais comprimento, textura e movimento, e menos lateral raspada na pele. É a volta da tesoura.',
+    secoes: [
+      {
+        titulo: 'O que muda',
+        paragrafos: [
+          'Depois de anos de skin fade com o topo curto, o corte masculino está ganhando comprimento. Os modelos em alta têm camadas, fios que se mexem e caimento natural, e pedem menos produto para ficar em pé.',
+          'O degradê não some: ele desce. Em vez da transição alta até a pele, aparece o taper baixo, só na costeleta e na nuca, deixando a lateral com cabelo para conversar com o topo.',
+          'Na prática, isso devolve o corte para a tesoura. Camada, franja desfiada e mullet discreto não saem de pente de máquina: saem de barbeiro que sabe cortar mecha por mecha, que é o forte da casa.',
+        ],
+      },
+      {
+        titulo: 'Os mais pedidos pelos mais novos',
+        paragrafos: [
+          'Curto com textura: topo picotado, com os fios separados, e lateral baixa. É o curto que não parece capacete.',
+          'Baby mullet: a versão curta do mullet, com a nuca só um pouco mais comprida. É o primeiro passo de quem quer o mullet sem o susto.',
+          'Side part: o corte com risca lateral, o clássico de barbearia que voltou com lateral mais baixa e topo com textura.',
+          'Surf flow e maracá: cabelo médio, solto e ondulado, com cara de quem acabou de sair do mar.',
+        ],
+      },
+      {
+        titulo: 'A partir dos 30',
+        paragrafos: [
+          'Undercut: lateral curta por igual e topo comprido, penteado para trás ou para o lado, sem degradê no meio.',
+          'Shag masculino: médio todo em camadas, com franja desfiada. Corte de tesoura do começo ao fim.',
+          'French crop texturizado: topo curto e picotado, franja curta caindo para a frente. Pouca manutenção e disfarça bem as entradas leves.',
+          'Raspado sob medida (buzz cut): máquina por igual, na altura certa para a sua cabeça, com o contorno fechado na navalha.',
+          'Slick flow e flow cut: o médio penteado para trás, com brilho, ou solto com caimento. Pede paciência para crescer.',
+          'Mullet moderno e volume médio com mullet: a nuca mais longa, agora com transição suave e lateral discreta.',
+          'Social na tesoura: o corte de sempre, feito todo na tesoura, que cresce sem perder a forma. Nunca saiu de moda e segue no topo da lista.',
+        ],
+      },
+      {
+        titulo: 'Como pedir na barbearia',
+        paragrafos: [
+          'Leve foto. Nome de corte muda de uma barbearia para outra, e "flow" para um pode ser "médio" para outro; a foto não deixa dúvida. Diga também quanto do comprimento você quer manter e quanto tempo gasta arrumando o cabelo de manhã.',
+          `Na Silverado qualquer um desses sai pelo preço do corte, ${precoTexto(corte)}. Se você ainda não sabe qual combina, o barbeiro olha o tipo de cabelo e o formato do rosto e sugere, e quem decide é você.`,
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        q: 'Qual corte masculino vai estar em alta em 2027?',
+        a: 'Os de comprimento médio, com textura e movimento: flow, shag, mullet moderno, curto com textura e side part. O degradê continua, mas mais baixo, como o taper.',
+      },
+      {
+        q: 'O degradê vai sair de moda?',
+        a: 'Não. Ele fica mais discreto: a transição desce para a costeleta e a nuca e a lateral mantém cabelo. O skin fade alto perde espaço para o taper baixo.',
+      },
+      {
+        q: 'Qual corte combina com homem de 30 ou 40 anos?',
+        a: 'Os que crescem bem e pedem pouco esforço: social na tesoura, side part, french crop texturizado, undercut penteado e o raspado sob medida para quem tem entradas.',
+      },
+      {
+        q: 'Esses cortes custam mais caro?',
+        a: `Não na Silverado: todos saem pelo preço do corte, ${precoTexto(corte)}.`,
+      },
+      { q: 'Onde fazer os cortes da moda em Goiânia?', a: ONDE },
+    ],
+    links: [
+      ['Cabelo flow masculino', '/guias/cabelo-flow-masculino'],
+      ['Mullet moderno e baby mullet', '/guias/mullet-moderno'],
+      ['Side part', '/guias/side-part'],
+      ['Corte masculino na tesoura', '/guias/corte-na-tesoura'],
+    ],
+  }),
+
+  guia({
+    id: 'cabelo-flow-masculino',
+    titulo: 'Cabelo flow masculino: surf flow e slick flow · Silverado',
+    h1: 'Cabelo flow masculino',
+    descricao:
+      'Flow é o cabelo masculino médio, com movimento e caimento natural. Surf flow, slick flow, flow cut e maracá: diferenças, como deixar crescer e manter.',
+    lead: 'Flow é o cabelo médio que cai sozinho, com movimento e sem ficar armado. Surf flow, slick flow, flow cut e maracá são nomes para variações dele.',
+    secoes: [
+      {
+        titulo: 'O que é',
+        paragrafos: [
+          'É o cabelo masculino na altura da orelha até a nuca, cortado em camadas para tirar o peso das pontas. O peso fora é o que faz o fio balançar em vez de abrir para os lados.',
+          'Não tem lateral raspada: tudo é tesoura. A máquina, quando entra, é só para limpar a nuca e o contorno da orelha.',
+        ],
+      },
+      {
+        titulo: 'As variações',
+        paragrafos: [
+          'Surf flow e maracá: o mais solto. Os fios ficam bagunçados de propósito, com onda, como cabelo seco ao sol depois do mar. Vai bem em cabelo ondulado e liso com corpo.',
+          'Slick flow: o mesmo comprimento, penteado para trás com pomada de brilho. É a versão de quem trabalha de camisa e quer o cabelo no lugar o dia inteiro.',
+          'Flow cut: o nome geral. Na cadeira, "flow" quer dizer médio com caimento; a foto de referência decide se fica mais solto ou mais penteado.',
+        ],
+      },
+      {
+        titulo: 'Como chegar lá',
+        paragrafos: [
+          'Saindo do curto, são alguns meses de crescimento, e no meio existe a fase em que o cabelo não tem forma nenhuma. Quem desiste costuma desistir ali.',
+          'O que resolve é aparar na tesoura a cada 2 ou 3 meses: tira o volume que estufa em cima da orelha e na nuca e mantém um desenho enquanto o comprimento chega. Aparar não é cortar curto: sai o mínimo.',
+        ],
+      },
+      {
+        titulo: 'Manutenção',
+        paragrafos: [
+          'Pronto, o flow aguenta de 6 a 8 semanas entre um corte e outro. Em casa, lavar, secar com a toalha sem esfregar e usar pouco produto: um creme leve para o surf flow, pomada para o slick.',
+          `Na Silverado o corte sai pelo preço do corte, ${precoTexto(corte)}, e a pomada que o barbeiro usa na finalização fica à venda no balcão.`,
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        q: 'O que é corte flow masculino?',
+        a: 'É o cabelo médio, da orelha até a nuca, cortado em camadas na tesoura para cair com movimento. Surf flow é a versão solta; slick flow, a penteada para trás.',
+      },
+      {
+        q: 'O que é o corte maracá?',
+        a: 'É um dos nomes do cabelo médio solto e ondulado, inspirado no visual de surfista. Na prática, é o mesmo que o surf flow.',
+      },
+      {
+        q: 'Quanto tempo leva para o cabelo ficar flow?',
+        a: 'Depende do ponto de partida. Saindo do curto, alguns meses. Aparar na tesoura a cada 2 ou 3 meses no caminho evita a fase sem forma.',
+      },
+      {
+        q: 'Cabelo cacheado fica flow?',
+        a: 'Fica com outro desenho: o cacho encolhe e ganha volume. O corte é feito pensando no cabelo seco, com camadas que deixam o cacho cair em vez de armar.',
+      },
+      { q: 'Onde cortar cabelo flow em Goiânia?', a: ONDE },
+    ],
+    links: [
+      ['Cabelo longo masculino', '/guias/cabelo-longo-masculino'],
+      ['Corte masculino na tesoura', '/guias/corte-na-tesoura'],
+      ['Tendências de cortes para 2027', '/guias/tendencias-cortes-masculinos-2027'],
+    ],
+  }),
+
+  guia({
+    id: 'mullet-moderno',
+    titulo: 'Mullet moderno e baby mullet: diferenças · Silverado',
+    h1: 'Mullet moderno e baby mullet',
+    descricao:
+      'Mullet moderno, baby mullet e volume médio com mullet: o que muda entre eles, para quem combina, manutenção e como pedir o mullet em Goiânia.',
+    lead: 'O mullet voltou mais discreto: a nuca mais comprida continua, mas a transição para a lateral é suave e o topo tem textura.',
+    secoes: [
+      {
+        titulo: 'Mullet moderno',
+        paragrafos: [
+          'Lateral curta ou em taper baixo, topo com textura e a nuca mais comprida que o resto. A diferença para o mullet dos anos 80 está na ligação: em vez de um degrau entre a nuca e a lateral, uma passagem gradual, feita na tesoura.',
+        ],
+      },
+      {
+        titulo: 'Baby mullet',
+        paragrafos: [
+          'É o mullet curto. A nuca passa só alguns centímetros do resto, o suficiente para aparecer de perfil e sumir de frente. Serve para quem quer experimentar ou trabalha em lugar mais formal.',
+          'Também é o caminho para o mullet maior: deixa a nuca crescer aos poucos, aparando a lateral.',
+        ],
+      },
+      {
+        titulo: 'Volume médio com mullet',
+        paragrafos: [
+          'Para quem já tem cabelo médio: o comprimento fica em tudo, com camadas, e a nuca um pouco mais longa. É o mullet de quem passou dos 30, sem lateral raspada, e combina bem com cabelo ondulado.',
+        ],
+      },
+      {
+        titulo: 'Manutenção e como pedir',
+        paragrafos: [
+          'A lateral pede retoque a cada 3 ou 4 semanas; a nuca, bem menos, só para acertar as pontas. Na cadeira, leve foto de perfil e diga quanto a nuca deve passar do resto.',
+          `Na Silverado o mullet, em qualquer versão, sai pelo preço do corte, ${precoTexto(corte)}.`,
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        q: 'Qual a diferença entre mullet e baby mullet?',
+        a: 'O comprimento da nuca. No baby mullet ela passa só alguns centímetros do resto; no mullet moderno, bem mais. O baby é a versão discreta.',
+      },
+      {
+        q: 'Mullet combina com cabelo cacheado?',
+        a: 'Combina muito: o cacho na nuca dá o volume que o mullet pede. O corte é pensado com o cabelo seco, que encolhe.',
+      },
+      {
+        q: 'Quanto tempo leva para crescer um mullet?',
+        a: 'Do curto, de 2 a 4 meses para um baby mullet aparecer. No meio do caminho, aparar a lateral e o topo mantém a forma.',
+      },
+      { q: 'Onde fazer mullet em Goiânia?', a: ONDE },
+    ],
+    links: [
+      ['Mullet', '/cortes/mullet'],
+      ['Cabelo flow masculino', '/guias/cabelo-flow-masculino'],
+      ['Tendências de cortes para 2027', '/guias/tendencias-cortes-masculinos-2027'],
+    ],
+  }),
+
+  guia({
+    id: 'side-part',
+    titulo: 'Side part: corte social com risca lateral · Silverado',
+    h1: 'Side part, o corte com risca lateral',
+    descricao:
+      'Side part é o corte social com risca lateral. O que é, a versão clássica e a moderna, para quem combina, como pentear e onde fazer em Goiânia.',
+    lead: 'É o corte de barbearia clássica por excelência: lateral curta, topo penteado para um lado e uma risca separando os dois.',
+    secoes: [
+      {
+        titulo: 'O que é',
+        paragrafos: [
+          'Side part quer dizer risca do lado. A lateral é curta, o topo fica com comprimento para pentear e a risca marca onde um termina e o outro começa. A risca pode ser só penteada ou desenhada com a navalha, para ficar marcada mesmo despenteada.',
+        ],
+      },
+      {
+        titulo: 'Clássico ou moderno',
+        paragrafos: [
+          'O clássico tem a lateral na tesoura, curta mas sem pele aparecendo, e o topo penteado com pomada de brilho. É o corte que se via em barbearia antiga e segue o mesmo.',
+          'O moderno desce a lateral em taper baixo e deixa o topo com textura, penteado com a mão e pomada sem brilho. Mais solto, mas a risca continua lá.',
+        ],
+      },
+      {
+        titulo: 'Para quem combina',
+        paragrafos: [
+          'Cabelo liso e ondulado, que obedecem ao pente. Rosto redondo e quadrado ganham linha com a risca. É escolha comum de quem trabalha em ambiente formal e, cada vez mais, dos mais novos.',
+          'A risca vai do lado em que o cabelo já se divide sozinho, o do redemoinho. Brigar com ele é pentear de novo a cada hora.',
+        ],
+      },
+      {
+        titulo: 'Manutenção',
+        paragrafos: [
+          'O clássico aguenta de 3 a 4 semanas; o moderno com taper, de 2 a 3 para a lateral continuar limpa. Em casa, pente e pomada: dois minutos.',
+          `Na Silverado o side part sai pelo preço do corte, ${precoTexto(corte)}, com o contorno fechado na navalha.`,
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        q: 'O que é corte side part?',
+        a: 'É o corte com risca lateral: lateral curta, topo com comprimento penteado para um lado e a risca separando os dois.',
+      },
+      {
+        q: 'Side part e corte social são a mesma coisa?',
+        a: 'Quase. O social é o corte discreto, curto dos lados e mais longo em cima; o side part é o social com a risca lateral marcada.',
+      },
+      {
+        q: 'De que lado fica a risca?',
+        a: 'Do lado em que o cabelo já se divide sozinho, o do redemoinho. O barbeiro mostra na cadeira.',
+      },
+      { q: 'Onde fazer side part em Goiânia?', a: ONDE },
+    ],
+    links: [
+      ['Americano', '/cortes/americano'],
+      ['Social', '/cortes/social'],
+      ['Cortes clássicos masculinos', '/guias/cortes-classicos-masculinos'],
+    ],
+  }),
+
+  guia({
+    id: 'french-crop',
+    titulo: 'French crop texturizado: o que é e como pedir · Silverado',
+    h1: 'French crop texturizado',
+    descricao:
+      'French crop é o corte curto com franja reta e topo texturizado. Para quem combina, como pedir, quanto dura e onde fazer o french crop em Goiânia.',
+    lead: 'Topo curto e picotado, franja curta caindo para a frente e lateral baixa. Pouca manutenção no dia a dia e cara de corte recém-feito.',
+    secoes: [
+      {
+        titulo: 'O que é',
+        paragrafos: [
+          'O cabelo do topo é penteado para a frente e cortado curto, com uma franja reta acima da testa. A lateral desce em taper ou degradê baixo. É um corte de origem clássica que voltou com o topo texturizado.',
+        ],
+      },
+      {
+        titulo: 'O texturizado',
+        paragrafos: [
+          'A textura é o topo picotado: a tesoura corta as pontas em alturas diferentes para os fios se separarem em vez de ficarem lisos como um capacete. A franja também sai irregular, sem linha de régua.',
+        ],
+      },
+      {
+        titulo: 'Para quem combina',
+        paragrafos: [
+          'Para quem tem entradas leves: a franja para a frente disfarça. Para cabelo grosso, liso ou ondulado, e rosto oval ou comprido. Quem tem o rosto redondo costuma preferir o topo com um pouco mais de altura.',
+        ],
+      },
+      {
+        titulo: 'Manutenção e como pedir',
+        paragrafos: [
+          'Dura de 3 a 4 semanas. Em casa, pomada sem brilho ou pó na ponta dos dedos, mexendo o topo para a frente. Na cadeira, peça "french crop com topo texturizado" e diga a altura da lateral.',
+          `Na Silverado sai pelo preço do corte, ${precoTexto(corte)}.`,
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        q: 'O que é french crop?',
+        a: 'É o corte curto com o topo penteado para a frente, franja reta acima da testa e lateral baixa. O texturizado tem o topo picotado.',
+      },
+      {
+        q: 'French crop disfarça entradas?',
+        a: 'Disfarça as leves: a franja para a frente cobre a linha da testa. Em entrada mais funda, um corte mais curto costuma funcionar melhor.',
+      },
+      {
+        q: 'Quanto tempo dura um french crop?',
+        a: 'De 3 a 4 semanas com a franja no lugar. Depois ela começa a cair nos olhos.',
+      },
+      { q: 'Onde fazer french crop em Goiânia?', a: ONDE },
+    ],
+    links: [
+      ['Corte curto com textura', '/guias/curto-com-textura'],
+      ['Qual corte combina com o seu rosto', '/guias/corte-para-cada-rosto'],
+      ['Tendências de cortes para 2027', '/guias/tendencias-cortes-masculinos-2027'],
+    ],
+  }),
+
+  guia({
+    id: 'undercut',
+    titulo: 'Undercut masculino: o que é e para quem combina · Silverado',
+    h1: 'Undercut',
+    descricao:
+      'Undercut é o corte com lateral bem curta e topo comprido, sem transição. A diferença para o degradê, como pentear e onde fazer undercut em Goiânia.',
+    lead: 'No undercut a lateral é curta por igual e o topo fica comprido, com um corte seco entre os dois. Sem degradê no meio.',
+    secoes: [
+      {
+        titulo: 'O que é',
+        paragrafos: [
+          'A lateral e a nuca vão na máquina, na mesma altura, e o topo fica com comprimento: de alguns centímetros até a altura do queixo. A separação entre os dois é uma linha, sem transição.',
+        ],
+      },
+      {
+        titulo: 'Undercut ou degradê',
+        paragrafos: [
+          'No degradê a lateral vai diminuindo até sumir. No undercut ela é curta por igual e o contraste com o topo é o próprio desenho do corte. Também existe o undercut com taper baixo, para quem quer a nuca mais limpa.',
+        ],
+      },
+      {
+        titulo: 'Como usar o topo',
+        paragrafos: [
+          'Penteado para trás com pomada, que é a versão mais pedida a partir dos 30; de lado, com risca; ou solto, caindo sobre a lateral. O mesmo corte vira três, dependendo de como você penteia.',
+        ],
+      },
+      {
+        titulo: 'Para quem combina e manutenção',
+        paragrafos: [
+          'Para cabelo grosso e com muito volume na lateral, que o undercut elimina. Funciona em liso e ondulado. A lateral pede retoque a cada 3 semanas; o topo, a cada 6 a 8.',
+          `Na Silverado sai pelo preço do corte, ${precoTexto(corte)}.`,
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        q: 'Qual a diferença entre undercut e degradê?',
+        a: 'No degradê a lateral diminui aos poucos. No undercut ela é curta por igual, e a linha entre a lateral e o topo fica marcada.',
+      },
+      {
+        q: 'Undercut é para homem de 30 anos?',
+        a: 'É um dos mais pedidos a partir dos 30, na versão com o topo penteado para trás: fica arrumado o dia inteiro com pouca pomada.',
+      },
+      {
+        q: 'De quanto em quanto tempo manter o undercut?',
+        a: 'A lateral a cada 3 semanas, para a linha continuar nítida. O topo dura de 6 a 8.',
+      },
+      { q: 'Onde fazer undercut em Goiânia?', a: ONDE },
+    ],
+    links: [
+      ['Degradê', '/cortes/degrade'],
+      ['Side part', '/guias/side-part'],
+      ['Tendências de cortes para 2027', '/guias/tendencias-cortes-masculinos-2027'],
+    ],
+  }),
+
+  guia({
+    id: 'shag-masculino',
+    titulo: 'Shag masculino: corte em camadas · Silverado',
+    h1: 'Shag masculino',
+    descricao:
+      'O shag masculino é o corte médio em camadas, com franja desfiada e movimento. Como é feito na tesoura, para quem combina e onde fazer em Goiânia.',
+    lead: 'Shag é o cabelo médio todo em camadas, mais curto no topo e mais longo nas pontas, com franja desfiada. Corte de tesoura do começo ao fim.',
+    secoes: [
+      {
+        titulo: 'O que é',
+        paragrafos: [
+          'Camadas curtas no alto da cabeça, que dão volume, e camadas mais longas embaixo, que deixam as pontas leves. A franja é desfiada e se junta ao resto. O efeito é de cabelo despenteado com intenção.',
+        ],
+      },
+      {
+        titulo: 'Por que é corte de tesoura',
+        paragrafos: [
+          'Não existe pente de máquina para camada. Cada mecha é levantada e cortada num ângulo, e o desfiado das pontas é feito com a tesoura ou a navalha. É o tipo de corte em que a mão do barbeiro aparece mais.',
+        ],
+      },
+      {
+        titulo: 'Para quem combina',
+        paragrafos: [
+          'Para cabelo ondulado, que é onde o shag fica mais bonito, e para liso grosso. Pede pelo menos comprimento médio. Vai bem em rosto comprido e oval, porque o volume nas laterais equilibra.',
+        ],
+      },
+      {
+        titulo: 'Manutenção',
+        paragrafos: [
+          'Dura de 6 a 8 semanas. Em casa, secar com a mão amassando os fios e um creme leve; quanto menos pente, melhor.',
+          `Na Silverado sai pelo preço do corte, ${precoTexto(corte)}.`,
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        q: 'O que é shag masculino?',
+        a: 'É o corte médio em camadas, mais curtas no topo e mais longas nas pontas, com franja desfiada e movimento.',
+      },
+      {
+        q: 'Shag combina com cabelo liso?',
+        a: 'Combina com liso grosso. Em liso fino as camadas somem; nesse caso o barbeiro ajusta para menos camadas.',
+      },
+      {
+        q: 'Qual a diferença entre shag e mullet?',
+        a: 'No mullet a nuca é bem mais longa que o resto. No shag as camadas estão na cabeça toda, sem uma parte que se destaque.',
+      },
+      { q: 'Onde fazer shag masculino em Goiânia?', a: ONDE },
+    ],
+    links: [
+      ['Corte masculino na tesoura', '/guias/corte-na-tesoura'],
+      ['Cabelo flow masculino', '/guias/cabelo-flow-masculino'],
+      ['Mullet moderno e baby mullet', '/guias/mullet-moderno'],
+    ],
+  }),
+
+  guia({
+    id: 'buzz-cut',
+    titulo: 'Buzz cut e raspado sob medida · Silverado',
+    h1: 'Buzz cut, o raspado sob medida',
+    descricao:
+      'Buzz cut é o cabelo raspado na máquina, com a mesma altura em tudo ou quase. Números de pente, para quem combina, manutenção e onde fazer em Goiânia.',
+    lead: 'O raspado ficou sob medida: a máquina passa por igual, mas a altura é escolhida para a sua cabeça e o contorno é fechado na navalha.',
+    secoes: [
+      {
+        titulo: 'O que é',
+        paragrafos: [
+          'É o cabelo inteiro na máquina, do pente 1 ao 4, com a mesma altura na cabeça toda ou com o topo um número acima. Sem franja, sem pomada, sem secador.',
+        ],
+      },
+      {
+        titulo: 'O que deixa sob medida',
+        paragrafos: [
+          'Três detalhes. A altura: o número certo depende do formato da cabeça e da cor do couro cabeludo. O contorno da testa, da orelha e da nuca, fechado na navalha. E a nuca, que pode ser quadrada, arredondada ou com um taper baixo.',
+          'É isso que separa um raspado de barbearia de um raspado feito em casa.',
+        ],
+      },
+      {
+        titulo: 'Para quem combina',
+        paragrafos: [
+          'Para quem tem entradas ou cabelo fino, que no raspado deixam de aparecer. Para quem quer rotina zero, e para o calor de Goiânia. Rosto oval e quadrado ficam bem; com barba, o conjunto fica mais equilibrado ainda.',
+        ],
+      },
+      {
+        titulo: 'Manutenção',
+        paragrafos: [
+          'De 2 a 3 semanas: como é curto, qualquer centímetro aparece. O contorno é o primeiro a sair do lugar.',
+          `Na Silverado sai pelo preço do corte, ${precoTexto(corte)}.`,
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        q: 'O que é buzz cut?',
+        a: 'É o cabelo raspado na máquina, com a mesma altura na cabeça toda ou com o topo um número acima, e o contorno fechado.',
+      },
+      {
+        q: 'Qual a diferença entre buzz cut e militar?',
+        a: 'São parentes. O militar costuma ter a lateral mais curta que o topo e a testa desenhada; o buzz cut tende a ser por igual.',
+      },
+      {
+        q: 'Raspado disfarça entradas?',
+        a: 'Disfarça: com o cabelo todo curto, a diferença entre a entrada e o resto quase não aparece.',
+      },
+      { q: 'Onde fazer buzz cut em Goiânia?', a: ONDE },
+    ],
+    links: [
+      ['Militar', '/cortes/militar'],
+      ['Barba desenhada', '/guias/barba-desenhada'],
+      ['Tendências de cortes para 2027', '/guias/tendencias-cortes-masculinos-2027'],
+    ],
+  }),
+
+  guia({
+    id: 'curto-com-textura',
+    titulo: 'Corte curto com textura masculino · Silverado',
+    h1: 'Corte curto com textura',
+    descricao:
+      'O corte curto com textura tem topo picotado, com movimento, e lateral baixa. O que é, para quem combina, como finalizar e onde fazer em Goiânia.',
+    lead: 'É o curto que não parece capacete: o topo é picotado para os fios se separarem e a lateral desce em taper ou degradê baixo.',
+    secoes: [
+      {
+        titulo: 'O que é',
+        paragrafos: [
+          'Topo de 3 a 6 centímetros, cortado na tesoura em alturas diferentes, e lateral baixa. Os fios ficam separados, com movimento, em vez de deitados todos para o mesmo lado.',
+        ],
+      },
+      {
+        titulo: 'Como sai a textura',
+        paragrafos: [
+          'A tesoura entra na ponta da mecha, em pé, e tira pedacinhos em vez de cortar reto. Em cabelo grosso, a navalha ajuda a tirar o volume por dentro. O resultado aparece mesmo sem produto.',
+        ],
+      },
+      {
+        titulo: 'Para quem combina',
+        paragrafos: [
+          'É o curto mais pedido pelos mais novos e serve para quase todo mundo que quer praticidade. Fica melhor em liso grosso e ondulado; em cacheado, a textura já vem do próprio cacho.',
+        ],
+      },
+      {
+        titulo: 'Finalização e manutenção',
+        paragrafos: [
+          'Pomada sem brilho ou pó, espalhado com a ponta dos dedos, mexendo o topo. Dura de 3 a 4 semanas.',
+          `Na Silverado sai pelo preço do corte, ${precoTexto(corte)}.`,
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        q: 'O que é corte curto com textura?',
+        a: 'É o corte curto com o topo picotado na tesoura, para os fios se separarem e ganharem movimento, e a lateral baixa.',
+      },
+      {
+        q: 'Que produto usar no cabelo texturizado?',
+        a: 'Pomada sem brilho ou pó modelador, em pouca quantidade, nas pontas. O brilho deixa o fio pesado e a textura some.',
+      },
+      {
+        q: 'Corte texturizado funciona em cabelo fino?',
+        a: 'Funciona com o topo mais curto: a textura dá volume. Comprido demais, o fio fino deita.',
+      },
+      { q: 'Onde fazer corte texturizado em Goiânia?', a: ONDE },
+    ],
+    links: [
+      ['French crop texturizado', '/guias/french-crop'],
+      ['Low taper', '/guias/low-taper'],
+      ['Tendências de cortes para 2027', '/guias/tendencias-cortes-masculinos-2027'],
     ],
   }),
 ]

@@ -74,7 +74,7 @@ export const ROUTES: Route[] = [
     path: '/',
     title: 'Barbearia no Jardim América, Goiânia · Barbearia Silverado',
     description:
-      'Barbearia no Jardim América, Goiânia: degradê, fade, barba e sobrancelha com acabamento na navalha. Corte R$ 47. Seg a sáb, 9h às 19h. Agende pelo WhatsApp.',
+      'Barbearia clássica no Jardim América, Goiânia: corte na tesoura, degradê e barba na navalha. Corte R$ 47. Seg a sáb, 9h às 19h. Agende pelo WhatsApp.',
     adsConversion: PAGEVIEW.home,
   },
   {

@@ -334,7 +334,7 @@ export function buildJsonLd(caminho = '/') {
           ...CUTS.slice(0, 3).map((c) => `${BUSINESS.url}/images/${c.image}-1280.webp`),
         ],
         logo: `${BUSINESS.url}/images/logo-wordmark.png`,
-        priceRange: 'R$ 15 a R$ 100',
+        priceRange: 'R$ 15 a R$ 105',
         currenciesAccepted: 'BRL',
         paymentAccepted: 'Pix, Dinheiro, Cartão de débito, Cartão de crédito',
         address: {

@@ -132,7 +132,7 @@ export const GUIAS: Guia[] = [
       {
         titulo: 'Na Silverado',
         paragrafos: [
-          `Cabelo médio e comprido é corte de tesoura, o forte da casa. Sai pelo preço do corte, ${precoTexto(corte)}. Para recuperar fio ressecado há hidratação capilar, R$ 30, e botox capilar, R$ 80.`,
+          `Cabelo médio e comprido é corte de tesoura, o forte da casa. Sai pelo preço do corte, ${precoTexto(corte)}. Para recuperar fio ressecado há hidratação capilar, R$ 35, e botox capilar, R$ 80.`,
         ],
       },
     ],

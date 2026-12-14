@@ -267,7 +267,7 @@ export const PRODUCT_GROUPS: Array<{ title: string; blurb: string; items: Produc
         brand: 'Ultra Brasil',
         name: 'Minoxidil manipulado 5%',
         size: '60 ml',
-        price: 55,
+        price: 90,
         description:
           'Manipulado na farmácia Ultra Brasil, não industrializado. Uso externo, na rotina de crescimento de barba. O resultado varia de pessoa para pessoa.',
         image: 'produto-minoxidil',
@@ -285,7 +285,7 @@ export const PRODUCT_GROUPS: Array<{ title: string; blurb: string; items: Produc
         brand: 'Classe A',
         name: 'Óleo para barba Classe A',
         size: '30 ml',
-        price: 80,
+        price: 40,
         description: 'Hidrata o fio e a pele por baixo, e tira a coceira da barba em crescimento.',
         image: 'produto-oleo-classe-a',
       },
@@ -301,7 +301,7 @@ export const PRODUCT_GROUPS: Array<{ title: string; blurb: string; items: Produc
         brand: 'Vision',
         name: 'Pomada Vision',
         size: '70 g',
-        price: 15,
+        price: 30,
         description: 'Fixação média com brilho. Boa para o dia a dia e fácil de sair no banho.',
         image: 'produto-pomada-vision',
       },
@@ -310,7 +310,7 @@ export const PRODUCT_GROUPS: Array<{ title: string; blurb: string; items: Produc
         brand: 'Classic Barber',
         name: 'Pomada Infinity Classic',
         size: '80 g',
-        price: 15,
+        price: 45,
         description: 'Modeladora, para quem quer o topo firme o dia inteiro.',
         image: 'produto-pomada-infinity',
       },
@@ -319,7 +319,7 @@ export const PRODUCT_GROUPS: Array<{ title: string; blurb: string; items: Produc
         brand: 'Classic Barber',
         name: 'Pomada Infinity Classic',
         size: '160 g',
-        price: 25,
+        price: 80,
         description: 'A mesma pomada no pote grande: sai mais barato por grama.',
         image: 'produto-pomada-infinity',
       },
@@ -527,7 +527,7 @@ export const FAQ = [
   },
   {
     q: 'Vocês vendem os produtos usados no atendimento?',
-    a: 'Vendemos. Pomada Vision (R$ 15), Pomada Infinity (R$ 15 ou R$ 25), óleo para barba Classe A (R$ 80), minoxidil manipulado (R$ 55) e derma roller (R$ 45). A lista completa está na página de produtos: barbeariasilverado.com.br/produtos.',
+    a: 'Vendemos. Pomada Vision (R$ 30), Pomada Infinity (R$ 45 ou R$ 80), óleo para barba Classe A (R$ 40), minoxidil manipulado (R$ 90) e derma roller (R$ 45). A lista completa está na página de produtos: barbeariasilverado.com.br/produtos.',
   },
 ]
 

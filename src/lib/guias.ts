@@ -96,6 +96,7 @@ export const GUIAS: Guia[] = [
       ['Corte social', '/cortes/social'],
       ['Cabelo longo masculino', '/guias/cabelo-longo-masculino'],
       ['Shag masculino', '/guias/shag-masculino'],
+      ['Corte para cabelo cacheado', '/guias/corte-cabelo-cacheado-masculino'],
       ['Serviço de corte e preço', '/servicos/corte'],
     ],
   }),
@@ -155,6 +156,7 @@ export const GUIAS: Guia[] = [
       ['Corte na tesoura', '/guias/corte-na-tesoura'],
       ['Cabelo flow masculino', '/guias/cabelo-flow-masculino'],
       ['Mullet moderno e baby mullet', '/guias/mullet-moderno'],
+      ['Como deixar o cabelo crescer', '/guias/como-deixar-o-cabelo-crescer'],
       ['Hidratação capilar', '/servicos/hidratacao'],
       ['Pomadas e produtos', '/produtos'],
     ],
@@ -388,6 +390,7 @@ export const GUIAS: Guia[] = [
     links: [
       ['Low fade', '/cortes/low-fade'],
       ['Mid fade', '/cortes/mid-fade'],
+      ['Tipos de degradê', '/guias/tipos-de-degrade'],
       ['Tipos de corte masculino', '/cortes'],
     ],
   }),
@@ -478,6 +481,8 @@ export const GUIAS: Guia[] = [
           'Baby mullet: a versão curta do mullet, com a nuca só um pouco mais comprida. É o primeiro passo de quem quer o mullet sem o susto.',
           'Side part: o corte com risca lateral, o clássico de barbearia que voltou com lateral mais baixa e topo com textura.',
           'Surf flow e maracá: cabelo médio, solto e ondulado, com cara de quem acabou de sair do mar.',
+          'Jit fade: degradê alto e bem marcado, contorno reto na navalha e o topo cheio, com textura ou cacho.',
+          'Mod cut (que aparece também como mood cut): médio com franja cheia e camadas, todo na tesoura.',
         ],
       },
       {
@@ -503,7 +508,7 @@ export const GUIAS: Guia[] = [
     perguntas: [
       {
         q: 'Qual corte masculino vai estar em alta em 2027?',
-        a: 'Os de comprimento médio, com textura e movimento: flow, shag, mullet moderno, curto com textura e side part. O degradê continua, mas mais baixo, como o taper.',
+        a: 'Os de comprimento médio, com textura e movimento: flow, shag, mod cut, mullet moderno, curto com textura e side part. Entre os mais novos, o jit fade. O degradê continua, mas mais baixo, como o taper.',
       },
       {
         q: 'O degradê vai sair de moda?',
@@ -523,6 +528,8 @@ export const GUIAS: Guia[] = [
       ['Cabelo flow masculino', '/guias/cabelo-flow-masculino'],
       ['Mullet moderno e baby mullet', '/guias/mullet-moderno'],
       ['Side part', '/guias/side-part'],
+      ['Jit fade', '/guias/jit-fade'],
+      ['Mod cut', '/guias/mod-cut'],
       ['Corte masculino na tesoura', '/guias/corte-na-tesoura'],
     ],
   }),
@@ -871,6 +878,8 @@ export const GUIAS: Guia[] = [
       ['Corte masculino na tesoura', '/guias/corte-na-tesoura'],
       ['Cabelo flow masculino', '/guias/cabelo-flow-masculino'],
       ['Mullet moderno e baby mullet', '/guias/mullet-moderno'],
+      ['Wolf cut masculino', '/guias/wolf-cut-masculino'],
+      ['Mod cut masculino', '/guias/mod-cut'],
     ],
   }),
 
@@ -984,6 +993,408 @@ export const GUIAS: Guia[] = [
       ['French crop texturizado', '/guias/french-crop'],
       ['Low taper', '/guias/low-taper'],
       ['Tendências de cortes para 2027', '/guias/tendencias-cortes-masculinos-2027'],
+    ],
+  }),
+
+  // 14/12/2026: mais dois nomes da lista do Macoy ("Jit Fade" e "Mood Cutz",
+  // que nas fontes aparece como mod cut) e guias para buscas frequentes que
+  // conversam com a pauta do Lucas (tesoura, cabelo comprido, cacheado).
+  // "Autum Cut" segue de fora: nenhuma fonte diz que corte é esse.
+
+  guia({
+    id: 'jit-fade',
+    titulo: 'Jit fade: o que é e como pedir · Silverado',
+    h1: 'Jit fade',
+    descricao:
+      'Jit fade é o degradê alto e bem marcado, com contorno reto e topo com textura ou cachos. O que é, para quem combina, manutenção e onde fazer em Goiânia.',
+    lead: 'É o degradê alto que viralizou no TikTok: lateral e nuca bem curtas subindo rápido até o topo, contorno da testa reto e o cabelo de cima com textura, cacho ou twist.',
+    secoes: [
+      {
+        titulo: 'De onde vem o nome',
+        paragrafos: [
+          '"Jit" é gíria americana, da Flórida, para garoto novo. O corte ganhou esse nome porque virou o degradê da molecada por lá e se espalhou pelos vídeos de barbeiro nas redes.',
+          'Na prática, é um high fade: a transição começa bem baixa, quase na pele, e sobe até perto da linha onde a cabeça faz a curva. O que dá a cara do jit é o contraste entre a lateral limpa e o topo cheio.',
+        ],
+      },
+      {
+        titulo: 'Como é feito',
+        paragrafos: [
+          'A lateral sai na máquina, em passos curtos de pente para a transição não fazer degrau. A testa e as têmporas são fechadas na navalha, com o contorno reto, que é o detalhe que mais aparece no corte.',
+          'O topo depende do cabelo: em cacheado e crespo, os cachos ficam soltos ou em twist; em liso, o topo é picotado na tesoura para ganhar textura e não deitar.',
+        ],
+      },
+      {
+        titulo: 'Para quem combina',
+        paragrafos: [
+          'Fica melhor em cabelo cacheado e crespo, que segura volume em cima sem produto. Em liso fino, o topo tende a deitar e o contraste some.',
+          'É um corte que chama atenção. Quem prefere algo mais discreto costuma ficar mais feliz com o low taper, que mantém cabelo na lateral.',
+        ],
+      },
+      {
+        titulo: 'Manutenção',
+        paragrafos: [
+          'Degradê alto cresce rápido no olho: em 2 a 3 semanas a lateral já perde o contraste. Para manter o jit sempre marcado, o acabamento da lateral e do contorno resolve entre um corte e outro.',
+          `Na Silverado o jit fade sai pelo preço do corte, ${precoTexto(corte)}.`,
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        q: 'O que é jit fade?',
+        a: 'É um degradê alto e bem marcado, com contorno da testa reto na navalha e o topo cheio, com textura, cacho ou twist. O nome vem da gíria americana para garoto novo.',
+      },
+      {
+        q: 'Qual a diferença entre jit fade e mid fade?',
+        a: 'A altura: no mid fade a transição termina no meio da lateral; no jit ela sobe até perto do topo e o contorno é mais marcado.',
+      },
+      {
+        q: 'De quanto em quanto tempo refazer o jit fade?',
+        a: 'Entre 2 e 3 semanas para manter a lateral bem limpa.',
+      },
+      { q: 'Onde fazer jit fade em Goiânia?', a: ONDE },
+    ],
+    links: [
+      ['Tipos de degradê', '/guias/tipos-de-degrade'],
+      ['Corte para cabelo cacheado', '/guias/corte-cabelo-cacheado-masculino'],
+      ['Tendências de cortes para 2027', '/guias/tendencias-cortes-masculinos-2027'],
+    ],
+  }),
+
+  guia({
+    id: 'mod-cut',
+    titulo: 'Mod cut (mood cut) masculino na tesoura · Silverado',
+    h1: 'Mod cut masculino',
+    descricao:
+      'O mod cut, também escrito mood cut, é o corte médio com franja cheia e camadas, feito na tesoura. O que é, para quem combina e onde fazer em Goiânia.',
+    lead: 'O mod cut é o corte médio com franja e camadas que veio da Inglaterra dos anos 1960 e voltou forte. Nas listas brasileiras ele aparece também como "mood cut".',
+    secoes: [
+      {
+        titulo: 'O que é',
+        paragrafos: [
+          'Cabelo médio, com a franja cheia caindo na testa, camadas que se conectam do topo até a nuca e a lateral cobrindo a parte de cima da orelha. Nada de lateral raspada: o cabelo tem o mesmo peso em volta da cabeça.',
+          'O nome vem dos "mods", a juventude britânica dos anos 1960. A versão de hoje é mais solta, com textura nas pontas, e costuma ganhar um taper bem baixo na nuca para não pesar.',
+        ],
+      },
+      {
+        titulo: 'Corte de tesoura',
+        paragrafos: [
+          'É um corte feito quase todo na tesoura. A franja e as camadas precisam ser cortadas mecha por mecha, olhando o caimento, senão o cabelo fica em formato de cuia. É o tipo de corte em que a casa é mais forte.',
+        ],
+      },
+      {
+        titulo: 'Para quem combina',
+        paragrafos: [
+          'Liso e ondulado com volume médio a grosso. Funciona bem para quem tem testa alta, porque a franja cobre. Em cabelo muito fino, as camadas ficam ralas e vale um modelo mais curto.',
+          'Precisa de comprimento: em média 8 a 12 centímetros no topo. Quem vem de um degradê leva de 3 a 5 meses deixando crescer, com aparos no caminho.',
+        ],
+      },
+      {
+        titulo: 'Finalização',
+        paragrafos: [
+          'Secar com os dedos, jogando a franja para a frente, e um pouco de pomada sem brilho ou spray de sal para a textura.',
+          `Na Silverado o mod cut sai pelo preço do corte, ${precoTexto(corte)}.`,
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        q: 'O que é mod cut?',
+        a: 'É o corte masculino médio, com franja cheia e camadas conectadas, que vem da moda britânica dos anos 1960. É feito na tesoura.',
+      },
+      {
+        q: 'Mood cut e mod cut são o mesmo corte?',
+        a: 'Sim. O nome certo é mod cut, de "mods"; "mood cut" é a forma como ele aparece escrito em muitas listas de tendência.',
+      },
+      {
+        q: 'Qual a diferença entre mod cut e mullet?',
+        a: 'No mullet a nuca é bem mais comprida que o resto. No mod cut o comprimento é parecido em volta da cabeça e o destaque é a franja.',
+      },
+      { q: 'Onde fazer mod cut em Goiânia?', a: ONDE },
+    ],
+    links: [
+      ['Corte masculino na tesoura', '/guias/corte-na-tesoura'],
+      ['Shag masculino', '/guias/shag-masculino'],
+      ['Como deixar o cabelo crescer', '/guias/como-deixar-o-cabelo-crescer'],
+    ],
+  }),
+
+  guia({
+    id: 'wolf-cut-masculino',
+    titulo: 'Wolf cut masculino: o que é e como pedir · Silverado',
+    h1: 'Wolf cut masculino',
+    descricao:
+      'Wolf cut é o corte com volume no topo, camadas desfiadas e nuca mais longa, misturando shag e mullet. Para quem combina e onde fazer em Goiânia.',
+    lead: 'O wolf cut mistura o shag e o mullet: muito volume e camadas no topo, franja desfiada e a nuca mais comprida. O nome vem do visual meio selvagem, de juba.',
+    secoes: [
+      {
+        titulo: 'O que é',
+        paragrafos: [
+          'Camadas curtas no alto da cabeça, que dão volume, e camadas mais longas caindo na nuca. A lateral fica com cabelo, mais curta que a nuca, e a franja é desfiada.',
+          'A diferença para o mullet é a transição: no mullet a nuca se destaca do resto; no wolf as camadas descem sem degrau e o volume fica concentrado no topo.',
+        ],
+      },
+      {
+        titulo: 'Para quem combina',
+        paragrafos: [
+          'Ondulado e cacheado, que já têm movimento próprio. Em liso grosso também funciona, com um pouco de spray de sal. Em liso fino, o volume não se sustenta.',
+          'Pede pelo menos 10 centímetros no topo e um pouco mais na nuca.',
+        ],
+      },
+      {
+        titulo: 'Como é cortado',
+        paragrafos: [
+          'Na tesoura, camada por camada, com a navalha para desfiar as pontas. A máquina entra no máximo para limpar o pescoço.',
+          `Na Silverado sai pelo preço do corte, ${precoTexto(corte)}. A manutenção é a cada 6 a 8 semanas, só para tirar o peso e acertar a franja.`,
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        q: 'O que é wolf cut masculino?',
+        a: 'É um corte com camadas e volume no topo, franja desfiada e nuca mais longa, entre o shag e o mullet.',
+      },
+      {
+        q: 'Qual a diferença entre wolf cut e mullet?',
+        a: 'No mullet a nuca se destaca do resto do cabelo. No wolf cut as camadas descem sem degrau e o volume fica em cima.',
+      },
+      {
+        q: 'Wolf cut funciona em cabelo liso?',
+        a: 'Em liso grosso, sim, com um produto de textura. Em liso fino o volume cai e o corte perde a forma.',
+      },
+      { q: 'Onde fazer wolf cut em Goiânia?', a: ONDE },
+    ],
+    links: [
+      ['Shag masculino', '/guias/shag-masculino'],
+      ['Mullet moderno e baby mullet', '/guias/mullet-moderno'],
+      ['Cabelo longo masculino', '/guias/cabelo-longo-masculino'],
+    ],
+  }),
+
+  guia({
+    id: 'corte-cabelo-cacheado-masculino',
+    titulo: 'Corte para cabelo cacheado masculino · Silverado',
+    h1: 'Corte para cabelo cacheado masculino',
+    descricao:
+      'Como cortar cabelo cacheado masculino sem perder o cacho: tesoura, camadas, degradê baixo e finalização. Cortes que combinam e onde fazer em Goiânia.',
+    lead: 'Cacho pede tesoura e paciência: cortado do jeito errado, ele arma em triângulo ou perde a forma. Cortado mecha por mecha, ele cai do jeito que nasceu.',
+    secoes: [
+      {
+        titulo: 'Por que o cacheado é diferente',
+        paragrafos: [
+          'O cacho encolhe quando seca. Um centímetro cortado molhado pode virar três a menos depois de seco, e cada mecha encolhe diferente da outra. Por isso o barbeiro olha o cacho formado antes de decidir o comprimento.',
+          'Desbastar demais com navalha ou tesoura de desbaste abre o cacho e deixa a ponta arrepiada. O volume se tira com camada, não arrancando fio por dentro.',
+        ],
+      },
+      {
+        titulo: 'Cortes que combinam',
+        paragrafos: [
+          'Topo cacheado com taper baixo: a lateral limpa só na costeleta e na nuca e o cacho livre em cima. É o mais pedido e o mais fácil de manter.',
+          'Médio em camadas: o cacho cai até perto da orelha, com camadas para não armar. Fica perto do shag e do wolf cut.',
+          'Jit fade: degradê alto com o topo cheio, para quem quer contraste.',
+        ],
+      },
+      {
+        titulo: 'Finalização em casa',
+        paragrafos: [
+          'Lavar com menos frequência que cabelo liso, não pentear seco e aplicar creme ou gel com o cabelo ainda molhado, apertando as mechas de baixo para cima. Secar sem esfregar a toalha.',
+          'Cabelo cacheado ressecado perde a definição. Uma hidratação de tempos em tempos ajuda, e a casa faz no salão.',
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        q: 'Cabelo cacheado masculino se corta seco ou molhado?',
+        a: 'O comprimento é decidido com o cacho formado, porque ele encolhe ao secar. Muitos barbeiros cortam o topo a seco e a lateral molhada.',
+      },
+      {
+        q: 'Como tirar o volume do cabelo cacheado sem estragar o cacho?',
+        a: 'Com camadas na tesoura. Desbastar com navalha abre o cacho e deixa as pontas arrepiadas.',
+      },
+      {
+        q: 'Qual degradê combina com cabelo cacheado?',
+        a: 'O taper baixo é o mais versátil. Para mais contraste, mid fade ou jit fade, com o topo cheio.',
+      },
+      { q: 'Onde cortar cabelo cacheado masculino em Goiânia?', a: ONDE },
+    ],
+    links: [
+      ['Hidratação capilar', '/servicos/hidratacao'],
+      ['Low taper', '/guias/low-taper'],
+      ['Corte masculino na tesoura', '/guias/corte-na-tesoura'],
+      ['Wolf cut masculino', '/guias/wolf-cut-masculino'],
+    ],
+  }),
+
+  guia({
+    id: 'tipos-de-degrade',
+    titulo: 'Tipos de degradê: low, mid, high, skin e taper · Silverado',
+    h1: 'Tipos de degradê masculino',
+    descricao:
+      'A diferença entre low fade, mid fade, high fade, skin fade e taper: onde começa cada degradê, para quem combina e quanto tempo dura. Onde fazer em Goiânia.',
+    lead: 'Todo degradê é a mesma ideia: o cabelo vai ficando mais curto de cima para baixo, sem degrau. O que muda de um para outro é a altura onde a transição termina e o quanto chega na pele.',
+    secoes: [
+      {
+        titulo: 'Pela altura',
+        paragrafos: [
+          'Low fade: a transição fica baixa, logo acima da orelha e na nuca. É o mais discreto e o que cresce melhor.',
+          'Mid fade: termina no meio da lateral, mais ou menos na altura das têmporas. É o meio-termo e o mais pedido.',
+          'High fade: sobe até perto da curva da cabeça e deixa pouco cabelo na lateral. Dá contraste forte com o topo; o jit fade é uma versão dele.',
+        ],
+      },
+      {
+        titulo: 'Pelo acabamento',
+        paragrafos: [
+          'Skin fade: a parte mais baixa chega na pele, com navalha ou lâmina. Pode ser low, mid ou high.',
+          'Taper: só a costeleta e a nuca ficam curtas, e o resto da lateral mantém cabelo. É o degradê que acompanha a volta do cabelo médio.',
+          'Degradê com desenho: a nuca em V ou uma risca feita na lâmina. Detalhe que exige mão firme.',
+        ],
+      },
+      {
+        titulo: 'Qual escolher',
+        paragrafos: [
+          'Quanto mais alto e mais perto da pele, mais o corte chama atenção e mais rápido ele cresce no olho: um skin fade alto pede retoque a cada 2 semanas; um taper baixo aguenta de 4 a 5.',
+          'Rosto mais redondo ganha com o degradê mais alto, que afina a lateral; rosto mais fino fica melhor com low fade ou taper, que mantêm volume dos lados.',
+          `Na Silverado todos saem pelo preço do corte, ${precoTexto(corte)}. A casa faz degradê, mas o forte é o corte que conversa com o topo: a transição pensada junto com a tesoura.`,
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        q: 'Qual a diferença entre low fade, mid fade e high fade?',
+        a: 'A altura em que a transição termina: logo acima da orelha no low, no meio da lateral no mid e perto do topo no high.',
+      },
+      {
+        q: 'Qual a diferença entre taper e degradê?',
+        a: 'O taper só encurta a costeleta e a nuca; o degradê leva a transição para a lateral inteira.',
+      },
+      {
+        q: 'Qual degradê dura mais?',
+        a: 'O taper e o low fade, que crescem sem perder a forma por 4 a 5 semanas. O skin fade alto precisa de retoque a cada 2 semanas.',
+      },
+      { q: 'Onde fazer degradê em Goiânia?', a: ONDE },
+    ],
+    links: [
+      ['Degradê', '/cortes/degrade'],
+      ['Low fade', '/cortes/low-fade'],
+      ['Mid fade', '/cortes/mid-fade'],
+      ['Skin fade', '/cortes/skin-fade'],
+      ['Low taper', '/guias/low-taper'],
+      ['Jit fade', '/guias/jit-fade'],
+    ],
+  }),
+
+  guia({
+    id: 'como-deixar-o-cabelo-crescer',
+    titulo: 'Como deixar o cabelo masculino crescer · Silverado',
+    h1: 'Como deixar o cabelo masculino crescer',
+    descricao:
+      'Quanto tempo leva, como passar pela fase estranha e por que aparar ajuda o cabelo masculino a crescer bonito. Passo a passo e onde fazer em Goiânia.',
+    lead: 'Deixar crescer não é parar de cortar. Quem some da barbearia por seis meses passa pela fase em que nada para no lugar; quem apara no caminho chega ao comprimento sem parecer desleixado.',
+    secoes: [
+      {
+        titulo: 'Quanto tempo leva',
+        paragrafos: [
+          'O cabelo cresce em média 1 centímetro por mês. Saindo de um degradê, dá uns 3 meses para um curto com textura, 5 a 6 meses para um médio como o flow ou o mod cut e um ano ou mais para passar do ombro.',
+        ],
+      },
+      {
+        titulo: 'A fase estranha',
+        paragrafos: [
+          'Lá pelo segundo ou terceiro mês, a lateral e a nuca alcançam o topo e o cabelo arma, abre em cima da orelha e enrola no pescoço. É aqui que a maioria desiste.',
+          'O que resolve é aparar só o que cresce para fora: a lateral em cima da orelha e a nuca. O topo continua crescendo. Assim o cabelo tem forma em todas as fases.',
+        ],
+      },
+      {
+        titulo: 'O passo a passo',
+        paragrafos: [
+          'Primeiro mês: decida onde quer chegar e leve uma foto. O barbeiro corta já pensando no formato final.',
+          'A cada 6 a 8 semanas: aparo de lateral, nuca e pontas, sem tirar comprimento do topo.',
+          'Do terceiro mês em diante: entram as camadas, na tesoura, para o cabelo cair em vez de armar.',
+        ],
+      },
+      {
+        titulo: 'Cuidados',
+        paragrafos: [
+          'Cabelo comprido resseca nas pontas. Condicionador a cada lavagem e uma hidratação de vez em quando seguram o fio. Prender sempre no mesmo lugar e muito apertado quebra o cabelo.',
+          `Na Silverado o aparo de quem está deixando crescer sai pelo preço do corte, ${precoTexto(corte)}. Cabelo comprido é um dos fortes da casa.`,
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        q: 'Cortar o cabelo faz ele crescer mais rápido?',
+        a: 'Não. O que o aparo faz é tirar pontas quebradas e manter a forma, para o cabelo parecer arrumado enquanto cresce.',
+      },
+      {
+        q: 'Quanto tempo leva para o cabelo masculino ficar médio?',
+        a: 'De 5 a 6 meses saindo de um degradê, com o cabelo crescendo cerca de 1 centímetro por mês.',
+      },
+      {
+        q: 'Como passar pela fase estranha do cabelo crescendo?',
+        a: 'Aparando a lateral e a nuca a cada 6 a 8 semanas e deixando o topo crescer. Assim o cabelo não arma em cima da orelha.',
+      },
+      { q: 'Onde aparar cabelo comprido masculino em Goiânia?', a: ONDE },
+    ],
+    links: [
+      ['Cabelo longo masculino', '/guias/cabelo-longo-masculino'],
+      ['Cabelo flow masculino', '/guias/cabelo-flow-masculino'],
+      ['Mod cut masculino', '/guias/mod-cut'],
+      ['Hidratação capilar', '/servicos/hidratacao'],
+    ],
+  }),
+
+  guia({
+    id: 'qual-pomada-usar',
+    titulo: 'Qual pomada de cabelo masculino usar · Silverado',
+    h1: 'Qual pomada usar no cabelo masculino',
+    descricao:
+      'Pomada com brilho ou sem brilho, pasta, pó e óleo para barba: o que cada um faz, para qual corte serve e quanto usar. Produtos à venda em Goiânia.',
+    lead: 'A pomada certa depende de duas coisas: o acabamento que você quer, com ou sem brilho, e quanto o cabelo precisa ficar preso no lugar.',
+    secoes: [
+      {
+        titulo: 'Os tipos',
+        paragrafos: [
+          'Pomada com brilho: fixa e deixa o fio molhado. É para penteados alinhados, como o side part, o slick flow e o social penteado para trás.',
+          'Pomada sem brilho (matte): fixa sem aparecer, com cara de cabelo natural. É a mais versátil e serve para curto com textura, french crop, flow e mod cut.',
+          'Pó modelador: dá volume na raiz e textura leve. Bom para cabelo fino, que deita com pomada pesada.',
+          'Óleo para barba: amacia o fio e a pele embaixo dele. Não é para o cabelo da cabeça.',
+        ],
+      },
+      {
+        titulo: 'Quanto usar',
+        paragrafos: [
+          'Uma porção do tamanho de uma ervilha basta para cabelo curto; cabelo médio pede um pouco mais. Esquente entre as palmas, espalhe primeiro por trás e por baixo e só depois pela frente. Começar pela franja deixa a frente pesada.',
+          'Cabelo levemente úmido espalha melhor e dá acabamento mais natural; cabelo seco segura mais.',
+        ],
+      },
+      {
+        titulo: 'O que a casa vende',
+        paragrafos: [
+          'Na Silverado tem a Pomada Vision e a Pomada Infinity Classic, em pote de 80 g e de 160 g, além do óleo para barba Classe A. O barbeiro mostra no seu cabelo, depois do corte, qual funciona melhor e quanto usar.',
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        q: 'Qual a diferença entre pomada com brilho e sem brilho?',
+        a: 'A com brilho deixa o fio com aparência molhada, para penteados alinhados. A sem brilho fixa sem aparecer, com cara de cabelo natural.',
+      },
+      {
+        q: 'Pomada faz mal ao cabelo?',
+        a: 'Não, desde que seja lavada. Dormir com pomada todo dia acumula produto no couro cabeludo.',
+      },
+      {
+        q: 'Qual pomada usar em cabelo fino?',
+        a: 'Pomada leve sem brilho ou pó modelador, em pouca quantidade. Produto pesado deita o fio fino.',
+      },
+      {
+        q: 'Onde comprar pomada de cabelo masculino em Goiânia?',
+        a: `Na Barbearia Silverado: ${ENDERECO}. A lista de produtos está em barbeariasilverado.com.br/produtos.`,
+      },
+    ],
+    links: [
+      ['Produtos à venda', '/produtos'],
+      ['Curto com textura', '/guias/curto-com-textura'],
+      ['Side part', '/guias/side-part'],
     ],
   }),
 ]

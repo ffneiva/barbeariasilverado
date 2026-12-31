@@ -50,13 +50,53 @@ const DETALHE: Record<string, string> = {
     'Depilação de nariz e orelha com cera quente, feita no fim do atendimento. É rápida e entra junto com o corte ou a barba.',
 }
 
-/** Termo que as pessoas buscam, quando é diferente do nome do serviço. */
+/**
+ * Termo que as pessoas buscam, quando é diferente do nome do serviço. Vai no
+ * título e no h1. "Masculino" entra onde a busca sem ele traz resultado de
+ * salão feminino (botox, selagem, hidratação, sobrancelha).
+ *
+ * A pintura de cabelo deixou de se chamar "Pigmentação de cabelo" (rodada 3 de
+ * SEO, 31/12/2026): para homem, "pigmentação capilar" costuma ser a
+ * micropigmentação da calvície, e quem chegava por ela lia 4 s e saía. O nome
+ * "pigmentação" continua na descrição e no FAQ (ver o comentário em
+ * business.ts). Na barba os dois nomes são o mesmo pedido.
+ */
 const BUSCA: Record<string, string> = {
   corte: 'Corte de cabelo masculino',
+  barba: 'Barba na navalha',
   'corte-barba': 'Corte e barba',
   pezinho: 'Pezinho (acabamento)',
-  'pintura-barba': 'Pigmentação de barba',
-  'pintura-cabelo': 'Pigmentação de cabelo',
+  sobrancelha: 'Sobrancelha masculina',
+  'pintura-barba': 'Pintura e pigmentação de barba',
+  'pintura-cabelo': 'Pintura de cabelo masculino',
+  hidratacao: 'Hidratação capilar masculina',
+  selagem: 'Selagem e progressiva masculina',
+  botox: 'Botox capilar masculino',
+  depilacao: 'Depilação de nariz e orelha',
+}
+
+const servico = (id: string) => SERVICES.find((s) => s.id === id)!
+
+/**
+ * Description com a resposta primeiro, nos serviços que recebem gente do
+ * Google: o que é (ou o que não é) antes do preço. Preço e tempo saem sempre
+ * de business.ts. Os outros serviços usam a description montada por frases.
+ */
+const DESCRICAO: Record<string, (s: Service) => string> = {
+  corte: (s) =>
+    `Corte masculino na tesoura e na máquina, com contorno e nuca na navalha: degradê, fade, social ou o da sua foto. ${precoTexto(s)} na ${BUSINESS.shortName}, Jardim América.`,
+  botox: (s) =>
+    `Botox capilar masculino não alisa: preenche o fio danificado e devolve o brilho. Na ${BUSINESS.shortName}, Jardim América, Goiânia: ${precoTexto(s)}, cerca de ${s.minutes} min.`,
+  selagem: (s) =>
+    `Selagem e progressiva reduzem o volume e alinham o fio masculino. Na ${BUSINESS.shortName}, Jardim América, Goiânia: ${precoTexto(s)}, pelo comprimento do cabelo.`,
+  'pintura-cabelo': (s) =>
+    `Pintura de cabelo masculino: tinta profissional que cobre o branco e iguala a cor, sem mexer no corte. Na ${BUSINESS.shortName}, Goiânia: ${precoTexto(s)}, cerca de ${s.minutes} min.`,
+  'pintura-barba': (s) =>
+    `Pintura de barba, que muita gente chama de pigmentação: tinta que cobre o branco e disfarça as falhas. Na ${BUSINESS.shortName}, Goiânia: ${precoTexto(s)}, cerca de ${s.minutes} min.`,
+  sobrancelha: (s) =>
+    `Sobrancelha masculina alinhada no traço natural: tira o excesso sem afinar demais nem mudar a expressão. Na ${BUSINESS.shortName}, Goiânia: ${precoTexto(s)}, cerca de ${s.minutes} min.`,
+  hidratacao: (s) =>
+    `Hidratação capilar masculina: repõe o que o sol, o boné e a máquina tiram e deixa o fio mais macio. Na ${BUSINESS.shortName}, Goiânia: ${precoTexto(s)}, cerca de ${s.minutes} min.`,
 }
 
 export type PaginaServico = {
@@ -67,6 +107,8 @@ export type PaginaServico = {
   descricao: string
   detalhe: string
   perguntas: Pergunta[]
+  /** Só as perguntas do assunto do serviço (sem preço, tempo e endereço): vão também no llms-full.txt. */
+  perguntasProprias: Pergunta[]
   relacionados: Service[]
   /** Guias sobre o mesmo assunto: [rótulo, caminho]. */
   guias: [string, string][]
@@ -153,9 +195,105 @@ export function descricaoPorFrases(inicio: string, frases: string[], fim = '', m
 
 const frases = (t: string) => t.match(/[^.!?]+[.!?]+/g)?.map((f) => f.trim()) ?? [t]
 
+/**
+ * Perguntas próprias de cada serviço, que vêm antes das genéricas (preço,
+ * tempo, endereço). São as dúvidas que aparecem na busca ("botox alisa?",
+ * "selagem é progressiva?", "pigmentação é micropigmentação?"), com as mesmas
+ * respostas dos guias de química e de cabelo branco. Nada de produto, formol
+ * ou duração em dias: a casa ainda não informou (pendência no diário de SEO).
+ */
+function perguntasProprias(id: string): Pergunta[] {
+  const selagem = servico('selagem')
+  const botox = servico('botox')
+  switch (id) {
+    case 'corte':
+      return [
+        {
+          q: 'O preço muda conforme o modelo de corte?',
+          a: `Não: degradê, fade, social, mullet ou o modelo da sua foto, qualquer corte sai por ${precoTexto(servico('corte'))}, com o contorno e a nuca terminados na navalha.`,
+        },
+        {
+          q: 'Posso levar uma foto de referência?',
+          a: 'Pode, e ajuda. O barbeiro confere o formato do rosto e o tipo de cabelo antes de começar, e o corte termina quando bate com a referência.',
+        },
+      ]
+    case 'botox':
+      return [
+        {
+          q: 'Botox capilar alisa o cabelo masculino?',
+          a: `Não. Ele preenche o fio danificado e devolve o brilho, mantendo o formato e o movimento do cabelo. Quem quer reduzir o volume procura a selagem, ${precoTexto(selagem)}.`,
+        },
+        {
+          q: 'Qual a diferença entre botox capilar e selagem?',
+          a: 'A selagem reduz o volume e alinha o fio; o botox trata o fio sem mudar o formato. Na dúvida, o barbeiro olha o cabelo na cadeira e diz qual faz sentido. A comparação completa está no guia em barbeariasilverado.com.br/guias/selagem-botox-progressiva-masculina.',
+        },
+        {
+          q: 'Quanto tempo dura o botox capilar?',
+          a: 'Não existe um número único: depende do produto, do tipo de cabelo e de quantas vezes você lava. O efeito sai aos poucos com as lavagens; shampoo suave e condicionador ajudam a durar mais.',
+        },
+      ]
+    case 'selagem':
+      return [
+        {
+          q: 'Selagem e progressiva são a mesma coisa?',
+          a: 'As duas reduzem o volume e alinham o fio, e os nomes variam de um salão para outro e de um produto para outro. Na Silverado são o mesmo serviço, com o mesmo preço.',
+        },
+        {
+          q: `Por que a selagem custa ${precoTexto(selagem)}?`,
+          a: 'Porque o valor final depende do comprimento do cabelo, e cabelo mais comprido pede mais tempo na cadeira. O preço é combinado antes de começar.',
+        },
+        {
+          q: 'A selagem dura no cabelo curto?',
+          a: 'A raiz nova cresce sem o tratamento, e quem corta curto perde a parte tratada mais rápido, porque ela sai junto com o corte.',
+        },
+      ]
+    case 'pintura-cabelo':
+      return [
+        {
+          q: 'Pigmentação de cabelo é a mesma coisa que micropigmentação capilar?',
+          a: 'Não. Aqui pigmentação é o nome que muita gente dá à pintura: tinta profissional no fio, que cobre o branco. A micropigmentação capilar, feita na pele para disfarçar a calvície, não está na tabela da casa.',
+        },
+        {
+          q: 'A pintura clareia o cabelo?',
+          a: 'Não. Ela escurece ou iguala a cor. A Silverado não faz descoloração, nevou nem platinado; o guia em barbeariasilverado.com.br/guias/nevou-platinado-masculino explica o que é cada um.',
+        },
+        {
+          q: 'Por que o branco volta depois de pintar?',
+          a: 'O fio branco já nasce sem pigmento, na raiz. A tinta age só no fio que está do lado de fora, e o que cresce depois vem branco de novo.',
+        },
+      ]
+    case 'pintura-barba':
+      return [
+        {
+          q: 'A pintura de barba disfarça falha?',
+          a: 'Disfarça, porque escurece os fios em volta e o contorno fica mais cheio. Ela não faz nascer pelo novo: isso é tratamento de longo prazo, com minoxidil.',
+        },
+        {
+          q: 'Vocês fazem o pó no degradê?',
+          a: 'Não. Em algumas barbearias "pigmentação" é um pó escuro passado por cima do degradê; na Silverado o degradê sai com o efeito natural, sem nada por cima.',
+        },
+      ]
+    case 'hidratacao':
+      return [
+        {
+          q: 'Qual a diferença entre hidratação e botox capilar?',
+          a: `A hidratação é o passo mais leve: repõe o que o sol, o boné e a máquina tiram. O botox, ${precoTexto(botox)}, preenche o fio danificado e devolve o brilho.`,
+        },
+        {
+          q: 'Hidratação, botox ou selagem: qual escolher?',
+          a: 'Fio só ressecado, sem problema de volume: hidratação. Fio opaco e áspero, com o volume que você quer manter: botox. Cabelo armado, que você quer mais baixo: selagem. Na dúvida, o barbeiro olha o cabelo na cadeira.',
+        },
+      ]
+    default:
+      return []
+  }
+}
+
 function perguntasDoServico(s: Service): Pergunta[] {
   const nome = s.name.toLowerCase()
+  const proprias = perguntasProprias(s.id)
   const p: Pergunta[] = [
+    ...proprias,
     {
       q: `Quanto custa ${nome} na Barbearia Silverado?`,
       a: `${s.name} custa ${precoTexto(s)} na ${BUSINESS.shortName}, no Jardim América, em Goiânia.${
@@ -175,22 +313,31 @@ function perguntasDoServico(s: Service): Pergunta[] {
       a: `${ENDERECO}. Atende ${HORARIO}.`,
     },
   ]
-  return p
+  // Com 3 perguntas próprias, "Precisa agendar?" sai: a lista fica em 6 e a
+  // resposta já está na home e em /perguntas-frequentes.
+  return p.length > 6 ? p.filter((x) => x.q !== 'Precisa agendar?') : p
 }
 
 export const PAGINAS_SERVICO: PaginaServico[] = SERVICES.map((s) => {
   const termo = BUSCA[s.id] ?? s.name
+  // Preço no título quando é fechado e cabe em 60 caracteres: nenhuma
+  // barbearia de Goiânia mostra preço na busca. "A partir de" fica de fora.
+  const comPreco = `${termo} em Goiânia: ${precoTexto(s)} · ${BUSINESS.shortName}`
+  const titulo = !s.fromPrice && s.price !== null && comPreco.length <= 60 ? comPreco : `${termo} em Goiânia · ${BUSINESS.shortName}`
   return {
     servico: s,
     path: `/servicos/${s.id}`,
-    titulo: `${termo} em Goiânia · ${BUSINESS.shortName}`,
+    titulo,
     h1: `${termo} no Jardim América`,
-    descricao: descricaoPorFrases(
-      `${termo} na ${BUSINESS.shortName}, Jardim América, Goiânia: ${precoTexto(s)}, cerca de ${s.minutes} min.`,
-      frases(s.description),
-    ),
+    descricao:
+      DESCRICAO[s.id]?.(s) ??
+      descricaoPorFrases(
+        `${termo} na ${BUSINESS.shortName}, Jardim América, Goiânia: ${precoTexto(s)}, cerca de ${s.minutes} min.`,
+        frases(s.description),
+      ),
     detalhe: DETALHE[s.id] ?? s.description,
     perguntas: perguntasDoServico(s),
+    perguntasProprias: perguntasProprias(s.id),
     relacionados: (RELACIONADOS[s.id] ?? []).map((id) => SERVICES.find((o) => o.id === id)).filter((o): o is Service => !!o),
     guias: GUIAS_DO_SERVICO[s.id] ?? [],
   }
@@ -262,12 +409,52 @@ export const GUIA_CORTE: Record<string, GuiaCorte> = {
   },
 }
 
+/**
+ * O que é cada corte em uma frase: abre a página (lead) e a description. Antes
+ * os dois eram o blurb da home ("O corte que voltou e ficou."), que não
+ * responde nem ao Google nem à IA. O blurb continua na home e na grade de
+ * /cortes; a explicação longa continua em GUIA_CORTE.oque.
+ */
+const RESUMO_CORTE: Record<string, string> = {
+  degrade: 'Degradê é o corte que vai diminuindo das laterais e da nuca até o topo, sem linha marcando a transição.',
+  americano: 'O americano tem laterais curtas na máquina e o topo mais comprido, penteado de lado, com a risca marcada.',
+  'low-fade': 'Low fade é o degradê baixo, que começa logo acima da orelha e deixa o resto da lateral mais cheio.',
+  militar: 'O militar é o corte rente na máquina, com o topo pouco maior que as laterais e a testa desenhada.',
+  'degrade-v': 'Degradê com V é o degradê com a nuca terminada em V, desenhada na navalha.',
+  'skin-fade': 'Skin fade é o degradê que começa na pele, raspada no zero ou na navalha, e sobe até o volume sem degrau.',
+  'mid-fade': 'Mid fade é o degradê médio: a transição começa na altura da têmpora, no meio da lateral.',
+  mullet: 'O mullet é curto na frente e nas laterais e comprido na nuca, e hoje costuma vir com degradê na lateral.',
+  social: 'O social é o corte sem degradê marcado: laterais curtas e alinhadas e topo penteado de lado.',
+}
+
+/** Fecho da description dos cortes: o mais longo que couber em 155. */
+const FECHOS_CORTE = [
+  `Para quem combina, retoque, como pedir e preço na ${BUSINESS.shortName}, em Goiânia: ${precoTexto(servico('corte'))}.`,
+  `Como pedir, retoque e preço na ${BUSINESS.shortName}, em Goiânia: ${precoTexto(servico('corte'))}.`,
+  `Como pedir e preço na ${BUSINESS.shortName}, em Goiânia: ${precoTexto(servico('corte'))}.`,
+  `Preço na ${BUSINESS.shortName}, em Goiânia: ${precoTexto(servico('corte'))}.`,
+]
+
+function descricaoCorte(c: Cut): string {
+  const resumo = RESUMO_CORTE[c.id]
+  if (!resumo) return descricaoPorFrases(`${c.name} na ${BUSINESS.shortName}, Jardim América, Goiânia.`, frases(c.blurb), `Corte ${precoTexto(servico('corte'))}.`)
+  return FECHOS_CORTE.map((f) => `${resumo} ${f}`).find((d) => d.length <= 155) ?? resumo
+}
+
+/** Título com "masculino" e o preço; volta ao molde curto se passar de 60. */
+function tituloCorte(c: Cut): string {
+  const longo = `Corte ${c.name} masculino em Goiânia: ${precoTexto(servico('corte'))} · ${BUSINESS.shortName}`
+  return longo.length <= 60 ? longo : `Corte ${c.name} em Goiânia · ${BUSINESS.shortName}`
+}
+
 export type PaginaCorte = {
   corte: Cut
   path: string
   titulo: string
   h1: string
   descricao: string
+  /** Primeiro parágrafo da página: o que é + onde e quanto. */
+  lead: string
   guia: GuiaCorte
   /** Guias sobre o mesmo corte: [rótulo, caminho]. */
   guias: [string, string][]
@@ -279,9 +466,10 @@ const corte = SERVICES.find((s) => s.id === 'corte')!
 export const PAGINAS_CORTE: PaginaCorte[] = CUTS.map((c) => ({
   corte: c,
   path: `/cortes/${c.id}`,
-  titulo: `Corte ${c.name} em Goiânia · ${BUSINESS.shortName}`,
+  titulo: tituloCorte(c),
   h1: `Corte ${c.name}`,
-  descricao: descricaoPorFrases(`${c.name} na ${BUSINESS.shortName}, Jardim América, Goiânia.`, frases(c.blurb), `Corte ${precoTexto(corte)}.`),
+  descricao: descricaoCorte(c),
+  lead: `${RESUMO_CORTE[c.id] ?? c.blurb} Na ${BUSINESS.shortName}, no Jardim América, sai pelo preço do corte: ${precoTexto(corte)}.`,
   guia: GUIA_CORTE[c.id],
   guias: GUIAS_DO_CORTE[c.id] ?? [],
   perguntas: [

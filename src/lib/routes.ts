@@ -108,7 +108,7 @@ export const ROUTES: Route[] = [
   ...PAGINAS_SERVICO.map((p) => ({ path: p.path, title: p.titulo, description: limitar(p.descricao) })),
   {
     path: '/cortes',
-    title: 'Tipos de corte masculino · Barbearia Silverado, Goiânia',
+    title: 'Tipos de corte masculino: nomes e fotos · Silverado, Goiânia',
     description:
       'Degradê, low fade, mid fade, skin fade, militar, social, americano e mullet: o que é cada corte, para quem combina e onde fazer em Goiânia.',
   },

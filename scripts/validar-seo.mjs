@@ -56,11 +56,15 @@ for (const arquivo of htmls(DIST)) {
   const titulo = cabeca.match(/<title>([^<]*)<\/title>/)?.[1] ?? ''
   const descricao = cabeca.match(/<meta\s+name="description"\s+content="([^"]*)"/)?.[1] ?? ''
   if (!titulo) falha('sem <title>')
-  else if (titulo.length > 60)
-    avisos.push(`${rel}: título com ${titulo.length} caracteres (o Google corta perto de 60)`)
   // Páginas indexáveis: 110 a 155 caracteres (o Google mostra inteira e ainda
   // sobra assunto). O 404, que é noindex, só precisa existir.
   const noindex = /<meta name="robots" content="noindex/.test(cabeca)
+  const tituloTexto = titulo.replace(/&amp;/g, '&').replace(/&quot;/g, '"')
+  if (titulo && tituloTexto.length > 60) {
+    const msg = `título com ${tituloTexto.length} caracteres (o Google corta perto de 60)`
+    if (noindex) avisos.push(`${rel}: ${msg}`)
+    else falha(msg)
+  }
   const [min, max] = noindex ? [50, 160] : [110, 155]
   const tamanho = descricao.replace(/&amp;/g, '&').replace(/&quot;/g, '"').length
   if (tamanho < min || tamanho > max)
@@ -97,6 +101,7 @@ for (const arquivo of htmls(DIST)) {
   for (const img of corpo.match(/<img\s[^>]*>/g) ?? [])
     if (!/\salt=/.test(img)) falha(`imagem sem alt: ${img.slice(0, 80)}`)
 
+  const perguntasMarcadas = []
   for (const bloco of cabeca.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g) ??
     []) {
     let dado
@@ -106,6 +111,11 @@ for (const arquivo of htmls(DIST)) {
       falha('JSON-LD inválido')
       continue
     }
+    // FAQPage: toda pergunta marcada tem de estar escrita na página (regra do
+    // Google para dados estruturados: só marcar o que a pessoa vê).
+    for (const no of [dado, ...(dado['@graph'] ?? [])])
+      if (no?.['@type'] === 'FAQPage')
+        for (const q of no.mainEntity ?? []) perguntasMarcadas.push(q.name)
     const existentes = ids(dado)
     for (const ref of referencias(dado))
       if (!existentes.has(ref)) falha(`JSON-LD aponta para ${ref}, que não existe nesta página`)
@@ -115,6 +125,9 @@ for (const arquivo of htmls(DIST)) {
     /<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->|<[^>]+>/g,
     ' ',
   )
+  const visivelTexto = visivel.replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/\s+/g, ' ')
+  for (const q of perguntasMarcadas)
+    if (!visivelTexto.includes(q)) falha(`pergunta do FAQPage não aparece na página: ${q}`)
   const metas = [titulo, ...(cabeca.match(/content="[^"]*"/g) ?? [])].join(' ')
   if (/[–—]/.test(visivel + metas)) falha('travessão (— ou –) no texto visível ou nos metadados')
 }

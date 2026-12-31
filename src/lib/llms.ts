@@ -89,6 +89,7 @@ export function gerarLlmsFullTxt(): string {
       '',
       `${p.detalhe} Duração média: ${p.servico.minutes} minutos. Página: ${U}${p.path}`,
       '',
+      ...p.perguntasProprias.flatMap((q) => [`#### ${q.q}`, '', q.a, '']),
     ]),
     '## Cortes',
     '',

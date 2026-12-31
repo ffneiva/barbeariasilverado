@@ -308,7 +308,7 @@ export function Corte({ path }: { path: string }) {
   return (
     <main id="conteudo">
       <Trilha itens={[['Início', '/'], ['Cortes', '/cortes'], [c.name]]} />
-      <PageHero compacto eyebrow={`${c.family} · ${BUSINESS.shortName}, Goiânia`} title={p.h1} lead={c.blurb} showStatus={false}>
+      <PageHero compacto eyebrow={`${c.family} · ${BUSINESS.shortName}, Goiânia`} title={p.h1} lead={p.lead} showStatus={false}>
         <Chamada mensagem={cutMessage(c.name)} />
       </PageHero>
       <section className={cls.secao}>

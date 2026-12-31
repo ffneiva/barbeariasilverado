@@ -101,7 +101,7 @@ function nosDaRota(caminho: string) {
     '@id': `${canonicalFor(rota)}#trilha`,
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Início', item: `${BUSINESS.url}/` },
-      { '@type': 'ListItem', position: 2, name: rota.title.split('·')[0].trim(), item: canonicalFor(rota) },
+      { '@type': 'ListItem', position: 2, name: rota.title.split('·')[0].split(':')[0].trim(), item: canonicalFor(rota) },
     ],
   }
 

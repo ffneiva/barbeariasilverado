@@ -500,7 +500,7 @@ export const GUIAS: Guia[] = [
     h1: 'Tendências de cortes masculinos para 2027',
     descricao:
       'Os cortes masculinos em alta para 2027, dos mais novos a quem passou dos 30: textura, flow, mullet, side part, shag e tesoura. Onde fazer em Goiânia.',
-    lead: 'A virada de 2027 é o cabelo crescendo de novo: mais comprimento, textura e movimento, e menos lateral raspada na pele. É a volta da tesoura.',
+    lead: `A virada de 2027 é o cabelo crescendo de novo: mais comprimento, textura e movimento, e menos lateral raspada na pele. É a volta da tesoura. Na Silverado, em Goiânia, os cortes desta lista saem pelo preço do corte: ${precoTexto(corte)}.`,
     secoes: [
       {
         titulo: 'O que muda',
@@ -575,11 +575,12 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'cabelo-flow-masculino',
     publicado: '2026-12-08',
-    titulo: 'Cabelo flow masculino: surf flow e slick flow · Silverado',
+    atualizado: '2026-12-31',
+    titulo: 'Cabelo flow masculino: o que é e como chegar lá · Silverado',
     h1: 'Cabelo flow masculino',
     descricao:
       'Flow é o cabelo masculino médio, com movimento e caimento natural. Surf flow, slick flow, flow cut e maracá: diferenças, como deixar crescer e manter.',
-    lead: 'Flow é o cabelo médio que cai sozinho, com movimento e sem ficar armado. Surf flow, slick flow, flow cut e maracá são nomes para variações dele.',
+    lead: 'Flow é o cabelo médio que cai sozinho, com movimento e sem ficar armado, cortado em camadas na tesoura. Saindo do curto, são alguns meses de crescimento, com aparos na tesoura no caminho. Surf flow, slick flow e maracá são variações dele.',
     secoes: [
       {
         titulo: 'O que é',

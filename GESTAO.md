@@ -1,8 +1,51 @@
 # Gestão da Silverado: desenho
 
-Desenho da gestão do Lucas dentro do painel (https://barbeariasilverado.com.br/painel). Implementado no branch (ver "Estado da implementação" logo abaixo); a infra ainda não foi criada na AWS. Branch `gestao`, worktree `D:/dev/LP/barbeariasilverado-gestao`. Escrito em 31/12/2026.
+Desenho da gestão do Lucas dentro do painel (https://barbeariasilverado.com.br/painel). **No ar desde 31/12/2026** (infra na AWS e front no `main`); o guia de uso vem logo abaixo. Desenvolvido no branch `gestao` (worktree `D:/dev/LP/barbeariasilverado-gestao`).
 
 O que entra: catálogo de serviços e produtos com preço padrão e custo, CRM de clientes com o histórico de atendimentos, custos fixos do mês, relatório de lucro, lançamento rápido pelo celular, API com chave própria para automações (atendimento estruturado e texto livre como rascunho).
+
+---
+
+## Guia rápido para o Felipe
+
+### Criar o usuário do Lucas
+
+1. Entrar em https://barbeariasilverado.com.br/painel/ com o seu login (admin).
+2. Aba **Usuários**, bloco "Adicionar pessoa": nome do Lucas, e-mail dele e, em Papel, **"Gestão (lança atendimentos e vê o lucro)"**. Adicionar.
+3. A senha aparece uma vez só, logo abaixo da tabela. Mandar para ele e pedir para trocar em Gestão > Site e conta (ou aba Conta).
+4. Esqueceu a senha ou perdeu o celular: na mesma aba, "gerar nova senha" (derruba as sessões abertas) ou "remover".
+5. O login vale 12 horas. Para valer 7 dias só para o papel Gestão (decisão 1 abaixo): tirar o `#` de `PAINEL_SESSAO_HORAS_GESTAO=168` em `_infra-sites/sites/barbeariasilverado.env` e rodar `bash _infra-sites/painel-site.sh barbeariasilverado`. Atenção: esse script publica na Lambda do painel o `painel-comum/index.mjs` como estiver no momento; rodar só com o canônico testado.
+
+### Como o Lucas usa
+
+- Abre o painel no celular (vale pôr na tela inicial: menu do navegador > "Adicionar à tela inicial") e cai direto em **Gestão > Hoje**: o faturamento e o lucro do dia, os atendimentos do dia, o mês até agora e os avisos (custo fixo que falta lançar, item sem custo).
+- **Primeira vez, uma vez só:** em **Catálogo**, o custo de cada serviço e produto (os preços já vêm do site; a calculadora faz "paguei R$ X e rende N atendimentos"). Em **Custos fixos**, o aluguel, a água, a internet, a energia, o MEI e outros do mês; nos meses seguintes a tela sugere o valor do mês anterior.
+- **No balcão:** "Lançar atendimento" > buscar o cliente (ou digitar o nome e cadastrar, ou "Sem cadastro") > tocar nos serviços e produtos > forma de pagamento > Salvar. Desconto: mudar o preço da linha ou "Cobrei outro valor" no total. Duas formas: "Dividir em duas formas". Outro dia, hora ou observação: "Mais". Depois de salvar aparece "Desfazer".
+- **Lucro:** o mês com faturamento, custo dos serviços e produtos, lucro bruto, custos fixos, lucro líquido, resultado por serviço e por produto, ticket médio, clientes atendidos, novos e retorno, e o faturamento do ano contra o limite do MEI.
+- **Clientes:** a ficha com o histórico de visitas. "Apagar" (LGPD) some com nome, telefone e observações; os números dos meses passados continuam certos, sem ligação com a pessoa.
+- **Rascunhos:** o que chegou como texto livre pela API. "Conferir" mostra o texto e abre o lançamento para o Lucas completar e salvar. "Descartar" quando não for atendimento.
+
+### Chave de API (só o admin)
+
+Gestão > **Chaves**: nome de quem vai usar (ex.: "WhatsApp do Lucas"), as permissões (padrão: ler o catálogo, lançar atendimento e mandar texto livre; "ver clientes" vem desligado porque mostra nomes) e "Criar chave". A chave (`slvg_...`) aparece uma vez só: copiar e guardar na automação. "revogar" na mesma tela corta na hora. Uma chave por automação.
+
+### Contrato para a futura IA e o WhatsApp
+
+Base `https://barbeariasilverado.com.br/api/gestao`, JSON UTF-8, cabeçalho `Authorization: Bearer slvg_...` (nenhum outro cabeçalho próprio passa pelo CloudFront). Detalhes nas seções 5.1 a 5.10.
+
+| Rota | Escopo | Para quê |
+|---|---|---|
+| `GET /catalogo` | `catalogo:ler` | ids e preços dos serviços e produtos (para traduzir "corte e barba" em `corte-barba`) e as formas de pagamento |
+| `POST /atendimentos` | `atendimentos:criar` | atendimento estruturado: `idExterno` (id da mensagem), `cliente` (`{nome, telefone}` ou `{id}` ou nada), `itens` (`itemId`, `quantidade`, `precoCentavos`), `pagamento` (`pix`, `dinheiro`, `debito`, `credito`, `outro`) ou `pagamentos`, `dia`, `hora`, `observacao`. 201 com o resumo; mesmo `idExterno` de novo volta 200 com `repetido: true` |
+| `POST /rascunhos` | `rascunhos:criar` | texto livre (transcrição do áudio ou a mensagem): `texto`, `origem`, `idExterno`, `recebidoEm`. 202, fica pendente até o Lucas conferir |
+
+Regras para quem automatiza: dinheiro sempre em centavos inteiros (R$ 75,00 = `7500`); datas no horário de Brasília (`dia` AAAA-MM-DD, `hora` HH:MM); erros sempre em JSON com `erro` e, na validação (422), o mapa `campos`; 401 `chave` = chave errada ou revogada; 429 = passou de 60 chamadas por minuto. Quando não conseguir montar o JSON, mandar o texto para `/rascunhos` com o mesmo `idExterno` em vez de tentar de novo. A IA nunca grava atendimento direto: ela preenche a proposta do rascunho e o Lucas confirma (seção 10).
+
+```bash
+curl -s https://barbeariasilverado.com.br/api/gestao/rascunhos \
+  -H "Authorization: Bearer $CHAVE_SILVERADO" -H "Content-Type: application/json" \
+  -d '{"texto":"joão pedro corte e barba 75 no pix","origem":"whatsapp","idExterno":"wa-3EB0C431A2F8"}'
+```
 
 ---
 
@@ -15,14 +58,18 @@ Cada item tem uma sugestão; dá para implementar com a sugestão e mudar depois
 3. **Atendimento sem cliente cadastrado.** Sugestão: permitir ("Sem cadastro"), porque às vezes o balcão está cheio. Entra no faturamento e no lucro, não entra nas contas de retorno.
 4. **Quando um cliente conta como "sumido".** Sugestão: passou 1,5 vez o intervalo médio dele entre visitas, com mínimo de 30 dias; quem veio uma vez só, 45 dias. Ajustável na tela de Catálogo e ajustes.
 5. **Limite anual do MEI.** O relatório mostra o faturamento do ano contra o limite. Sugestão: começar em R$ 81.000,00, editável no painel (a lei pode mudar o valor).
-6. **Prints antes de subir.** A Gestão muda o painel que está no ar. Sugestão: prints no celular (390 px) e no computador com dados fictícios, ok do Felipe, e só então o merge no `main`.
+6. **Prints antes de subir.** Publicado em 31/12 a pedido; os prints com dados fictícios estão em `E:/claude-tmp/silverado/gestao` e os do ar em `E:/claude-tmp/silverado/gestao-ar`. Se algo na tela incomodar, ajusta-se depois.
 7. **Primeiro usuário do Lucas.** O Felipe cria pela aba Usuários com o papel novo "Gestão" depois da publicação. Nenhum usuário do Lucas é criado pela implementação.
 
 ---
 
 ## Estado da implementação (31/12/2026)
 
-Feito no branch `gestao`, nada publicado e nada criado na AWS.
+**Publicado em 31/12/2026.** Na AWS (us-east-2, tag `Project=Silverado`): tabela `silverado-gestao` (catálogo inicial com os 18 itens do site, custos vazios), role `silverado-gestao-lambda`, Lambda `silverado-gestao` com Function URL e o comportamento `/api/gestao/*` antes do `/api/*` no CloudFront. A Lambda do painel já tem `PAPEIS=admin,leitura,gestao`. Front no `main` (merge com o painel canônico de contatos, que já traz os pontos de extensão da gestão). Conferido no ar com usuário e chave temporários, apagados no fim: `testar-gestao.py` verde e o fluxo inteiro no navegador (abas antigas, criação de usuário Gestão pela aba Usuários, chave criada e revogada no painel, lançamento no celular, rascunho, apagar cliente). Nenhum dado de teste ficou na tabela.
+
+Diferença da publicação: a concorrência reservada (5) não foi aplicada, porque a conta tem cota de 10 execuções simultâneas de Lambda e a AWS exige 10 livres. Vale o limite de 60 chamadas por minuto por chave. Para reservar, pedir aumento da cota em Service Quotas e rodar o `aws-gestao.sh` de novo.
+
+Histórico do desenvolvimento, no branch `gestao`:
 
 - **API**: `api/gestao/` (`rotas.mjs` com todas as rotas da seção 5, `calculo.mjs`, `validacao.mjs`, `repo-dynamo.mjs`, `repo-memoria.mjs`, `index.mjs`). Testes: `node api/gestao/teste.mjs` (37 casos, banco em memória, sem AWS), também dentro do `npm run check`, que o deploy roda.
 - **Telas**: `src/painel/gestao/` (Hoje, Lançar, Clientes e ficha, Lucro, Custos fixos, Catálogo e ajustes, Rascunhos, Chaves), carregadas só quando a aba abre (chunk próprio no build). `painel/index.html` ganhou o manifest para o Lucas pôr o painel na tela inicial do celular.

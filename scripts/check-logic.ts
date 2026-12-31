@@ -275,7 +275,7 @@ if (politica) {
   console.log('\n── painel (API) ─────────────────────────────────────────')
   check('origem: gclid é anúncio Google', api.origemDe('', { gclid: '1' }), 'Anúncio Google')
   check('origem: busca Google', api.origemDe('https://www.google.com/'), 'Busca Google')
-  check('origem: Instagram', api.origemDe('https://l.instagram.com/'), 'Instagram/Facebook')
+  check('origem: Instagram', api.origemDe('https://l.instagram.com/'), 'Instagram')
   check('origem: ChatGPT', api.origemDe('https://chatgpt.com/'), 'IA: ChatGPT')
   check('origem: ChatGPT pela UTM que ele põe nos links', api.origemDe('', { utm_source: 'chatgpt.com' }), 'IA: ChatGPT')
   check('origem: Bing', api.origemDe('https://www.bing.com/'), 'Busca Bing')

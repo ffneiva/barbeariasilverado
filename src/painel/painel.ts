@@ -10,6 +10,7 @@
 // Os tooltips leem atributos data-* e escrevem com textContent.
 import './painel.css'
 import { CONFIG } from './config'
+import type { ContextoAba } from './config-tipo'
 
 // ── Tipos ──────────────────────────────────────────────────────────────────
 type Item = { nome: string; total: number }
@@ -37,7 +38,8 @@ type Visitante = {
 type Contato = { em: string; tipo: string; contato?: boolean; pagina: string; contexto: string; visitante: string; origem: string; lugar: string; aparelho: string; servico?: string; diaPedido?: string; horaPedido?: string }
 type Eu = { email: string; nome: string; papel: string; horas?: number }
 type Usuario = Eu & { ultimoLogin?: string }
-type Aba = 'resumo' | 'visitantes' | 'contatos' | 'usuarios' | 'conta'
+/** resumo, visitantes, contatos, usuarios, conta ou o id de uma aba extra (CONFIG.abas). */
+type Aba = string
 
 // ── Configuração do site ───────────────────────────────────────────────────
 const P = CONFIG.prefixo
@@ -87,7 +89,19 @@ const guardado = (k: string) => { try { return localStorage.getItem(k) } catch {
 let token = guardado(CHAVE_TOKEN) ?? ''
 let eu: Eu | null = null
 let dias = Number(guardado(CHAVE_DIAS)) || 7
-let aba = (location.hash.slice(1) || 'resumo') as Aba
+// Endereço #aba ou #aba/subcaminho (as abas extras usam o subcaminho: #gestao/clientes).
+function lerHash() {
+  let h = location.hash.slice(1)
+  try { h = decodeURIComponent(h) } catch { /* segue */ }
+  const [a, ...resto] = h.split('/')
+  return { aba: a, sub: resto.join('/') }
+}
+let aba: Aba = lerHash().aba
+let sub = lerHash().sub
+const PAPEIS_PADRAO = [{ valor: 'leitura', rotulo: 'Só vê os números', curto: 'só vê os números' }, { valor: 'admin', rotulo: 'Administra (inclui usuários)', curto: 'administra' }]
+const PAPEIS = CONFIG.papeis ?? PAPEIS_PADRAO
+const papelCurto = (p?: string) => PAPEIS.find((x) => x.valor === (p || 'admin'))?.curto ?? p ?? ''
+const abaExtra = (a: Aba) => CONFIG.abas?.find((x) => x.id === a && x.papeis.includes(eu?.papel || 'admin'))
 let ultimo: Resumo | null = null
 let calorModo: 'visitas' | 'contatos' = 'visitas'
 const filtrosV = { busca: '', origem: '', soChamou: false, soFoco: false, limite: 50 }
@@ -206,8 +220,12 @@ function intervalo() {
 }
 
 function montar() {
-  const abas: [Aba, string][] = [['resumo', 'Resumo'], ['visitantes', 'Visitantes'], ['contatos', 'Contatos'], ...(eu?.papel === 'admin' ? [['usuarios', 'Usuários'] as [Aba, string]] : []), ['conta', 'Conta']]
-  if (!abas.some(([a]) => a === aba)) aba = 'resumo'
+  const papel = eu?.papel || 'admin'
+  const inicial = CONFIG.abaInicial?.[papel]
+  const extras = (CONFIG.abas ?? []).filter((x) => x.papeis.includes(papel)).map((x) => [x.id, x.nome] as [Aba, string])
+  // A aba inicial do papel vem primeiro; as outras extras, depois de Contatos.
+  const abas: [Aba, string][] = [...extras.filter(([a]) => a === inicial), ['resumo', 'Resumo'], ['visitantes', 'Visitantes'], ['contatos', 'Contatos'], ...extras.filter(([a]) => a !== inicial), ...(papel === 'admin' ? [['usuarios', 'Usuários'] as [Aba, string]] : []), ['conta', 'Conta']]
+  if (!abas.some(([a]) => a === aba)) { aba = inicial && abas.some(([a]) => a === inicial) ? inicial : 'resumo'; sub = '' }
   const comPeriodo = aba === 'resumo' || aba === 'visitantes' || aba === 'contatos'
   app.innerHTML = `
   <header class="cab">
@@ -223,7 +241,7 @@ function montar() {
     </div>` : ''}
   </header>
   <main class="conteudo" data-conteudo><p class="carregando">Carregando…</p></main>`
-  app.querySelectorAll<HTMLButtonElement>('[data-aba]').forEach((b) => b.addEventListener('click', () => { aba = b.dataset.aba as Aba; history.replaceState(null, '', `#${aba}`); montar() }))
+  app.querySelectorAll<HTMLButtonElement>('[data-aba]').forEach((b) => b.addEventListener('click', () => { aba = b.dataset.aba as Aba; sub = ''; history.replaceState(null, '', `#${aba}`); montar() }))
   app.querySelectorAll<HTMLButtonElement>('[data-dias]').forEach((b) => b.addEventListener('click', () => {
     dias = Number(b.dataset.dias); try { localStorage.setItem(CHAVE_DIAS, String(dias)) } catch { /* segue */ }
     app.querySelectorAll<HTMLButtonElement>('[data-dias]').forEach((x) => x.setAttribute('aria-checked', String(x === b)))
@@ -237,6 +255,29 @@ function montar() {
   carregar()
 }
 
+/** O que uma aba extra recebe do painel (ver config-tipo.ts, ContextoAba). */
+function contextoAba(): ContextoAba {
+  return {
+    api: CONFIG.api, token: () => token, eu: eu!, sub,
+    navegar: (s, substituir = false) => {
+      const h = `#${aba}${s ? `/${s}` : ''}`
+      if (!substituir) { location.hash = h; return }
+      history.replaceState(null, '', h); sub = s; carregar()
+    },
+    sair,
+    util: { esc, num, dec, pct, bloco, tabela, delta, info, baixarCsv, diaCurto, diaLongo },
+  }
+}
+// Voltar e avançar do navegador dentro de uma aba extra (#gestao/clientes ↔ #gestao).
+// Só age quando a aba de origem ou de destino é extra: sem abas extras, nada muda.
+addEventListener('hashchange', () => {
+  if (!eu) return
+  const h = lerHash()
+  if (!abaExtra(h.aba) && !abaExtra(aba)) return
+  if (h.aba !== aba) { aba = h.aba || 'resumo'; sub = h.sub; montar() }
+  else if (h.sub !== sub) { sub = h.sub; carregar() }
+})
+
 async function carregar(silencioso = false) {
   esconderTip()
   const alvo = app.querySelector<HTMLElement>('[data-conteudo]')!
@@ -247,6 +288,7 @@ async function carregar(silencioso = false) {
     if (aba === 'resumo') { ultimo = await api<Resumo>(`/resumo?dias=${dias}`); alvo.innerHTML = resumo(ultimo); ligarResumo(alvo) }
     else if (aba === 'visitantes') { visitantesCache = (await api<{ visitantes: Visitante[] }>(`/visitantes?dias=${dias}`)).visitantes; telaVisitantes(alvo) }
     else if (aba === 'contatos') { contatosCache = (await api<{ contatos: Contato[] }>(`/contatos?dias=${dias}`)).contatos; telaContatos(alvo) }
+    else if (abaExtra(aba)) await (await abaExtra(aba)!.carregar()).default(alvo, contextoAba())
     else if (aba === 'usuarios') await usuarios(alvo)
     else conta(alvo)
     const at = app.querySelector('[data-atualizado]')
@@ -819,14 +861,14 @@ async function usuarios(alvo: HTMLElement) {
   const { usuarios: us } = await api<{ usuarios: Usuario[] }>('/usuarios')
   alvo.innerHTML = `
   ${bloco('Quem tem acesso', `<table class="tabela simples"><thead><tr><th>Nome</th><th>E-mail</th><th>Papel</th><th>Último acesso</th><th></th></tr></thead><tbody>
-    ${us.map((u) => `<tr><td data-rotulo="Nome">${esc(u.nome)}</td><td data-rotulo="E-mail">${esc(u.email)}</td><td data-rotulo="Papel">${u.papel === 'admin' ? 'administra' : 'só vê os números'}</td><td data-rotulo="Último acesso">${u.ultimoLogin ? quando(u.ultimoLogin) : '<small>ainda não entrou</small>'}</td><td class="acoes-linha">
+    ${us.map((u) => `<tr><td data-rotulo="Nome">${esc(u.nome)}</td><td data-rotulo="E-mail">${esc(u.email)}</td><td data-rotulo="Papel">${esc(papelCurto(u.papel))}</td><td data-rotulo="Último acesso">${u.ultimoLogin ? quando(u.ultimoLogin) : '<small>ainda não entrou</small>'}</td><td class="acoes-linha">
       <button type="button" class="link" data-redefinir="${esc(u.email)}">gerar nova senha</button>
       ${u.email === eu?.email ? '<small>(você)</small>' : `<button type="button" class="link perigo" data-remover="${esc(u.email)}">remover</button>`}</td></tr>`).join('')}
     </tbody></table><p class="aviso" data-aviso role="status"></p>`, { largo: true })}
   ${bloco('Adicionar pessoa', `<form class="form" data-novo>
       <label class="campo">Nome<input name="nome" required maxlength="80"></label>
       <label class="campo">E-mail<input name="email" type="email" required maxlength="120"></label>
-      <label class="campo seletor">Papel<select name="papel"><option value="leitura">Só vê os números</option><option value="admin">Administra (inclui usuários)</option></select></label>
+      <label class="campo seletor">Papel<select name="papel">${PAPEIS.map((p) => `<option value="${esc(p.valor)}">${esc(p.rotulo)}</option>`).join('')}</select></label>
       <button class="botao" type="submit">Adicionar</button>
     </form>`, { largo: true })}`
   const mostrarSenha = (email: string, senha: string) => { alvo.querySelector<HTMLElement>('[data-aviso]')!.innerHTML = `Senha de <b>${esc(email)}</b>: <code>${esc(senha)}</code>. Ela aparece só agora; mande por mensagem e peça para trocar em Conta.` }

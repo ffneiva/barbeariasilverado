@@ -1,6 +1,6 @@
 # Gestão da Silverado: desenho
 
-Desenho da gestão do Lucas dentro do painel (https://barbeariasilverado.com.br/painel). Nada aqui está implementado ainda. Branch `gestao`, worktree `D:/dev/LP/barbeariasilverado-gestao`. Escrito em 31/12/2026.
+Desenho da gestão do Lucas dentro do painel (https://barbeariasilverado.com.br/painel). Implementado no branch (ver "Estado da implementação" logo abaixo); a infra ainda não foi criada na AWS. Branch `gestao`, worktree `D:/dev/LP/barbeariasilverado-gestao`. Escrito em 31/12/2026.
 
 O que entra: catálogo de serviços e produtos com preço padrão e custo, CRM de clientes com o histórico de atendimentos, custos fixos do mês, relatório de lucro, lançamento rápido pelo celular, API com chave própria para automações (atendimento estruturado e texto livre como rascunho).
 
@@ -17,6 +17,30 @@ Cada item tem uma sugestão; dá para implementar com a sugestão e mudar depois
 5. **Limite anual do MEI.** O relatório mostra o faturamento do ano contra o limite. Sugestão: começar em R$ 81.000,00, editável no painel (a lei pode mudar o valor).
 6. **Prints antes de subir.** A Gestão muda o painel que está no ar. Sugestão: prints no celular (390 px) e no computador com dados fictícios, ok do Felipe, e só então o merge no `main`.
 7. **Primeiro usuário do Lucas.** O Felipe cria pela aba Usuários com o papel novo "Gestão" depois da publicação. Nenhum usuário do Lucas é criado pela implementação.
+
+---
+
+## Estado da implementação (31/12/2026)
+
+Feito no branch `gestao`, nada publicado e nada criado na AWS.
+
+- **API**: `api/gestao/` (`rotas.mjs` com todas as rotas da seção 5, `calculo.mjs`, `validacao.mjs`, `repo-dynamo.mjs`, `repo-memoria.mjs`, `index.mjs`). Testes: `node api/gestao/teste.mjs` (30 casos, banco em memória, sem AWS), também dentro do `npm run check`, que o deploy roda.
+- **Telas**: `src/painel/gestao/` (Hoje, Lançar, Clientes e ficha, Lucro, Custos fixos, Catálogo e ajustes, Rascunhos, Chaves), carregadas só quando a aba abre (chunk próprio no build). `painel/index.html` ganhou o manifest para o Lucas pôr o painel na tela inicial do celular.
+- **Painel canônico** (`_infra-sites/painel-comum`): papéis por variável (`PAPEIS`, `SESSAO_HORAS_<PAPEL>`), abas extras, aba inicial por papel e `#aba/subcaminho`, no `index.mjs`, `front/painel.ts`, `front/config-tipo.ts` e README; `node teste.mjs` passa. `painel-site.sh` repassa `PAINEL_PAPEIS` e `PAINEL_SESSAO_HORAS_*`; `sites/barbeariasilverado.env` tem `PAINEL_PAPEIS=admin,leitura,gestao` e a sessão de 7 dias comentada (decisão 1).
+- **Infra, ainda não rodada**: `_infra-barbeariasilverado/aws-gestao.sh`, `aws-gestao-proxy.sh` (com `--remover`) e `testar-gestao.py`. O `aws-painel-proxy.sh` agora mantém `/api/gestao/*` antes de `/api/*` quando é rodado de novo.
+
+Como ver no computador, sem AWS:
+
+- `npm run gestao:dev` sobe o painel em http://127.0.0.1:4195/painel/ com o mesmo código da Lambda e banco em memória, com dados fictícios de novembro e dezembro (sem `--exemplo`: `node scripts/gestao-dev.mjs`). Entrar com `lucas@teste` (papel gestao), `felipe@teste` (admin) ou `leitura@teste`, qualquer senha.
+- `npm run gestao:roteiro` (Edge pelo Playwright): configura custos, lança 5 atendimentos (vários itens, desconto, cliente novo, pagamento dividido), lança custos fixos, abre o lucro, o histórico de um cliente, cria uma chave, lança pela API, manda texto livre e confirma o rascunho, no computador (1440×900) e no celular (390×844). Prints em `E:/claude-tmp/silverado/gestao`. Falha se a API devolver 403, 404 ou 5xx.
+
+Diferenças em relação ao desenho abaixo:
+
+- Rascunho: `sk` é só o id (`RASCUNHOS` / `r-...`); a ordem por chegada sai do `recebidoEm`.
+- Custo informado à mão numa linha fica em `custoInformadoCentavos`; na resposta, `custoCentavos` da linha é o custo total da linha (unitário vezes quantidade).
+- Quem chama com chave de API não recebe campos de custo nem de lucro na resposta.
+- No celular a busca de cliente não abre o teclado sozinha (só no computador), para o Lucas ver os clientes recentes primeiro.
+- Na lista do dia, pagamento dividido aparece só com os nomes ("Pix + Dinheiro"); os valores ficam na tela de editar.
 
 ---
 

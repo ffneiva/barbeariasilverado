@@ -19,4 +19,5 @@ export function hashSenha(senha: string, sal?: string): { sal: string; hash: str
 export function confere(senha: string, sal: string, hash: string): boolean
 export function handler(evento: unknown): Promise<{ statusCode: number; body?: string }>
 export const PAPEIS: Set<string>
+export function horasDoPapel(papel?: string): number
 export function senhaAleatoria(n?: number): string

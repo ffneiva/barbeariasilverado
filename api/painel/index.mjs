@@ -44,6 +44,9 @@
  *   ORIGENS       origens aceitas em POST /e (vazio: não confere)
  *   EXIGIR_PROXY  "1": recusa (403) quem chama a Function URL sem o proxy
  *   SESSAO_HORAS  validade do login (padrão 12)
+ *   SESSAO_HORAS_<PAPEL>  validade só para um papel (ex.: SESSAO_HORAS_GESTAO=168)
+ *   PAPEIS        papéis aceitos, separados por vírgula (padrão admin,leitura;
+ *                 admin sempre entra). Ex.: admin,leitura,gestao
  *
  * Privacidade: nada de nome, telefone, IP ou cookie. O visitante é um número
  * aleatório gerado no navegador. Exercícios contam só o uso. TTL de 13 meses.
@@ -65,7 +68,9 @@ export const TIPOS = new Set(['visita', 'leitura', 'exercicio', 'whatsapp', 'ins
 /** Tipos que são cliques (não são visita, leitura nem exercício). */
 export const CLIQUES = [...TIPOS].filter((t) => !['visita', 'leitura', 'exercicio'].includes(t))
 export const CONTATOS = new Set(lista(env.CONTATOS, 'whatsapp,instagram,telefone,email,agendamento,formulario').filter((t) => TIPOS.has(t)))
-export const PAPEIS = new Set(['admin', 'leitura'])
+export const PAPEIS = new Set(['admin', ...lista(env.PAPEIS, 'admin,leitura')])
+/** Validade do login de um papel: SESSAO_HORAS_<PAPEL>, senão SESSAO_HORAS. */
+export const horasDoPapel = (papel) => Math.max(1, Number(env[`SESSAO_HORAS_${String(papel || 'admin').toUpperCase()}`]) || SESSAO_HORAS)
 const SENHA_MINIMA = 8
 const MAX_TENTATIVAS = 5
 const BLOQUEIO_MIN = 15
@@ -780,7 +785,8 @@ export async function handler(evento) {
     }
     u.ultimoLogin = new Date(agora).toISOString()
     await salvarUsuario(u)
-    return resposta(200, { token: assinar({ sub: u.email, v: u.versao }), horas: SESSAO_HORAS, ...publico(u) })
+    const horas = horasDoPapel(u.papel)
+    return resposta(200, { token: assinar({ sub: u.email, v: u.versao }, SEGREDO, horas), horas, ...publico(u) })
   }
 
   const u = await autenticado(evento)
@@ -832,7 +838,7 @@ export async function handler(evento) {
     if (nova.length < SENHA_MINIMA || nova.length > 200) return resposta(400, { erro: 'senha-curta' })
     Object.assign(u, hashSenha(nova), { versao: (u.versao ?? 1) + 1 })
     await salvarUsuario(u)
-    return resposta(200, { token: assinar({ sub: u.email, v: u.versao }) })
+    return resposta(200, { token: assinar({ sub: u.email, v: u.versao }, SEGREDO, horasDoPapel(u.papel)) })
   }
 
   if (metodo === 'POST' && rota === '/sair-todos') {
@@ -841,7 +847,7 @@ export async function handler(evento) {
     return resposta(200, { ok: true })
   }
 
-  if (metodo === 'GET' && rota === '/eu') return resposta(200, { ...publico(u), horas: SESSAO_HORAS, contatos: [...CONTATOS] })
+  if (metodo === 'GET' && rota === '/eu') return resposta(200, { ...publico(u), horas: horasDoPapel(u.papel), contatos: [...CONTATOS] })
 
   // ── Usuários: só admin ──
   if (rota.startsWith('/usuarios')) {

@@ -32,4 +32,12 @@ export const CONFIG: ConfigPainel = {
     'rodapé': 'rodapé', 'botão flutuante': 'botão flutuante', link: 'link',
   },
   tipos: { mapa: { nome: 'Rota no mapa', acao: 'Pediu a rota' }, agendamento: { nome: 'Pedido de horário', acao: 'Mandou o pedido de horário' } },
+  // Gestão do Lucas (GESTAO.md): carregada só por quem tem o papel, só quando a aba abre.
+  abas: [{ id: 'gestao', nome: 'Gestão', papeis: ['admin', 'gestao'], carregar: () => import('./gestao/index') }],
+  abaInicial: { gestao: 'gestao' },
+  papeis: [
+    { valor: 'leitura', rotulo: 'Só vê os números do site', curto: 'só vê os números' },
+    { valor: 'gestao', rotulo: 'Gestão (lança atendimentos e vê o lucro)', curto: 'gestão' },
+    { valor: 'admin', rotulo: 'Administra (inclui usuários)', curto: 'administra' },
+  ],
 }

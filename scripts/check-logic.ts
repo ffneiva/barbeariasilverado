@@ -308,6 +308,13 @@ if (politica) {
   check('indicadores: série com 7 dias', ind.serie.length, 7)
 }
 
+// ─── Gestão do Lucas (api/gestao/teste.mjs) ─────────────────────────────────
+{
+  console.log('\n── gestão (API e contas) ────────────────────────────────')
+  const { rodarTestes } = await import('../api/gestao/teste.mjs')
+  fails += await rodarTestes()
+}
+
 console.log('')
 console.log(fails === 0 ? '✅ Toda a lógica passou.' : `❌ ${fails} verificação(ões) falharam.`)
 process.exit(fails === 0 ? 0 : 1)

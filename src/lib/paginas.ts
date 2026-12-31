@@ -105,6 +105,8 @@ const G = {
   mullet: ['Mullet moderno e baby mullet', '/guias/mullet-moderno'],
   sidePart: ['Side part', '/guias/side-part'],
   buzz: ['Buzz cut', '/guias/buzz-cut'],
+  quimica: ['Selagem, progressiva ou botox', '/guias/selagem-botox-progressiva-masculina'],
+  branco: ['Cabelo e barba brancos', '/guias/cabelo-branco-masculino'],
 } satisfies Record<string, [string, string]>
 
 /** Guias que tratam do assunto de cada serviço (só onde o guia fala dele). */
@@ -113,11 +115,12 @@ const GUIAS_DO_SERVICO: Record<string, [string, string][]> = {
   barba: [G.barba],
   'corte-barba': [G.barba, G.tesoura],
   pezinho: [G.degrade, G.jit],
-  'pintura-barba': [G.barba],
-  'pintura-barba-cabelo': [G.barba],
-  hidratacao: [G.longo, G.crescer, G.cacheado],
-  selagem: [G.longo, G.crescer],
-  botox: [G.longo, G.crescer],
+  'pintura-barba': [G.branco, G.barba],
+  'pintura-cabelo': [G.branco],
+  'pintura-barba-cabelo': [G.branco, G.barba],
+  hidratacao: [G.quimica, G.longo, G.crescer, G.cacheado],
+  selagem: [G.quimica, G.longo, G.crescer],
+  botox: [G.quimica, G.longo, G.crescer],
 }
 
 /** Guia de cada corte: o assunto por extenso, para quem quer ler mais. */

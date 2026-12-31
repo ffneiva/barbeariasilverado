@@ -42,6 +42,13 @@ export type Guia = {
 }
 
 const corte = SERVICES.find((s) => s.id === 'corte')!
+const servico = (id: string) => SERVICES.find((s) => s.id === id)!
+const selagem = servico('selagem')
+const botox = servico('botox')
+const hidratacao = servico('hidratacao')
+const pinturaBarba = servico('pintura-barba')
+const pinturaCabelo = servico('pintura-cabelo')
+const pinturaAmbas = servico('pintura-barba-cabelo')
 const ENDERECO = `${BUSINESS.address.street}, ${BUSINESS.address.district}, ${BUSINESS.address.city}/${BUSINESS.address.state}`
 const HORARIO = 'de segunda a sábado, das 9h às 12h e das 13h às 19h'
 const ONDE = `Na Barbearia Silverado: ${ENDERECO}, na divisa com o Setor Bueno. A casa abre ${HORARIO}.`
@@ -172,6 +179,7 @@ export const GUIAS: Guia[] = [
       ['Como deixar o cabelo crescer', '/guias/como-deixar-o-cabelo-crescer'],
       ['Hidratação capilar', '/servicos/hidratacao'],
       ['Botox capilar', '/servicos/botox'],
+      ['Selagem, progressiva ou botox', '/guias/selagem-botox-progressiva-masculina'],
       ['Pomadas e produtos', '/produtos'],
     ],
   }),
@@ -179,7 +187,7 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'cortes-classicos-masculinos',
     publicado: '2026-12-06',
-    atualizado: '2026-12-08',
+    atualizado: '2026-12-31',
     titulo: 'Cortes clássicos masculinos: guia · Silverado, Goiânia',
     h1: 'Cortes clássicos masculinos',
     descricao:
@@ -201,6 +209,7 @@ export const GUIAS: Guia[] = [
           'Americano: laterais e nuca curtas na máquina, com transição suave para um topo mais comprido.',
           'Penteado para trás: topo médio levado para trás com pomada, laterais mais baixas. Valoriza quem tem bastante cabelo.',
           'Militar: rente na cabeça toda, com a testa desenhada. É o clássico de quem não quer pentear.',
+          'Pompadour: o topete alto na frente e penteado para trás, com as laterais curtas, que ficou famoso no rock dos anos 1950. Tem guia próprio, com a origem do nome.',
         ],
       },
       {
@@ -237,6 +246,7 @@ export const GUIAS: Guia[] = [
       ['Corte americano', '/cortes/americano'],
       ['Corte militar', '/cortes/militar'],
       ['Side part', '/guias/side-part'],
+      ['Pompadour', '/guias/pompadour-masculino'],
       ['Corte na tesoura', '/guias/corte-na-tesoura'],
     ],
   }),
@@ -298,6 +308,7 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'barba-desenhada',
     publicado: '2026-12-06',
+    atualizado: '2026-12-31',
     titulo: 'Barba desenhada: formatos e cuidados · Silverado',
     h1: 'Barba desenhada na navalha',
     descricao:
@@ -351,6 +362,7 @@ export const GUIAS: Guia[] = [
       ['Serviço de barba e preço', '/servicos/barba'],
       ['Corte + barba', '/servicos/corte-barba'],
       ['Pintura de barba', '/servicos/pintura-barba'],
+      ['Cabelo e barba brancos', '/guias/cabelo-branco-masculino'],
       ['Óleo e produtos', '/produtos'],
     ],
   }),
@@ -483,7 +495,7 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'tendencias-cortes-masculinos-2027',
     publicado: '2026-12-08',
-    atualizado: '2026-12-14',
+    atualizado: '2026-12-31',
     titulo: 'Tendências de cortes masculinos 2027 · Silverado',
     h1: 'Tendências de cortes masculinos para 2027',
     descricao:
@@ -507,6 +519,7 @@ export const GUIAS: Guia[] = [
           'Surf flow e maracá: cabelo médio, solto e ondulado, com cara de quem acabou de sair do mar.',
           'Jit fade: degradê alto e bem marcado, contorno reto na navalha e o topo cheio, com textura ou cacho.',
           'Mod cut (que aparece também como mood cut): médio com franja cheia e camadas, todo na tesoura.',
+          'Nevou e platinado: o cabelo descolorido até o branco ou o loiro bem claro, quase sempre com corte curto. Continuam aparecendo, mas a Silverado não faz descoloração; o guia de nevou e platinado explica o que é e o que a casa faz de mais próximo.',
         ],
       },
       {
@@ -555,6 +568,7 @@ export const GUIAS: Guia[] = [
       ['Jit fade', '/guias/jit-fade'],
       ['Mod cut', '/guias/mod-cut'],
       ['Corte masculino na tesoura', '/guias/corte-na-tesoura'],
+      ['Nevou e platinado (a casa não faz)', '/guias/nevou-platinado-masculino'],
     ],
   }),
 
@@ -1440,6 +1454,316 @@ export const GUIAS: Guia[] = [
       ['Produtos à venda', '/produtos'],
       ['Curto com textura', '/guias/curto-com-textura'],
       ['Side part', '/guias/side-part'],
+    ],
+  }),
+
+  // 31/12/2026 (rodada 2 de SEO): química e pintura, que trazem gente do
+  // Google e viram WhatsApp mas não tinham guia; o que a casa NÃO faz (nevou,
+  // platinado, luzes), deixando isso claro no começo e no fim; e o primeiro
+  // corte clássico com história (pompadour). Preço e tempo só de business.ts.
+  // Nada de afirmar o produto que a casa usa na selagem: falta o Lucas dizer.
+
+  guia({
+    id: 'selagem-botox-progressiva-masculina',
+    publicado: '2026-12-31',
+    titulo: 'Selagem, botox ou progressiva masculina? · Silverado',
+    h1: 'Selagem, progressiva ou botox capilar masculino',
+    descricao:
+      'Diferença entre selagem, progressiva e botox capilar no cabelo masculino, o que cada um faz no fio, cuidados depois e preço na Silverado, em Goiânia.',
+    lead: 'Os três mexem no volume e no frizz, mas não fazem a mesma coisa: a selagem e a progressiva reduzem o volume e alinham o fio; o botox preenche o fio e devolve o brilho sem alisar.',
+    secoes: [
+      {
+        titulo: 'O que cada um faz',
+        paragrafos: [
+          `Selagem e progressiva reduzem o volume e alinham o fio. Os nomes mudam de um salão para outro e de um produto para outro; na tabela da Silverado são um serviço só, ${precoTexto(selagem)}, com o valor final pelo comprimento do cabelo, combinado antes de começar.`,
+          `O botox capilar não alisa. Ele preenche o fio danificado e devolve o brilho, mantendo o formato e o movimento do cabelo. Na Silverado custa ${precoTexto(botox)}.`,
+          `A hidratação é o passo mais leve: repõe o que o sol, o boné e a máquina tiram e deixa o fio mais macio de arrumar. Custa ${precoTexto(hidratacao)}.`,
+        ],
+      },
+      {
+        titulo: 'Qual escolher',
+        paragrafos: [
+          'Cabelo armado, com volume demais ou que não obedece ao pente: selagem. É o caso de quem quer o cabelo mais baixo e alinhado.',
+          'Fio opaco e áspero, mas com vontade de manter o volume, a onda ou o cacho: botox. Ele trata o fio sem mudar o formato.',
+          'Fio só ressecado, sem problema de volume: hidratação. Na dúvida, o barbeiro olha o cabelo na cadeira e diz qual dos três faz sentido.',
+        ],
+      },
+      {
+        titulo: 'Quanto tempo leva na cadeira',
+        paragrafos: [
+          `A selagem leva cerca de ${selagem.minutes} min, o botox cerca de ${botox.minutes} min e a hidratação cerca de ${hidratacao.minutes} min. Cabelo mais comprido pede mais tempo, por isso vale avisar o comprimento quando for marcar.`,
+        ],
+      },
+      {
+        titulo: 'Quanto tempo dura',
+        paragrafos: [
+          'Não existe um número único: depende do produto, do tipo de cabelo, de quantas vezes você lava e de quanto o cabelo cresce. O efeito vai saindo aos poucos com as lavagens.',
+          'Na selagem e na progressiva, a raiz nova cresce sem o tratamento. Quem corta curto perde a parte tratada mais rápido, porque ela sai junto com o corte.',
+        ],
+      },
+      {
+        titulo: 'Cuidados depois',
+        paragrafos: [
+          'Shampoo suave e condicionador ajudam o efeito a durar mais. Sol forte, piscina e água do mar ressecam o fio e encurtam o tratamento; boné no sol ajuda.',
+        ],
+      },
+      {
+        titulo: 'Formol',
+        paragrafos: [
+          'A Anvisa só permite formol em cosmético como conservante, em até 0,2%, e proíbe o uso dele como alisante em qualquer concentração. A agência repetiu o alerta em julho de 2025, como noticiou a Agência Brasil.',
+          'Antes de fazer selagem ou progressiva em qualquer lugar, vale perguntar qual produto vai ser usado e se ele tem registro na Anvisa.',
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        q: 'Selagem é a mesma coisa que progressiva?',
+        a: `Os dois reduzem o volume e alinham o fio, e os nomes variam de um lugar para outro. Na Silverado são o mesmo serviço, ${precoTexto(selagem)}, com o valor final pelo comprimento do cabelo.`,
+      },
+      {
+        q: 'Botox capilar alisa o cabelo?',
+        a: 'Não. O botox preenche o fio danificado e devolve o brilho, mas mantém o formato do cabelo. Quem quer reduzir o volume procura a selagem.',
+      },
+      {
+        q: 'Quanto custa selagem masculina em Goiânia?',
+        a: `Na Silverado, ${precoTexto(selagem)}. O valor final depende do comprimento do cabelo e é combinado antes de começar. O botox capilar custa ${precoTexto(botox)} e a hidratação, ${precoTexto(hidratacao)}.`,
+      },
+      {
+        q: 'Pode usar formol na progressiva?',
+        a: 'Não como alisante. A Anvisa só permite formol em cosmético como conservante, em até 0,2%, e proíbe o uso para alisar em qualquer concentração.',
+      },
+      { q: 'Onde fazer selagem ou botox masculino em Goiânia?', a: ONDE },
+    ],
+    links: [
+      ['Selagem / Progressiva', '/servicos/selagem'],
+      ['Botox capilar', '/servicos/botox'],
+      ['Hidratação capilar', '/servicos/hidratacao'],
+      ['Cabelo longo masculino', '/guias/cabelo-longo-masculino'],
+      ['Corte para cabelo cacheado', '/guias/corte-cabelo-cacheado-masculino'],
+    ],
+  }),
+
+  guia({
+    id: 'cabelo-branco-masculino',
+    publicado: '2026-12-31',
+    titulo: 'Cabelo e barba brancos: pintar ou deixar? · Silverado',
+    h1: 'Cabelo e barba brancos: pintar, pigmentar ou assumir o grisalho',
+    descricao:
+      'Pintura de barba e cabelo, pigmentação e grisalho: o que cobre o branco, o que disfarça falha, por que o branco volta e preço na Silverado, em Goiânia.',
+    lead: 'Para a maioria das pessoas, pintura e pigmentação de barba são o mesmo pedido: cobrir o branco. A diferença aparece no degradê, onde "pigmentação" às vezes quer dizer outra coisa.',
+    secoes: [
+      {
+        titulo: 'Pintura e pigmentação',
+        paragrafos: [
+          'Na Silverado o serviço se chama pintura: tinta profissional que cobre o branco e iguala a cor. É o que muita gente procura como pigmentação de barba ou de cabelo.',
+          'Na barba, a tinta também disfarça as falhas, porque escurece os fios em volta e o contorno fica mais cheio. Ela não faz nascer pelo novo: para isso existe o tratamento de longo prazo com minoxidil, que o barbeiro explica no atendimento.',
+          'No cabelo, a pintura cobre o branco sem mexer no corte. Ela escurece ou iguala a cor; não serve para clarear.',
+        ],
+      },
+      {
+        titulo: 'O pó no degradê, que a casa não faz',
+        paragrafos: [
+          'Em algumas barbearias, "pigmentação" é um pó escuro passado por cima do degradê e do contorno para a transição parecer mais marcada. A Silverado não faz: aqui o degradê sai com o efeito natural, sem nada por cima.',
+        ],
+      },
+      {
+        titulo: 'Por que o branco volta',
+        paragrafos: [
+          'O fio branco já nasce sem pigmento, na raiz, dentro da pele. A tinta age só no fio que está do lado de fora; o que cresce depois vem branco de novo.',
+          'Por isso a pintura pede retoque. Na barba, que cresce rápido e é aparada com frequência, o branco aparece antes do que no cabelo.',
+        ],
+      },
+      {
+        titulo: 'Assumir o grisalho',
+        paragrafos: [
+          'Também é uma escolha, e pede o mesmo cuidado de qualquer corte: barba grisalha bem desenhada, com o contorno fechado na navalha, e cabelo cortado em dia.',
+          'Os cortes clássicos, como o social e o side part, combinam bem com cabelo grisalho porque não dependem de contraste de cor nas laterais.',
+        ],
+      },
+      {
+        titulo: 'Preço e tempo',
+        paragrafos: [
+          `Na Silverado a pintura de barba custa ${precoTexto(pinturaBarba)} e leva cerca de ${pinturaBarba.minutes} min. A de cabelo custa ${precoTexto(pinturaCabelo)}, cerca de ${pinturaCabelo.minutes} min. As duas na mesma sessão saem ${precoTexto(pinturaAmbas)}, cerca de ${pinturaAmbas.minutes} min, com a cor igualada na barba e no cabelo.`,
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        q: 'Pigmentação e pintura de barba são a mesma coisa?',
+        a: 'Para a maioria das pessoas, sim: tinta que cobre o branco e fecha as falhas. Na Silverado o serviço se chama pintura de barba. O que a casa não faz é o pó escuro passado por cima do degradê, que algumas barbearias também chamam de pigmentação.',
+      },
+      {
+        q: 'A pintura de barba disfarça falha?',
+        a: 'Disfarça, porque escurece os fios em volta e o contorno fica mais cheio. Ela não faz nascer pelo novo: isso é tratamento de longo prazo, com minoxidil.',
+      },
+      {
+        q: 'Vocês fazem o pó no degradê?',
+        a: 'Não. Na Silverado o degradê sai com o efeito natural, sem nada por cima.',
+      },
+      {
+        q: 'Quanto custa pintar a barba na Silverado?',
+        a: `A pintura de barba custa ${precoTexto(pinturaBarba)}, a de cabelo ${precoTexto(pinturaCabelo)} e as duas juntas ${precoTexto(pinturaAmbas)}.`,
+      },
+      { q: 'Onde pintar a barba em Goiânia?', a: ONDE },
+    ],
+    links: [
+      ['Pintura de barba', '/servicos/pintura-barba'],
+      ['Pintura de cabelo', '/servicos/pintura-cabelo'],
+      ['Pintura de barba e cabelo', '/servicos/pintura-barba-cabelo'],
+      ['Barba desenhada', '/guias/barba-desenhada'],
+      ['Cortes clássicos masculinos', '/guias/cortes-classicos-masculinos'],
+    ],
+  }),
+
+  guia({
+    id: 'nevou-platinado-masculino',
+    publicado: '2026-12-31',
+    titulo: 'Nevou e platinado masculino: o que é · Silverado',
+    h1: 'Nevou, platinado e luzes no cabelo masculino',
+    descricao:
+      'O que é o nevou, o platinado e as luzes masculinas, como a descoloração é feita e os cuidados depois. A Silverado não faz: veja o que ela faz de próximo.',
+    lead: 'A Silverado não faz nevou, platinado, luzes nem descoloração: é uma barbearia clássica, de tesoura, barba e navalha. Este guia explica o que é cada um, para quem está pensando em fazer.',
+    secoes: [
+      {
+        titulo: 'O que é',
+        paragrafos: [
+          'Nevou é o cabelo todo descolorido até ficar branco, como neve. Costuma vir com o cabelo curto ou raspado, o que deixa a cor ainda mais evidente.',
+          'Platinado é o loiro bem claro, perto do prateado. Luzes e mechas clareiam só parte dos fios, em vez do cabelo inteiro.',
+        ],
+      },
+      {
+        titulo: 'Como é feito',
+        paragrafos: [
+          'A base dos três é a descoloração: pó descolorante misturado com oxidante, aplicado no fio para tirar a cor natural. Antes, o profissional costuma fazer o teste de mecha, para ver como aquele cabelo reage.',
+          'Cabelo escuro pode precisar de mais de uma sessão até chegar no branco ou no loiro claro. No fim vem a matização, que tira o tom amarelado que a descoloração deixa.',
+        ],
+      },
+      {
+        titulo: 'Cuidados depois',
+        paragrafos: [
+          'Esperar alguns dias para a primeira lavagem e não lavar todo dia. Shampoo e máscara hidratantes entram na rotina, porque o fio descolorido resseca.',
+          'O shampoo matizador segura o branco, mas usado demais deixa o cabelo arroxeado. Boné no sol e cuidado com piscina e mar. Quando a raiz escura aparece, é hora do retoque.',
+        ],
+      },
+      {
+        titulo: 'Riscos',
+        paragrafos: [
+          'A descoloração abre o fio para tirar a cor. Feita sem cuidado, o cabelo perde a elasticidade e fica com aquele efeito "chiclete", que estica e quebra.',
+          'Por isso é trabalho para colorista ou salão com experiência em descoloração, que sabe avaliar o fio antes e dividir o processo em etapas quando precisa.',
+        ],
+      },
+      {
+        titulo: 'O que a Silverado faz de mais próximo',
+        paragrafos: [
+          `O corte. O nevou quase sempre vai com cabelo raspado ou curto, como o buzz cut e o curto com textura, e quem descoloriu em outro lugar corta normalmente aqui, pelo preço do corte, ${precoTexto(corte)}.`,
+          `A hidratação capilar, ${precoTexto(hidratacao)}, para o fio ressecado do dia a dia. Ela ajuda no toque e no brilho, mas não desfaz o dano de uma descoloração.`,
+          'A pintura de cabelo, que na casa serve para cobrir o branco e igualar a cor. Ela escurece; não clareia.',
+          'Nevou, platinado, luzes e qualquer descoloração ficam de fora: a casa não descolore.',
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        q: 'A Silverado faz nevou ou platinado?',
+        a: 'Não. A Silverado é uma barbearia clássica e não faz descoloração. Para nevou e platinado, procure um colorista ou salão com experiência em descoloração.',
+      },
+      {
+        q: 'Vocês fazem luzes masculinas?',
+        a: 'Não. Luzes e mechas também são descoloração, e a casa não descolore.',
+      },
+      {
+        q: 'Posso cortar aí com o cabelo descolorido?',
+        a: `Pode. O corte sai normalmente, pelo preço de qualquer corte: ${precoTexto(corte)}.`,
+      },
+      {
+        q: 'O que é cabelo nevou?',
+        a: 'É o cabelo todo descolorido até o branco, como neve, quase sempre com o corte curto ou raspado.',
+      },
+      { q: 'Onde cortar em Goiânia?', a: ONDE },
+    ],
+    links: [
+      ['Buzz cut', '/guias/buzz-cut'],
+      ['Corte curto com textura', '/guias/curto-com-textura'],
+      ['Hidratação capilar', '/servicos/hidratacao'],
+      ['Cabelo e barba brancos', '/guias/cabelo-branco-masculino'],
+      ['Serviço de corte e preço', '/servicos/corte'],
+    ],
+  }),
+
+  // Pompadour: origem conferida na Wikipedia em inglês ("Pompadour
+  // (hairstyle)", lida em 31/12/2026): o nome homenageia Madame de Pompadour,
+  // mas ela não usava o cabelo alto; o nome é do século 20. Moda masculina nos
+  // anos 1950 (Elvis Presley, Johnny Cash) e de volta a partir de 2011.
+
+  guia({
+    id: 'pompadour-masculino',
+    publicado: '2026-12-31',
+    titulo: 'Pompadour masculino: origem e como pedir · Silverado',
+    h1: 'Pompadour, o topete clássico',
+    descricao: `De onde vem o pompadour, como virou corte masculino nos anos 1950, como pedir ao barbeiro e qual pomada segura o topete. Corte ${precoTexto(corte)} na Silverado.`,
+    lead: 'O pompadour é o topete alto na frente e penteado para trás, com as laterais curtas. Ficou famoso no rock dos anos 1950 e é um dos cortes clássicos de barbearia.',
+    secoes: [
+      {
+        titulo: 'De onde vem o nome',
+        paragrafos: [
+          'O nome homenageia Madame de Pompadour (1721 a 1764), da corte do rei Luís XV, na França. Segundo a enciclopédia, o penteado não tem quase nada a ver com o dela, que usava o cabelo puxado para trás, sem altura no topo: o nome foi dado bem depois, já no século 20.',
+        ],
+      },
+      {
+        titulo: 'Como virou corte de homem',
+        paragrafos: [
+          'Nos anos 1950 o pompadour virou a marca dos músicos de rockabilly e de rock, como Elvis Presley, Johnny Cash e Chuck Berry, e de atores como James Dean.',
+          'Depois de décadas como corte "de época", voltou a partir dos anos 2010 numa versão moderna, com as laterais mais baixas e o topo com mais textura.',
+        ],
+      },
+      {
+        titulo: 'Como é feito',
+        paragrafos: [
+          'O topo fica comprido e é cortado na tesoura, mais longo na frente do que atrás, para o topete subir e cair para trás. As laterais ficam curtas, na tesoura ou em taper ou degradê baixo, e o contorno é fechado na navalha.',
+          'O volume vem do corte e da escova: secar o topo puxando para cima e para trás antes de pôr o produto faz o topete durar o dia.',
+        ],
+      },
+      {
+        titulo: 'Como pedir',
+        paragrafos: [
+          'Diga a altura que você quer no topete, se a lateral vai na tesoura, em taper ou em degradê baixo, e se quer risca lateral, que deixa o corte mais perto do side part. Foto de referência resolve o resto.',
+          'Avise também quanto tempo você gasta arrumando de manhã: o pompadour alto pede secador e produto todo dia; o mais baixo se arruma só com pomada e pente.',
+        ],
+      },
+      {
+        titulo: 'Pomada',
+        paragrafos: [
+          'O pompadour pede fixação forte. A pomada com brilho dá o acabamento clássico, de cabelo molhado, como nos anos 1950; a sem brilho deixa o topete com cara mais natural. O guia de pomadas explica a diferença e quanto usar.',
+        ],
+      },
+      {
+        titulo: 'Manutenção',
+        paragrafos: [
+          `A lateral pede retoque de 3 a 4 semanas; em taper baixo, de 2 a 3 semanas. Na Silverado o pompadour sai pelo preço do corte, ${precoTexto(corte)}, com o contorno na navalha.`,
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        q: 'Pompadour e topete são a mesma coisa?',
+        a: 'O pompadour é um tipo de topete: alto na frente, penteado para trás e com as laterais curtas. Topete é o nome geral para qualquer cabelo levantado na frente.',
+      },
+      {
+        q: 'Pompadour funciona em cabelo ondulado?',
+        a: 'Funciona, e o ondulado ajuda no volume. O liso fino é o que mais precisa de secador e pomada para o topete ficar de pé.',
+      },
+      {
+        q: 'Quanto custa um pompadour na Silverado?',
+        a: `Sai pelo preço do corte, ${precoTexto(corte)}, como qualquer modelo.`,
+      },
+      { q: 'Onde fazer pompadour em Goiânia?', a: ONDE },
+    ],
+    links: [
+      ['Cortes clássicos masculinos', '/guias/cortes-classicos-masculinos'],
+      ['Side part', '/guias/side-part'],
+      ['Qual pomada usar', '/guias/qual-pomada-usar'],
+      ['Corte social', '/cortes/social'],
+      ['Serviço de corte e preço', '/servicos/corte'],
     ],
   }),
 ]

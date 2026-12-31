@@ -1,4 +1,4 @@
-import { BUSINESS, CUTS, FAQ, GOOGLE_PROFILE, PRODUCTS, SCHEDULE, SERVICES, type Product } from './business.ts'
+import { BUSINESS, CUTS, FAQ, GOOGLE_PERFIL_KG, PRODUCTS, SCHEDULE, SERVICES, type Product } from './business.ts'
 import { GUIAS } from './guias.ts'
 import { PAGINAS_CORTE, PAGINAS_SERVICO, PERGUNTAS_CHEGAR, PERGUNTAS_CORTES, PERGUNTAS_GERAIS, PERGUNTAS_GOIANIA, type Pergunta } from './paginas.ts'
 import { canonicalFor, routeFor } from './routes.ts'
@@ -241,6 +241,7 @@ function nosDaRota(caminho: string) {
 
   const guia = GUIAS.find((g) => g.path === rota.path)
   if (guia) {
+    const corteDaFoto = guia.foto ? CUTS.find((c) => c.image === guia.foto) : undefined
     return [
       trilha3(['Guias', '/guias'], guia.h1),
       pagina(),
@@ -251,6 +252,23 @@ function nosDaRota(caminho: string) {
         description: guia.descricao,
         inLanguage: 'pt-BR',
         mainEntityOfPage: url,
+        datePublished: guia.publicado,
+        dateModified: guia.atualizado ?? guia.publicado,
+        // A foto do corte equivalente, quando a casa tem uma; senão a imagem
+        // de prévia do site.
+        image: corteDaFoto
+          ? {
+              '@type': 'ImageObject',
+              contentUrl: `${BUSINESS.url}/images/${corteDaFoto.image}-1280.webp`,
+              caption: `Corte ${corteDaFoto.name} feito na ${BUSINESS.name}`,
+              creditText: BUSINESS.name,
+            }
+          : {
+              '@type': 'ImageObject',
+              contentUrl: `${BUSINESS.url}/og.jpg`,
+              width: 1200,
+              height: 630,
+            },
         author: { '@id': ID_NEGOCIO },
         publisher: { '@id': ID_NEGOCIO },
       },
@@ -321,7 +339,9 @@ export function buildJsonLd(caminho = '/') {
         // entidade "barbershop" no grafo de conhecimento do Google.
         additionalType: 'https://www.wikidata.org/wiki/Q1075443',
         name: BUSINESS.name,
-        alternateName: BUSINESS.shortName,
+        // O segundo nome é o da ficha no Google Maps: o mesmo nome nos dois
+        // lugares ajuda buscadores e IAs a tratar site e ficha como uma casa só.
+        alternateName: [BUSINESS.shortName, BUSINESS.nomeNoGoogle],
         slogan: BUSINESS.tagline,
         description: BUSINESS.description,
         url: BUSINESS.url,
@@ -352,7 +372,9 @@ export function buildJsonLd(caminho = '/') {
         },
         hasMap: BUSINESS.mapsLink,
         openingHoursSpecification,
-        sameAs: [BUSINESS.instagram, BUSINESS.threads, GOOGLE_PROFILE],
+        // Perfil do Google pelo identificador estável (kgmid), não pelo link
+        // curto de compartilhar, que é um redirecionamento.
+        sameAs: [BUSINESS.instagram, BUSINESS.threads, GOOGLE_PERFIL_KG],
         // O bairro entra junto com a cidade: quase toda busca que importa aqui
         // é "barbearia + bairro", e "Goiânia" sozinho é largo demais para dizer
         // alguma coisa sobre uma barbearia de rua.
@@ -374,6 +396,10 @@ export function buildJsonLd(caminho = '/') {
           'Acabamento na navalha',
           'Corte de cabelo masculino',
           'Pigmentação de barba',
+          'Corte masculino na tesoura',
+          'Cabelo longo masculino',
+          'Barba na navalha',
+          'Cortes clássicos masculinos',
         ],
         knowsLanguage: 'pt-BR',
         hasOfferCatalog: {

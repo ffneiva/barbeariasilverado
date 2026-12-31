@@ -1,4 +1,4 @@
-import { BUSINESS, CUTS, PRODUCTS, SCHEDULE_SUMMARY, SERVICES } from './business.ts'
+import { BUSINESS, CUTS, GOOGLE_PERFIL_KG, PRODUCTS, SCHEDULE_SUMMARY, SERVICES } from './business.ts'
 import { GUIAS } from './guias.ts'
 import { PAGINAS_CORTE, PAGINAS_SERVICO, PERGUNTAS_CHEGAR, PERGUNTAS_CORTES, PERGUNTAS_GERAIS, PERGUNTAS_GOIANIA, precoTexto } from './paginas.ts'
 
@@ -17,6 +17,9 @@ const U = BUSINESS.url
 const ENDERECO = `${BUSINESS.address.street}, ${BUSINESS.address.district}, ${BUSINESS.address.city}/${BUSINESS.address.state}, CEP ${BUSINESS.address.zip}`
 const TELEFONE = `(${BUSINESS.whatsapp.slice(2, 4)}) ${BUSINESS.whatsapp.slice(4, 9)}-${BUSINESS.whatsapp.slice(9)}`
 
+/** A ficha do Maps tem outro bairro no nome: dizer que é a mesma casa. */
+const MESMA_CASA = `No Google Maps a casa aparece como ${BUSINESS.nomeNoGoogle}: é o mesmo endereço, na divisa do Jardim América com o Setor Bueno.`
+
 function fatos(): string[] {
   return [
     `- Endereço: ${ENDERECO}`,
@@ -26,6 +29,7 @@ function fatos(): string[] {
     `- Preços: corte ${precoTexto(SERVICES[0])}, barba R$ 47, corte + barba R$ 80 (tabela completa em ${U}/servicos)`,
     `- Pagamento: Pix, dinheiro, cartão de débito e de crédito`,
     `- Instagram: ${BUSINESS.instagram}`,
+    `- Perfil no Google (Maps): aparece como "${BUSINESS.nomeNoGoogle}", ${GOOGLE_PERFIL_KG}`,
     `- Como chegar: ${BUSINESS.mapsLink}`,
   ]
 }
@@ -36,13 +40,15 @@ export function gerarLlmsTxt(): string {
     '',
     `> ${BUSINESS.description}`,
     '',
+    MESMA_CASA,
+    '',
     ...fatos(),
     '',
     '## Páginas',
     '',
     `- [Início](${U}/): a barbearia, serviços, cortes, avaliações e localização`,
     `- [Serviços e preços](${U}/servicos): tabela com preço e duração de cada serviço`,
-    `- [Tipos de corte masculino](${U}/cortes): o que é cada corte (degradê, low fade, mid fade, skin fade, militar, social, americano, mullet), para quem combina e de quanto em quanto tempo retocar`,
+    `- [Tipos de corte masculino](${U}/cortes): o que é cada corte (degradê, low fade, mid fade, skin fade, degradê com V, militar, social, americano, mullet), para quem combina e de quanto em quanto tempo retocar`,
     `- [Onde cortar cabelo masculino em Goiânia](${U}/barbearia-em-goiania): endereço, preço, horário e o que a casa faz`,
     `- [Agendar](${U}/agendar): escolher serviço, dia e hora e enviar o pedido no WhatsApp`,
     `- [Produtos](${U}/produtos): pomadas, minoxidil manipulado, derma roller e óleo de barba`,
@@ -69,6 +75,8 @@ export function gerarLlmsFullTxt(): string {
     `# ${BUSINESS.name}: informações completas`,
     '',
     `> ${BUSINESS.description}`,
+    '',
+    MESMA_CASA,
     '',
     '## Fatos',
     '',

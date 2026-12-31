@@ -88,14 +88,14 @@ export const ROUTES: Route[] = [
     path: '/produtos',
     title: 'Produtos: pomadas, minoxidil e óleo · Barbearia Silverado',
     description:
-      'Pomadas Vision e Infinity, minoxidil manipulado 5%, derma roller e óleo de barba Classe A, com preço fechado, na Barbearia Silverado, Jardim América, Goiânia.',
+      'Pomadas Vision e Infinity, minoxidil manipulado 5%, derma roller e óleo de barba Classe A, com preço fechado, na Silverado, Jardim América, Goiânia.',
     adsConversion: PAGEVIEW.loja,
   },
   {
     path: '/loja',
     title: 'Produtos: pomadas, minoxidil e óleo · Barbearia Silverado',
     description:
-      'Pomadas Vision e Infinity, minoxidil manipulado 5%, derma roller e óleo de barba Classe A, com preço fechado, na Barbearia Silverado, Jardim América, Goiânia.',
+      'Pomadas Vision e Infinity, minoxidil manipulado 5%, derma roller e óleo de barba Classe A, com preço fechado, na Silverado, Jardim América, Goiânia.',
     adsConversion: PAGEVIEW.loja,
     canonical: '/produtos',
   },
@@ -124,7 +124,12 @@ export const ROUTES: Route[] = [
     description:
       'Corte na tesoura, cabelo longo masculino, cortes clássicos, barba desenhada e low taper, explicados por uma barbearia clássica de Goiânia.',
   },
-  ...GUIAS.map((g) => ({ path: g.path, title: g.titulo, description: g.descricao })),
+  ...GUIAS.map((g) => ({
+    path: g.path,
+    title: g.titulo,
+    description: g.descricao,
+    ...(g.foto ? { og: `/images/${g.foto}-1280.webp` } : {}),
+  })),
   {
     path: '/perguntas-frequentes',
     title: 'Perguntas frequentes · Barbearia Silverado, Goiânia',
@@ -141,7 +146,7 @@ export const ROUTES: Route[] = [
     path: '/como-chegar',
     title: 'Barbearia perto do Setor Bueno e da Videira · Silverado',
     description:
-      'A Barbearia Silverado fica na Avenida C-4, 73, na divisa do Jardim América com o Setor Bueno, a 300 metros da Igreja Videira Bueno. Veja o caminho e o mapa.',
+      'A Barbearia Silverado fica na Avenida C-4, 73, na divisa do Jardim América com o Setor Bueno, a 300 metros da Igreja Videira Bueno. Veja o caminho no mapa.',
   },
   {
     path: '/politica-de-privacidade',
@@ -154,7 +159,7 @@ export const ROUTES: Route[] = [
 export const HOME = ROUTES[0]
 
 /** Meta description cabe em ~160 caracteres; corta na última palavra inteira. */
-function limitar(texto: string, max = 158): string {
+function limitar(texto: string, max = 155): string {
   if (texto.length <= max) return texto
   return `${texto.slice(0, texto.lastIndexOf(' ', max - 1)).replace(/[,.:;]$/, '')}.`
 }

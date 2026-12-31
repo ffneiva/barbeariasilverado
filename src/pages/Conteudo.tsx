@@ -53,6 +53,22 @@ function Respostas({ itens, titulo = 'Perguntas frequentes' }: { itens: Pergunta
   )
 }
 
+/** Links no meio do texto: "A, B e C". */
+function ListaDeLinks({ itens }: { itens: [string, string][] }) {
+  return (
+    <>
+      {itens.map(([rotulo, href], i) => (
+        <span key={href}>
+          {i > 0 && (i === itens.length - 1 ? ' e ' : ', ')}
+          <a href={href} className={cls.link}>
+            {rotulo}
+          </a>
+        </span>
+      ))}
+    </>
+  )
+}
+
 function Chamada({ mensagem }: { mensagem: string }) {
   return (
     <div className="flex flex-col gap-3 sm:flex-row">
@@ -168,6 +184,11 @@ export function Servico({ path }: { path: string }) {
                   </span>
                 ))}
                 .
+              </p>
+            )}
+            {p.guias.length > 0 && (
+              <p className="mt-5 max-w-2xl leading-relaxed text-steel-400">
+                Para ler antes de vir: <ListaDeLinks itens={p.guias} />.
               </p>
             )}
           </Reveal>
@@ -316,6 +337,12 @@ export function Corte({ path }: { path: string }) {
                 {precoTexto(SERVICES[0])}
               </a>
               . Veja <a href="/barbearia-em-goiania" className={cls.link}>onde a barbearia fica em Goiânia</a>.
+              {p.guias.length > 0 && (
+                <>
+                  {' '}
+                  Mais detalhes {p.guias.length > 1 ? 'nos guias' : 'no guia'} <ListaDeLinks itens={p.guias} />.
+                </>
+              )}
             </p>
             <h2 className="mt-12 text-2xl text-steel-100">Outros cortes</h2>
             <ul className="mt-4 flex flex-wrap gap-2">

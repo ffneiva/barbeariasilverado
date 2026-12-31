@@ -3,7 +3,9 @@
  * quebrar, porque um erro aqui só apareceria semanas depois, no Search Console.
  *
  * Por página: um <h1> só e com texto (o conteúdo vem do pré-render), título e
- * description no tamanho que o Google mostra inteiro, canonical, og:image que
+ * description no tamanho que o Google mostra inteiro (110 a 155 caracteres nas
+ * indexáveis), nenhum link interno quebrado, nenhuma página do sitemap sem link
+ * de outra página, canonical, og:image que
  * existe de verdade, alt em toda imagem, JSON-LD que é JSON válido e cujas
  * referências (`{ "@id": … }`) apontam para nós que existem no mesmo grafo, e
  * nenhum travessão no texto visível nem nos metadados.
@@ -14,6 +16,8 @@ import path from 'node:path'
 const DIST = path.resolve('dist')
 const erros = []
 const avisos = []
+/** caminho → páginas que linkam para ele */
+const recebe = new Map()
 
 function htmls(dir) {
   return readdirSync(dir).flatMap((nome) => {
@@ -54,8 +58,13 @@ for (const arquivo of htmls(DIST)) {
   if (!titulo) falha('sem <title>')
   else if (titulo.length > 60)
     avisos.push(`${rel}: título com ${titulo.length} caracteres (o Google corta perto de 60)`)
-  if (descricao.length < 50 || descricao.length > 160)
-    falha(`description com ${descricao.length} caracteres (50 a 160)`)
+  // Páginas indexáveis: 110 a 155 caracteres (o Google mostra inteira e ainda
+  // sobra assunto). O 404, que é noindex, só precisa existir.
+  const noindex = /<meta name="robots" content="noindex/.test(cabeca)
+  const [min, max] = noindex ? [50, 160] : [110, 155]
+  const tamanho = descricao.replace(/&amp;/g, '&').replace(/&quot;/g, '"').length
+  if (tamanho < min || tamanho > max)
+    falha(`description com ${tamanho} caracteres (${min} a ${max})`)
   if (!/<link rel="canonical" href="https:\/\/barbeariasilverado.com.br/.test(cabeca))
     falha('sem canonical')
 
@@ -67,6 +76,23 @@ for (const arquivo of htmls(DIST)) {
 
   const h1 = (corpo.match(/<h1[\s>]/g) ?? []).length
   if (h1 !== 1) falha(`${h1} <h1> no HTML (esperado 1, vindo do pré-render)`)
+
+  // Links internos: quem aponta para quem (para achar página órfã e link quebrado).
+  const origem = rel === 'index.html' ? '/' : `/${rel.replace(/\/?index\.html$/, '')}`
+  for (const [, href] of corpo.matchAll(/<a\s[^>]*href="([^"]+)"/g)) {
+    let alvo = href.replace(/^https:\/\/barbeariasilverado\.com\.br/, '') || '/'
+    if (!alvo.startsWith('/') || alvo.startsWith('//')) continue
+    alvo = alvo.split('#')[0].split('?')[0] || '/'
+    if (alvo !== '/') alvo = alvo.replace(/\/$/, '')
+    if (alvo.startsWith('/painel')) continue
+    const existe =
+      existsSync(path.join(DIST, alvo, 'index.html')) || existsSync(path.join(DIST, alvo.replace(/^\//, '')))
+    if (!existe) falha(`link interno quebrado: ${alvo}`)
+    if (alvo !== origem) {
+      if (!recebe.has(alvo)) recebe.set(alvo, new Set())
+      recebe.get(alvo).add(origem)
+    }
+  }
 
   for (const img of corpo.match(/<img\s[^>]*>/g) ?? [])
     if (!/\salt=/.test(img)) falha(`imagem sem alt: ${img.slice(0, 80)}`)
@@ -94,6 +120,14 @@ for (const arquivo of htmls(DIST)) {
 }
 
 if (!existsSync(path.join(DIST, 'llms-full.txt'))) erros.push('llms-full.txt não foi gerado')
+
+// Página órfã: está no sitemap, mas nenhuma outra página tem <a href> para ela.
+const sitemap = readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8')
+for (const [, loc] of sitemap.matchAll(/<loc>https:\/\/barbeariasilverado\.com\.br([^<]*)<\/loc>/g)) {
+  const caminho = loc || '/'
+  if (!recebe.get(caminho)?.size) erros.push(`${caminho}: no sitemap, mas nenhuma página linka para ela`)
+}
+if (/<lastmod>(?!\d{4}-\d{2}-\d{2}<)/.test(sitemap)) erros.push('sitemap com lastmod fora do formato AAAA-MM-DD')
 
 for (const a of avisos) console.warn(`aviso: ${a}`)
 if (erros.length) {

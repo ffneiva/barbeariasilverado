@@ -31,6 +31,11 @@ jobs:
     steps:
       - name: ⬇️ Checkout
         uses: actions/checkout@v5
+        with:
+          # Histórico inteiro: o sitemap tira o lastmod de cada página do
+          # último commit que tocou o texto dela (vite.config.ts). Com o clone
+          # raso padrão, toda página sairia com a data do commit atual.
+          fetch-depth: 0
 
       - name: 🟢 Node 22
         uses: actions/setup-node@v5

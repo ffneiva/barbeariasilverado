@@ -9,6 +9,8 @@
 export const BUSINESS = {
   name: 'Barbearia Silverado',
   shortName: 'Silverado',
+  /** Nome da ficha no Google Maps (o "|" faz parte do nome da ficha). */
+  nomeNoGoogle: 'Barbearia Silverado | Setor Bueno',
   tagline: 'O talento da lâmina',
   description:
     'Barbearia clássica no Jardim América, em Goiânia. Corte na tesoura, degradê, ' +
@@ -471,6 +473,13 @@ export const TESTIMONIALS: Testimonial[] = [
 
 /** Link direto para o perfil no Google, usado para ler e deixar avaliações. */
 export const GOOGLE_PROFILE = 'https://share.google/wN91cRZ1BJSv56FWj'
+
+/**
+ * O mesmo perfil pelo identificador do Knowledge Graph (kgmid), que não muda.
+ * É para onde o link curto acima redireciona (conferido em 31/12/2026). Vai no
+ * sameAs do JSON-LD e no llms.txt; os botões continuam com o link curto.
+ */
+export const GOOGLE_PERFIL_KG = 'https://www.google.com/search?kgmid=/g/11zc0mcwr4'
 
 export const FAQ = [
   {

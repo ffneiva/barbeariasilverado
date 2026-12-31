@@ -159,13 +159,16 @@ export function Footer({
           </p>
 
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <button
-              type="button"
-              onClick={() => onNavigate('/politica-de-privacidade')}
+            <a
+              href="/politica-de-privacidade"
+              onClick={(e) => {
+                e.preventDefault()
+                onNavigate('/politica-de-privacidade')
+              }}
               className="transition-colors hover:text-steel-300"
             >
               Política de privacidade
-            </button>
+            </a>
             <a
               href="https://ffneiva.com.br"
               target="_blank"

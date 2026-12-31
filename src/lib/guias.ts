@@ -22,7 +22,7 @@ export type Guia = {
   /** `<title>`: até 60 caracteres. */
   titulo: string
   h1: string
-  /** Meta description: 50 a 160 caracteres. */
+  /** Meta description: 110 a 155 caracteres (scripts/validar-seo.mjs). */
   descricao: string
   /** Abre a página e resume a resposta. */
   lead: string
@@ -30,6 +30,15 @@ export type Guia = {
   perguntas: Pergunta[]
   /** Para onde seguir: [rótulo, caminho]. */
   links: [string, string][]
+  /** Data em que o guia entrou no ar (AAAA-MM-DD), tirada do git. */
+  publicado: string
+  /** Última mudança de texto ou de links (AAAA-MM-DD). Vai no JSON-LD e no sitemap. */
+  atualizado?: string
+  /**
+   * Foto da casa que ilustra o guia no JSON-LD e na prévia de link, quando há
+   * um corte equivalente fotografado (slug em /images, sem extensão).
+   */
+  foto?: string
 }
 
 const corte = SERVICES.find((s) => s.id === 'corte')!
@@ -42,6 +51,8 @@ const guia = (g: Omit<Guia, 'path'>): Guia => ({ ...g, path: `/guias/${g.id}` })
 export const GUIAS: Guia[] = [
   guia({
     id: 'corte-na-tesoura',
+    publicado: '2026-12-06',
+    atualizado: '2026-12-14',
     titulo: 'Corte masculino na tesoura em Goiânia · Silverado',
     h1: 'Corte masculino na tesoura',
     descricao:
@@ -103,6 +114,8 @@ export const GUIAS: Guia[] = [
 
   guia({
     id: 'cabelo-longo-masculino',
+    publicado: '2026-12-06',
+    atualizado: '2026-12-31',
     titulo: 'Cabelo longo masculino: corte e cuidado · Silverado',
     h1: 'Cabelo longo masculino',
     descricao:
@@ -158,12 +171,15 @@ export const GUIAS: Guia[] = [
       ['Mullet moderno e baby mullet', '/guias/mullet-moderno'],
       ['Como deixar o cabelo crescer', '/guias/como-deixar-o-cabelo-crescer'],
       ['Hidratação capilar', '/servicos/hidratacao'],
+      ['Botox capilar', '/servicos/botox'],
       ['Pomadas e produtos', '/produtos'],
     ],
   }),
 
   guia({
     id: 'cortes-classicos-masculinos',
+    publicado: '2026-12-06',
+    atualizado: '2026-12-08',
     titulo: 'Cortes clássicos masculinos: guia · Silverado, Goiânia',
     h1: 'Cortes clássicos masculinos',
     descricao:
@@ -227,6 +243,7 @@ export const GUIAS: Guia[] = [
 
   guia({
     id: 'barbearia-classica',
+    publicado: '2026-12-06',
     titulo: 'Barbearia clássica em Goiânia: o que é · Silverado',
     h1: 'Barbearia clássica',
     descricao:
@@ -280,6 +297,7 @@ export const GUIAS: Guia[] = [
 
   guia({
     id: 'barba-desenhada',
+    publicado: '2026-12-06',
     titulo: 'Barba desenhada: formatos e cuidados · Silverado',
     h1: 'Barba desenhada na navalha',
     descricao:
@@ -339,6 +357,8 @@ export const GUIAS: Guia[] = [
 
   guia({
     id: 'low-taper',
+    publicado: '2026-12-06',
+    atualizado: '2026-12-14',
     titulo: 'Low taper: o que é e diferença do fade · Silverado',
     h1: 'Low taper',
     descricao:
@@ -397,6 +417,8 @@ export const GUIAS: Guia[] = [
 
   guia({
     id: 'corte-para-cada-rosto',
+    publicado: '2026-12-06',
+    atualizado: '2026-12-08',
     titulo: 'Qual corte combina com seu rosto · Silverado, Goiânia',
     h1: 'Qual corte combina com o seu rosto',
     descricao:
@@ -460,6 +482,8 @@ export const GUIAS: Guia[] = [
 
   guia({
     id: 'tendencias-cortes-masculinos-2027',
+    publicado: '2026-12-08',
+    atualizado: '2026-12-14',
     titulo: 'Tendências de cortes masculinos 2027 · Silverado',
     h1: 'Tendências de cortes masculinos para 2027',
     descricao:
@@ -536,6 +560,7 @@ export const GUIAS: Guia[] = [
 
   guia({
     id: 'cabelo-flow-masculino',
+    publicado: '2026-12-08',
     titulo: 'Cabelo flow masculino: surf flow e slick flow · Silverado',
     h1: 'Cabelo flow masculino',
     descricao:
@@ -600,6 +625,8 @@ export const GUIAS: Guia[] = [
 
   guia({
     id: 'mullet-moderno',
+    foto: 'corte-mullet',
+    publicado: '2026-12-08',
     titulo: 'Mullet moderno e baby mullet: diferenças · Silverado',
     h1: 'Mullet moderno e baby mullet',
     descricao:
@@ -657,6 +684,7 @@ export const GUIAS: Guia[] = [
 
   guia({
     id: 'side-part',
+    publicado: '2026-12-08',
     titulo: 'Side part: corte social com risca lateral · Silverado',
     h1: 'Side part, o corte com risca lateral',
     descricao:
@@ -715,6 +743,7 @@ export const GUIAS: Guia[] = [
 
   guia({
     id: 'french-crop',
+    publicado: '2026-12-08',
     titulo: 'French crop texturizado: o que é e como pedir · Silverado',
     h1: 'French crop texturizado',
     descricao:
@@ -771,6 +800,7 @@ export const GUIAS: Guia[] = [
 
   guia({
     id: 'undercut',
+    publicado: '2026-12-08',
     titulo: 'Undercut masculino: o que é e para quem combina · Silverado',
     h1: 'Undercut',
     descricao:
@@ -827,6 +857,8 @@ export const GUIAS: Guia[] = [
 
   guia({
     id: 'shag-masculino',
+    publicado: '2026-12-08',
+    atualizado: '2026-12-14',
     titulo: 'Shag masculino: corte em camadas · Silverado',
     h1: 'Shag masculino',
     descricao:
@@ -885,6 +917,7 @@ export const GUIAS: Guia[] = [
 
   guia({
     id: 'buzz-cut',
+    publicado: '2026-12-08',
     titulo: 'Buzz cut e raspado sob medida · Silverado',
     h1: 'Buzz cut, o raspado sob medida',
     descricao:
@@ -942,6 +975,8 @@ export const GUIAS: Guia[] = [
 
   guia({
     id: 'curto-com-textura',
+    publicado: '2026-12-08',
+    atualizado: '2026-12-14',
     titulo: 'Corte curto com textura masculino · Silverado',
     h1: 'Corte curto com textura',
     descricao:
@@ -1003,6 +1038,7 @@ export const GUIAS: Guia[] = [
 
   guia({
     id: 'jit-fade',
+    publicado: '2026-12-14',
     titulo: 'Jit fade: o que é e como pedir · Silverado',
     h1: 'Jit fade',
     descricao:
@@ -1062,6 +1098,7 @@ export const GUIAS: Guia[] = [
 
   guia({
     id: 'mod-cut',
+    publicado: '2026-12-14',
     titulo: 'Mod cut (mood cut) masculino na tesoura · Silverado',
     h1: 'Mod cut masculino',
     descricao:
@@ -1120,6 +1157,7 @@ export const GUIAS: Guia[] = [
 
   guia({
     id: 'wolf-cut-masculino',
+    publicado: '2026-12-14',
     titulo: 'Wolf cut masculino: o que é e como pedir · Silverado',
     h1: 'Wolf cut masculino',
     descricao:
@@ -1172,6 +1210,7 @@ export const GUIAS: Guia[] = [
 
   guia({
     id: 'corte-cabelo-cacheado-masculino',
+    publicado: '2026-12-14',
     titulo: 'Corte para cabelo cacheado masculino · Silverado',
     h1: 'Corte para cabelo cacheado masculino',
     descricao:
@@ -1226,6 +1265,9 @@ export const GUIAS: Guia[] = [
 
   guia({
     id: 'tipos-de-degrade',
+    foto: 'corte-degrade',
+    publicado: '2026-12-14',
+    atualizado: '2026-12-31',
     titulo: 'Tipos de degradê: low, mid, high, skin e taper · Silverado',
     h1: 'Tipos de degradê masculino',
     descricao:
@@ -1277,6 +1319,7 @@ export const GUIAS: Guia[] = [
       ['Low fade', '/cortes/low-fade'],
       ['Mid fade', '/cortes/mid-fade'],
       ['Skin fade', '/cortes/skin-fade'],
+      ['Degradê com V', '/cortes/degrade-v'],
       ['Low taper', '/guias/low-taper'],
       ['Jit fade', '/guias/jit-fade'],
     ],
@@ -1284,6 +1327,7 @@ export const GUIAS: Guia[] = [
 
   guia({
     id: 'como-deixar-o-cabelo-crescer',
+    publicado: '2026-12-14',
     titulo: 'Como deixar o cabelo masculino crescer · Silverado',
     h1: 'Como deixar o cabelo masculino crescer',
     descricao:
@@ -1344,6 +1388,7 @@ export const GUIAS: Guia[] = [
 
   guia({
     id: 'qual-pomada-usar',
+    publicado: '2026-12-14',
     titulo: 'Qual pomada de cabelo masculino usar · Silverado',
     h1: 'Qual pomada usar no cabelo masculino',
     descricao:

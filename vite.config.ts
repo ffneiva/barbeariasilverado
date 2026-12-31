@@ -5,7 +5,8 @@ import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { buildJsonLd } from './src/lib/seo.ts'
 import { ROUTES, NAO_ENCONTRADA, canonicalFor } from './src/lib/routes.ts'
-import { BUSINESS } from './src/lib/business.ts'
+import { BUSINESS, CUTS, PRODUCTS } from './src/lib/business.ts'
+import { GUIAS } from './src/lib/guias.ts'
 import { gerarLlmsFullTxt, gerarLlmsTxt } from './src/lib/llms.ts'
 
 /**
@@ -133,28 +134,70 @@ function perRouteHtmlPlugin(): Plugin {
 /**
  * Gera o sitemap.xml a partir das rotas, no build.
  *
- * Ele era um arquivo estático em public/ com a data escrita à mão — e data
- * escrita à mão envelhece: o `lastmod` marcava o dia em que alguém lembrou de
- * editá-lo, não o dia em que a página mudou. Pior, uma rota nova só entrava no
- * sitemap se alguém lembrasse de acrescentá-la, e ninguém lembra.
+ * Saem `loc`, `lastmod` e, nas páginas com foto da casa, `image:image`.
+ * `priority` e `changefreq` estão no protocolo, mas o Google declara
+ * publicamente que os ignora.
  *
- * Saem só `loc` e `lastmod`. `priority` e `changefreq` estão no protocolo, mas
- * o Google declara publicamente que os ignora — mantê-los seria decoração que
- * dá a impressão de estar controlando algo.
- *
- * A data vem do último commit, não do relógio do build. Um redeploy sem mudança
- * nenhuma — refazer o build para trocar um certificado, por exemplo — marcaria
- * as quatro páginas como alteradas hoje, e um sitemap que diz isso toda semana
- * é um sitemap que o Google aprende a desconsiderar.
+ * `lastmod` é por página e diz quando o CONTEÚDO dela mudou:
+ * · guias: a data escrita no próprio guia (`atualizado`, senão `publicado`);
+ * · /guias: o dia em que entrou o guia mais novo da lista;
+ * · demais rotas: o último commit que tocou os arquivos de onde aquela página
+ *   tira o texto (git log -- <arquivos>).
+ * Antes era a data do último commit do repositório para todas as URLs: um
+ * commit só do painel marcava as 54 páginas como alteradas, e um sitemap que
+ * diz isso toda semana é um sitemap que o Google aprende a desconsiderar.
+ * O deploy.yml faz checkout com o histórico inteiro (fetch-depth: 0) para
+ * isto funcionar no CI.
  */
-function dataDoUltimoCommit(): string {
+const hoje = () => new Date().toISOString().slice(0, 10)
+
+function dataGit(arquivos: string[] = []): string {
   try {
-    return execFileSync('git', ['log', '-1', '--format=%cI'], { encoding: 'utf8' }).trim().slice(0, 10)
+    const data = execFileSync('git', ['log', '-1', '--format=%cI', '--', ...arquivos], { encoding: 'utf8' })
+      .trim()
+      .slice(0, 10)
+    // Arquivo nunca commitado (ou build fora de um clone): data de hoje.
+    return data || hoje()
   } catch {
-    // Build fora de um clone (tarball, container sem git): a data de hoje é um
-    // palpite pior, mas um sitemap sem lastmod é aceito do mesmo jeito.
-    return new Date().toISOString().slice(0, 10)
+    return hoje()
   }
+}
+
+/** Arquivos de onde sai o texto de cada grupo de páginas. */
+const FONTES = {
+  conteudo: ['src/lib/business.ts', 'src/lib/paginas.ts', 'src/pages/Conteudo.tsx'],
+  home: ['src/lib/business.ts', 'src/sections'],
+  agendar: ['src/lib/business.ts', 'src/pages/Agendar.tsx', 'src/lib/booking.ts', 'src/lib/hours.ts'],
+  produtos: ['src/lib/business.ts', 'src/pages/Loja.tsx', 'src/sections/Products.tsx'],
+  privacidade: ['src/pages/Privacy.tsx'],
+}
+
+function lastmodDe(caminho: string, cache: Map<string, string>): string {
+  const git = (chave: keyof typeof FONTES) => {
+    if (!cache.has(chave)) cache.set(chave, dataGit(FONTES[chave]))
+    return cache.get(chave)!
+  }
+  const guia = GUIAS.find((g) => g.path === caminho)
+  if (guia) return guia.atualizado ?? guia.publicado
+  if (caminho === '/guias') return GUIAS.map((g) => g.publicado).sort().at(-1)!
+  if (caminho === '/') return git('home')
+  if (caminho === '/agendar') return git('agendar')
+  if (caminho === '/produtos') return git('produtos')
+  if (caminho === '/politica-de-privacidade') return git('privacidade')
+  // Serviços, cortes, /servicos, /cortes, perguntas, como chegar, Goiânia.
+  return git('conteudo')
+}
+
+/** Fotos que aparecem na página (só as da casa e dos produtos). */
+function imagensDe(caminho: string): string[] {
+  const corte = (c: (typeof CUTS)[number]) => `/images/${c.image}-1280.webp`
+  const produtos = [...new Set(PRODUCTS.flatMap((p) => (p.image ? [`/images/${p.image}-720.webp`] : [])))]
+  if (caminho === '/')
+    return ['/images/cliente-degrade-1440.webp', '/images/cliente-barba-1440.webp', ...CUTS.map(corte), ...produtos]
+  if (caminho === '/cortes') return CUTS.map(corte)
+  if (caminho === '/produtos') return produtos
+  const c = CUTS.find((x) => `/cortes/${x.id}` === caminho)
+  return c ? [corte(c)] : []
 }
 
 function sitemapPlugin(): Plugin {
@@ -162,18 +205,20 @@ function sitemapPlugin(): Plugin {
     name: 'silverado-sitemap',
     apply: 'build',
     generateBundle() {
-      const lastmod = dataDoUltimoCommit()
+      const cache = new Map<string, string>()
       const urls = ROUTES.filter((route) => !route.noindex && !route.canonical)
-        .map(
-          (route) =>
-            `  <url>\n    <loc>${canonicalFor(route)}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`,
-        )
+        .map((route) => {
+          const imagens = imagensDe(route.path)
+            .map((src) => `\n    <image:image>\n      <image:loc>${BUSINESS.url}${src}</image:loc>\n    </image:image>`)
+            .join('')
+          return `  <url>\n    <loc>${canonicalFor(route)}</loc>\n    <lastmod>${lastmodDe(route.path, cache)}</lastmod>${imagens}\n  </url>`
+        })
         .join('\n')
 
       this.emitFile({
         type: 'asset',
         fileName: 'sitemap.xml',
-        source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+        source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls}\n</urlset>\n`,
       })
     },
   }

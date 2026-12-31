@@ -68,7 +68,87 @@ export type PaginaServico = {
   detalhe: string
   perguntas: Pergunta[]
   relacionados: Service[]
+  /** Guias sobre o mesmo assunto: [rótulo, caminho]. */
+  guias: [string, string][]
 }
+
+/**
+ * Serviços vizinhos de cada serviço, por assunto. Antes era um filtro que
+ * sempre devolvia corte, barba e corte + barba: os serviços menores (botox,
+ * selagem, pintura, depilação) só recebiam link da home e de /servicos.
+ */
+const RELACIONADOS: Record<string, string[]> = {
+  corte: ['corte-barba', 'barba', 'pezinho'],
+  barba: ['corte-barba', 'pintura-barba', 'corte'],
+  'corte-barba': ['corte', 'barba', 'pintura-barba-cabelo'],
+  pezinho: ['corte', 'sobrancelha', 'depilacao'],
+  sobrancelha: ['pezinho', 'depilacao', 'barba'],
+  'pintura-barba': ['pintura-cabelo', 'pintura-barba-cabelo', 'barba'],
+  'pintura-cabelo': ['pintura-barba', 'pintura-barba-cabelo', 'hidratacao'],
+  'pintura-barba-cabelo': ['pintura-barba', 'pintura-cabelo', 'corte-barba'],
+  hidratacao: ['botox', 'selagem', 'corte'],
+  selagem: ['botox', 'hidratacao', 'corte'],
+  botox: ['selagem', 'hidratacao', 'corte'],
+  depilacao: ['sobrancelha', 'pezinho', 'barba'],
+}
+
+const G = {
+  tesoura: ['Corte masculino na tesoura', '/guias/corte-na-tesoura'],
+  degrade: ['Tipos de degradê', '/guias/tipos-de-degrade'],
+  classicos: ['Cortes clássicos masculinos', '/guias/cortes-classicos-masculinos'],
+  barba: ['Barba desenhada', '/guias/barba-desenhada'],
+  longo: ['Cabelo longo masculino', '/guias/cabelo-longo-masculino'],
+  crescer: ['Como deixar o cabelo crescer', '/guias/como-deixar-o-cabelo-crescer'],
+  cacheado: ['Corte para cabelo cacheado', '/guias/corte-cabelo-cacheado-masculino'],
+  jit: ['Jit fade', '/guias/jit-fade'],
+  lowTaper: ['Low taper', '/guias/low-taper'],
+  mullet: ['Mullet moderno e baby mullet', '/guias/mullet-moderno'],
+  sidePart: ['Side part', '/guias/side-part'],
+  buzz: ['Buzz cut', '/guias/buzz-cut'],
+} satisfies Record<string, [string, string]>
+
+/** Guias que tratam do assunto de cada serviço (só onde o guia fala dele). */
+const GUIAS_DO_SERVICO: Record<string, [string, string][]> = {
+  corte: [G.tesoura, G.degrade, G.classicos],
+  barba: [G.barba],
+  'corte-barba': [G.barba, G.tesoura],
+  pezinho: [G.degrade, G.jit],
+  'pintura-barba': [G.barba],
+  'pintura-barba-cabelo': [G.barba],
+  hidratacao: [G.longo, G.crescer, G.cacheado],
+  selagem: [G.longo, G.crescer],
+  botox: [G.longo, G.crescer],
+}
+
+/** Guia de cada corte: o assunto por extenso, para quem quer ler mais. */
+const GUIAS_DO_CORTE: Record<string, [string, string][]> = {
+  degrade: [G.degrade],
+  'low-fade': [G.degrade, G.lowTaper],
+  'mid-fade': [G.degrade],
+  'skin-fade': [G.degrade],
+  'degrade-v': [G.degrade],
+  mullet: [G.mullet],
+  social: [G.sidePart, G.classicos],
+  americano: [G.sidePart, G.classicos],
+  militar: [G.buzz, G.classicos],
+}
+
+/**
+ * Description montada por frases inteiras: entra a frase seguinte enquanto o
+ * total couber em 155 caracteres. Cortar no meio da frase deixava "Máquina."
+ * e "É o." soltos no fim.
+ */
+export function descricaoPorFrases(inicio: string, frases: string[], fim = '', max = 155): string {
+  let texto = inicio
+  for (const f of frases) {
+    const tentativa = `${texto} ${f}`
+    if ((fim ? `${tentativa} ${fim}` : tentativa).length > max) break
+    texto = tentativa
+  }
+  return fim ? `${texto} ${fim}` : texto
+}
+
+const frases = (t: string) => t.match(/[^.!?]+[.!?]+/g)?.map((f) => f.trim()) ?? [t]
 
 function perguntasDoServico(s: Service): Pergunta[] {
   const nome = s.name.toLowerCase()
@@ -102,10 +182,14 @@ export const PAGINAS_SERVICO: PaginaServico[] = SERVICES.map((s) => {
     path: `/servicos/${s.id}`,
     titulo: `${termo} em Goiânia · ${BUSINESS.shortName}`,
     h1: `${termo} no Jardim América`,
-    descricao: `${termo} na ${BUSINESS.shortName}, Jardim América, Goiânia: ${precoTexto(s)}, cerca de ${s.minutes} min. ${s.description}`,
+    descricao: descricaoPorFrases(
+      `${termo} na ${BUSINESS.shortName}, Jardim América, Goiânia: ${precoTexto(s)}, cerca de ${s.minutes} min.`,
+      frases(s.description),
+    ),
     detalhe: DETALHE[s.id] ?? s.description,
     perguntas: perguntasDoServico(s),
-    relacionados: SERVICES.filter((o) => o.id !== s.id && (o.highlight || o.id.startsWith(s.id.split('-')[0]))).slice(0, 3),
+    relacionados: (RELACIONADOS[s.id] ?? []).map((id) => SERVICES.find((o) => o.id === id)).filter((o): o is Service => !!o),
+    guias: GUIAS_DO_SERVICO[s.id] ?? [],
   }
 })
 
@@ -182,6 +266,8 @@ export type PaginaCorte = {
   h1: string
   descricao: string
   guia: GuiaCorte
+  /** Guias sobre o mesmo corte: [rótulo, caminho]. */
+  guias: [string, string][]
   perguntas: Pergunta[]
 }
 
@@ -192,8 +278,9 @@ export const PAGINAS_CORTE: PaginaCorte[] = CUTS.map((c) => ({
   path: `/cortes/${c.id}`,
   titulo: `Corte ${c.name} em Goiânia · ${BUSINESS.shortName}`,
   h1: `Corte ${c.name}`,
-  descricao: `${c.name} na ${BUSINESS.shortName}, Jardim América, Goiânia. ${c.blurb} Corte ${precoTexto(corte)}.`,
+  descricao: descricaoPorFrases(`${c.name} na ${BUSINESS.shortName}, Jardim América, Goiânia.`, frases(c.blurb), `Corte ${precoTexto(corte)}.`),
   guia: GUIA_CORTE[c.id],
+  guias: GUIAS_DO_CORTE[c.id] ?? [],
   perguntas: [
     {
       q: `Onde fazer o corte ${c.name} em Goiânia?`,

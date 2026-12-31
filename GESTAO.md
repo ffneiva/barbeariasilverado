@@ -24,7 +24,7 @@ Cada item tem uma sugestão; dá para implementar com a sugestão e mudar depois
 
 Feito no branch `gestao`, nada publicado e nada criado na AWS.
 
-- **API**: `api/gestao/` (`rotas.mjs` com todas as rotas da seção 5, `calculo.mjs`, `validacao.mjs`, `repo-dynamo.mjs`, `repo-memoria.mjs`, `index.mjs`). Testes: `node api/gestao/teste.mjs` (30 casos, banco em memória, sem AWS), também dentro do `npm run check`, que o deploy roda.
+- **API**: `api/gestao/` (`rotas.mjs` com todas as rotas da seção 5, `calculo.mjs`, `validacao.mjs`, `repo-dynamo.mjs`, `repo-memoria.mjs`, `index.mjs`). Testes: `node api/gestao/teste.mjs` (37 casos, banco em memória, sem AWS), também dentro do `npm run check`, que o deploy roda.
 - **Telas**: `src/painel/gestao/` (Hoje, Lançar, Clientes e ficha, Lucro, Custos fixos, Catálogo e ajustes, Rascunhos, Chaves), carregadas só quando a aba abre (chunk próprio no build). `painel/index.html` ganhou o manifest para o Lucas pôr o painel na tela inicial do celular.
 - **Painel canônico** (`_infra-sites/painel-comum`): papéis por variável (`PAPEIS`, `SESSAO_HORAS_<PAPEL>`), abas extras, aba inicial por papel e `#aba/subcaminho`, no `index.mjs`, `front/painel.ts`, `front/config-tipo.ts` e README; `node teste.mjs` passa. `painel-site.sh` repassa `PAINEL_PAPEIS` e `PAINEL_SESSAO_HORAS_*`; `sites/barbeariasilverado.env` tem `PAINEL_PAPEIS=admin,leitura,gestao` e a sessão de 7 dias comentada (decisão 1).
 - **Infra, ainda não rodada**: `_infra-barbeariasilverado/aws-gestao.sh`, `aws-gestao-proxy.sh` (com `--remover`) e `testar-gestao.py`. O `aws-painel-proxy.sh` agora mantém `/api/gestao/*` antes de `/api/*` quando é rodado de novo.
@@ -32,7 +32,7 @@ Feito no branch `gestao`, nada publicado e nada criado na AWS.
 Como ver no computador, sem AWS:
 
 - `npm run gestao:dev` sobe o painel em http://127.0.0.1:4195/painel/ com o mesmo código da Lambda e banco em memória, com dados fictícios de novembro e dezembro (sem `--exemplo`: `node scripts/gestao-dev.mjs`). Entrar com `lucas@teste` (papel gestao), `felipe@teste` (admin) ou `leitura@teste`, qualquer senha.
-- `npm run gestao:roteiro` (Edge pelo Playwright): configura custos, lança 5 atendimentos (vários itens, desconto, cliente novo, pagamento dividido), lança custos fixos, abre o lucro, o histórico de um cliente, cria uma chave, lança pela API, manda texto livre e confirma o rascunho, no computador (1440×900) e no celular (390×844). Prints em `E:/claude-tmp/silverado/gestao`. Falha se a API devolver 403, 404 ou 5xx.
+- `npm run gestao:roteiro` (Edge pelo Playwright): configura custos, lança 5 atendimentos (vários itens, desconto, cliente novo, pagamento dividido), lança custos fixos, abre o lucro, o histórico de um cliente, cria uma chave, lança pela API, manda texto livre e confirma o rascunho, no computador (1440×900) e no celular (390×844). Prints em `E:/claude-tmp/silverado/gestao`. Falha se a API devolver 403, 404 ou 5xx. Usa portas livres (ou `--porta N`, que usa N e N+1).
 
 Diferenças em relação ao desenho abaixo:
 
@@ -80,7 +80,7 @@ Custo da escolha: o segredo do JWT fica configurado em duas Lambdas. Para trocar
 ```
 celular do Lucas ou automação
   └─ https://barbeariasilverado.com.br/api/gestao/...
-       CloudFront E3SE8DO731S3K9
+       CloudFront do site (o ID da distribuição fica fora do repositório, como no workflow)
          comportamento /api/gestao/*  (fica ANTES do /api/*)
            origem "gestao-lambda" = Function URL da silverado-gestao
            + cabeçalho x-geo-proxy = segredo próprio da gestão
@@ -129,7 +129,7 @@ Chave primária: `pk` (S) + `sk` (S). Um índice secundário global:
 | Custo fixo | `MES#AAAA-MM` | `F#<fixoId>` | aluguel, água etc. do mês |
 | Rascunho | `RASCUNHOS` | `<recebidoEm ISO>#<rascunhoId>` | texto livre pendente de confirmação |
 | Chave de API | `CHAVES` | `<chaveId>` | nome, hash do segredo, escopos, último uso, revogação |
-| Idempotência | `IDEM#<origem>` | `<idExterno>` | qual atendimento ou rascunho aquele `idExterno` criou (TTL 30 dias) |
+| Idempotência | `IDEM#A#<origem>` e `IDEM#R#<origem>` | `<idExterno>` | qual atendimento (A) ou rascunho (R) aquele `idExterno` criou (TTL 30 dias). Separados para um não sobrescrever o outro |
 | Limite de uso | `TAXA#<chaveId>` | `AAAAMMDDHHMM` | contador por minuto da chave (TTL 10 min) |
 | Auditoria | `LOG#AAAA-MM` | `<em ISO>#<aleatório>` | quem criou, mudou ou apagou o quê (só ids, sem nome nem texto; TTL 24 meses) |
 
@@ -366,7 +366,7 @@ Base: `https://barbeariasilverado.com.br/api/gestao`. Corpo e resposta em JSON U
 Toda rota exige `Authorization: Bearer <credencial>`:
 
 - **Sessão do painel:** o token devolvido por `POST /api/login`. A Lambda confere a assinatura (`verificar`), lê o usuário em `silverado-usuarios`, confere `versao` (senha trocada ou "sair de todos" derruba) e o papel (`admin` ou `gestao`; `leitura` recebe 401 `permissao`).
-- **Chave de API:** `slvg_<chaveId>_<segredo>`, onde o segredo tem 43 caracteres base64url (32 bytes aleatórios). A Lambda busca a chave por `chaveId` (GetItem), compara `HMAC-SHA256(SEGREDO_CHAVES, segredo)` com o hash guardado em tempo constante, recusa chave revogada e confere o escopo da rota. Chave inválida espera de 300 a 600 ms antes do 401.
+- **Chave de API:** `slvg_<chaveId>_<segredo>`, onde o segredo tem 43 caracteres base64url (32 bytes aleatórios). A Lambda busca a chave por `chaveId` (GetItem), compara `HMAC-SHA256(SEGREDO_CHAVES, segredo)` com o hash guardado em tempo constante, recusa chave revogada e confere o escopo da rota. Chave inválida volta 401 na hora, sem espera: o segredo tem 256 bits e a comparação é em tempo constante, e uma pausa deixaria quem manda chaves falsas ocupar as 5 execuções reservadas da Lambda e travar o lançamento no balcão.
 
 Escopos de chave:
 
@@ -402,11 +402,13 @@ Sempre JSON, nunca HTML:
 | 401 | `permissao` | papel ou escopo não libera a rota (nunca 403, ver 2.3) |
 | 409 | `versao` | edição sobre dado desatualizado (`versao` enviada difere da gravada); a resposta traz o registro atual |
 | 409 | `telefone-existe` | cliente novo com telefone de outro cliente; traz `cliente: { id, nome }` |
+| 409 | `idexterno-rascunho` | `POST /atendimentos` com um `idExterno` que já chegou como texto livre (`POST /rascunhos`); traz `rascunho: { id }`. O Lucas confere o rascunho no painel |
 | 422 | `validacao` | campos inválidos, com o mapa `campos` |
 | 422 | `nao-encontrado` | id de cliente, atendimento, fixo, rascunho, item ou chave que não existe |
-| 422 | `cliente-ambiguo` | cliente por nome sem telefone e há mais de um com o mesmo nome; traz `candidatos: [{ id, nome, ultimaVisita }]` |
+| 422 | `cliente-ambiguo` | cliente por nome sem telefone e há mais de um com o mesmo nome; traz `candidatos: [{ id, nome, ultimaVisita }]` (sessão ou chave com `clientes:ler`) ou só `quantidade` (chave sem `clientes:ler`) |
 | 422 | `rascunho-resolvido` | confirmar ou descartar rascunho que já não está pendente |
 | 429 | `limite` | limite da chave; traz `tentarEmSegundos` |
+| 429 | `rascunhos-cheio` | já há 200 rascunhos pendentes; traz `pendentes`. Conferir ou descartar no painel libera |
 | 500 | `interno` | falha inesperada; nada foi gravado pela metade (gravações são transações) |
 
 Códigos usados em `campos`: `obrigatorio`, `centavos` (não é inteiro de 0 a 1.000.000), `quantidade` (inteiro de 1 a 20), `item-desconhecido`, `item-inativo`, `itens` (lista vazia ou com mais de 20), `dia` (formato), `dia-futuro`, `dia-antigo` (mais de 400 dias atrás), `hora`, `pagamento` (forma desconhecida), `pagamentos-soma` (partes não somam o total), `telefone`, `nome`, `texto-longo`, `categoria`, `mes`.
@@ -433,12 +435,12 @@ Códigos usados em `campos`: `obrigatorio`, `centavos` (não é inteiro de 0 a 1
 
 | Campo | Regra |
 |---|---|
-| `idExterno` | opcional, até 80 caracteres. Mesmo `idExterno` da mesma origem (a chave, ou o usuário no painel) em até 30 dias não cria outro atendimento: devolve o primeiro com 200 e `repetido: true`. O front do painel sempre manda um (gerado ao abrir a tela de lançar), o que resolve toque duplo e reenvio com internet ruim. Automações devem mandar o id da mensagem |
+| `idExterno` | opcional, até 80 caracteres. Mesmo `idExterno` da mesma origem (a chave, ou o usuário no painel) em até 30 dias não cria outro atendimento: devolve o primeiro com 200 e `repetido: true`. O front do painel sempre manda um (gerado ao abrir a tela de lançar), o que resolve toque duplo e reenvio com internet ruim. Automações devem mandar o id da mensagem. Se o atendimento mudar de mês (o id muda), o registro passa a apontar para o id novo. Se o mesmo `idExterno` já chegou como texto livre: 409 `idexterno-rascunho` |
 | `dia`, `hora` | opcionais; padrão agora em Brasília. Dia futuro recusado; mais de 400 dias atrás recusado |
 | `cliente` | um de: `{ "id": "c-..." }`; `{ "nome": "...", "telefone": "..." }` (acha pelo telefone, senão pelo nome exato normalizado se for único, senão cria); `{ "nome": "..." }` (o mesmo, sem telefone; dois ou mais com o nome: 422 `cliente-ambiguo`); `null` ou ausente para sem cadastro |
-| `itens` | 1 a 20 linhas. `itemId` do catálogo, ativo. `quantidade` padrão 1. `precoCentavos` padrão o preço padrão do item. `custoCentavos` opcional (custo só desta linha) |
+| `itens` | 1 a 20 linhas. `itemId` do catálogo, ativo. `quantidade` padrão 1. `precoCentavos` padrão o preço padrão do item. `custoCentavos` opcional (custo unitário só desta linha; a edição pela tela mantém) |
 | `totalCentavos` | opcional. Se vier e diferir da soma das linhas, a diferença é rateada (4.2) |
-| `pagamento` ou `pagamentos` | `pagamento`: `pix`, `dinheiro`, `debito`, `credito`, `outro`. Ou `pagamentos: [{ "forma": "pix", "valorCentavos": 5000 }, { "forma": "dinheiro", "valorCentavos": 5500 }]`, somando o total |
+| `pagamento` ou `pagamentos` | `pagamento`: `pix`, `dinheiro`, `debito`, `credito`, `outro`. Ou `pagamentos: [{ "forma": "pix", "valorCentavos": 5000 }, { "forma": "dinheiro", "valorCentavos": 5500 }]`, somando o total (com uma forma só também: valor diferente do total dá 422 `pagamentos-soma`) |
 | `observacao` | opcional, até 280 caracteres, caracteres de controle removidos |
 
 Resposta 201 (ou 200 com `repetido: true`):
@@ -480,7 +482,7 @@ Os números de custo e lucro da resposta são os de agora (se o custo mudar depo
 | `POST /clientes` | sessão | `{ "nome": "João Pedro", "telefone": "62991234567" }`; nome de 2 a 60 caracteres; telefone opcional. 201 com o cliente; telefone repetido: 409 `telefone-existe` |
 | `GET /clientes/{id}` | sessão | perfil + histórico completo (pelo índice `por-cliente`) + `indicadores` (visitas, gasto total, ticket médio, intervalo médio, itens mais feitos, formas de pagamento) |
 | `PUT /clientes/{id}` | sessão | `{ "nome"?, "telefone"?, "versao" }`; renomear atualiza `clienteNome` nos atendimentos dele |
-| `DELETE /clientes/{id}` | sessão | **apagar por LGPD**: apaga o perfil e, em cada atendimento dele, remove `cli`, `clienteNome` e `observacao`. Os valores ficam (o faturamento do mês não muda), como "sem cadastro". Resposta `{ "apagado": true, "atendimentosAnonimizados": 7 }` |
+| `DELETE /clientes/{id}` | sessão | **apagar por LGPD**: apaga o perfil e, em cada atendimento dele, remove `cli`, `clienteNome` e `observacao` e grava `anon` (id aleatório `x-...`, o mesmo para todos os atendimentos dele, sem ligação com a pessoa) e `anonPrimeira` (dia da primeira visita). Na tela aparecem como "sem cadastro"; faturamento, clientes atendidos e novos dos meses passados não mudam (só o "retorno dos novos" e o intervalo médio, que vêm da lista de clientes de hoje). Resposta `{ "apagado": true, "atendimentosAnonimizados": 7, "rascunhosCitam": 1 }`: `rascunhosCitam` conta as mensagens pendentes com o nome no texto, para o Lucas conferir ou descartar |
 | `POST /clientes/{id}/juntar` | sessão | `{ "outroId": "c-..." }`: move os atendimentos do outro para este e apaga o outro (cliente cadastrado duas vezes). Fase 2 |
 
 ### 5.5 Catálogo e ajustes
@@ -490,10 +492,10 @@ Os números de custo e lucro da resposta são os de agora (se o custo mudar depo
 | `GET /catalogo` | sessão ou chave `catalogo:ler` | itens (`id`, `tipo`, `nome`, `precoCentavos`, `aPartirDe`, `ativo`, `ordem`; para sessão também `custos` e `custoAtualCentavos`) e as formas de pagamento. Chave não vê custo |
 | `POST /catalogo` | sessão | `{ "tipo": "servico", "nome": "Relaxamento", "precoCentavos": 6000, "aPartirDe": false, "custoCentavos": 900 }` |
 | `PUT /catalogo/{itemId}` | sessão | `{ "nome"?, "precoCentavos"?, "aPartirDe"?, "ativo"?, "ordem"?, "versao" }`. Mudar o preço padrão não altera atendimentos já lançados |
-| `POST /catalogo/{itemId}/custos` | sessão | `{ "custoCentavos": 750, "desde": "2027-03-01" }`; `desde` ausente: hoje; se for o primeiro custo do item, vira `null` (vale para trás) |
+| `POST /catalogo/{itemId}/custos` | sessão | `{ "custoCentavos": 750, "desde": "2027-03-01" }`; `desde` ausente: hoje; se for o primeiro custo do item, vira `null` (vale para trás) e, se veio data, a resposta traz `avisos: [{ "tipo": "primeiro-custo" }]`. A vigência é por dia: um custo novo com data de hoje vale também para o que já foi lançado hoje |
 | `PUT /catalogo/{itemId}/custos` | sessão | `{ "custos": [...], "versao" }`: troca a lista inteira (corrigir um custo digitado errado) |
 | `GET /ajustes` | sessão | taxas, limite do MEI, regra de sumido |
-| `PUT /ajustes` | sessão | `{ "taxas"?: { "credito": { "bps": 498, "desde": "2027-02-01" } }, "limiteMeiCentavos"?, "sumido"?, "versao" }` |
+| `PUT /ajustes` | sessão | `{ "taxas"?: { "credito": { "bps": 498, "desde": "2027-02-01" } }, "limiteMeiCentavos"?, "sumido"?, "versao" }`. Primeira taxa de uma forma sem `desde`: vale para trás. Com `desde`: a taxa zero continua valendo antes da data |
 
 Catálogo inicial (gravado pelo script de infra a partir de `src/lib/business.ts`, só se o item ainda não existir; custos vazios):
 
@@ -583,8 +585,8 @@ O CSV sai no próprio front, com o `baixarCsv` do painel (ponto e vírgula, BOM,
 |---|---|
 | `texto` | obrigatório, 1 a 2.000 caracteres (transcrição de áudio ou mensagem digitada) |
 | `origem` | opcional, até 30 caracteres (`whatsapp`, `voz`, `atalho`...) |
-| `idExterno` | opcional, mesma idempotência do atendimento |
-| `recebidoEm` | opcional; padrão agora. Serve de data sugerida do atendimento |
+| `idExterno` | opcional, mesma idempotência do atendimento. Se esse `idExterno` já virou atendimento, a resposta é 200 com `repetido: true` e o `atendimento` (não cria rascunho) |
+| `recebidoEm` | opcional; padrão agora. Serve de data sugerida do atendimento. Fora da janela de 400 dias para trás a 5 minutos para a frente, vale agora |
 
 Resposta 202:
 
@@ -600,7 +602,7 @@ Nada vira atendimento sem o Lucas confirmar.
 | `POST /rascunhos/{id}/confirmar` | sessão | corpo = um atendimento (mesmo formato do `POST /atendimentos`, já revisado pelo Lucas). Cria o atendimento e marca o rascunho como confirmado na mesma transação. Resposta igual à do `POST /atendimentos` |
 | `POST /rascunhos/{id}/descartar` | sessão | marca como descartado |
 
-Rascunho pendente há mais de 30 dias aparece com aviso; não some sozinho.
+Rascunho pendente há mais de 30 dias aparece com aviso e some sozinho com 90 dias (TTL; a lista mostra quantos dias faltam). No máximo 200 pendentes: o 201º recebe 429 `rascunhos-cheio`.
 
 ### 5.9 Chaves de API (só admin, só por sessão)
 
@@ -640,20 +642,22 @@ De cima para baixo:
 3. **Hoje**: três números em linha (faturamento, atendimentos, lucro bruto) no estilo dos números do Resumo, sem caixa em volta.
 4. **Atendimentos de hoje**: lista em linhas (hora, cliente, itens, valor, forma de pagamento). Tocar abre a edição.
 5. **O mês até agora**: faturamento, lucro bruto, fixos lançados, lucro líquido até agora, com a variação contra o mesmo período do mês anterior (o mesmo `delta` do painel).
-6. **Avisos** em texto simples: itens sem custo (link para o Catálogo), fixos faltando (link para Custos fixos).
+6. **Avisos** em texto simples: itens sem custo (link para o Catálogo), fixos faltando (link para Custos fixos). O resumo deles fica também embaixo do próprio número ("sem custo de 18 itens" no lucro bruto, "faltam aluguel e água" no lucro líquido), visível sem rolar.
+
+No celular, o papel `gestao` não vê a barra principal do painel dentro da Gestão (sobra tela para o trabalho); "Site e conta", no fim das sub-abas, leva às abas do site (decisão 2 continua valendo).
 
 ### 6.2 Lançar atendimento (meta: menos de 10 segundos)
 
 Tela cheia no celular, uma coluna, sem rolagem no caso comum:
 
 1. **Cliente**: campo de busca com foco automático. Embaixo, sem digitar nada, os clientes atendidos nos últimos 7 dias como linhas tocáveis. Digitar 2 letras ou 4 números filtra na hora (a lista de clientes já está no aparelho). Se não achar: "Cadastrar *João Pe*" (abre o telefone, opcional) e "Sem cadastro".
-2. **O que fez**: botões grandes em grade de 2 colunas com os serviços na ordem de `maisUsados`, e embaixo os produtos. Tocar marca (borda e texto em prata, sem preenchimento colorido); tocar de novo desmarca. Cada item marcado vira uma linha no resumo com o preço padrão; tocar no preço abre o teclado numérico para mudar ("47" ou "47,50"). Quantidade: botões − e + na linha (para 2 pomadas).
-3. **Total**: soma ao vivo (calculada por `calculo.mjs`). "Cobrei outro valor" troca para um campo de total, e o desconto é rateado (4.2); a tela mostra "desconto de R$ 9,00".
+2. **O que fez**: botões grandes em grade de 2 colunas com os serviços na ordem de `maisUsados`, e embaixo os produtos. Aparecem os 6 serviços e os 4 produtos mais usados; "Mostrar todos" abre o resto (fica aberto enquanto o painel estiver aberto; item marcado aparece sempre). Tocar marca (borda dupla, traço grosso à esquerda e fundo um tom acima, sem cor); tocar de novo desmarca. O último item marcado aparece no rodapé, com o preço editável ao lado do Salvar: desconto em produto sem rolar até o resumo. Cada item marcado vira uma linha no resumo com o preço padrão; tocar no preço abre o teclado numérico para mudar ("47" ou "47,50"). Quantidade: botões − e + na linha (para 2 pomadas).
+3. **Total**: soma ao vivo (calculada por `calculo.mjs`); um preço de linha inválido deixa o total "valor inválido". "Cobrei outro valor" troca para um campo de total, e o desconto é rateado (4.2); a tela mostra "desconto de R$ 9,00". Mexer nos itens ou num preço depois disso volta o total para a soma, com aviso. Preço 0 aparece como "cortesia" e o Salvar pede confirmação; preço abaixo do custo do item ganha um aviso.
 4. **Pagamento**: segmentos Pix · Dinheiro · Débito · Crédito · Outro, já marcado com o último usado neste aparelho. "Dividir" abre duas linhas de forma e valor.
 5. **Mais** (fechado por padrão): observação, outro dia ou hora.
 6. **Salvar**. Volta para Hoje com a mensagem "Lançado: Corte + Barba, R$ 80,00, Pix. Desfazer" por 10 segundos (Desfazer = `DELETE`).
 
-Caso comum: Lançar → toca o cliente recente → Corte + Barba → Pix já marcado → Salvar. Quatro toques. O `idExterno` gerado ao abrir a tela impede atendimento em dobro em toque duplo ou reenvio. Sem internet: a fase 2 guarda o lançamento no aparelho e envia quando voltar, com o mesmo `idExterno` (seguro repetir).
+Caso comum: Lançar → toca o cliente recente → Corte + Barba → Pix já marcado → Salvar. Quatro toques. Lançamento novo em andamento fica guardado na aba (sessionStorage, 2 horas, com o mesmo `idExterno`): o voltar do celular não perde o que foi marcado ("Voltou o lançamento que não foi salvo") e Cancelar pergunta antes de descartar. O `idExterno` gerado ao abrir a tela impede atendimento em dobro em toque duplo ou reenvio. Sem internet: a fase 2 guarda o lançamento no aparelho e envia quando voltar, com o mesmo `idExterno` (seguro repetir).
 
 ### 6.3 Clientes
 
@@ -664,7 +668,8 @@ Caso comum: Lançar → toca o cliente recente → Corte + Barba → Pix já mar
 
 ### 6.4 Catálogo com custos
 
-- Duas tabelas, Serviços e Produtos: nome, preço padrão, custo atual, lucro por unidade e margem. Item sem custo mostra "informar custo" no lugar.
+- **Custos que faltam**, no topo enquanto houver: uma lista com um campo de custo por item; "próximo" no teclado passa para o seguinte e um botão salva todos os preenchidos de uma vez.
+- Duas tabelas, Serviços e Produtos: nome, preço padrão, custo atual, lucro por unidade e margem. Item sem custo mostra "informar custo" e "falta custo" no lugar.
 - Marca "no site: R$ X" quando o preço padrão difere do `business.ts` (lembrete para um dos dois ser atualizado).
 - Tocar na linha abre a edição: preço padrão, "a partir de", ativo, e **custo** com "vale desde" (padrão hoje; no primeiro custo do item, "vale também para os atendimentos já lançados" vem marcado). Histórico de custos embaixo.
 - Ajuda do custo, em uma linha: "Serviço: quanto de material sai em um atendimento. Produto: quanto você pagou em uma unidade." Calculadora pequena para serviço: "Paguei R$ __ e rende __ atendimentos" preenche o custo.
@@ -674,7 +679,7 @@ Caso comum: Lançar → toca o cliente recente → Corte + Barba → Pix já mar
 ### 6.5 Custos fixos do mês
 
 - Seletor de mês (← dezembro de 2026 →).
-- **Sugestões do mês anterior** no topo, uma por linha: "Aluguel, R$ 1.200,00 em dezembro" com "Lançar igual" e "Outro valor". Água e energia sempre pedem o valor (mudam todo mês).
+- **Sugestões do mês anterior** no topo, uma por linha: "Aluguel, R$ 1.200,00 em dezembro" com "Lançar igual" e "Outro valor". Água e energia sempre pedem o valor (mudam todo mês); o campo vem vazio, com o valor do mês anterior só como dica.
 - Lançamentos do mês em linhas (categoria, descrição, valor), total no fim.
 - Novo: segmentos Aluguel · Água · Energia · Internet · MEI · Outros, valor, descrição (obrigatória em Outros).
 - Aviso fixo: "Compra de produto para revender e material de serviço não entram aqui: entram pelo custo de cada item no Catálogo."
@@ -707,7 +712,8 @@ O seletor de papel ganha "Gestão (lança atendimentos e vê o lucro)" entre "S�
 ## 7. Segurança e LGPD
 
 - **Login e sessão** do painel, sem mudança: scrypt, bloqueio progressivo, token HMAC com versão do usuário. A gestão confere a versão a cada chamada (senha trocada derruba a gestão também).
-- **Papéis**: `leitura` não vê nada da gestão (dado financeiro). `gestao` não gerencia usuários nem chaves. Chave de API só cria (atendimento ou rascunho) e lê catálogo sem custo; nunca lê relatório, cliente completo ou apaga.
+- **Papéis**: `leitura` não vê nada da gestão (dado financeiro). `gestao` não gerencia usuários nem chaves. Chave de API só cria (atendimento ou rascunho) e lê catálogo sem custo; nunca lê relatório, cliente completo ou apaga. Sem `clientes:ler`, a resposta do atendimento traz só o id do cliente (nunca o nome achado pelo telefone) e o `cliente-ambiguo` só a quantidade.
+- **Usuário sem `papel`** gravado em `silverado-usuarios` conta como `admin` (regra herdada do painel, para o usuário do Felipe criado antes dos papéis). Antes de publicar, conferir que só o Felipe está sem papel.
 - **Chaves**: 32 bytes aleatórios, só o HMAC com pimenta (`SEGREDO_CHAVES`, fora do banco) é guardado; comparação em tempo constante; revogação imediata; limite por minuto; último uso visível.
 - **Proxy**: Function URL só aceita chamada com o segredo do CloudFront (`EXIGIR_PROXY=1`, segredo próprio da gestão).
 - **IAM mínimo** (role `silverado-gestao-lambda`): `GetItem`, `PutItem`, `UpdateItem`, `DeleteItem`, `Query`, `ConditionCheckItem` em `silverado-gestao` e no índice `por-cliente`; só `GetItem` em `silverado-usuarios`; logs. Sem Scan. A role do painel não ganha nada.
@@ -716,8 +722,8 @@ O seletor de papel ganha "Gestão (lança atendimentos e vê o lucro)" entre "S�
 - **Logs**: a Lambda não registra corpo de requisição nem nome de cliente; só rota, status, código de erro e duração. Retenção de 30 dias.
 - **Auditoria** (`LOG#`): quem criou, editou ou apagou atendimento, cliente, fixo, item, chave; com ids, sem nome nem texto.
 - **Backup**: PITR (35 dias) e proteção contra exclusão da tabela. Exportação completa em JSON para o admin na fase 2.
-- **Custo**: concorrência reservada 5 na Lambda e limite por chave seguram um abuso; sob demanda, o uso normal fica em centavos por mês.
-- **LGPD**: do cliente, só nome e telefone (opcional). Apagar cliente remove nome, telefone e observações e desvincula o histórico (5.4). Texto de rascunho é apagado ao confirmar ou descartar. Observação limitada a 280 caracteres com o aviso de não anotar dado sensível. Os dados dos clientes são da barbearia (controladora); o Felipe opera o sistema. Vale o Lucas avisar no balcão que guarda nome e telefone para o histórico. A política de privacidade do site fala dos visitantes do site e não precisa mudar por isto.
+- **Custo**: concorrência reservada 5 na Lambda e limite por chave seguram um abuso; sob demanda, o uso normal fica em centavos por mês. Chave falsa é recusada sem espera (ver 5.1), rota com id fora do formato volta 400 antes de tocar no banco, e o teto de 200 rascunhos pendentes limita o que uma chave vazada consegue gravar.
+- **LGPD**: do cliente, só nome e telefone (opcional). Apagar cliente remove nome, telefone e observações e desvincula o histórico (5.4). Texto de rascunho é apagado ao confirmar ou descartar, e o pendente some com 90 dias; ao apagar um cliente, o painel avisa quantos rascunhos pendentes citam o nome. Observação limitada a 280 caracteres com o aviso de não anotar dado sensível. Os dados dos clientes são da barbearia (controladora); o Felipe opera o sistema. Vale o Lucas avisar no balcão que guarda nome e telefone para o histórico. A política de privacidade do site fala dos visitantes do site e não precisa mudar por isto.
 
 ---
 
@@ -794,6 +800,7 @@ Mudanças genéricas, com os padrões de hoje mantidos (a Thaynara não muda nad
 
 ### 9.4 Ir ao ar
 
+0. Antes do front: `bash painel-site.sh barbeariasilverado` com `PAINEL_PAPEIS=admin,leitura,gestao` (sem isso, o `POST /usuarios` com papel `gestao` cai em `leitura` em silêncio) e conferir em `silverado-usuarios` que só o Felipe está sem `papel` (sem papel conta como admin).
 1. Com o ok: `git fetch` e rebase do `gestao` sobre o `main` atual (outros agentes publicam no `main`; os conflitos possíveis estão em `src/painel/*` e `scripts/check-logic.ts`). Conferir que o `painel.ts` do `main` não recebeu outra sincronização no meio; se recebeu, sincronizar de novo a partir do painel-comum.
 2. Merge no `main` e `git push origin main`: o GitHub Actions faz lint, `check` (já com os testes da gestão), build e publica. A aba Gestão aparece só para quem é `admin` (o Felipe) até existir alguém com papel `gestao`.
 3. Conferência no ar: painel abre para o Felipe, Resumo igual, aba Gestão carrega, lançamento de teste em dia passado e apagado, `testar-gestao.py` verde.
@@ -822,7 +829,7 @@ Mudanças genéricas, com os padrões de hoje mantidos (a Thaynara não muda nad
 
 ### 10.2 WhatsApp e automações
 
-- Uma automação (n8n, Make, a instância Evolution do Felipe) recebe a mensagem, tenta montar o JSON e chama `POST /atendimentos` com `idExterno` = id da mensagem; se não conseguir, manda o texto para `POST /rascunhos`. Responde ao Lucas com o resumo devolvido pela API ("Lançado: Corte + Barba, R$ 75,00, Pix").
+- Uma automação (n8n, Make, a instância Evolution do Felipe) recebe a mensagem, tenta montar o JSON e chama `POST /atendimentos` com `idExterno` = id da mensagem; se não conseguir (ou se a resposta se perder), manda o texto para `POST /rascunhos` com o mesmo `idExterno`. Se o atendimento já tinha sido criado, o `/rascunhos` devolve o atendimento com `repetido: true` em vez de criar um rascunho, então não há lançamento em dobro. Responde ao Lucas com o resumo devolvido pela API ("Lançado: Corte + Barba, R$ 75,00, Pix").
 - Cada automação tem a própria chave, com nome e só os escopos que usa; revogar uma não afeta as outras.
 
 ### 10.3 Fora do escopo agora

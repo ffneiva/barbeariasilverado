@@ -230,6 +230,7 @@ export function totaisMes({ mes, atendimentos, fixos = [], catalogo, ajustes, cl
   const porSemana = Array.from({ length: 7 }, (_, s) => ({ semana: s, atendimentos: 0, faturamentoCentavos: 0 }))
   const clis = new Set()
   const semCusto = new Set()
+  const anonPrimeira = new Map()
   for (const a of ats) {
     const c = calcularAtendimento(a, catalogo, ajustes)
     t.tabelaCentavos += c.tabelaCentavos
@@ -262,17 +263,22 @@ export function totaisMes({ mes, atendimentos, fixos = [], catalogo, ajustes, cl
     const s = porSemana[semanaDe(a.dia)]
     s.atendimentos++
     s.faturamentoCentavos += c.totalCentavos
-    if (a.cli) clis.add(a.cli)
-    else t.semCadastro++
+    // Cliente apagado (LGPD) vira um id anônimo (anon) e continua contando
+    // como uma pessoa, com a primeira visita guardada sem o nome.
+    const idCli = a.cli ?? a.anon
+    if (idCli) {
+      clis.add(idCli)
+      if (!a.cli && a.anonPrimeira) anonPrimeira.set(idCli, a.anonPrimeira)
+    } else t.semCadastro++
   }
   t.lucroBrutoCentavos = t.faturamentoCentavos - t.custoItensCentavos - t.taxasCentavos
   t.lucroLiquidoCentavos = t.lucroBrutoCentavos - t.fixosCentavos
   t.clientesAtendidos = clis.size + t.semCadastro
   for (const id of clis) {
-    const c = clientes.get(id)
-    if (!c?.primeiraVisita) continue
-    if (c.primeiraVisita.startsWith(mes)) t.novos++
-    else if (c.primeiraVisita < `${mes}-01`) t.voltaram++
+    const primeira = clientes.get(id)?.primeiraVisita ?? anonPrimeira.get(id)
+    if (!primeira) continue
+    if (primeira.startsWith(mes)) t.novos++
+    else if (primeira < `${mes}-01`) t.voltaram++
   }
   t.recorrencia = t.novos + t.voltaram ? t.voltaram / (t.novos + t.voltaram) : 0
   if (t.atendimentos) {
@@ -299,7 +305,9 @@ export function indicadoresClientes(clientes, mes) {
   const novosAnt = lista.filter((c) => c.primeiraVisita?.startsWith(anterior))
   return {
     intervaloMedioDias: intervalos.length ? intervalos.reduce((a, b) => a + b, 0) / intervalos.length : null,
-    retornoNovosMesAnterior: novosAnt.length ? { novos: novosAnt.length, voltaram: novosAnt.filter((c) => c.visitas >= 2).length } : null,
+    // Voltou = veio de novo depois do mês em que foi novo (duas vezes no
+    // primeiro mês ainda não é retorno).
+    retornoNovosMesAnterior: novosAnt.length ? { novos: novosAnt.length, voltaram: novosAnt.filter((c) => (c.ultimaVisita ?? '') >= `${mes}-01`).length } : null,
   }
 }
 

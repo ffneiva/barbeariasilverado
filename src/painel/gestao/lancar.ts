@@ -1,18 +1,35 @@
 // Lançar, editar ou conferir (rascunho) um atendimento. Caso comum em 4
 // toques: Lançar, cliente recente, Corte + Barba, Salvar (a forma de
 // pagamento já vem marcada com a última usada neste aparelho).
+// A grade mostra os itens mais usados (o resto a um toque), o último item
+// marcado aparece com o preço no rodapé, perto do Salvar (desconto sem
+// rolar), e o lançamento em andamento fica guardado na aba: Cancelar pede
+// confirmação e o voltar do celular não perde o que já foi marcado.
 import { FORMAS, lerReais, normalizar, somarDias } from '../../../api/gestao/calculo.mjs'
 import type { Forma } from '../../../api/gestao/calculo.mjs'
 import { E, ErroGestao, catalogo, clientes, invalidar, pedir } from './api'
 import type { Atendimento, Cliente, Inicio, ItemCat, Rascunho } from './api'
-import { aviso, esc, haQuanto, hoje, mensagemErro, nomeForma, reais, valorCampo } from './comum'
+import { aviso, esc, haQuanto, hoje, mensagemErro, nomeForma, plural, reais, valorCampo } from './comum'
 
-type Escolha = { itemId: string; quantidade: number; texto: string }
+/** custo: custo informado à mão naquela linha (API); a edição pela tela mantém. */
+type Escolha = { itemId: string; quantidade: number; texto: string; custo?: number }
 type ClienteSel = { tipo: 'existe'; id: string; nome: string } | { tipo: 'novo'; nome: string; telefone: string } | { tipo: 'sem' } | null
 const CHAVE_FORMA = 'slv.gestao.forma'
 const guardada = (): Forma => {
   try { const f = localStorage.getItem(CHAVE_FORMA) as Forma; return FORMAS.includes(f) ? f : 'pix' } catch { return 'pix' }
 }
+/** Lançamento novo ainda não salvo, guardado na aba (sessionStorage) por 2 horas. */
+const CHAVE_ANDAMENTO = 'slv.gestao.lancando'
+const lerAndamento = () => {
+  try {
+    const x = JSON.parse(sessionStorage.getItem(CHAVE_ANDAMENTO) ?? 'null')
+    return x && Date.now() - x.em < 2 * 3600 * 1000 ? x : null
+  } catch { return null }
+}
+const esquecerAndamento = () => { try { sessionStorage.removeItem(CHAVE_ANDAMENTO) } catch { /* segue */ } }
+/** "Mostrar todos" vale enquanto o painel estiver aberto. */
+let verTodos = false
+const MOSTRAR = { servico: 6, produto: 4 }
 
 export async function telaLancar(tela: HTMLElement, opc: { clienteId?: string; atendimentoId?: string; rascunhoId?: string }) {
   const [cat, cls, ini] = await Promise.all([catalogo(), clientes(), E.inicio ? Promise.resolve(E.inicio) : pedir<Inicio>('GET', '/inicio')])
@@ -31,6 +48,11 @@ export async function telaLancar(tela: HTMLElement, opc: { clienteId?: string; a
   const visiveis = cat.filter((i) => i.ativo || usados.has(i.id))
   const servicos = visiveis.filter((i) => i.tipo === 'servico').sort(ordem)
   const produtos = visiveis.filter((i) => i.tipo === 'produto').sort(ordem)
+  // Só esconde quando sobram pelo menos 3 (esconder 1 ou 2 não economiza tela).
+  const corte = (n: number, k: number) => (n > k + 2 ? k : n)
+  const nServ = corte(servicos.length, MOSTRAR.servico)
+  const nProd = corte(produtos.length, MOSTRAR.produto)
+  const escondidos = servicos.length - nServ + produtos.length - nProd
 
   const st = {
     idExterno: `painel-${crypto.randomUUID?.() ?? Math.random().toString(36).slice(2)}`,
@@ -46,17 +68,32 @@ export async function telaLancar(tela: HTMLElement, opc: { clienteId?: string; a
     dia: '',
     hora: '',
     salvando: false,
+    /** O total tinha "outro valor" e voltou para a soma porque os itens mudaram. */
+    voltou: false,
+    /** Último item marcado: a linha dele aparece no rodapé, perto do Salvar. */
+    ultimo: '' as string,
   }
-  if (opc.clienteId) {
+  let recuperado = false
+  if (!editar && !rascunho) {
+    const a = lerAndamento()
+    if (a && (!opc.clienteId || a.cliente?.id === opc.clienteId) && Array.isArray(a.itens) && a.itens.length) {
+      const itens = (a.itens as Escolha[]).filter((x) => porId.get(x.itemId)?.ativo)
+      if (itens.length) {
+        Object.assign(st, { idExterno: a.idExterno, cliente: a.cliente, itens, outro: a.outro, totalTexto: a.totalTexto, forma: a.forma, dividir: a.dividir, partes: a.partes, observacao: a.observacao ?? '', dia: a.dia ?? '', hora: a.hora ?? '', ultimo: a.ultimo ?? '' })
+        recuperado = true
+      }
+    }
+  }
+  if (opc.clienteId && !recuperado) {
     const c = cls.find((x) => x.id === opc.clienteId)
     if (c) st.cliente = { tipo: 'existe', id: c.id, nome: c.nome }
   }
   if (editar) {
     st.cliente = editar.cliente ? { tipo: 'existe', id: editar.cliente.id, nome: editar.cliente.nome } : { tipo: 'sem' }
     for (const l of editar.itens) {
-      const ja = st.itens.find((x) => x.itemId === l.itemId && lerReais(x.texto) === l.precoCentavos)
+      const ja = st.itens.find((x) => x.itemId === l.itemId && lerReais(x.texto) === l.precoCentavos && x.custo === l.custoInformadoCentavos)
       if (ja) ja.quantidade += l.quantidade
-      else st.itens.push({ itemId: l.itemId, quantidade: l.quantidade, texto: valorCampo(l.precoCentavos) })
+      else st.itens.push({ itemId: l.itemId, quantidade: l.quantidade, texto: valorCampo(l.precoCentavos), ...(l.custoInformadoCentavos != null ? { custo: l.custoInformadoCentavos } : {}) })
     }
     if (editar.pagamentos.length > 1) {
       st.dividir = true
@@ -68,16 +105,19 @@ export async function telaLancar(tela: HTMLElement, opc: { clienteId?: string; a
   }
 
   const titulo = editar ? 'Editar atendimento' : rascunho ? 'Conferir lançamento por mensagem' : 'Lançar atendimento'
-  const botaoItem = (i: ItemCat) => `<button type="button" class="g-item" data-item="${esc(i.id)}" aria-pressed="false"><span>${esc(i.nome)}</span><small>${i.aPartirDe ? 'a partir de ' : ''}${reais(i.precoCentavos).replace(',00', '')}</small></button>`
+  const botaoItem = (i: ItemCat, k: number, mostra: number) => `<button type="button" class="g-item${k >= mostra ? ' g-extra' : ''}" data-item="${esc(i.id)}" aria-pressed="false"><span>${esc(i.nome)}</span><small>${i.aPartirDe ? 'a partir de ' : ''}${reais(i.precoCentavos).replace(',00', '')}</small></button>`
+  const textoTodos = () => (verTodos ? 'Mostrar só os mais usados' : `Mostrar todos (mais ${[servicos.length - nServ ? plural(servicos.length - nServ, 'serviço', 'serviços') : '', produtos.length - nProd ? plural(produtos.length - nProd, 'produto', 'produtos') : ''].filter(Boolean).join(' e ')})`)
   tela.innerHTML = `
   <div class="g-lancar">
     <div class="g-lancar-cab"><h2 class="g-titulo">${titulo}</h2><a class="link" href="#gestao${rascunho ? '/rascunhos' : ''}" data-cancelar>Cancelar</a></div>
+    ${recuperado ? '<p class="g-alerta" data-recuperado>Voltou o lançamento que não foi salvo. <button type="button" class="link" data-recomecar>Começar de novo</button></p>' : ''}
     ${rascunho ? `<blockquote class="g-rascunho"><p>${esc(rascunho.texto)}</p><small>${esc(rascunho.origem || 'mensagem')}, ${esc(new Date(rascunho.recebidoEm).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }))}</small></blockquote>` : ''}
     <section class="g-sec" data-sec="cliente"></section>
-    <section class="g-sec">
+    <section class="g-sec g-itens${verTodos ? ' g-todos' : ''}" data-itens>
       <h3 class="g-sec-titulo">O que fez</h3>
-      <div class="g-grade-itens" data-grade>${servicos.map(botaoItem).join('')}</div>
-      ${produtos.length ? `<h3 class="g-sec-titulo">Produtos</h3><div class="g-grade-itens" data-grade>${produtos.map(botaoItem).join('')}</div>` : ''}
+      <div class="g-grade-itens" data-grade>${servicos.map((i, k) => botaoItem(i, k, nServ)).join('')}</div>
+      ${produtos.length ? `<h3 class="g-sec-titulo">Produtos</h3><div class="g-grade-itens" data-grade>${produtos.map((i, k) => botaoItem(i, k, nProd)).join('')}</div>` : ''}
+      ${escondidos ? `<p class="g-outro"><button type="button" class="link" data-todos aria-expanded="${verTodos}">${textoTodos()}</button></p>` : ''}
     </section>
     <section class="g-sec" data-sec="resumo"></section>
     <section class="g-sec" data-sec="pagamento"></section>
@@ -93,7 +133,7 @@ export async function telaLancar(tela: HTMLElement, opc: { clienteId?: string; a
     ${editar ? '<p class="g-perigo"><button type="button" class="link perigo" data-apagar>Apagar este atendimento</button></p>' : ''}
     ${rascunho ? '<p class="g-perigo"><button type="button" class="link perigo" data-descartar>Descartar esta mensagem</button></p>' : ''}
     <p class="erro" role="alert" data-erro></p>
-    <div class="g-rodape-fixo"><button type="button" class="botao" data-salvar>Salvar</button></div>
+    <div class="g-rodape-fixo g-rodape-lancar"><div class="g-ultimo" data-ultimo hidden></div><button type="button" class="botao" data-salvar>Salvar</button></div>
   </div>`
   const $ = <T extends Element = HTMLElement>(s: string) => tela.querySelector<T>(s)!
   const erro = (t: string) => { $('[data-erro]').textContent = t }
@@ -109,7 +149,7 @@ export async function telaLancar(tela: HTMLElement, opc: { clienteId?: string; a
       .slice(0, 6)
     return { titulo: '', lista }
   }
-  const linhaCli = (c: Cliente) => `<li><button type="button" class="g-escolha" data-cli="${esc(c.id)}"><b>${esc(c.nome)}</b><small>${esc(haQuanto(c.ultimaVisita))}${c.visitas ? `, ${c.visitas} visita(s)` : ''}</small></button></li>`
+  const linhaCli = (c: Cliente) => `<li><button type="button" class="g-escolha" data-cli="${esc(c.id)}"><b>${esc(c.nome)}</b><small>${esc(haQuanto(c.ultimaVisita))}${c.visitas ? `, ${plural(c.visitas, 'visita', 'visitas')}` : ''}</small></button></li>`
   function desenharCandidatos() {
     const { titulo: t, lista } = candidatos()
     const b = st.busca.trim()
@@ -143,13 +183,39 @@ export async function telaLancar(tela: HTMLElement, opc: { clienteId?: string; a
     else return
     erro('')
     desenharCliente()
+    guardar()
     if (st.cliente?.tipo === 'novo') tela.querySelector<HTMLInputElement>('[data-tel]')?.focus()
   })
 
   // ── Itens ──
   const precoDe = (x: Escolha) => lerReais(x.texto)
-  const soma = () => st.itens.reduce((a, x) => a + (precoDe(x) ?? 0) * x.quantidade, 0)
+  /** Soma das linhas; uma linha com preço inválido deixa o total inválido (não some da conta). */
+  const soma = () => {
+    let t = 0
+    for (const x of st.itens) {
+      const p = precoDe(x)
+      if (p === null) return null
+      t += p * x.quantidade
+    }
+    return t
+  }
   const totalCobrado = () => (st.outro ? lerReais(st.totalTexto) : soma())
+  /** Itens mudaram com "outro valor" ligado: o total volta para a soma (senão vira desconto sem querer). */
+  function voltarSoma() {
+    if (!st.outro) return
+    st.outro = false
+    st.totalTexto = ''
+    st.voltou = true
+  }
+  const temAlgo = () => st.itens.length > 0 || !!st.observacao.trim()
+  /** Guarda o lançamento novo na aba, para o voltar do celular não perder o que foi marcado. */
+  function guardar() {
+    if (editar || rascunho) return
+    try {
+      if (!st.itens.length) sessionStorage.removeItem(CHAVE_ANDAMENTO)
+      else sessionStorage.setItem(CHAVE_ANDAMENTO, JSON.stringify({ em: Date.now(), idExterno: st.idExterno, cliente: st.cliente, itens: st.itens, outro: st.outro, totalTexto: st.totalTexto, forma: st.forma, dividir: st.dividir, partes: st.partes, observacao: st.observacao, dia: st.dia, hora: st.hora, ultimo: st.ultimo }))
+    } catch { /* sem armazenamento: segue sem guardar */ }
+  }
   function marcarItens() {
     tela.querySelectorAll<HTMLButtonElement>('[data-item]').forEach((b) => b.setAttribute('aria-pressed', String(st.itens.some((x) => x.itemId === b.dataset.item))))
   }
@@ -158,40 +224,103 @@ export async function telaLancar(tela: HTMLElement, opc: { clienteId?: string; a
     if (!b) return
     const id = b.dataset.item!
     const i = st.itens.findIndex((x) => x.itemId === id)
-    if (i >= 0) st.itens.splice(i, 1)
-    else st.itens.push({ itemId: id, quantidade: 1, texto: valorCampo(porId.get(id)!.precoCentavos) })
+    if (i >= 0) {
+      st.itens.splice(i, 1)
+      if (st.ultimo === id) st.ultimo = st.itens.at(-1)?.itemId ?? ''
+    } else {
+      st.itens.push({ itemId: id, quantidade: 1, texto: valorCampo(porId.get(id)!.precoCentavos) })
+      st.ultimo = id
+    }
+    voltarSoma()
     erro('')
     marcarItens()
     desenharResumo()
   }))
+  tela.querySelector('[data-todos]')?.addEventListener('click', (e) => {
+    verTodos = !verTodos
+    const b = e.currentTarget as HTMLButtonElement
+    $('[data-itens]').classList.toggle('g-todos', verTodos)
+    b.setAttribute('aria-expanded', String(verTodos))
+    b.textContent = textoTodos()
+  })
 
   function desenharResumo() {
     const s = $('[data-sec="resumo"]')
     if (!st.itens.length) { s.innerHTML = ''; atualizarTotal(); return }
     s.innerHTML = `<ul class="g-resumo">${st.itens.map((x, i) => {
       const it = porId.get(x.itemId)!
-      return `<li><span class="g-r-nome">${esc(it.nome)}</span>
+      return `<li><span class="g-r-nome">${esc(it.nome)}<small class="g-cortesia" data-cortesia="${i}"></small></span>
         <span class="g-qtd"><button type="button" aria-label="Menos um" data-menos="${i}">−</button><span aria-label="Quantidade">${x.quantidade}</span><button type="button" aria-label="Mais um" data-mais="${i}">+</button></span>
         <label class="g-preco"><span class="sr">Preço de ${esc(it.nome)}</span><span aria-hidden="true">R$</span><input inputmode="decimal" autocomplete="off" value="${esc(x.texto)}" data-preco="${i}"></label></li>`
     }).join('')}</ul>
     <div class="g-total-linha"><span>Total</span><strong data-total></strong></div>
     <p class="g-outro"><button type="button" class="link" data-outro>${st.outro ? 'Usar a soma dos itens' : 'Cobrei outro valor'}</button></p>
     ${st.outro ? `<label class="campo">Total cobrado<input inputmode="decimal" autocomplete="off" value="${esc(st.totalTexto)}" data-total-in></label>` : ''}
+    <p class="nota g-voltou" data-voltou></p>
     <p class="nota" data-desconto></p>`
     atualizarTotal()
   }
+  /** Linha do último item no rodapé: preço à mão sem rolar até o resumo. */
+  function desenharUltimo() {
+    const box = $('[data-ultimo]')
+    const i = st.itens.findIndex((x) => x.itemId === st.ultimo)
+    if (i < 0) { box.hidden = true; box.innerHTML = ''; return }
+    const x = st.itens[i]
+    const nome = porId.get(x.itemId)!.nome
+    const inp = box.querySelector<HTMLInputElement>('[data-preco-rapido]')
+    if (inp && inp.dataset.precoRapido === x.itemId) {
+      if (document.activeElement !== inp) inp.value = x.texto
+      box.querySelector('.g-r-nome')!.textContent = `${x.quantidade > 1 ? `${x.quantidade}× ` : ''}${nome}`
+    } else {
+      box.innerHTML = `<span class="g-r-nome">${x.quantidade > 1 ? `${x.quantidade}× ` : ''}${esc(nome)}</span><label class="g-preco"><span class="sr">Preço de ${esc(nome)}</span><span aria-hidden="true">R$</span><input inputmode="decimal" autocomplete="off" enterkeyhint="done" value="${esc(x.texto)}" data-preco-rapido="${esc(x.itemId)}"></label>`
+    }
+    box.querySelector('[data-preco-rapido]')!.classList.toggle('invalido', lerReais(x.texto) === null)
+    box.hidden = false
+  }
+  /** Preço de uma linha mudou (no resumo ou no rodapé): sincroniza o outro campo sem redesenhar. */
+  function precoMudou(i: number, valor: string) {
+    const x = st.itens[i]
+    x.texto = valor
+    const deResumo = tela.querySelector<HTMLInputElement>(`[data-preco="${i}"]`)
+    if (deResumo && deResumo.value !== valor) deResumo.value = valor
+    deResumo?.classList.toggle('invalido', lerReais(valor) === null)
+    if (st.outro) {
+      voltarSoma()
+      tela.querySelector('[data-total-in]')?.closest('label')?.remove()
+      const b = tela.querySelector('[data-outro]')
+      if (b) b.textContent = 'Cobrei outro valor'
+    }
+    atualizarTotal()
+  }
+  $('[data-ultimo]').addEventListener('input', (e) => {
+    const inp = e.target as HTMLInputElement
+    const i = st.itens.findIndex((x) => x.itemId === inp.dataset.precoRapido)
+    if (i >= 0) precoMudou(i, inp.value)
+  })
+  $('[data-ultimo]').addEventListener('focusin', (e) => {
+    const inp = e.target as HTMLInputElement
+    if (inp.matches('input')) setTimeout(() => inp.select(), 0)
+  })
+  $('[data-ultimo]').addEventListener('keydown', (e) => { if (e.key === 'Enter') (e.target as HTMLElement).blur() })
   $('[data-sec="resumo"]').addEventListener('click', (e) => {
     const b = (e.target as Element).closest<HTMLButtonElement>('button')
     if (!b) return
     if (b.dataset.menos) {
       const x = st.itens[Number(b.dataset.menos)]
       if (x.quantidade > 1) x.quantidade--
-      else { st.itens.splice(Number(b.dataset.menos), 1); marcarItens() }
+      else {
+        st.itens.splice(Number(b.dataset.menos), 1)
+        if (st.ultimo === x.itemId) st.ultimo = st.itens.at(-1)?.itemId ?? ''
+        marcarItens()
+      }
+      voltarSoma()
     } else if (b.dataset.mais) {
       const x = st.itens[Number(b.dataset.mais)]
       x.quantidade = Math.min(20, x.quantidade + 1)
+      voltarSoma()
     } else if ('outro' in b.dataset) {
       st.outro = !st.outro
+      st.voltou = false
       if (st.outro && !st.totalTexto) st.totalTexto = valorCampo(soma())
     } else return
     desenharResumo()
@@ -199,7 +328,7 @@ export async function telaLancar(tela: HTMLElement, opc: { clienteId?: string; a
   })
   $('[data-sec="resumo"]').addEventListener('input', (e) => {
     const inp = e.target as HTMLInputElement
-    if (inp.dataset.preco) st.itens[Number(inp.dataset.preco)].texto = inp.value
+    if (inp.dataset.preco) { precoMudou(Number(inp.dataset.preco), inp.value); return }
     if ('totalIn' in inp.dataset) st.totalTexto = inp.value
     inp.classList.toggle('invalido', lerReais(inp.value) === null)
     atualizarTotal()
@@ -216,10 +345,24 @@ export async function telaLancar(tela: HTMLElement, opc: { clienteId?: string; a
     if (d) {
       const tabela = st.itens.reduce((a, x) => a + porId.get(x.itemId)!.precoCentavos * x.quantidade, 0)
       const dif = t === null ? 0 : tabela - t
-      d.textContent = dif > 0 ? `Desconto de ${reais(dif)} sobre a tabela (${reais(tabela)}).` : dif < 0 ? `Acréscimo de ${reais(-dif)} sobre a tabela.` : ''
+      // Venda abaixo do custo (preço da linha menor que o custo do item): só avisa.
+      const abaixo = st.itens.filter((x) => {
+        const p = precoDe(x)
+        const c = x.custo ?? porId.get(x.itemId)!.custoAtualCentavos
+        return p !== null && p > 0 && c != null && p < c
+      }).map((x) => `${porId.get(x.itemId)!.nome} abaixo do custo (${reais(x.custo ?? porId.get(x.itemId)!.custoAtualCentavos!)})`)
+      d.textContent = [dif > 0 ? `Desconto de ${reais(dif)} sobre a tabela (${reais(tabela)}).` : dif < 0 ? `Acréscimo de ${reais(-dif)} sobre a tabela.` : '', abaixo.length ? `${abaixo.join('; ')}.` : ''].filter(Boolean).join(' ')
     }
+    const v = tela.querySelector('[data-voltou]')
+    if (v) v.textContent = st.voltou ? 'Os itens mudaram: o total voltou para a soma dos itens.' : ''
+    st.itens.forEach((x, i) => {
+      const c = tela.querySelector(`[data-cortesia="${i}"]`)
+      if (c) c.textContent = precoDe(x) === 0 ? 'cortesia' : ''
+    })
     $('[data-salvar]').textContent = st.salvando ? 'Salvando…' : t === null || !st.itens.length ? 'Salvar' : `Salvar, ${reais(t)}`
     desenharPartes()
+    desenharUltimo()
+    guardar()
   }
 
   // ── Pagamento ──
@@ -253,20 +396,32 @@ export async function telaLancar(tela: HTMLElement, opc: { clienteId?: string; a
       if (st.dividir) st.partes[0].forma = st.forma
       desenharPagamento()
     }
+    guardar()
   })
   $('[data-sec="pagamento"]').addEventListener('change', (e) => {
     const s = e.target as HTMLSelectElement
     if (s.dataset.pf) st.partes[Number(s.dataset.pf)].forma = s.value as Forma
+    guardar()
   })
   $('[data-sec="pagamento"]').addEventListener('input', (e) => {
     const inp = e.target as HTMLInputElement
-    if ('pv' in inp.dataset) { st.partes[0].texto = inp.value; desenharPartes() }
+    if ('pv' in inp.dataset) { st.partes[0].texto = inp.value; desenharPartes(); guardar() }
   })
 
   // ── Mais ──
-  $<HTMLTextAreaElement>('[data-obs]').addEventListener('input', (e) => { st.observacao = (e.target as HTMLTextAreaElement).value })
-  $<HTMLInputElement>('[data-dia]').addEventListener('input', (e) => { st.dia = (e.target as HTMLInputElement).value })
-  $<HTMLInputElement>('[data-hora]').addEventListener('input', (e) => { st.hora = (e.target as HTMLInputElement).value })
+  $<HTMLTextAreaElement>('[data-obs]').addEventListener('input', (e) => { st.observacao = (e.target as HTMLTextAreaElement).value; guardar() })
+  $<HTMLInputElement>('[data-dia]').addEventListener('input', (e) => { st.dia = (e.target as HTMLInputElement).value; guardar() })
+  $<HTMLInputElement>('[data-hora]').addEventListener('input', (e) => { st.hora = (e.target as HTMLInputElement).value; guardar() })
+
+  // ── Cancelar e recomeçar ──
+  $('[data-cancelar]').addEventListener('click', (e) => {
+    if (!editar && temAlgo() && !confirm('Descartar este lançamento? Os itens marcados se perdem.')) { e.preventDefault(); return }
+    if (!editar && !rascunho) esquecerAndamento()
+  })
+  tela.querySelector('[data-recomecar]')?.addEventListener('click', () => {
+    esquecerAndamento()
+    E.ctx.navegar(opc.clienteId ? `lancar/${opc.clienteId}` : 'lancar', true)
+  })
 
   // ── Salvar ──
   async function salvar() {
@@ -276,6 +431,9 @@ export async function telaLancar(tela: HTMLElement, opc: { clienteId?: string; a
     if (st.itens.some((x) => precoDe(x) === null)) return erro('Confira o preço dos itens (ex.: 47 ou 47,50).')
     const total = totalCobrado()
     if (total === null) return erro('Confira o total cobrado (ex.: 75 ou 75,50).')
+    // Preço zero de propósito é cortesia; por engano, o Lucas desiste aqui.
+    const zeradas = st.outro ? (total === 0 ? st.itens : []) : st.itens.filter((x) => precoDe(x) === 0)
+    if (zeradas.length && !confirm(`Lançar ${zeradas.map((x) => porId.get(x.itemId)!.nome).join(' + ')} como cortesia, por R$ 0,00?`)) return
     let pagamentos: { forma: Forma; valorCentavos: number }[] | null = null
     if (st.dividir) {
       const p1 = lerReais(st.partes[0].texto)
@@ -306,7 +464,7 @@ export async function telaLancar(tela: HTMLElement, opc: { clienteId?: string; a
       }
       const corpo: Record<string, unknown> = {
         cliente,
-        itens: st.itens.map((x) => ({ itemId: x.itemId, quantidade: x.quantidade, precoCentavos: precoDe(x) })),
+        itens: st.itens.map((x) => ({ itemId: x.itemId, quantidade: x.quantidade, precoCentavos: precoDe(x), ...(x.custo != null ? { custoCentavos: x.custo } : {}) })),
         ...(st.outro ? { totalCentavos: total } : {}),
         ...(pagamentos ? { pagamentos } : { pagamento: st.forma }),
         observacao: st.observacao.trim(),
@@ -318,6 +476,7 @@ export async function telaLancar(tela: HTMLElement, opc: { clienteId?: string; a
       else if (rascunho) r = await pedir('POST', `/rascunhos/${rascunho.id}/confirmar`, corpo)
       else r = await pedir('POST', '/atendimentos', { ...corpo, idExterno: st.idExterno })
       try { localStorage.setItem(CHAVE_FORMA, pagamentos ? pagamentos[0].forma : st.forma) } catch { /* segue */ }
+      if (!editar && !rascunho) esquecerAndamento()
       invalidar()
       const a = r.atendimento
       const resumo = `${a.itens.map((l) => l.nome).join(' + ')}, ${reais(a.totalCentavos)}, ${a.pagamentos.map((p) => nomeForma(p.forma)).join(' + ')}`

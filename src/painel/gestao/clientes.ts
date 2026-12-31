@@ -2,7 +2,7 @@
 import { normalizar } from '../../../api/gestao/calculo.mjs'
 import { E, ErroGestao, clientes, invalidar, pedir } from './api'
 import type { Atendimento, Cliente } from './api'
-import { aviso, botaoLancar, diaCurto, esc, haQuanto, itensTexto, mensagemErro, pagamentosTexto, reais } from './comum'
+import { aviso, botaoLancar, diaCurto, esc, haQuanto, itensTexto, mensagemErro, pagamentosTexto, plural, reais } from './comum'
 
 const filtro = { busca: '', ordem: 'ultima' as 'ultima' | 'nome' | 'gasto', sumidos: false, limite: 60 }
 const wa = (tel: string) => `https://wa.me/55${tel}`
@@ -36,7 +36,7 @@ export async function telaClientes(tela: HTMLElement) {
     if (!ls.length) { caixa.innerHTML = `<p class="vazio">${cls.length ? 'Ninguém com esse filtro.' : 'Nenhum cliente cadastrado ainda. Eles entram ao lançar um atendimento.'}</p>`; return }
     caixa.innerHTML = `${filtro.sumidos ? '<p class="nota">Sumidos: passaram do prazo de costume deles (1,5 vez o intervalo médio entre visitas, no mínimo 30 dias; quem veio uma vez, 45 dias). Toque no telefone para chamar no WhatsApp, se quiser.</p>' : ''}
     <ol class="g-linhas">${ls.slice(0, filtro.limite).map((c) => `<li class="g-linha-dupla"><a href="#gestao/clientes/${esc(c.id)}" class="g-linha">
-      <span class="g-l-corpo"><b>${esc(c.nome)}</b><small>${esc(haQuanto(c.ultimaVisita))}${c.visitas ? `, ${c.visitas} visita(s)` : ''}${c.sumido ? ', sumido' : ''}</small></span>
+      <span class="g-l-corpo"><b>${esc(c.nome)}</b><small>${esc(haQuanto(c.ultimaVisita))}${c.visitas ? `, ${plural(c.visitas, 'visita', 'visitas')}` : ''}${c.sumido ? ', sumido' : ''}</small></span>
       <span class="g-l-valor">${reais(c.totalCentavos)}</span></a>${filtro.sumidos && c.telefone ? `<a class="g-wa" href="${wa(c.telefone)}" target="_blank" rel="noopener">${esc(telTexto(c.telefone))}</a>` : ''}</li>`).join('')}</ol>
     ${ls.length > filtro.limite ? `<button type="button" class="botao botao-linha mais" data-mais>Mostrar mais</button>` : ''}`
     caixa.querySelector('[data-mais]')?.addEventListener('click', () => { filtro.limite += 60; desenhar() })
@@ -87,13 +87,13 @@ export async function telaFicha(tela: HTMLElement, id: string) {
   </div>
   <dl class="secundarios g-sec-num">
     <div><dt>Última visita</dt><dd>${c.ultimaVisita ? `${diaCurto(c.ultimaVisita)} <small>${haQuanto(c.ultimaVisita)}</small>` : 'nunca'}</dd></div>
-    <div><dt>Visitas</dt><dd>${i.visitas}</dd></div>
+    <div><dt>Visitas${E.ctx.util.info('Dias em que veio. Dois atendimentos no mesmo dia contam uma visita.')}</dt><dd>${i.visitas}</dd></div>
     <div><dt>Gasto total</dt><dd>${reais(i.totalCentavos)}</dd></div>
     <div><dt>Ticket médio</dt><dd>${reais(i.ticketMedioCentavos)}</dd></div>
     <div><dt>Volta a cada</dt><dd>${dias(i.intervaloMedioDias)}</dd></div>
     <div><dt>Primeira visita</dt><dd>${c.primeiraVisita ? diaCurto(c.primeiraVisita) + `/${c.primeiraVisita.slice(2, 4)}` : 'sem dado'}</dd></div>
   </dl>
-  ${i.itensMaisFeitos.length ? `<p class="g-costuma">Costuma fazer: ${esc(i.itensMaisFeitos.map((x) => `${x.nome} (${x.quantidade})`).join(', '))}. Paga com ${esc(i.formas.map((x) => x.nome.toLowerCase()).join(', ') || 'sem dado')}.</p>` : ''}
+  ${i.itensMaisFeitos.length ? `<p class="g-costuma">Costuma fazer: ${esc(i.itensMaisFeitos.map((x) => `${x.nome} (${x.quantidade})`).join(', '))}. Paga com ${esc(i.formas.map((x) => (x.forma === 'pix' ? x.nome : x.nome.toLowerCase())).join(', ') || 'sem dado')}.</p>` : ''}
   <p class="g-acoes"><a class="botao" href="#gestao/lancar/${esc(c.id)}">Lançar para este cliente</a><button type="button" class="botao botao-linha" data-editar>Editar</button></p>
   <form class="form g-sec" data-form hidden>
     <label class="campo">Nome<input name="nome" value="${esc(c.nome)}" required minlength="2" maxlength="60"></label>
@@ -102,7 +102,7 @@ export async function telaFicha(tela: HTMLElement, id: string) {
     <p class="erro" role="alert" data-erro></p>
   </form>
   <section class="g-bloco">
-    <h2 class="g-titulo">Histórico <small>${f.historico.length} atendimento(s)</small></h2>
+    <h2 class="g-titulo">Histórico <small>${plural(f.historico.length, 'atendimento', 'atendimentos')}${i.visitas && i.visitas !== f.historico.length ? ` em ${plural(i.visitas, 'visita', 'visitas')}` : ''}</small></h2>
     ${f.historico.length ? `<ol class="g-linhas">${f.historico.map((a) => `<li><a href="#gestao/editar/${esc(a.id)}" class="g-linha">
       <span class="g-l-hora">${diaCurto(a.dia)}<small>${a.dia.slice(0, 4)}</small></span>
       <span class="g-l-corpo"><b>${esc(itensTexto(a))}</b>${a.observacao ? `<small>${esc(a.observacao)}</small>` : ''}</span>
@@ -130,9 +130,11 @@ export async function telaFicha(tela: HTMLElement, id: string) {
   tela.querySelector('[data-apagar]')!.addEventListener('click', async () => {
     if (!confirm(`Apagar ${c.nome}?\n\nApaga o nome, o telefone e as observações. Os valores continuam no faturamento, sem o nome. Não dá para desfazer.`)) return
     try {
-      const r = await pedir<{ atendimentosAnonimizados: number }>('DELETE', `/clientes/${c.id}`)
+      const r = await pedir<{ atendimentosAnonimizados: number; rascunhosCitam?: number }>('DELETE', `/clientes/${c.id}`)
       invalidar()
-      aviso(`Cliente apagado. ${r.atendimentosAnonimizados} atendimento(s) ficaram sem nome.`, undefined, 6)
+      const n = r.atendimentosAnonimizados
+      const msgs = r.rascunhosCitam ? ` ${r.rascunhosCitam === 1 ? '1 mensagem esperando conferência cita o nome' : `${r.rascunhosCitam} mensagens esperando conferência citam o nome`}: confira ou descarte em Rascunhos.` : ''
+      aviso(`Cliente apagado. ${n === 1 ? '1 atendimento ficou' : `${n} atendimentos ficaram`} sem nome.${msgs}`, r.rascunhosCitam ? { rotulo: 'Rascunhos', fazer: () => E.ctx.navegar('rascunhos') } : undefined, 8)
       E.ctx.navegar('clientes', true)
     } catch (err) { aviso(mensagemErro(err), undefined, 6) }
   })

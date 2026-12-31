@@ -17,7 +17,7 @@ export async function telaFixos(tela: HTMLElement, mesPedido: string) {
     <ol class="g-linhas">${d.sugestoes.map((s, i) => `<li class="g-sug" data-sug="${i}">
       <span class="g-l-corpo"><b>${esc(nomeCategoria(s.categoria))}${s.descricao ? `: ${esc(s.descricao)}` : ''}</b><small>${s.mesAnteriorCentavos != null ? `${reais(s.mesAnteriorCentavos)} em ${ant}` : 'muda todo mês'}</small></span>
       <span class="g-sug-acoes">${s.mesAnteriorCentavos != null && !VARIAVEIS.includes(s.categoria) ? `<button type="button" class="botao pequeno" data-igual="${i}">Lançar igual</button>` : ''}<button type="button" class="botao botao-linha pequeno" data-outro="${i}">${s.mesAnteriorCentavos != null && !VARIAVEIS.includes(s.categoria) ? 'Outro valor' : 'Informar valor'}</button></span>
-      <form class="g-sug-form" data-form-sug="${i}" hidden><label class="campo"><span class="sr">Valor de ${esc(nomeCategoria(s.categoria))}</span><input inputmode="decimal" placeholder="R$" autocomplete="off" value="${s.mesAnteriorCentavos != null ? valorCampo(s.mesAnteriorCentavos) : ''}"></label><button class="botao pequeno" type="submit">Lançar</button></form>
+      <form class="g-sug-form" data-form-sug="${i}" hidden><label class="campo"><span class="sr">Valor de ${esc(nomeCategoria(s.categoria))}</span><input inputmode="decimal" autocomplete="off" placeholder="${s.mesAnteriorCentavos != null ? `em ${ant}: ${valorCampo(s.mesAnteriorCentavos)}` : 'R$'}"></label><button class="botao pequeno" type="submit">Lançar</button></form>
     </li>`).join('')}</ol>
   </section>` : ''}
   <section class="g-bloco">
@@ -51,7 +51,7 @@ export async function telaFixos(tela: HTMLElement, mesPedido: string) {
   tela.querySelectorAll<HTMLButtonElement>('[data-outro]').forEach((b) => b.addEventListener('click', () => {
     const f = tela.querySelector<HTMLFormElement>(`[data-form-sug="${b.dataset.outro}"]`)!
     f.hidden = false
-    f.querySelector('input')!.select()
+    f.querySelector('input')!.focus()
   }))
   tela.querySelectorAll<HTMLFormElement>('[data-form-sug]').forEach((f) => f.addEventListener('submit', async (e) => {
     e.preventDefault()

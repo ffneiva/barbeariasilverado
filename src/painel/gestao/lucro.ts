@@ -3,7 +3,7 @@
 import { brasilia, diasNoMes, somarMeses } from '../../../api/gestao/calculo.mjs'
 import { catalogo, pedir } from './api'
 import type { PorItem, Relatorio, Totais } from './api'
-import { diaSemana, esc, nomeCategoria, nomeMes, nomeMesCurto, reais, seletorMes, variacao } from './comum'
+import { diaSemana, esc, nomeCategoria, nomeMes, nomeMesCurto, plural, reais, seletorMes, variacao, variacaoComSinal } from './comum'
 import { E } from './api'
 
 const pct = (n: number) => `${(n * 100).toLocaleString('pt-BR', { maximumFractionDigits: 0 })}%`
@@ -51,8 +51,9 @@ export async function telaLucro(tela: HTMLElement, mesPedido: string) {
   const antNome = nomeMesCurto(somarMeses(mes, -1))
   const comp = r.corrente ? `${antNome} até o dia ${r.ateDia}` : antNome
   const nomeItem = new Map(cat.map((i) => [i.id, i.nome]))
-  const linha = (rot: string, v: number, ant: number | null, opc: { bomSobe?: boolean; classe?: string; extra?: string } = {}) =>
-    `<div${opc.classe ? ` class="${opc.classe}"` : ''}><dt>${rot}${opc.extra ? ` <small>${opc.extra}</small>` : ''}</dt><dd>${reais(v)}</dd><dd class="g-var">${ant === null ? '' : variacao(Math.abs(v), Math.abs(ant), opc.bomSobe ?? true)}</dd></div>`
+  // Custos (negativos na tela) comparam pelo tamanho; lucro compara com o sinal.
+  const linha = (rot: string, v: number, ant: number | null, opc: { bomSobe?: boolean; classe?: string; extra?: string; lucro?: boolean } = {}) =>
+    `<div${opc.classe ? ` class="${opc.classe}"` : ''}><dt>${rot}${opc.extra ? ` <small>${opc.extra}</small>` : ''}</dt><dd>${reais(v)}</dd><dd class="g-var">${ant === null ? '' : opc.lucro ? variacaoComSinal(v, ant) : variacao(Math.abs(v), Math.abs(ant), opc.bomSobe ?? true)}</dd></div>`
   const margem = t.faturamentoCentavos ? t.lucroBrutoCentavos / t.faturamentoCentavos : 0
   const falta = t.pontoEquilibrioAtendimentos != null ? Math.max(0, t.pontoEquilibrioAtendimentos - t.atendimentos) : null
   const ret = t.retornoNovosMesAnterior
@@ -88,19 +89,19 @@ export async function telaLucro(tela: HTMLElement, mesPedido: string) {
       ${linha('Faturamento', t.faturamentoCentavos, a.faturamentoCentavos, { classe: 'g-sub-total' })}
       ${linha('Custo dos serviços e produtos', -t.custoItensCentavos, -a.custoItensCentavos, { bomSobe: false })}
       ${linha('Taxas de pagamento', -t.taxasCentavos, -a.taxasCentavos, { bomSobe: false })}
-      ${linha('Lucro bruto', t.lucroBrutoCentavos, a.lucroBrutoCentavos, { classe: 'g-sub-total', extra: `margem ${pct(margem)}` })}
+      ${linha('Lucro bruto', t.lucroBrutoCentavos, a.lucroBrutoCentavos, { classe: 'g-sub-total', extra: `margem ${pct(margem)}`, lucro: true })}
       ${linha('Custos fixos', -t.fixosCentavos, r.corrente ? null : -r.anterior.fixosCentavos, { bomSobe: false })}
-      ${linha(r.corrente ? 'Lucro líquido até agora' : 'Lucro líquido do mês', t.lucroLiquidoCentavos, r.corrente ? null : r.anterior.lucroLiquidoCentavos, { classe: 'g-total' })}
+      ${linha(r.corrente ? 'Lucro líquido até agora' : 'Lucro líquido do mês', t.lucroLiquidoCentavos, r.corrente ? null : r.anterior.lucroLiquidoCentavos, { classe: 'g-total', lucro: true })}
     </dl>
     <p class="nota">Lucro antes do pró-labore. Não substitui a contabilidade.</p>
   </section>
   <dl class="secundarios g-sec-num">
     <div><dt>Atendimentos</dt><dd>${t.atendimentos} ${u.delta(t.atendimentos, a.atendimentos)}</dd></div>
     <div><dt>Ticket médio</dt><dd>${reais(t.ticketMedioCentavos)}</dd></div>
-    <div><dt>Clientes atendidos</dt><dd>${t.clientesAtendidos}<small class="sub">${t.novos} novo(s), ${t.voltaram} voltaram${t.semCadastro ? `, ${t.semCadastro} sem cadastro` : ''}</small></dd></div>
+    <div><dt>Clientes atendidos</dt><dd>${t.clientesAtendidos}<small class="sub">${plural(t.novos, 'novo', 'novos')}, ${t.voltaram} ${t.voltaram === 1 ? 'voltou' : 'voltaram'}${t.semCadastro ? `, ${t.semCadastro} sem cadastro` : ''}</small></dd></div>
     <div><dt>Recorrência${u.info('Dos clientes com cadastro atendidos no mês, quantos já tinham vindo antes.')}</dt><dd>${pct(t.recorrencia)}</dd></div>
-    <div><dt>Volta a cada${u.info('Intervalo médio entre visitas, entre os clientes que vieram 2 vezes ou mais.')}</dt><dd>${t.intervaloMedioDias != null ? `${Math.round(t.intervaloMedioDias)} dias` : 'sem dado'}</dd></div>
-    <div><dt>Novos de ${antNome} que voltaram</dt><dd>${ret ? `${ret.voltaram} de ${ret.novos}` : 'sem dado'}</dd></div>
+    <div><dt>Volta a cada${u.info('Intervalo médio entre visitas, entre os clientes que vieram 2 vezes ou mais. Calculado com o histórico de hoje, também nos meses passados.')}</dt><dd>${t.intervaloMedioDias != null ? `${Math.round(t.intervaloMedioDias)} dias` : 'sem dado'}</dd></div>
+    <div><dt>Novos de ${antNome} que voltaram${u.info(`Clientes que vieram pela primeira vez em ${antNome} e voltaram depois do fim daquele mês.`)}</dt><dd>${ret ? `${ret.voltaram} de ${ret.novos}` : 'sem dado'}</dd></div>
     <div><dt>Custo fixo por atendimento</dt><dd>${reais(t.custoFixoPorAtendimentoCentavos)}</dd></div>
     <div><dt>Ponto de equilíbrio${u.info('Quantos atendimentos, no lucro bruto médio do mês, pagam os custos fixos lançados.')}</dt><dd>${t.pontoEquilibrioAtendimentos == null ? 'sem dado' : `${t.pontoEquilibrioAtendimentos} atendimentos`}${falta && r.corrente ? `<small class="sub">faltam ${falta}</small>` : ''}</dd></div>
   </dl>

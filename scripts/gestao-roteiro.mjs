@@ -1,7 +1,7 @@
 /**
  * Roteiro da Gestão no navegador (Edge), no computador e no celular, com prints.
  *
- *   node scripts/gestao-roteiro.mjs [pasta-dos-prints]
+ *   node scripts/gestao-roteiro.mjs [pasta-dos-prints] [--porta 4300]
  *
  * Sobe o modo de desenvolvimento (scripts/gestao-dev.mjs) com dados fictícios
  * de novembro e dezembro, sem custos, e faz o que o Lucas e o Felipe fariam:
@@ -13,10 +13,20 @@
  */
 import { chromium } from 'playwright'
 import { mkdirSync } from 'node:fs'
+import { createServer } from 'node:net'
 import { join } from 'node:path'
 import { iniciar } from './gestao-dev.mjs'
 
-const PASTA = process.argv[2] ?? 'E:/claude-tmp/silverado/gestao'
+const args = process.argv.slice(2)
+const iPorta = args.indexOf('--porta')
+const PORTA_PEDIDA = iPorta >= 0 ? Number(args[iPorta + 1]) : 0
+const PASTA = args.find((a, i) => !a.startsWith('--') && (iPorta < 0 || i !== iPorta + 1)) ?? 'E:/claude-tmp/silverado/gestao'
+/** Porta livre (ou a pedida com --porta): o roteiro não quebra se outra coisa estiver na 4196. */
+const portaLivre = () => new Promise((ok, falha) => {
+  const srv = createServer()
+  srv.once('error', falha)
+  srv.listen(0, '127.0.0.1', () => { const { port } = srv.address(); srv.close(() => ok(port)) })
+})
 mkdirSync(PASTA, { recursive: true })
 
 const TAMANHOS = {
@@ -69,7 +79,7 @@ async function lancar(page, { busca, cliente = 'existe', itens, precos = {}, tot
   } else await page.click('[data-sem]')
   for (const it of itens) {
     const [id, qtd = 1] = Array.isArray(it) ? it : [it]
-    await page.click(`[data-item="${id}"]`)
+    await marcar(page, id)
     for (let i = 1; i < qtd; i++) await page.click(`[data-sec="resumo"] li:has-text("") [data-mais] >> nth=${itens.findIndex((x) => (Array.isArray(x) ? x[0] : x) === id)}`)
   }
   for (const [idx, valor] of Object.entries(precos)) await page.fill(`[data-preco="${idx}"]`, valor)
@@ -81,6 +91,13 @@ async function lancar(page, { busca, cliente = 'existe', itens, precos = {}, tot
     await page.selectOption('[data-pf="1"]', dividir[2])
   } else if (forma) await page.click(`[data-forma="${forma}"]`)
   if (obs) { await page.click('.g-mais summary'); await page.fill('[data-obs]', obs) }
+}
+
+/** Toca no item; se ele estiver entre os menos usados (escondidos), abre "Mostrar todos" antes. */
+async function marcar(page, id) {
+  const b = page.locator(`[data-item="${id}"]`)
+  if (!(await b.isVisible())) await page.click('[data-todos]')
+  await b.click()
 }
 
 async function salvar(page) {
@@ -170,6 +187,32 @@ async function roteiro(browser, tam, porta) {
   const nHoje = await lucas.locator('.g-hoje-lista li, [data-hoje] li, ol.g-linhas li').count()
   ok(nHoje >= 5, `${tam}: lista de hoje tem ${nHoje} linhas`)
 
+  // 2b. Lançamento interrompido: "outro valor" volta para a soma quando os itens
+  // mudam, o preço do último item fica no rodapé, o voltar não perde o que foi
+  // marcado e Cancelar pergunta antes de descartar.
+  await ir(lucas, '#gestao/lancar')
+  await lucas.click('[data-sem]')
+  await marcar(lucas, 'corte')
+  await lucas.click('[data-outro]')
+  await lucas.fill('[data-total-in]', '40')
+  await marcar(lucas, 'barba')
+  ok((await lucas.textContent('[data-salvar]')).includes('R$ 94,00'), `${tam}: total não voltou para a soma depois de mexer nos itens`)
+  ok(/voltou para a soma/.test(await lucas.textContent('[data-voltou]')), `${tam}: sem aviso de total que voltou para a soma`)
+  await marcar(lucas, 'pomada-vision')
+  ok(await lucas.locator('[data-preco-rapido="pomada-vision"]').isVisible(), `${tam}: preço do último item não aparece no rodapé`)
+  await lucas.fill('[data-preco-rapido="pomada-vision"]', '25')
+  ok((await lucas.textContent('[data-salvar]')).includes('R$ 119,00'), `${tam}: preço do rodapé não entrou no total`)
+  await print(lucas, tam, '09b-lancar-rodape-com-preco', false)
+  await ir(lucas, '#gestao')
+  await ir(lucas, '#gestao/lancar')
+  ok(await lucas.locator('[data-recuperado]').count() === 1, `${tam}: lançamento interrompido não voltou`)
+  ok(await lucas.locator('[data-item="barba"][aria-pressed="true"]').count() === 1, `${tam}: itens do lançamento interrompido`)
+  await lucas.click('[data-cancelar]')
+  await lucas.waitForTimeout(300)
+  await ir(lucas, '#gestao/lancar')
+  ok(await lucas.locator('[data-recuperado]').count() === 0, `${tam}: Cancelar não descartou o lançamento guardado`)
+  await ir(lucas, '#gestao')
+
   // 3. Custos fixos de dezembro: sugestões do mês anterior + água com outro valor + outros.
   await ir(lucas, '#gestao/fixos')
   await print(lucas, tam, '11-fixos-sugestoes')
@@ -255,7 +298,7 @@ async function roteiro(browser, tam, porta) {
   await lucas.waitForSelector('[data-busca]')
   await lucas.fill('[data-busca]', 'Gustavo')
   await lucas.click('[data-cands] [data-cli] >> nth=0')
-  await lucas.click('[data-item="corte-barba"]')
+  await marcar(lucas, 'corte-barba')
   await lucas.click('[data-outro]')
   await lucas.fill('[data-total-in]', '75')
   await lucas.click('[data-forma="pix"]')
@@ -287,8 +330,8 @@ async function roteiro(browser, tam, porta) {
 
 const browser = await chromium.launch({ channel: 'msedge' })
 try {
-  await roteiro(browser, 'computador', 4196)
-  await roteiro(browser, 'celular', 4197)
+  await roteiro(browser, 'computador', PORTA_PEDIDA || (await portaLivre()))
+  await roteiro(browser, 'celular', PORTA_PEDIDA ? PORTA_PEDIDA + 1 : await portaLivre())
 } catch (e) {
   for (const ctx of browser.contexts()) for (const [i, p] of ctx.pages().entries()) await p.screenshot({ path: join(PASTA, `erro-${i}.png`), fullPage: true }).catch(() => {})
   throw e

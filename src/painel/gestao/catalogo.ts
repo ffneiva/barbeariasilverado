@@ -24,14 +24,25 @@ export async function telaCatalogo(tela: HTMLElement) {
       { t: tipo === 'servico' ? 'Serviço' : 'Produto', v: (i) => -i.ordem, html: (i) => `<a href="#gestao/catalogo/${esc(i.id)}">${esc(i.nome)}</a>${!i.ativo ? '<small class="sub">desligado</small>' : ''}${NO_SITE.has(i.id) && NO_SITE.get(i.id) !== i.precoCentavos ? `<small class="sub g-dif">no site: ${reais(NO_SITE.get(i.id)!)}</small>` : ''}` },
       { t: 'Preço', num: true, v: (i) => i.precoCentavos, html: (i) => `${i.aPartirDe ? '<small>a partir de </small>' : ''}${reais(i.precoCentavos)}` },
       { t: 'Custo', num: true, v: (i) => i.custoAtualCentavos ?? -1, html: (i) => (i.custoAtualCentavos == null ? `<a href="#gestao/catalogo/${esc(i.id)}" class="g-falta">informar custo</a>` : reais(i.custoAtualCentavos)) },
-      { t: 'Lucro', num: true, v: (i) => i.precoCentavos - (i.custoAtualCentavos ?? 0), html: (i) => (i.custoAtualCentavos == null ? '' : reais(i.precoCentavos - i.custoAtualCentavos)) },
+      { t: 'Lucro', num: true, v: (i) => i.precoCentavos - (i.custoAtualCentavos ?? 0), html: (i) => (i.custoAtualCentavos == null ? '<small class="g-falta">falta custo</small>' : reais(i.precoCentavos - i.custoAtualCentavos)) },
       { t: 'Margem', num: true, v: (i) => (i.precoCentavos ? (i.precoCentavos - (i.custoAtualCentavos ?? 0)) / i.precoCentavos : 0), html: (i) => (i.custoAtualCentavos == null || !i.precoCentavos ? '' : pctTexto((i.precoCentavos - i.custoAtualCentavos) / i.precoCentavos)) },
     ], 0)
   }
-  const semCusto = itens.filter((i) => i.ativo && i.custoAtualCentavos == null).length
+  const faltam = itens.filter((i) => i.ativo && i.custoAtualCentavos == null)
+  const semCusto = faltam.length
+  // Custos que faltam numa lista só: digita, "próximo" no teclado, salva tudo de uma vez.
+  const rapidos = semCusto ? `<section class="g-bloco">
+    <h2 class="g-titulo">Custos que faltam <small>${semCusto === 1 ? '1 item' : `${semCusto} itens`}</small></h2>
+    <form data-rapidos>
+      <ol class="g-linhas">${faltam.map((i) => `<li class="g-custo-linha"><label for="cr-${esc(i.id)}"><b>${esc(i.nome)}</b><small>${i.tipo === 'servico' ? 'serviço' : 'produto'}, ${i.aPartirDe ? 'a partir de ' : ''}${reais(i.precoCentavos)}</small></label><span class="g-preco"><span aria-hidden="true">R$</span><input id="cr-${esc(i.id)}" data-rapido="${esc(i.id)}" inputmode="decimal" autocomplete="off" enterkeyhint="next" placeholder="custo"></span></li>`).join('')}</ol>
+      <p class="g-acoes"><button class="botao" type="submit">Salvar os custos preenchidos</button></p>
+      <p class="erro" role="alert" data-erro-rapidos></p>
+    </form>
+  </section>` : ''
   tela.innerHTML = `
-  ${semCusto ? `<p class="g-alerta">${semCusto} item(ns) sem custo. Toque no nome para informar. Enquanto falta, o lucro aparece maior do que o real.</p>` : ''}
+  ${semCusto ? `<p class="g-alerta">${semCusto === 1 ? '1 item' : `${semCusto} itens`} sem custo. Preencha na lista abaixo; deixe em branco o que ainda não sabe. Enquanto falta, o lucro aparece maior do que o real.</p>` : ''}
   <p class="nota">Serviço: quanto de material sai em um atendimento (lâmina, produto, toalha). Produto: quanto você pagou em uma unidade.</p>
+  ${rapidos}
   ${u.bloco('Serviços', tabelaTipo('servico'), { largo: true })}
   ${u.bloco('Produtos', tabelaTipo('produto'), { largo: true })}
   ${u.bloco('Item novo', `<form class="form" data-novo>
@@ -46,7 +57,7 @@ export async function telaCatalogo(tela: HTMLElement) {
         return `<label class="campo">${nomeForma(f)}<input inputmode="decimal" name="taxa-${f}" value="${bpsTexto(atual?.bps ?? 0)}" autocomplete="off"></label>`
       }).join('')}</div>
       <label class="campo g-desde">Taxa nova vale desde<input type="date" name="desde" value="${hoje()}" max="${hoje()}"></label>
-      <p class="nota">Quando nenhuma taxa foi informada ainda, a primeira vale também para os atendimentos já lançados.</p>
+      <p class="nota">Quando nenhuma taxa foi informada ainda, a primeira com a data de hoje vale também para os atendimentos já lançados; com outra data, vale a partir dela.</p>
     </fieldset>
     <label class="campo">Limite anual do MEI (R$)<input inputmode="decimal" name="mei" value="${valorCampo(ajustes.limiteMeiCentavos)}" autocomplete="off"></label>
     <fieldset><legend>Quando um cliente conta como sumido</legend>
@@ -57,6 +68,43 @@ export async function telaCatalogo(tela: HTMLElement) {
       </div>
     </fieldset>
     <button class="botao" type="submit">Salvar ajustes</button><p class="erro" role="alert" data-erro-aj></p></form>`, { largo: true })}`
+
+  const form = tela.querySelector<HTMLFormElement>('[data-rapidos]')
+  if (form) {
+    const campos = [...form.querySelectorAll<HTMLInputElement>('[data-rapido]')]
+    campos.forEach((c, k) => c.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter') return
+      e.preventDefault()
+      if (campos[k + 1]) campos[k + 1].focus()
+      else form.requestSubmit()
+    }))
+    if (campos[campos.length - 1]) campos[campos.length - 1].enterKeyHint = 'done'
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault()
+      const er = form.querySelector('[data-erro-rapidos]')!
+      const preenchidos = campos.filter((c) => c.value.trim())
+      const ruins = preenchidos.filter((c) => lerReais(c.value) === null)
+      campos.forEach((c) => c.classList.toggle('invalido', ruins.includes(c)))
+      if (ruins.length) { er.textContent = 'Confira os valores marcados (ex.: 6 ou 6,50).'; ruins[0].focus(); return }
+      if (!preenchidos.length) { er.textContent = 'Preencha pelo menos um custo.'; return }
+      const botao = form.querySelector<HTMLButtonElement>('button[type=submit]')!
+      botao.disabled = true
+      let n = 0
+      try {
+        for (const c of preenchidos) {
+          await pedir('POST', `/catalogo/${encodeURIComponent(c.dataset.rapido!)}/custos`, { custoCentavos: lerReais(c.value) })
+          n++
+        }
+        invalidar()
+        aviso(n === 1 ? '1 custo salvo.' : `${n} custos salvos.`, undefined, 4)
+        E.ctx.navegar('catalogo', true)
+      } catch (err) {
+        botao.disabled = false
+        er.textContent = `${n ? `${n} salvos; ` : ''}${mensagemErro(err)}`
+        if (n) invalidar()
+      }
+    })
+  }
 
   let tipoNovo: 'servico' | 'produto' = 'servico'
   tela.querySelectorAll<HTMLButtonElement>('[data-tipo]').forEach((b) => b.addEventListener('click', () => {
@@ -134,6 +182,8 @@ export async function telaItem(tela: HTMLElement, id: string) {
       <button class="botao botao-linha" type="submit">Salvar</button><p class="erro" role="alert" data-erro-item></p>
     </form>
   </section>`
+  // Item sem custo: o campo já vem com o foco (abre o teclado direto onde o navegador deixa).
+  if (i.custoAtualCentavos == null) tela.querySelector<HTMLInputElement>('[name="custo"]')?.focus()
   tela.querySelector('[data-calcular]')?.addEventListener('click', () => {
     const pago = lerReais(tela.querySelector<HTMLInputElement>('[data-pago]')!.value)
     const rende = Number(tela.querySelector<HTMLInputElement>('[data-rende]')!.value)

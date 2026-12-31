@@ -32,9 +32,10 @@ function nomeCliente(v, campos, chave) {
 }
 
 function telefone(v, campos, chave) {
-  if (v == null || v === '') return ''
+  if (v == null || String(v).trim() === '') return ''
   const t = normalizarTelefone(v)
-  if (t === null) campos[chave] = 'telefone'
+  // Texto sem nenhum dígito ("abc") também é telefone inválido, não "sem telefone".
+  if (t === null || t === '') campos[chave] = 'telefone'
   return t ?? ''
 }
 
@@ -117,8 +118,8 @@ export function validarAtendimento(c, { catalogo, hoje, hora, permitidos = new S
   const total = linhas.reduce((a, l) => a + l.precoCentavos * l.quantidade, 0)
   if (!pagamentos) pagamentos = [{ forma: c.pagamento, valorCentavos: total }]
   else {
-    // Pagamento único com outro valor: vale o total das linhas.
-    if (pagamentos.length === 1) pagamentos[0].valorCentavos = total
+    // Pagamento único também precisa bater com o total: automação com valor
+    // errado recebe 422 em vez de ver o valor trocado em silêncio.
     if (pagamentos.reduce((a, p) => a + p.valorCentavos, 0) !== total) return { campos: { pagamentos: 'pagamentos-soma' } }
     pagamentos = pagamentos.filter((p) => p.valorCentavos > 0 || pagamentos.length === 1)
   }
@@ -271,6 +272,6 @@ export function validarChaveNova(c) {
   const nome = limpar(c.nome, 60)
   if (!nome) campos.nome = 'obrigatorio'
   const escopos = c.escopos ?? undefined
-  if (escopos !== undefined && (!Array.isArray(escopos) || !escopos.length || escopos.some((e) => !(e in ESCOPOS)))) campos.escopos = 'escopos'
+  if (escopos !== undefined && (!Array.isArray(escopos) || !escopos.length || escopos.some((e) => typeof e !== 'string' || !Object.hasOwn(ESCOPOS, e)))) campos.escopos = 'escopos'
   return resultado(campos, { nome, escopos: escopos ? [...new Set(escopos)] : null })
 }

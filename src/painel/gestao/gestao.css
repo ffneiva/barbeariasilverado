@@ -3,11 +3,12 @@
    Só usa as variáveis do painel-site.css. */
 
 /* Sub-abas */
-.g-sub { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; margin: -10px calc(-1 * var(--margem)) 18px; padding: 0 var(--margem); border-bottom: 1px solid var(--linha); mask-image: linear-gradient(90deg, #000 88%, transparent); }
+.g-sub { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; margin: -10px calc(-1 * var(--margem)) 14px; padding: 0 var(--margem); border-bottom: 1px solid var(--linha); mask-image: linear-gradient(90deg, #000 88%, transparent); }
 .g-sub a { flex: none; padding: 12px 10px 11px; color: var(--tinta-2); text-decoration: none; border-bottom: 2px solid transparent; font-weight: 500; white-space: nowrap; font-size: 0.94rem; }
 .g-sub a:hover { color: var(--tinta); }
 .g-sub a[aria-current] { color: var(--tinta); border-bottom-color: var(--serie-1); font-weight: 650; }
 .g-sub small { color: var(--serie-2); font-weight: 700; font-size: 0.8rem; }
+.g-sub .g-so-celular { display: none; }
 
 .g-tela { max-width: 980px; }
 body.g-com-rodape .conteudo, .g-tela.cheia { padding-bottom: 110px; }
@@ -27,11 +28,14 @@ body.g-com-rodape .conteudo, .g-tela.cheia { padding-bottom: 110px; }
 .g-marca { color: var(--serie-2); font-size: 0.86rem; margin-left: 6px; }
 
 /* Números de hoje */
+.g-num-nota { color: var(--serie-2); font-weight: 500; text-decoration: none; }
+.g-num-nota:hover { text-decoration: underline; }
 .g-numeros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 6px; border-top: 1px solid var(--linha-forte); border-bottom: 1px solid var(--linha); }
 .g-numeros div { padding: 12px 10px 12px 0; min-width: 0; }
 .g-numeros div + div { padding-left: 12px; border-left: 1px solid var(--linha); }
 .g-numeros dt { font-size: 0.8rem; color: var(--tinta-3); }
 .g-numeros dd { margin: 4px 0 0; font: 650 clamp(1.2rem, 4.6vw, 1.9rem)/1.1 var(--sans); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; white-space: nowrap; }
+.g-numeros dd.g-num-sub { font: 500 13px/1.25 var(--sans); white-space: normal; letter-spacing: 0; }
 
 /* Linhas tocáveis (atendimentos, clientes, histórico) */
 .g-linhas { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); }
@@ -55,7 +59,7 @@ body.g-com-rodape .conteudo, .g-tela.cheia { padding-bottom: 110px; }
 .g-extrato dt { color: var(--tinta-2); }
 .g-extrato dt small { color: var(--tinta-3); }
 .g-extrato dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.g-extrato .g-var { font-size: 0.8rem; }
+.g-extrato .g-var { font-size: 13px; }
 .g-extrato .g-var .delta { padding: 1px 5px; }
 .g-extrato .g-sub-total dt, .g-extrato .g-sub-total dd:not(.g-var) { color: var(--tinta); font-weight: 650; }
 .g-extrato .g-total { border-top: 1px solid var(--linha-forte); }
@@ -63,7 +67,7 @@ body.g-com-rodape .conteudo, .g-tela.cheia { padding-bottom: 110px; }
 .g-extrato .g-total dd:not(.g-var) { font: 650 1.45rem/1.1 var(--sans); color: var(--tinta); }
 .g-sec-num { margin-top: 18px; }
 .g-sec-num dd small.sub { display: block; font: 400 0.8rem var(--sans); color: var(--tinta-3); margin-top: 2px; }
-.g-sec-num dd .delta { font-size: 0.74rem; vertical-align: 3px; }
+.g-sec-num dd .delta { font-size: 12.5px; vertical-align: 3px; }
 
 .g-avisos { margin: 0; padding: 0 0 0 18px; display: grid; gap: 8px; color: var(--tinta-2); }
 .g-avisos small.sub { display: block; }
@@ -74,7 +78,10 @@ body.g-com-rodape .conteudo, .g-tela.cheia { padding-bottom: 110px; }
 .g-rodape-fixo .botao:hover { background: var(--tinta); border-color: var(--tinta); }
 
 /* Mensagem com Desfazer */
-.g-toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 40; width: min(520px, calc(100% - 24px)); display: flex; align-items: center; gap: 14px; padding: 12px 14px; background: var(--tip-fundo); color: var(--tip-tinta); border-radius: 6px; font-size: 0.92rem; }
+.g-toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 40; width: min(520px, calc(100% - 24px)); display: flex; align-items: center; gap: 14px; padding: 12px 14px; background: var(--tip-fundo); color: var(--tip-tinta); border-radius: 6px; font-size: 0.92rem; }
+/* Com o botão fixo no rodapé, a mensagem fica logo acima dele; sem, fica no pé da tela. */
+body:has(.g-rodape-fixo) .g-toast { bottom: calc(84px + env(safe-area-inset-bottom)); }
+body:has(.g-ultimo:not([hidden])) .g-toast { bottom: calc(136px + env(safe-area-inset-bottom)); }
 .g-toast span { flex: 1; }
 .g-toast button { flex: none; background: none; border: 1px solid currentColor; color: inherit; border-radius: 6px; min-height: 40px; padding: 0 14px; font-weight: 650; cursor: pointer; }
 
@@ -101,12 +108,25 @@ body.g-com-rodape .conteudo, .g-tela.cheia { padding-bottom: 110px; }
 
 .g-grade-itens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .g-item { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; min-height: 58px; padding: 8px 12px; border: 1px solid var(--linha-forte); border-radius: 6px; background: transparent; color: var(--tinta-2); text-align: left; cursor: pointer; line-height: 1.25; }
+.g-item, .g-escolha, .g-sub a, .g-formas button, .g-qtd button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .g-item span { font-weight: 550; }
 .g-item small { font-variant-numeric: tabular-nums; }
 .g-item:hover { color: var(--tinta); border-color: var(--tinta-2); }
-.g-item[aria-pressed='true'] { color: var(--tinta); border-color: var(--serie-1); box-shadow: inset 0 0 0 1px var(--serie-1); }
+/* Marcado: borda dupla, traço grosso à esquerda e fundo um tom acima (neutro). Dá para ver de relance no balcão. */
+.g-item[aria-pressed='true'] { color: var(--tinta); border-color: var(--serie-1); background: var(--papel-2); box-shadow: inset 5px 0 0 var(--serie-1), inset 0 0 0 1px var(--serie-1); padding-left: 16px; }
 .g-item[aria-pressed='true'] span { font-weight: 700; }
-.g-item[aria-pressed='true'] small { color: var(--serie-1); }
+.g-item[aria-pressed='true'] small { color: var(--tinta); }
+/* Itens menos usados ficam escondidos até "Mostrar todos"; o que está marcado aparece sempre. */
+.g-itens:not(.g-todos) .g-item.g-extra:not([aria-pressed='true']) { display: none; }
+.g-cortesia { display: block; color: var(--serie-2); font-weight: 500; }
+.g-cortesia:empty { display: none; }
+.g-voltou { color: var(--serie-2); }
+.g-voltou:empty, .g-lancar .nota:empty { display: none; }
+/* Rodapé do lançamento: a linha do último item marcado (preço à mão) e o Salvar. */
+.g-rodape-lancar { flex-direction: column; align-items: center; gap: 8px; }
+.g-ultimo { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; max-width: 520px; }
+.g-ultimo .g-r-nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g-tela.cheia:has(.g-ultimo:not([hidden])) { padding-bottom: 160px; }
 
 .g-resumo { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--linha-forte); }
 .g-resumo li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--linha); }
@@ -143,6 +163,9 @@ body.g-com-rodape .conteudo, .g-tela.cheia { padding-bottom: 110px; }
 .g-novo-cli .form, details.g-sec .form { margin-top: 8px; }
 
 /* Catálogo */
+.g-custo-linha { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 56px; padding: 6px 0; }
+.g-custo-linha label { display: grid; cursor: pointer; }
+.g-custo-linha b { font-weight: 600; }
 .g-ajustes fieldset, .g-escopos { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
 .g-ajustes legend, .g-escopos legend { font-weight: 600; color: var(--tinta-2); margin-bottom: 8px; padding: 0; }
 .g-taxas { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; align-items: end; }
@@ -202,5 +225,25 @@ body.g-com-rodape .conteudo, .g-tela.cheia { padding-bottom: 110px; }
   .g-por-item td[data-rotulo="Custo"],
   .g-por-item td[data-rotulo="Parte do faturamento"] { display: none; }
 }
+/* Texto de apoio legível no balcão: nada abaixo de 13 px na Gestão. */
+.g-tela small, .g-tela .nota, .g-tela .legenda, .g-escolhas-titulo { font-size: max(13px, 0.86em); }
+.g-tela .g-grafico text { font-size: 12px; }
+
+/* iPhone dá zoom em campo com letra menor que 16 px: no toque, todos os campos com 16 px. */
+@media (pointer: coarse) {
+  .campo input, .campo select, .campo textarea, .g-preco input, .g-calc input { font-size: 16px; }
+}
+
+/* Celular: quem é só da gestão (Lucas) não vê a barra principal dentro da
+   Gestão; "Site e conta" no fim das sub-abas leva às abas do site. */
+@media (max-width: 760px) {
+  body.g-lucas:has(.g-tela) .cab .abas { display: none; }
+  body.g-lucas .g-sub .g-so-celular { display: block; margin-left: auto; color: var(--tinta-3); }
+  .g-sub { margin-bottom: 10px; }
+  .g-sub a { padding: 11px 9px 10px; }
+  /* Catálogo: célula vazia (margem sem custo) não ocupa linha. */
+  .g-tela .tabela td[data-rotulo]:empty { display: none; }
+}
+
 /* .form e outros definem display; hidden precisa vencer. */
 .g-tela [hidden] { display: none !important; }

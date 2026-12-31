@@ -843,10 +843,13 @@ function telaContatos(alvo: HTMLElement) {
 
 function baixarCsv(nome: string, linhas: string[][]) {
   // ; e BOM: o Excel em português abre com acentos e colunas certas.
-  // Célula que começa com = + - @ ganha um apóstrofo (evita fórmula injetada).
+  // Célula que começa com = + - @ tab ou retorno ganha um apóstrofo (evita
+  // fórmula injetada, como a OWASP recomenda), menos número puro (-1,00 ou
+  // -1.234,50), que precisa continuar número para o Excel somar; ; " e
+  // quebras vão entre aspas.
   const cel = (v: string) => {
-    const s = /^[=+\-@]/.test(v) ? `'${v}` : v
-    return /[";\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s
+    const s = /^[=+\-@\t\r]/.test(v) && !/^-?\d[\d.,]*$/.test(v) ? `'${v}` : v
+    return /[";\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s
   }
   const csv = '﻿' + linhas.map((l) => l.map((v) => cel(String(v ?? ''))).join(';')).join('\r\n')
   const a = document.createElement('a')

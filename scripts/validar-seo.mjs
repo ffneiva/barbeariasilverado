@@ -61,6 +61,8 @@ for (const arquivo of htmls(DIST)) {
   const cabeca = html.slice(0, html.indexOf('<body'))
   const corpo = html.slice(html.indexOf('<body'))
   const falha = (msg) => erros.push(`${rel}: ${msg}`)
+  // O replace com string do prerender já colou o #root vazio no meio de "R$&nbsp;47".
+  if ((html.match(/id="root"/g) ?? []).length !== 1) falha('mais de um id="root" no HTML (replace do prerender?)')
 
   const titulo = cabeca.match(/<title>([^<]*)<\/title>/)?.[1] ?? ''
   const descricao = cabeca.match(/<meta\s+name="description"\s+content="([^"]*)"/)?.[1] ?? ''

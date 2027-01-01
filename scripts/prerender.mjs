@@ -90,7 +90,8 @@ for (const { arquivo, rel, url } of alvos) {
   if (!original.includes('<div id="root"></div>')) throw new Error(`prerender: #root vazio não encontrado em ${arquivo}`)
   // "home": a primeira tela da home aparece antes do JavaScript (ver index.css).
   const pre = rel === '' ? 'home' : ''
-  writeFileSync(arquivo, original.replace('<div id="root"></div>', `<div id="root" data-pre="${pre}">${html}</div>`))
+  // Função, não string: com string, o "$&" de "R$&nbsp;47" no HTML vira o padrão do replace.
+  writeFileSync(arquivo, original.replace('<div id="root"></div>', () => `<div id="root" data-pre="${pre}">${html}</div>`))
   const palavras = html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length
   console.log(`prerender: /${rel}${rel && rel !== '404' ? '/' : ''} (${palavras} palavras)`)
   // A tela de erro do ErrorBoundary tem ~40 palavras e um <h1>: passava pelo

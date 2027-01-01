@@ -55,6 +55,8 @@ const hidratacao = servico('hidratacao')
 const pinturaBarba = servico('pintura-barba')
 const pinturaCabelo = servico('pintura-cabelo')
 const pinturaAmbas = servico('pintura-barba-cabelo')
+const barba = servico('barba')
+const corteBarba = servico('corte-barba')
 const ENDERECO = `${BUSINESS.address.street}, ${BUSINESS.address.district}, ${BUSINESS.address.city}/${BUSINESS.address.state}`
 const HORARIO = 'de segunda a sábado, das 9h às 12h e das 13h às 19h'
 const ONDE = `Na Barbearia Silverado: ${ENDERECO}, na divisa com o Setor Bueno. A casa abre ${HORARIO}.`
@@ -212,7 +214,7 @@ export const GUIAS: Guia[] = [
     h1: 'Cortes clássicos masculinos',
     descricao:
       'Social, americano, militar, risca lateral e penteado para trás: o que é cada corte clássico masculino, para quem serve e onde fazer em Goiânia.',
-    lead: 'Clássico é o corte que não depende de moda: funciona no trabalho, no casamento e na foto daqui a dez anos.',
+    lead: 'Social, risca lateral, americano, penteado para trás, militar e pompadour: cortes de lateral curta e acabamento limpo, que não dependem de moda.',
     secoes: [
       {
         titulo: 'O que faz um corte ser clássico',
@@ -249,6 +251,13 @@ export const GUIAS: Guia[] = [
           'Penteado para trás: topo médio levado para trás com pomada, laterais mais baixas. Valoriza quem tem bastante cabelo.',
           'Militar: rente na cabeça toda, com a testa desenhada. É o clássico de quem não quer pentear.',
           'Pompadour: o topete alto na frente e penteado para trás, com as laterais curtas, que ficou famoso no rock dos anos 1950. Tem guia próprio, com a origem do nome.',
+          'Crew cut, Ivy League e flat top: os curtos clássicos de origem americana, com o topo mais comprido que a lateral. Também têm guia próprio, com a origem de cada um.',
+        ],
+      },
+      {
+        titulo: 'De onde vêm',
+        paragrafos: [
+          'O pompadour leva o nome de Madame de Pompadour, mas virou corte de homem no rock dos anos 1950. O crew cut vem das equipes de remo das universidades americanas e foi popular nos anos 1920 e 1930. A história do ofício, do barbeiro-cirurgião ao poste listrado, está no guia de história da barbearia.',
         ],
       },
       {
@@ -286,6 +295,8 @@ export const GUIAS: Guia[] = [
       ['Corte militar', '/cortes/militar'],
       ['Side part', '/guias/side-part'],
       ['Pompadour', '/guias/pompadour-masculino'],
+      ['Crew cut, Ivy League e flat top', '/guias/crew-cut-ivy-league-flat-top'],
+      ['História da barbearia', '/guias/historia-da-barbearia'],
       ['Corte na tesoura', '/guias/corte-na-tesoura'],
     ],
   }),
@@ -308,6 +319,7 @@ export const GUIAS: Guia[] = [
         paragrafos: [
           'Três coisas. A ferramenta: tesoura e navalha, com a máquina de apoio. A conversa: o barbeiro pergunta o que você quer, olha o seu cabelo e diz o que funciona. E o acabamento: nuca, contorno e barba fechados na lâmina.',
           'O resto é cenário. Cadeira bonita e máquina nova não fazem o corte.',
+          'A história do ofício, do barbeiro-cirurgião ao poste listrado, está no guia História da barbearia.',
         ],
       },
       {
@@ -348,6 +360,7 @@ export const GUIAS: Guia[] = [
       { q: 'Onde tem barbearia clássica em Goiânia?', a: ONDE },
     ],
     links: [
+      ['História da barbearia', '/guias/historia-da-barbearia'],
       ['Cortes clássicos masculinos', '/guias/cortes-classicos-masculinos'],
       ['Barba desenhada', '/guias/barba-desenhada'],
       ['Sobre a Barbearia Silverado', '/sobre-a-barbearia'],
@@ -1097,6 +1110,7 @@ export const GUIAS: Guia[] = [
     ],
     links: [
       ['Militar', '/cortes/militar'],
+      ['Crew cut, Ivy League e flat top', '/guias/crew-cut-ivy-league-flat-top'],
       ['Barba desenhada', '/guias/barba-desenhada'],
       ['Tendências de cortes para 2027', '/guias/tendencias-cortes-masculinos-2027'],
     ],
@@ -1756,6 +1770,7 @@ export const GUIAS: Guia[] = [
       ['Pintura de barba', '/servicos/pintura-barba'],
       ['Pintura de cabelo', '/servicos/pintura-cabelo'],
       ['Pintura de barba e cabelo', '/servicos/pintura-barba-cabelo'],
+      ['Micropigmentação capilar', '/guias/micropigmentacao-capilar-masculina'],
       ['Barba desenhada', '/guias/barba-desenhada'],
       ['Cortes clássicos masculinos', '/guias/cortes-classicos-masculinos'],
     ],
@@ -1912,9 +1927,297 @@ export const GUIAS: Guia[] = [
       ['Side part', '/guias/side-part'],
       ['Qual pomada usar', '/guias/qual-pomada-usar'],
       ['Corte social', '/cortes/social'],
+      ['História da barbearia', '/guias/historia-da-barbearia'],
       ['Serviço de corte e preço', '/servicos/corte'],
     ],
   }),
+  // História da barbearia: fatos conferidos em 31/12/2026 na Wikipedia em
+  // inglês (verbetes "Barber", "Barber surgeon", "Barber's pole" e "Straight
+  // razor") e na reportagem do Jornal Opção de 10/10/2026 ("De
+  // cirurgiões-barbeiros às barbershops"). A fonte vai no texto onde o fato
+  // pode ser discutido. Nada de "a mais antiga", "há X anos" ou número de
+  // barbearias.
+
+  guia({
+    id: 'historia-da-barbearia',
+    publicado: '2026-12-31',
+    titulo: 'História da barbearia e do barbeiro · Silverado, Goiânia',
+    h1: 'História da barbearia e do barbeiro',
+    descricao:
+      'Do Egito ao barbeiro-cirurgião, o poste listrado e a navalha de Sheffield: a história do ofício e como ele segue numa barbearia clássica em Goiânia.',
+    lead: 'O barbeiro é um dos ofícios mais antigos que existem: já havia navalha no Egito da Idade do Bronze, o barbeiro fez sangria e tirou dente na Idade Média, e a barbearia é ponto de conversa desde a Antiguidade.',
+    secoes: [
+      {
+        titulo: 'Na Antiguidade',
+        paragrafos: [
+          'Segundo o verbete "Barber" da Wikipedia em inglês, foram encontradas navalhas entre os objetos da Idade do Bronze no Egito, por volta de 3500 a.C. Na Grécia antiga, o barbeiro aparava cabelo, barba e unhas na ágora, a praça do mercado, que também era lugar de debate e de fofoca.',
+          'Em Roma, a barbearia chegou em 296 a.C., levada pelas colônias gregas da Sicília. A tonstrina, como os romanos chamavam a barbearia, virou ponto de notícia e de conversa. A ida ao barbeiro pela manhã entrou na rotina, como a ida às termas, e a primeira barba feita marcava a passagem do menino para a vida adulta.',
+        ],
+      },
+      {
+        titulo: 'O barbeiro-cirurgião',
+        figuras: [LIVRES.barbeirosCirurgioes],
+        paragrafos: [
+          'Da Idade Média em diante, o barbeiro também cuidava do corpo. Os primeiros barbeiros-cirurgiões reconhecidos como tal trabalhavam em mosteiros por volta do ano 1000 e faziam sangria, pequenas cirurgias e extração de dente, além do cabelo e da barba (verbete "Barber surgeon" da Wikipedia em inglês).',
+          'Em Londres, em 1540, a companhia dos barbeiros se uniu aos cirurgiões e formou a Company of Barber-Surgeons. A separação veio em 1745, quando os cirurgiões saíram para formar a própria companhia; a dos barbeiros existe até hoje. Na França do século 16, o cirurgião Ambroise Paré trabalhou numa época em que os barbeiros também operavam.',
+          'Em Portugal, a profissão também tinha regras: segundo reportagem do Jornal Opção, de Goiânia, no século 16 já havia regulamentação própria em partes da Europa, como o regimento feito pelo Senado de Lisboa.',
+        ],
+      },
+      {
+        titulo: 'O poste listrado',
+        figuras: [LIVRES.posteListrado],
+        paragrafos: [
+          'O poste com listras em espiral é o sinal mais conhecido da barbearia. A explicação mais repetida vem da sangria: o vermelho seria o sangue e o branco, as ataduras. O verbete "Barber surgeon" registra essa leitura como tradição, e o verbete "Barber\'s pole" acrescenta que o poste original tinha uma bacia de latão no alto e outra embaixo, a que recebia o sangue.',
+          'O azul tem explicação menos segura. Uma versão liga o azul às cores da bandeira nos Estados Unidos, onde o poste de três cores é comum; outra, que a própria enciclopédia chama de fantasiosa, diz que o vermelho é o sangue das artérias, o azul o das veias e o branco a atadura. O poste pode ser fixo ou girar, muitas vezes com motor elétrico.',
+        ],
+      },
+      {
+        titulo: 'No Brasil',
+        paragrafos: [
+          'Segundo a mesma reportagem do Jornal Opção, o ofício chegou ao Brasil no período colonial, com os padres jesuítas, que ensinaram o trabalho a indígenas e a pessoas escravizadas. Foi nesse contexto que surgiram os primeiros barbeiros ambulantes.',
+          'Com a especialização da medicina, o barbeiro deixou a sangria e a extração de dente e passou a se concentrar no cabelo e na barba.',
+        ],
+      },
+      {
+        titulo: 'A navalha e o aparelho de barbear',
+        figuras: [LIVRES.afiacaoNavalha],
+        paragrafos: [
+          'As primeiras navalhas com fio de aço foram feitas em Sheffield, na Inglaterra, em 1680 (verbete "Straight razor" da Wikipedia em inglês). Depois, Benjamin Huntsman passou a fazer lâminas de aço fundido, por um processo que ele mesmo inventou.',
+          'A navalha aberta pede cuidado: a lâmina é afiada na pedra e, de tempos em tempos, passada no couro, que endireita o fio microscópico do corte. Em algumas regiões, por motivo de saúde, a lei passou a exigir do barbeiro a navalha de lâmina trocável, o navalhete.',
+          'O aparelho de segurança, de lâmina descartável, apareceu no fim do século 19 e tomou o mercado; o barbeador elétrico ganhou espaço sobretudo a partir dos anos 1950. O barbear de todo dia saiu da barbearia, e o barbeiro passou a trabalhar principalmente o cabelo.',
+          'O ofício também ganhou escola: em 1893, A. B. Moler abriu em Chicago uma escola de barbeiros, a primeira do tipo, segundo o verbete "Barber".',
+        ],
+      },
+      {
+        titulo: 'O que ficou',
+        paragrafos: [
+          'Tesoura, pente, navalha e conversa. A barbearia deixou a sangria e o barbear de todo dia, mas continua sendo o lugar onde o homem senta, explica o que quer e sai com o cabelo e a barba terminados na lâmina.',
+          `Na Barbearia Silverado, no Jardim América, em Goiânia, o Lucas, barbeiro e dono, cresceu dentro de barbearia tradicional e trabalha do mesmo jeito até hoje: tesoura, barba desenhada na navalha e cortes clássicos. O corte custa ${precoTexto(corte)}, a barba ${precoTexto(barba)} e os dois juntos ${precoTexto(corteBarba)}.`,
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        q: 'Por que o poste da barbearia é listrado?',
+        a: 'A explicação mais repetida vem da época do barbeiro-cirurgião, que fazia sangria: o vermelho seria o sangue e o branco, as ataduras. O azul, comum nos Estados Unidos, tem origem incerta.',
+      },
+      {
+        q: 'O barbeiro já foi cirurgião?',
+        a: 'Já. Da Idade Média em diante, o barbeiro-cirurgião fazia sangria, pequenas cirurgias e extração de dente, além do cabelo e da barba. Em Londres, barbeiros e cirurgiões formaram uma só companhia em 1540 e se separaram em 1745.',
+      },
+      {
+        q: 'Desde quando existe barbearia?',
+        a: 'Foram encontradas navalhas da Idade do Bronze no Egito, por volta de 3500 a.C. Em Roma, a barbearia chegou em 296 a.C. e virou ponto de notícia e de conversa.',
+      },
+      {
+        q: 'Onde surgiu a navalha de aço?',
+        a: 'Em Sheffield, na Inglaterra, onde as primeiras navalhas com fio de aço foram feitas em 1680.',
+      },
+      { q: 'Onde tem barbearia tradicional em Goiânia?', a: ONDE },
+    ],
+    links: [
+      ['Barbearia clássica', '/guias/barbearia-classica'],
+      ['Cortes clássicos masculinos', '/guias/cortes-classicos-masculinos'],
+      ['Crew cut, Ivy League e flat top', '/guias/crew-cut-ivy-league-flat-top'],
+      ['Pompadour', '/guias/pompadour-masculino'],
+      ['Barba desenhada', '/guias/barba-desenhada'],
+      ['Sobre a Barbearia Silverado', '/sobre-a-barbearia'],
+    ],
+  }),
+
+  // Crew cut, Ivy League e flat top: conferidos em 31/12/2026 na Wikipedia em
+  // inglês ("Crew cut", "Ivy League (haircut)" e "Flattop"). "Regulation cut"
+  // fica de fora: não há fonte sólida para o nome. As fotos são do militar e
+  // do americano da casa, com legenda que diz o que elas mostram: nenhuma é
+  // um flat top.
+
+  guia({
+    id: 'crew-cut-ivy-league-flat-top',
+    publicado: '2026-12-31',
+    titulo: 'Crew cut, Ivy League e flat top: os clássicos · Silverado',
+    h1: 'Crew cut, Ivy League e flat top',
+    descricao:
+      'O que é o crew cut, o Ivy League e o flat top, de onde vêm esses cortes clássicos e como pedir ao barbeiro. Na Silverado, em Goiânia, pelo preço do corte.',
+    lead: 'Três cortes curtos de origem americana: o crew cut vai diminuindo da frente para a coroa, o Ivy League deixa o topo da frente com comprimento para a risca e o flat top deixa o topo em pé e cortado reto, como uma plataforma.',
+    secoes: [
+      {
+        titulo: 'Crew cut',
+        figuras: [
+          daCasa(
+            'corte-militar',
+            'Corte militar feito na Barbearia Silverado, Jardim América, Goiânia, com a máquina rente',
+            'Corte militar feito na Barbearia Silverado: máquina rente e a testa desenhada. É da mesma família do crew cut, que deixa o topo da frente um pouco mais comprido.',
+          ),
+        ],
+        paragrafos: [
+          'O crew cut tem as laterais e a nuca curtas e o topo graduado: mais comprido na frente, onde forma um pequeno topete, e mais curto no alto da cabeça, na coroa. De perfil, a linha de cima fica quase reta.',
+          'Segundo o verbete "Crew cut" da Wikipedia em inglês, o nome vem das equipes de remo (em inglês, crew) de universidades como Harvard, Yale, Princeton e Cornell. O corte foi popular entre os universitários americanos nos anos 1920 e 1930, e na Segunda Guerra Mundial os recrutas americanos recebiam o corte do exército, entre eles o crew cut, que muitos mantiveram depois. A máquina elétrica com o motor no cabo é de 1921.',
+          'Perdeu espaço a partir da metade dos anos 1960, com a moda do cabelo comprido, e voltou no fim dos anos 1970 e no começo dos anos 1980.',
+          'Crew cut ou butch: no butch, o topo tem o mesmo comprimento em tudo; no crew cut, ele vai diminuindo da frente para trás.',
+        ],
+      },
+      {
+        titulo: 'Ivy League',
+        figuras: [
+          daCasa(
+            'corte-americano',
+            'Corte americano feito na Barbearia Silverado, Jardim América, Goiânia, com laterais curtas e topo mais comprido',
+            'Corte americano feito na Barbearia Silverado: laterais e nuca curtas na máquina e o topo mais comprido. O Ivy League segue a mesma ideia, com o topo da frente penteado de lado.',
+          ),
+        ],
+        paragrafos: [
+          'É um crew cut com o topo da frente comprido o bastante para fazer risca de lado, enquanto a coroa continua curta. Também é chamado de Harvard clip ou de Princeton, segundo o verbete "Ivy League (haircut)" da Wikipedia em inglês. O nome vem da Ivy League, o grupo de universidades do nordeste dos Estados Unidos.',
+          'É o passo entre o crew cut e o side part: serve para quem quer a lateral curta, mas ainda quer pentear de lado.',
+        ],
+      },
+      {
+        titulo: 'Flat top',
+        paragrafos: [
+          'No flat top, as laterais e a nuca ficam curtas e o topo fica curto, em pé e cortado reto em cima, como uma plataforma. Segundo o verbete "Flattop" da Wikipedia em inglês, foi popular no começo e no meio do século 20, e nos anos 1950 era arrumado com a cera que os americanos chamavam de butch wax. Nos anos 1980, foi a versão mais usada do crew cut.',
+          'O topo costuma ser feito na máquina, passada sobre o pente, e também à mão livre. Alguns barbeiros usam um pente largo, de cerca de 10 cm, feito para o flat top. Na versão dos militares americanos, chamada de horseshoe (ferradura), a lateral e a nuca são raspadas e sobra uma faixa curva de cabelo no topo.',
+          'Pede retoque a cada 2 a 3 semanas: a linha reta do topo é a primeira coisa que sai do lugar.',
+        ],
+      },
+      {
+        titulo: 'Como pedir',
+        paragrafos: [
+          'Diga o nome do corte e leve uma foto, porque os três são parecidos e cada barbeiro chama de um jeito. Diga também a altura do topo, em centímetros ou pelo número do pente, se a lateral vai por igual ou em degradê e, no Ivy League, de que lado fica a risca.',
+          'No flat top, o topo em pé depende de produto de fixação firme, pomada ou cera, aplicado com o cabelo seco e penteado para cima.',
+        ],
+      },
+      {
+        titulo: 'Na Silverado',
+        paragrafos: [
+          `Os três saem pelo preço do corte, ${precoTexto(corte)}, como qualquer modelo feito pela foto de referência, com o contorno e a nuca terminados na navalha. O corte militar e o americano, os parentes mais próximos, têm página própria com foto.`,
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        q: 'Qual a diferença entre crew cut e buzz cut?',
+        a: 'No buzz cut a máquina passa com a mesma altura na cabeça toda, ou quase. No crew cut o topo fica mais comprido que a lateral e vai diminuindo da frente para a coroa.',
+      },
+      {
+        q: 'O que é corte Ivy League?',
+        a: 'É um crew cut com o topo da frente comprido o bastante para fazer risca de lado, e a coroa curta. Também é chamado de Harvard clip.',
+      },
+      {
+        q: 'Flat top precisa de muito produto?',
+        a: 'Precisa de um produto de fixação firme, pomada ou cera, para o topo ficar em pé e reto. Nos anos 1950 se usava a butch wax, uma cera para isso. O guia de pomadas explica qual escolher.',
+      },
+      {
+        q: 'De quanto em quanto tempo retocar o flat top?',
+        a: 'A cada 2 a 3 semanas, porque a linha reta do topo é a primeira a sair do lugar.',
+      },
+      {
+        q: 'Onde fazer flat top ou crew cut em Goiânia?',
+        a: `Na Barbearia Silverado: ${ENDERECO}, na divisa com o Setor Bueno. Os dois saem pelo preço do corte, ${precoTexto(corte)}, e a casa abre ${HORARIO}.`,
+      },
+    ],
+    links: [
+      ['Corte militar', '/cortes/militar'],
+      ['Corte americano', '/cortes/americano'],
+      ['Buzz cut', '/guias/buzz-cut'],
+      ['Side part', '/guias/side-part'],
+      ['Cortes clássicos masculinos', '/guias/cortes-classicos-masculinos'],
+      ['Tipos de degradê', '/guias/tipos-de-degrade'],
+      ['Qual pomada usar', '/guias/qual-pomada-usar'],
+      ['História da barbearia', '/guias/historia-da-barbearia'],
+    ],
+  }),
+
+  // Micropigmentação capilar: conteúdo do que a casa NÃO faz (PLANO.md,
+  // 31/12/2026), no molde do guia do nevou. Fatos do verbete "Scalp
+  // micropigmentation" da Wikipedia em inglês. Sem indicar profissional, sem
+  // preço de terceiros e sem foto de cabeça tratada.
+
+  guia({
+    id: 'micropigmentacao-capilar-masculina',
+    publicado: '2026-12-31',
+    titulo: 'Micropigmentação capilar masculina: o que é · Silverado',
+    h1: 'Micropigmentação capilar masculina',
+    descricao:
+      'O que é a micropigmentação capilar, como é feita, quanto dura e quem faz. A Silverado não faz: veja o que a barbearia faz de mais próximo em Goiânia.',
+    lead: 'A Silverado não faz micropigmentação capilar: é uma barbearia clássica, de tesoura, barba e navalha. Este guia explica o que é, para quem está pensando em fazer.',
+    secoes: [
+      {
+        titulo: 'O que é',
+        paragrafos: [
+          'É uma tatuagem cosmética superficial no couro cabeludo: o pigmento é depositado na pele em pontinhos que imitam a raiz do fio raspado. De longe, a cabeça calva parece ter um raspado rente, ou o cabelo ralo no alto parece mais cheio.',
+          'Segundo o verbete "Scalp micropigmentation" da Wikipedia em inglês, o pigmento fica mais perto da superfície da pele do que numa tatuagem comum, para o ponto não ficar grande nem marcado.',
+        ],
+      },
+      {
+        titulo: 'Para quem',
+        paragrafos: [
+          'Para quem tem calvície e quer o efeito de cabeça raspada, para quem tem o cabelo ralo no alto da cabeça e para disfarçar cicatriz no couro cabeludo, como a do transplante capilar ou a de queimadura.',
+        ],
+      },
+      {
+        titulo: 'Como é feita',
+        paragrafos: [
+          'Em várias sessões: a enciclopédia fala em três a quatro, de cerca de 2 horas cada. A cor do pigmento é escolhida para combinar com a do cabelo, e alguns profissionais fazem antes um teste numa área pequena do couro cabeludo, para descartar alergia à tinta.',
+          'É permanente, mas pode ser removida com laser. O desenho da linha da testa é a parte mais delicada: feito sem cuidado, o resultado pode ficar artificial.',
+        ],
+      },
+      {
+        titulo: 'Quem faz',
+        paragrafos: [
+          'O micropigmentador, em estúdio ou clínica. Para entender a causa da queda de cabelo e as opções de tratamento, quem orienta é o dermatologista.',
+        ],
+      },
+      {
+        titulo: 'O que ela não é',
+        paragrafos: [
+          'Não é a pintura de cabelo da tabela da casa. A pintura é tinta no fio, que cobre o branco e vai embora com o crescimento e o corte; a micropigmentação é pigmento na pele e não sai com o corte.',
+          'Também não é o pó escuro que algumas barbearias passam por cima do degradê, que a Silverado também não faz.',
+        ],
+      },
+      {
+        titulo: 'O que a Silverado faz de mais próximo',
+        figuras: [
+          daCasa(
+            'corte-militar',
+            'Corte militar feito na Barbearia Silverado, Jardim América, Goiânia, com a máquina rente e a testa desenhada',
+            'Corte militar feito na Barbearia Silverado: máquina rente e a testa desenhada na navalha. É corte de cabelo, não micropigmentação.',
+          ),
+        ],
+        paragrafos: [
+          `O raspado sob medida. No buzz cut e no corte militar, a altura é escolhida para a sua cabeça e o contorno é fechado na navalha; com o cabelo todo curto, a entrada aparece menos. Sai pelo preço do corte, ${precoTexto(corte)}.`,
+          `A pintura de cabelo, ${precoTexto(pinturaCabelo)}, para quem quer cobrir o branco no fio.`,
+          'Nenhum dos dois disfarça a calvície como a micropigmentação, e a casa não promete isso. A micropigmentação capilar fica de fora: a Silverado não faz.',
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        q: 'A Silverado faz micropigmentação capilar?',
+        a: 'Não. A Silverado é uma barbearia clássica e não faz micropigmentação. Quem faz é o micropigmentador, em estúdio ou clínica.',
+      },
+      {
+        q: 'Micropigmentação é a mesma coisa que pintura de cabelo?',
+        a: 'Não. A pintura é tinta no fio, que cobre o branco e sai com o crescimento e o corte. A micropigmentação é pigmento na pele do couro cabeludo e é permanente.',
+      },
+      {
+        q: 'Micropigmentação capilar sai?',
+        a: 'É permanente, mas pode ser removida com laser.',
+      },
+      {
+        q: 'O que a barbearia faz para quem tem entrada ou calvície?',
+        a: `O corte. O raspado e o militar, com a altura certa e o contorno na navalha, deixam a entrada menos aparente. Sai pelo preço do corte, ${precoTexto(corte)}.`,
+      },
+      { q: 'Onde fazer raspado sob medida em Goiânia?', a: ONDE },
+    ],
+    links: [
+      ['Buzz cut', '/guias/buzz-cut'],
+      ['Corte militar', '/cortes/militar'],
+      ['Pintura de cabelo masculino', '/servicos/pintura-cabelo'],
+      ['Cabelo e barba brancos', '/guias/cabelo-branco-masculino'],
+      ['Nevou e platinado', '/guias/nevou-platinado-masculino'],
+      ['Serviço de corte e preço', '/servicos/corte'],
+    ],
+  }),
+
 ]
 
 /** Todas as figuras de um guia, na ordem em que aparecem na página. */

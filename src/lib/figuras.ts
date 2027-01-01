@@ -115,4 +115,35 @@ export const LIVRES = {
     licenca: { nome: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' },
     fonte: 'https://commons.wikimedia.org/wiki/File:A_barber_getting_ready_to_shave_the_face_of_a_seated_custome_Wellcome_V0019707.jpg',
   },
+  barbeirosCirurgioes: {
+    imagem: 'henrique-viii-e-os-barbeiros-cirurgioes-holbein-1543',
+    alt: 'Pintura antiga do rei Henrique VIII sentado no trono, entregando um documento a barbeiros e cirurgiões ajoelhados de toga escura',
+    legenda:
+      '"Henrique VIII e os barbeiros-cirurgiões", painel começado por Hans Holbein, o Jovem, por volta de 1543 e completado por outros pintores: foi encomendado para lembrar a carta real de 1540 que uniu barbeiros e cirurgiões numa só companhia em Londres. Domínio público, via Wikimedia Commons.',
+    casa: false,
+    autor: 'Hans Holbein, o Jovem',
+    credito: 'Hans Holbein, o Jovem, com acréscimos de outros pintores. Domínio público, via Wikimedia Commons',
+    licenca: DOMINIO_PUBLICO,
+    fonte: 'https://commons.wikimedia.org/wiki/File:Henry_VIII_and_the_Barber_Surgeons,_by_Hans_Holbein_the_Younger,_Richard_Greenbury,_and_others.jpg',
+  },
+  posteListrado: {
+    imagem: 'poste-de-barbeiro-listrado',
+    alt: 'Poste de barbeiro com listras em espiral vermelhas, brancas e azuis e pontas douradas, preso na fachada de uma casa de madeira',
+    legenda:
+      'Poste de barbeiro com a espiral vermelha, branca e azul e as pontas douradas, do acervo do Museu de Auckland, na Nova Zelândia. Foto: Auckland Museum, CC BY 4.0, recortada embaixo, via Wikimedia Commons.',
+    casa: false,
+    credito: 'Auckland Museum, CC BY 4.0, via Wikimedia Commons',
+    licenca: { nome: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' },
+    fonte: 'https://commons.wikimedia.org/wiki/File:Barber%27s_pole_(AM_615460).jpg',
+  },
+  afiacaoNavalha: {
+    imagem: 'afiacao-da-navalha-na-pedra-ilustracao-1895',
+    alt: 'Ilustração antiga de duas mãos passando a lâmina de uma navalha aberta sobre uma pedra de afiar, com setas marcando o movimento',
+    legenda:
+      'Navalha aberta sendo afiada na pedra, em ilustração do livro "Essay on barbers\' razors, razor hones, razor strops and razor honing", de Napoleon Le Blanc, publicado nos Estados Unidos em 1895. Sem restrição de direitos conhecida, via Wikimedia Commons.',
+    casa: false,
+    credito: 'Ilustração do livro de Napoleon Le Blanc (1895), Internet Archive Book Images, via Wikimedia Commons',
+    licenca: { nome: 'Sem restrição de direitos conhecida', url: 'https://www.flickr.com/commons/usage/' },
+    fonte: 'https://commons.wikimedia.org/wiki/File:Image_from_page_20_of_%22Essay_on_barbers%27_razors,_razor_hones,_razor_strops_and_razor_honing_..%22_(1895)_(14581593297).jpg',
+  },
 } satisfies Record<string, Figura>

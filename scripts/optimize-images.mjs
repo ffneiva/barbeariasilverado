@@ -37,6 +37,9 @@ const LIVRES = new Set([
   'madame-de-pompadour-retrato-boucher-1750',
   'barbeiro-no-mercado-simonet-1897',
   'barbeiro-e-cliente-gravura-1801',
+  'henrique-viii-e-os-barbeiros-cirurgioes-holbein-1543',
+  'poste-de-barbeiro-listrado',
+  'afiacao-da-navalha-na-pedra-ilustracao-1895',
 ])
 
 function profileFor(name) {

@@ -152,16 +152,18 @@ const G = {
   buzz: ['Buzz cut', '/guias/buzz-cut'],
   quimica: ['Selagem, progressiva ou botox', '/guias/selagem-botox-progressiva-masculina'],
   branco: ['Cabelo e barba brancos', '/guias/cabelo-branco-masculino'],
+  crew: ['Crew cut, Ivy League e flat top', '/guias/crew-cut-ivy-league-flat-top'],
+  micro: ['Micropigmentação capilar', '/guias/micropigmentacao-capilar-masculina'],
 } satisfies Record<string, [string, string]>
 
 /** Guias que tratam do assunto de cada serviço (só onde o guia fala dele). */
 const GUIAS_DO_SERVICO: Record<string, [string, string][]> = {
-  corte: [G.tesoura, G.degrade, G.classicos],
+  corte: [G.tesoura, G.degrade, G.classicos, G.crew],
   barba: [G.barba],
   'corte-barba': [G.barba, G.tesoura],
   pezinho: [G.degrade, G.jit],
   'pintura-barba': [G.branco, G.barba],
-  'pintura-cabelo': [G.branco],
+  'pintura-cabelo': [G.branco, G.micro],
   'pintura-barba-cabelo': [G.branco, G.barba],
   hidratacao: [G.quimica, G.longo, G.crescer, G.cacheado],
   selagem: [G.quimica, G.longo, G.crescer],
@@ -177,8 +179,8 @@ const GUIAS_DO_CORTE: Record<string, [string, string][]> = {
   'degrade-v': [G.degrade],
   mullet: [G.mullet],
   social: [G.sidePart, G.classicos],
-  americano: [G.sidePart, G.classicos],
-  militar: [G.buzz, G.classicos],
+  americano: [G.sidePart, G.classicos, G.crew],
+  militar: [G.buzz, G.classicos, G.crew],
 }
 
 /**
@@ -219,6 +221,10 @@ function perguntasProprias(id: string): Pergunta[] {
           q: 'Posso levar uma foto de referência?',
           a: 'Pode, e ajuda. O barbeiro confere o formato do rosto e o tipo de cabelo antes de começar, e o corte termina quando bate com a referência.',
         },
+        {
+          q: 'Vocês fazem risquinho ou desenho na lateral?',
+          a: 'Sob consulta: depende do desenho. Mande a foto pelo WhatsApp antes de agendar. O forte da casa são os cortes clássicos, na tesoura e no degradê.',
+        },
       ]
     case 'botox':
       return [
@@ -254,7 +260,7 @@ function perguntasProprias(id: string): Pergunta[] {
       return [
         {
           q: 'Pigmentação de cabelo é a mesma coisa que micropigmentação capilar?',
-          a: 'Não. Aqui pigmentação é o nome que muita gente dá à pintura: tinta profissional no fio, que cobre o branco. A micropigmentação capilar, feita na pele para disfarçar a calvície, não está na tabela da casa.',
+          a: 'Não. Aqui pigmentação é o nome que muita gente dá à pintura: tinta profissional no fio, que cobre o branco. A micropigmentação capilar, feita na pele para disfarçar a calvície, não está na tabela da casa; o guia em barbeariasilverado.com.br/guias/micropigmentacao-capilar-masculina explica o que é.',
         },
         {
           q: 'A pintura clareia o cabelo?',
@@ -659,8 +665,8 @@ export const PERGUNTAS_GOIANIA: Pergunta[] = [
 
 /**
  * O que a casa NÃO faz, num lugar só (página /sobre-a-barbearia e llms.txt).
- * Só o que já está escrito no site: guia do nevou, guia do cabelo branco e a
- * pergunta da pintura de cabelo. Risquinho e desenho ficam de fora de
+ * Só o que já está escrito no site: guia do nevou, guia do cabelo branco e o
+ * guia da micropigmentação capilar (rodada 6). Risquinho e desenho ficam de fora de
  * propósito: a casa faz sob consulta. Plano e mensalidade também: o Lucas não
  * quer conteúdo sobre isso (a resposta curta continua no FAQ).
  */
@@ -680,8 +686,8 @@ export const NAO_FAZ: { titulo: string; texto: string; link: [string, string] }[
   {
     titulo: 'Micropigmentação capilar',
     texto:
-      'A micropigmentação capilar, feita na pele para disfarçar a calvície, não está na tabela da casa. O que a Silverado chama de pigmentação é a pintura: tinta profissional no fio, que cobre o branco.',
-    link: ['Pintura de cabelo masculino', '/servicos/pintura-cabelo'],
+      'A Silverado não faz micropigmentação capilar, a tatuagem feita na pele para disfarçar a calvície. O que a casa chama de pigmentação é a pintura: tinta profissional no fio, que cobre o branco. O guia explica o que é a micropigmentação e o que a casa faz de mais próximo.',
+    link: ['Micropigmentação capilar masculina', '/guias/micropigmentacao-capilar-masculina'],
   },
 ]
 

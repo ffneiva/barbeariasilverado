@@ -660,7 +660,9 @@ export function Sobre() {
               confere o formato do rosto e o tipo de cabelo antes de começar. O contorno e a nuca terminam na navalha.
               Os guias de <a href="/guias/corte-na-tesoura" className={cls.link}>corte na tesoura</a> e de{' '}
               <a href="/guias/barbearia-classica" className={cls.link}>barbearia clássica</a> contam como a casa
-              trabalha.
+              trabalha, e o de{' '}
+              <a href="/guias/historia-da-barbearia" className={cls.link}>história da barbearia</a> conta de onde vem
+              o ofício.
             </p>
           </div>
           <div>

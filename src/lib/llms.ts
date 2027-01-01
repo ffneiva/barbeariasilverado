@@ -54,6 +54,7 @@ const PERGUNTAS_ASSISTENTES: Pergunta[] = [
   PERGUNTAS_CHEGAR.find((p) => p.q.includes('Jardim América ou no Setor Bueno'))!,
   PERGUNTAS_SOBRE.find((p) => p.q.includes('nevou'))!,
   PERGUNTAS_SOBRE[0],
+  GUIAS.find((g) => g.id === 'crew-cut-ivy-league-flat-top')!.perguntas.find((p) => p.q.includes('Goiânia'))!,
 ]
 
 export function gerarLlmsTxt(): string {

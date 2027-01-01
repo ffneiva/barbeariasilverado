@@ -1,4 +1,12 @@
 {
+  "afiacao-da-navalha-na-pedra-ilustracao-1895": {
+    "widths": [
+      640,
+      1280
+    ],
+    "aspect": 1.4535,
+    "lqip": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAwCdASoUAA4APu1kq04ppaQiMAgBMB2JZQCdACHZrJtPp3msPgPoAP7nZ2F0ch4yvYIHHAiw1a55q00YB/wEiNid7ABwAAA="
+  },
   "barbeiro-e-cliente-gravura-1801": {
     "widths": [
       640,
@@ -112,6 +120,14 @@
     "aspect": 1.5018,
     "lqip": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAABwAwCdASoUAA0APu1iqU2ppaQiMAgBMB2JZwAAW+qrD63t/wAA/tjdWHFqerEuDUrC3OjzWam7OXugAAA="
   },
+  "henrique-viii-e-os-barbeiros-cirurgioes-holbein-1543": {
+    "widths": [
+      640,
+      1280
+    ],
+    "aspect": 1.7074,
+    "lqip": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAABwAwCdASoUAAwAPu1orU6ppiSiMAgBMB2JYwC2yBhC1xd/BIAA/uNNpBt8nQixVepsu5SZTBQr+8OBU+tWc+AAAAA="
+  },
   "leather": {
     "widths": [
       960,
@@ -127,6 +143,14 @@
     ],
     "aspect": 0.8016,
     "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAQBQCdASoUABkAPu1orVCppaQiqAqpMB2JYwDImA0FN5aD5N4XKaTHPOzyqMKvM3TQAP7uOfvZx/4rcH//CWKwm1brmjzsYJoJaeDakhRU/ja7KiYwDfuHPTODU/H2cs3OdvOkVjE035zcOpnwpFQQoS+P3gfOAPxgtKAA"
+  },
+  "poste-de-barbeiro-listrado": {
+    "widths": [
+      640,
+      1280
+    ],
+    "aspect": 0.7967,
+    "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADQBACdASoUABkAPu1srVCppaQiqAqpMB2JQBkagiO4bNwaLlFJTmWbnH1ckLUzuAD+9CmzqMuV+YF1btoRU6frIf+OhTDyLtKoYxKc3rKCE+xRWu6KyxJJuyn4R7n4+GMmwAAA"
   },
   "produto-derma-roller": {
     "widths": [

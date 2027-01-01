@@ -408,6 +408,7 @@ export function buildJsonLd(caminho = '/') {
           { '@type': 'City', name: 'Goiânia' },
           { '@type': 'Place', name: 'Jardim América, Goiânia' },
           { '@type': 'Place', name: 'Setor Bueno, Goiânia' },
+          { '@type': 'Place', name: 'Nova Suíça, Goiânia' },
           { '@type': 'Place', name: 'Setor Marista, Goiânia' },
           { '@type': 'Place', name: 'Setor Oeste, Goiânia' },
           { '@type': 'Place', name: 'Jardim Goiás, Goiânia' },

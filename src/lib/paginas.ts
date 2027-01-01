@@ -554,6 +554,17 @@ export const PERGUNTAS_GERAIS: Pergunta[] = [
 ]
 
 /**
+ * Distância de carro do centro de cada bairro até a barbearia, em km
+ * arredondados. Rota no OpenStreetMap (ponto do bairro no Nominatim, rota de
+ * carro no OSRM até -16.695983, -49.283492), medida em 31/12/2026: Setor
+ * Bueno 1,13 km, Nova Suíça 2,75 km, Setor Oeste 3,91 km, Parque Amazônia
+ * 4,35 km, Setor Marista 4,73 km. O Jardim Goiás deu 7,02 km e ficou fora de
+ * propósito: não é vizinho. Sem minutos, porque a rota não conta trânsito.
+ */
+export const DISTANCIAS =
+  'Pela rota de carro no mapa (OpenStreetMap), a barbearia fica a cerca de 1 km do centro do Setor Bueno, 3 km da Nova Suíça, 4 km do Setor Oeste e do Parque Amazônia e 5 km do Setor Marista.'
+
+/**
  * Página "Como chegar": responde as buscas por referência ("barbearia perto
  * da Videira Bueno", "barbearia no Setor Bueno"). A distância é de rota a pé
  * medida no mapa (OpenStreetMap, 10/11/2026): 316 m até a Videira.
@@ -570,6 +581,10 @@ export const PERGUNTAS_CHEGAR: Pergunta[] = [
   {
     q: 'Dá para ir a pé do Setor Bueno?',
     a: 'Dá. Da Videira Bueno são uns 4 minutos de caminhada. De outros pontos do Bueno, é seguir a Avenida T-7 no sentido do Jardim América até ela virar C-4.',
+  },
+  {
+    q: 'A Silverado fica perto da Nova Suíça, do Setor Oeste e do Marista?',
+    a: 'Pela rota de carro no mapa (OpenStreetMap), são cerca de 3 km do centro da Nova Suíça, 4 km do Setor Oeste e 5 km do Setor Marista. Do centro do Setor Bueno, cerca de 1 km.',
   },
   {
     q: 'Qual o horário de funcionamento?',
@@ -659,7 +674,7 @@ export const PERGUNTAS_GOIANIA: Pergunta[] = [
   },
   {
     q: 'Fica longe para quem não mora no Jardim América?',
-    a: 'A barbearia está na continuação da Avenida T-7, a cerca de 300 metros da Igreja Videira Bueno e a poucos minutos do Setor Bueno, do Marista, do Setor Oeste e do Jardim Goiás.',
+    a: 'A barbearia está na continuação da Avenida T-7, a cerca de 300 metros da Igreja Videira Bueno. Pela rota de carro no mapa, fica a cerca de 1 km do centro do Setor Bueno, 3 km da Nova Suíça, 4 km do Setor Oeste e do Parque Amazônia e 5 km do Setor Marista.',
   },
 ]
 

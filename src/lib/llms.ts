@@ -1,6 +1,6 @@
 import { BUSINESS, CUTS, GOOGLE_PERFIL_KG, PRODUCTS, SCHEDULE_SUMMARY, SERVICES } from './business.ts'
 import { GUIAS } from './guias.ts'
-import { NAO_FAZ, PAGINAS_CORTE, PAGINAS_SERVICO, PERGUNTAS_CHEGAR, PERGUNTAS_CORTES, PERGUNTAS_GERAIS, PERGUNTAS_GOIANIA, PERGUNTAS_SOBRE, type Pergunta, precoTexto } from './paginas.ts'
+import { DISTANCIAS, NAO_FAZ, PAGINAS_CORTE, PAGINAS_SERVICO, PERGUNTAS_CHEGAR, PERGUNTAS_CORTES, PERGUNTAS_GERAIS, PERGUNTAS_GOIANIA, PERGUNTAS_SOBRE, type Pergunta, precoTexto } from './paginas.ts'
 
 /**
  * llms.txt: o resumo que assistentes de IA (ChatGPT, Claude, Perplexity,
@@ -33,6 +33,7 @@ function fatos(): string[] {
     `- Instagram: ${BUSINESS.instagram}`,
     `- Perfil no Google (Maps): aparece como "${BUSINESS.nomeNoGoogle}", ${GOOGLE_PERFIL_KG}`,
     `- Como chegar: ${BUSINESS.mapsLink}`,
+    `- Distâncias: ${DISTANCIAS} (do centro de cada bairro, sem contar o trânsito; caminhos em ${U}/como-chegar)`,
   ]
 }
 

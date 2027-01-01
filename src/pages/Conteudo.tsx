@@ -7,7 +7,7 @@ import { Reveal } from '@/components/Reveal'
 import { BUSINESS, CUTS, GOOGLE_PROFILE, SERVICES, whatsappUrl } from '@/lib/business'
 import { cutMessage } from '@/lib/booking'
 import { type Figura, medidas } from '@/lib/figuras'
-import { GUIAS } from '@/lib/guias'
+import { GUIAS, RELACIONADOS_GUIA } from '@/lib/guias'
 import {
   COMO_ESCOLHER,
   HORARIO,
@@ -464,6 +464,23 @@ export function ComoChegar() {
       texto:
         'A Avenida C-4 corta o bairro. A barbearia fica na Quadra 490, Lote 09, no trecho encostado no Setor Bueno.',
     },
+    // Rotas de carro do OpenStreetMap (OSRM), medidas em 31/12/2026 do centro
+    // de cada bairro: só a distância arredondada e as avenidas principais.
+    {
+      titulo: 'Vindo da Nova Suíça',
+      texto:
+        'São cerca de 3 km de carro, quase todos pela Avenida C-233. No fim, ruas do Jardim América levam até a barbearia, na Avenida C-4.',
+    },
+    {
+      titulo: 'Vindo do Setor Oeste',
+      texto:
+        'São cerca de 4 km de carro. A rota do mapa passa pela Avenida Perimetral e segue cerca de 1 km pela Avenida T-6 até chegar à Avenida C-4.',
+    },
+    {
+      titulo: 'Vindo do Marista',
+      texto:
+        'São cerca de 5 km de carro. A rota do mapa segue pela Avenida T-9 e depois pelas Avenidas C-197 e C-198, no Jardim América, até a barbearia.',
+    },
   ]
   return (
     <main id="conteudo">
@@ -495,7 +512,8 @@ export function ComoChegar() {
         </ul>
         <p className="container-x mt-8 text-sm leading-relaxed text-steel-500">
           Endereço completo: {BUSINESS.address.street}, {BUSINESS.address.district}, {BUSINESS.address.city}/
-          {BUSINESS.address.state}. Veja também a <a href="/servicos" className={cls.link}>tabela de serviços</a> e os{' '}
+          {BUSINESS.address.state}. As distâncias são da rota de carro no OpenStreetMap, do centro de cada bairro,
+          sem contar o trânsito. Veja também a <a href="/servicos" className={cls.link}>tabela de serviços</a> e os{' '}
           <a href="/cortes" className={cls.link}>modelos de corte</a>.
         </p>
       </section>
@@ -734,10 +752,12 @@ export function Sobre() {
 
 // ── Guias ───────────────────────────────────────────────────────────────────
 
-function ListaGuias({ fora }: { fora?: string }) {
+/** Sem `ids`, todos os guias (/guias e /cortes); com `ids`, só esses, na ordem dada. */
+function ListaGuias({ ids }: { ids?: string[] }) {
+  const itens = ids ? ids.flatMap((id) => GUIAS.filter((g) => g.id === id)) : GUIAS
   return (
     <ul className="mt-8 divide-y divide-steel-900 border-y border-steel-900">
-      {GUIAS.filter((g) => g.id !== fora).map((g) => (
+      {itens.map((g) => (
         <li key={g.id}>
           <a href={g.path} className="group grid gap-2 py-6 sm:grid-cols-[0.9fr_1.1fr] sm:gap-10">
             <span className="text-xl text-steel-100 transition-colors group-hover:text-steel-50 sm:text-2xl">
@@ -811,12 +831,19 @@ export function Guia({ path }: { path: string }) {
         </p>
       </article>
       <Respostas itens={g.perguntas} titulo="Perguntas sobre o assunto" />
-      <section className={cls.secao} aria-labelledby="outros-guias">
+      <section className={cls.secao} aria-labelledby="guias-relacionados">
         <div className="container-x">
-          <h2 id="outros-guias" className="text-3xl text-steel-100 sm:text-4xl">
-            Outros guias
+          <h2 id="guias-relacionados" className="text-3xl text-steel-100 sm:text-4xl">
+            Guias relacionados
           </h2>
-          <ListaGuias fora={g.id} />
+          <ListaGuias ids={RELACIONADOS_GUIA[g.id] ?? []} />
+          <p className="mt-8 text-sm leading-relaxed text-steel-400 sm:text-base">
+            A lista completa está em{' '}
+            <a href="/guias" className={cls.link}>
+              todos os guias
+            </a>
+            .
+          </p>
         </div>
       </section>
     </main>

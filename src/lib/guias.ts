@@ -364,6 +364,8 @@ export const GUIAS: Guia[] = [
       ['Cortes clássicos masculinos', '/guias/cortes-classicos-masculinos'],
       ['Barba desenhada', '/guias/barba-desenhada'],
       ['Sobre a Barbearia Silverado', '/sobre-a-barbearia'],
+      ['Barba na navalha e preço', '/servicos/barba'],
+      ['Corte e barba', '/servicos/corte-barba'],
       ['Serviços e preços', '/servicos'],
       ['Como chegar', '/como-chegar'],
     ],
@@ -511,7 +513,7 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'corte-para-cada-rosto',
     publicado: '2026-12-06',
-    atualizado: '2026-12-08',
+    atualizado: '2026-12-31',
     titulo: 'Qual corte combina com seu rosto · Silverado, Goiânia',
     h1: 'Qual corte combina com o seu rosto',
     descricao:
@@ -560,6 +562,9 @@ export const GUIAS: Guia[] = [
       { q: 'Onde ter essa conversa em Goiânia?', a: ONDE },
     ],
     links: [
+      ['Corte social com foto', '/cortes/social'],
+      ['Corte militar com foto', '/cortes/militar'],
+      ['Degradê com foto', '/cortes/degrade'],
       ['Tipos de corte masculino', '/cortes'],
       ['Cortes clássicos masculinos', '/guias/cortes-classicos-masculinos'],
       ['Barba para cada rosto', '/guias/barba-desenhada'],
@@ -657,6 +662,10 @@ export const GUIAS: Guia[] = [
       { q: 'Onde fazer os cortes da moda em Goiânia?', a: ONDE },
     ],
     links: [
+      ['Corte mullet com foto', '/cortes/mullet'],
+      ['Skin fade com foto', '/cortes/skin-fade'],
+      ['Corte social com foto', '/cortes/social'],
+      ['Serviço de corte e preço', '/servicos/corte'],
       ['Cabelo flow masculino', '/guias/cabelo-flow-masculino'],
       ['Mullet moderno e baby mullet', '/guias/mullet-moderno'],
       ['Side part', '/guias/side-part'],
@@ -693,6 +702,20 @@ export const GUIAS: Guia[] = [
         ],
       },
       {
+        titulo: 'Para quem combina',
+        paragrafos: [
+          'Liso com corpo e ondulado são os cabelos em que o flow fica mais bonito: com o peso tirado das pontas, o fio balança em vez de abrir. Em liso muito fino, o comprimento médio tende a deixar o fio escorrido, e um curto com textura costuma funcionar melhor.',
+          'Em cacheado o flow muda de desenho. O cacho encolhe quando seca e ganha volume, então o corte é pensado no cabelo seco, com camadas que deixam o cacho cair em vez de armar.',
+        ],
+      },
+      {
+        titulo: 'Como pedir na barbearia',
+        paragrafos: [
+          'Leve uma foto do flow que você quer e diga se prefere solto, como o surf flow, ou penteado para trás, como o slick. Mostre até onde quer o comprimento: na altura da orelha, no meio da nuca ou encostando no colarinho.',
+          'Se você ainda está deixando crescer, diga isso logo no começo. Aí o barbeiro apara só a lateral, a nuca e as pontas e não tira comprimento do topo. Dá para mandar a foto antes pelo WhatsApp e perguntar se o seu cabelo já tem comprimento para o corte.',
+        ],
+      },
+      {
         titulo: 'Como chegar lá',
         paragrafos: [
           'Saindo do curto, são alguns meses de crescimento, e no meio existe a fase em que o cabelo não tem forma nenhuma. Quem desiste costuma desistir ali.',
@@ -724,12 +747,23 @@ export const GUIAS: Guia[] = [
         q: 'Cabelo cacheado fica flow?',
         a: 'Fica com outro desenho: o cacho encolhe e ganha volume. O corte é feito pensando no cabelo seco, com camadas que deixam o cacho cair em vez de armar.',
       },
+      {
+        q: 'Qual produto usar no cabelo flow?',
+        a: 'Pouco produto. No surf flow, um creme leve ou uma pomada sem brilho; no slick flow, pomada com brilho para o cabelo ficar penteado para trás.',
+      },
+      {
+        q: 'Qual a diferença entre flow e mullet?',
+        a: 'No flow o comprimento é parecido em volta da cabeça e o cabelo cai com movimento. No mullet a nuca fica bem mais comprida que o resto.',
+      },
       { q: 'Onde cortar cabelo flow em Goiânia?', a: ONDE },
     ],
     links: [
+      ['Serviço de corte e preço', '/servicos/corte'],
       ['Cabelo longo masculino', '/guias/cabelo-longo-masculino'],
       ['Corte masculino na tesoura', '/guias/corte-na-tesoura'],
       ['Tendências de cortes para 2027', '/guias/tendencias-cortes-masculinos-2027'],
+      ['Como deixar o cabelo crescer', '/guias/como-deixar-o-cabelo-crescer'],
+      ['Qual pomada usar', '/guias/qual-pomada-usar'],
     ],
   }),
 
@@ -870,6 +904,7 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'french-crop',
     publicado: '2026-12-08',
+    atualizado: '2026-12-31',
     titulo: 'French crop texturizado: o que é e como pedir · Silverado',
     h1: 'French crop texturizado',
     descricao:
@@ -918,6 +953,8 @@ export const GUIAS: Guia[] = [
       { q: 'Onde fazer french crop em Goiânia?', a: ONDE },
     ],
     links: [
+      ['Low fade com foto', '/cortes/low-fade'],
+      ['Serviço de corte e preço', '/servicos/corte'],
       ['Corte curto com textura', '/guias/curto-com-textura'],
       ['Qual corte combina com o seu rosto', '/guias/corte-para-cada-rosto'],
       ['Tendências de cortes para 2027', '/guias/tendencias-cortes-masculinos-2027'],
@@ -992,7 +1029,7 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'shag-masculino',
     publicado: '2026-12-08',
-    atualizado: '2026-12-14',
+    atualizado: '2026-12-31',
     titulo: 'Shag masculino: corte em camadas · Silverado',
     h1: 'Shag masculino',
     descricao:
@@ -1018,6 +1055,20 @@ export const GUIAS: Guia[] = [
         ],
       },
       {
+        titulo: 'Como pedir na barbearia',
+        paragrafos: [
+          'Leve foto e diga quanto comprimento quer manter. Três coisas mudam o shag de uma versão para outra: onde começam as camadas (mais alto dá mais volume no topo), o tamanho da franja e quanto cabelo fica na nuca.',
+          'Se o seu cabelo é liso fino, avise: o barbeiro usa menos camadas para o corte não ficar ralo. E se o cabelo ainda está curto, o shag espera. Primeiro ele precisa chegar ao comprimento médio, com aparos no caminho, como explica o guia de como deixar o cabelo crescer.',
+        ],
+      },
+      {
+        titulo: 'Shag, wolf cut, mod cut e mullet',
+        paragrafos: [
+          'São parentes, todos de tesoura e com camadas, e os nomes se misturam nas listas de tendência. No shag as camadas estão na cabeça toda, sem uma parte que se destaque.',
+          'O wolf cut junta o shag com o mullet: o volume fica no topo e a nuca é mais longa, mas as camadas descem sem degrau. No mullet a nuca se destaca do resto do cabelo. O mod cut fica do outro lado: comprimento parecido em volta da cabeça e a franja cheia como destaque.',
+        ],
+      },
+      {
         titulo: 'Manutenção',
         paragrafos: [
           'Dura de 6 a 8 semanas. Em casa, secar com a mão amassando os fios e um creme leve; quanto menos pente, melhor.',
@@ -1038,14 +1089,25 @@ export const GUIAS: Guia[] = [
         q: 'Qual a diferença entre shag e mullet?',
         a: 'No mullet a nuca é bem mais longa que o resto. No shag as camadas estão na cabeça toda, sem uma parte que se destaque.',
       },
+      {
+        q: 'Qual a diferença entre shag e wolf cut?',
+        a: 'O wolf cut é um shag com a nuca mais longa e o volume concentrado no topo. No shag as camadas ficam espalhadas pela cabeça toda.',
+      },
+      {
+        q: 'Shag masculino precisa de produto?',
+        a: 'Pouco. Secar amassando os fios com a mão faz boa parte do trabalho, e um creme leve ajuda a separar as camadas.',
+      },
       { q: 'Onde fazer shag masculino em Goiânia?', a: ONDE },
     ],
     links: [
+      ['Corte mullet com foto', '/cortes/mullet'],
+      ['Serviço de corte e preço', '/servicos/corte'],
       ['Corte masculino na tesoura', '/guias/corte-na-tesoura'],
       ['Cabelo flow masculino', '/guias/cabelo-flow-masculino'],
       ['Mullet moderno e baby mullet', '/guias/mullet-moderno'],
       ['Wolf cut masculino', '/guias/wolf-cut-masculino'],
       ['Mod cut masculino', '/guias/mod-cut'],
+      ['Como deixar o cabelo crescer', '/guias/como-deixar-o-cabelo-crescer'],
     ],
   }),
 
@@ -1119,7 +1181,7 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'curto-com-textura',
     publicado: '2026-12-08',
-    atualizado: '2026-12-14',
+    atualizado: '2026-12-31',
     titulo: 'Corte curto com textura masculino · Silverado',
     h1: 'Corte curto com textura',
     descricao:
@@ -1168,6 +1230,8 @@ export const GUIAS: Guia[] = [
       { q: 'Onde fazer corte texturizado em Goiânia?', a: ONDE },
     ],
     links: [
+      ['Low fade com foto', '/cortes/low-fade'],
+      ['Serviço de corte e preço', '/servicos/corte'],
       ['French crop texturizado', '/guias/french-crop'],
       ['Low taper', '/guias/low-taper'],
       ['Tendências de cortes para 2027', '/guias/tendencias-cortes-masculinos-2027'],
@@ -1182,6 +1246,7 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'jit-fade',
     publicado: '2026-12-14',
+    atualizado: '2026-12-31',
     titulo: 'Jit fade: o que é e como pedir · Silverado',
     h1: 'Jit fade',
     descricao:
@@ -1210,10 +1275,24 @@ export const GUIAS: Guia[] = [
         ],
       },
       {
+        titulo: 'Jit fade, high fade e skin fade',
+        paragrafos: [
+          'High fade é o nome da altura: o degradê que sobe até perto da curva da cabeça. Skin fade é o acabamento: a transição desce até a pele. O jit fade costuma juntar os dois, alto e com a parte de baixo quase na pele, e soma o contorno reto e o topo cheio.',
+          'Para comparar: o mid fade para no meio da lateral e fica menos marcado, e o low taper, só na costeleta e na nuca, é a opção mais discreta. O guia de tipos de degradê mostra cada altura com foto.',
+        ],
+      },
+      {
+        titulo: 'Como pedir na barbearia',
+        paragrafos: [
+          'Leve foto. Jit fade é nome de rede social, e nem todo barbeiro chama o corte assim. O que define o corte na cadeira é a altura do degradê, se ele desce até a pele ou para na máquina, como fica o contorno da testa e o que acontece com o topo: cachos soltos, twist ou textura na tesoura.',
+          'Diga também se quer o contorno bem reto, que é a marca do jit, ou mais natural, e quanto do topo quer manter. Em cabelo cacheado, o barbeiro corta o topo pensando no cacho seco, que encolhe.',
+        ],
+      },
+      {
         titulo: 'Manutenção',
         paragrafos: [
           'Degradê alto cresce rápido no olho: em 2 a 3 semanas a lateral já perde o contraste. Para manter o jit sempre marcado, o acabamento da lateral e do contorno resolve entre um corte e outro.',
-          `Na Silverado o jit fade sai pelo preço do corte, ${precoTexto(corte)}.`,
+          `Na Silverado o jit fade sai pelo preço do corte, ${precoTexto(corte)}. Degradê é o corte mais pedido da casa, em todas as alturas e também na pele, e a foto de referência pode ir antes pelo WhatsApp.`,
         ],
       },
     ],
@@ -1230,18 +1309,31 @@ export const GUIAS: Guia[] = [
         q: 'De quanto em quanto tempo refazer o jit fade?',
         a: 'Entre 2 e 3 semanas para manter a lateral bem limpa.',
       },
+      {
+        q: 'Qual a diferença entre jit fade e skin fade?',
+        a: 'Skin fade é o degradê que desce até a pele, em qualquer altura. O jit fade é um degradê alto, quase sempre com a parte de baixo na pele, mais o contorno reto da testa e o topo cheio.',
+      },
+      {
+        q: 'Jit fade funciona em cabelo liso?',
+        a: 'Funciona com o topo picotado na tesoura para ganhar textura. Em liso fino o topo tende a deitar e o contraste com a lateral diminui.',
+      },
       { q: 'Onde fazer jit fade em Goiânia?', a: ONDE },
     ],
     links: [
+      ['Mid fade com foto', '/cortes/mid-fade'],
+      ['Skin fade com foto', '/cortes/skin-fade'],
+      ['Serviço de corte e preço', '/servicos/corte'],
       ['Tipos de degradê', '/guias/tipos-de-degrade'],
       ['Corte para cabelo cacheado', '/guias/corte-cabelo-cacheado-masculino'],
       ['Tendências de cortes para 2027', '/guias/tendencias-cortes-masculinos-2027'],
+      ['Low taper', '/guias/low-taper'],
     ],
   }),
 
   guia({
     id: 'mod-cut',
     publicado: '2026-12-14',
+    atualizado: '2026-12-31',
     titulo: 'Mod cut (mood cut) masculino na tesoura · Silverado',
     h1: 'Mod cut masculino',
     descricao:
@@ -1269,9 +1361,28 @@ export const GUIAS: Guia[] = [
         ],
       },
       {
+        titulo: 'Mod cut, shag e mullet',
+        paragrafos: [
+          'Os três são cortes de tesoura com camadas, e os nomes se misturam nas listas. No mod cut o comprimento é parecido em volta da cabeça e o destaque é a franja cheia. No shag as camadas são mais marcadas, curtas no topo e longas nas pontas, com a franja desfiada. No mullet a nuca é bem mais comprida que o resto.',
+        ],
+      },
+      {
+        titulo: 'Como pedir na barbearia',
+        paragrafos: [
+          'Leve foto de frente e de lado. No mod cut, o que mais muda de uma versão para outra é a franja: diga onde ela deve parar (na sobrancelha, um pouco acima ou caindo perto dos olhos), se a lateral cobre a orelha e se quer a nuca limpa com um taper bem baixo ou com cabelo.',
+          'Se o topo ainda não tem comprimento, conte isso ao barbeiro. Ele corta já pensando no formato final e tira só o que cresce para fora, na lateral e na nuca, até o cabelo chegar lá.',
+        ],
+      },
+      {
+        titulo: 'Manutenção',
+        paragrafos: [
+          'O corte inteiro segue o ritmo do cabelo médio na tesoura: de 4 a 6 semanas entre um corte e outro. A franja costuma pedir acerto antes, porque é a primeira parte a cair nos olhos.',
+        ],
+      },
+      {
         titulo: 'Finalização',
         paragrafos: [
-          'Secar com os dedos, jogando a franja para a frente, e um pouco de pomada sem brilho ou spray de sal para a textura.',
+          'Secar com os dedos, jogando a franja para a frente, e um pouco de pomada sem brilho ou spray de sal para a textura. Pomada pesada tira o movimento das camadas; o guia de pomadas explica qual usar em cada corte.',
           `Na Silverado o mod cut sai pelo preço do corte, ${precoTexto(corte)}.`,
         ],
       },
@@ -1289,18 +1400,29 @@ export const GUIAS: Guia[] = [
         q: 'Qual a diferença entre mod cut e mullet?',
         a: 'No mullet a nuca é bem mais comprida que o resto. No mod cut o comprimento é parecido em volta da cabeça e o destaque é a franja.',
       },
+      {
+        q: 'Mod cut e shag são a mesma coisa?',
+        a: 'Não. Os dois são de tesoura e têm camadas, mas no mod cut o destaque é a franja cheia e o comprimento parecido em volta da cabeça. No shag as camadas são mais marcadas, curtas no topo e longas nas pontas.',
+      },
+      {
+        q: 'De quanto em quanto tempo aparar o mod cut?',
+        a: 'O corte inteiro, de 4 a 6 semanas, como todo cabelo médio na tesoura. A franja pode pedir um acerto antes.',
+      },
       { q: 'Onde fazer mod cut em Goiânia?', a: ONDE },
     ],
     links: [
+      ['Serviço de corte e preço', '/servicos/corte'],
       ['Corte masculino na tesoura', '/guias/corte-na-tesoura'],
       ['Shag masculino', '/guias/shag-masculino'],
       ['Como deixar o cabelo crescer', '/guias/como-deixar-o-cabelo-crescer'],
+      ['Qual pomada usar', '/guias/qual-pomada-usar'],
     ],
   }),
 
   guia({
     id: 'wolf-cut-masculino',
     publicado: '2026-12-14',
+    atualizado: '2026-12-31',
     titulo: 'Wolf cut masculino: o que é e como pedir · Silverado',
     h1: 'Wolf cut masculino',
     descricao:
@@ -1345,6 +1467,8 @@ export const GUIAS: Guia[] = [
       { q: 'Onde fazer wolf cut em Goiânia?', a: ONDE },
     ],
     links: [
+      ['Corte mullet com foto', '/cortes/mullet'],
+      ['Serviço de corte e preço', '/servicos/corte'],
       ['Shag masculino', '/guias/shag-masculino'],
       ['Mullet moderno e baby mullet', '/guias/mullet-moderno'],
       ['Cabelo longo masculino', '/guias/cabelo-longo-masculino'],
@@ -1563,6 +1687,7 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'qual-pomada-usar',
     publicado: '2026-12-14',
+    atualizado: '2026-12-31',
     titulo: 'Qual pomada de cabelo masculino usar · Silverado',
     h1: 'Qual pomada usar no cabelo masculino',
     descricao:
@@ -1611,6 +1736,7 @@ export const GUIAS: Guia[] = [
       },
     ],
     links: [
+      ['Corte social com foto', '/cortes/social'],
       ['Produtos à venda', '/produtos'],
       ['Curto com textura', '/guias/curto-com-textura'],
       ['Side part', '/guias/side-part'],
@@ -2021,6 +2147,8 @@ export const GUIAS: Guia[] = [
       ['Crew cut, Ivy League e flat top', '/guias/crew-cut-ivy-league-flat-top'],
       ['Pompadour', '/guias/pompadour-masculino'],
       ['Barba desenhada', '/guias/barba-desenhada'],
+      ['Barba na navalha e preço', '/servicos/barba'],
+      ['Corte e barba', '/servicos/corte-barba'],
       ['Sobre a Barbearia Silverado', '/sobre-a-barbearia'],
     ],
   }),
@@ -2219,6 +2347,47 @@ export const GUIAS: Guia[] = [
   }),
 
 ]
+
+/**
+ * "Guias relacionados" no fim de cada guia: 5 do mesmo assunto, não a lista
+ * inteira. Rodada 7 de SEO (31/12/2026): a lista com todos os outros guias
+ * repetia de 949 a 983 palavras iguais em 30 páginas (de 65% a 74% do texto
+ * nos guias curtos) e espalhava os links internos; a lista completa continua
+ * em /guias. scripts/validar-seo.mjs confere que cada guia lista 5 guias que
+ * existem, nenhum deles ele mesmo, e que todo guia é listado por pelo menos 2.
+ */
+export const RELACIONADOS_GUIA: Record<string, string[]> = {
+  'corte-na-tesoura': ['cabelo-longo-masculino', 'shag-masculino', 'mod-cut', 'cortes-classicos-masculinos', 'barbearia-classica'],
+  'cabelo-longo-masculino': ['como-deixar-o-cabelo-crescer', 'cabelo-flow-masculino', 'corte-na-tesoura', 'selagem-botox-progressiva-masculina', 'corte-cabelo-cacheado-masculino'],
+  'cortes-classicos-masculinos': ['side-part', 'pompadour-masculino', 'crew-cut-ivy-league-flat-top', 'historia-da-barbearia', 'buzz-cut'],
+  'barbearia-classica': ['historia-da-barbearia', 'corte-na-tesoura', 'barba-desenhada', 'cortes-classicos-masculinos', 'pompadour-masculino'],
+  'barba-desenhada': ['barbearia-classica', 'cabelo-branco-masculino', 'historia-da-barbearia', 'corte-para-cada-rosto', 'cortes-classicos-masculinos'],
+  'low-taper': ['tipos-de-degrade', 'curto-com-textura', 'french-crop', 'side-part', 'jit-fade'],
+  'corte-para-cada-rosto': ['tendencias-cortes-masculinos-2027', 'cortes-classicos-masculinos', 'tipos-de-degrade', 'barba-desenhada', 'qual-pomada-usar'],
+  'tendencias-cortes-masculinos-2027': ['cabelo-flow-masculino', 'mullet-moderno', 'shag-masculino', 'mod-cut', 'low-taper'],
+  'cabelo-flow-masculino': ['como-deixar-o-cabelo-crescer', 'cabelo-longo-masculino', 'shag-masculino', 'mod-cut', 'qual-pomada-usar'],
+  'mullet-moderno': ['wolf-cut-masculino', 'shag-masculino', 'tendencias-cortes-masculinos-2027', 'tipos-de-degrade', 'como-deixar-o-cabelo-crescer'],
+  'side-part': ['cortes-classicos-masculinos', 'pompadour-masculino', 'low-taper', 'qual-pomada-usar', 'crew-cut-ivy-league-flat-top'],
+  'french-crop': ['curto-com-textura', 'low-taper', 'tipos-de-degrade', 'qual-pomada-usar', 'corte-para-cada-rosto'],
+  'undercut': ['tipos-de-degrade', 'pompadour-masculino', 'side-part', 'buzz-cut', 'qual-pomada-usar'],
+  'shag-masculino': ['wolf-cut-masculino', 'mod-cut', 'cabelo-flow-masculino', 'mullet-moderno', 'corte-na-tesoura'],
+  'buzz-cut': ['crew-cut-ivy-league-flat-top', 'tipos-de-degrade', 'micropigmentacao-capilar-masculina', 'cortes-classicos-masculinos', 'jit-fade'],
+  'jit-fade': ['tipos-de-degrade', 'corte-cabelo-cacheado-masculino', 'low-taper', 'buzz-cut', 'tendencias-cortes-masculinos-2027'],
+  'mod-cut': ['shag-masculino', 'cabelo-flow-masculino', 'wolf-cut-masculino', 'como-deixar-o-cabelo-crescer', 'corte-na-tesoura'],
+  'wolf-cut-masculino': ['shag-masculino', 'mullet-moderno', 'mod-cut', 'cabelo-flow-masculino', 'cabelo-longo-masculino'],
+  'corte-cabelo-cacheado-masculino': ['jit-fade', 'cabelo-longo-masculino', 'como-deixar-o-cabelo-crescer', 'selagem-botox-progressiva-masculina', 'corte-para-cada-rosto'],
+  'tipos-de-degrade': ['low-taper', 'jit-fade', 'undercut', 'buzz-cut', 'curto-com-textura'],
+  'como-deixar-o-cabelo-crescer': ['cabelo-longo-masculino', 'cabelo-flow-masculino', 'mod-cut', 'corte-cabelo-cacheado-masculino', 'selagem-botox-progressiva-masculina'],
+  'qual-pomada-usar': ['curto-com-textura', 'french-crop', 'side-part', 'pompadour-masculino', 'cabelo-flow-masculino'],
+  'selagem-botox-progressiva-masculina': ['cabelo-longo-masculino', 'cabelo-branco-masculino', 'corte-cabelo-cacheado-masculino', 'nevou-platinado-masculino', 'como-deixar-o-cabelo-crescer'],
+  'cabelo-branco-masculino': ['barba-desenhada', 'micropigmentacao-capilar-masculina', 'nevou-platinado-masculino', 'selagem-botox-progressiva-masculina', 'buzz-cut'],
+  'nevou-platinado-masculino': ['cabelo-branco-masculino', 'selagem-botox-progressiva-masculina', 'buzz-cut', 'curto-com-textura', 'tendencias-cortes-masculinos-2027'],
+  'pompadour-masculino': ['cortes-classicos-masculinos', 'side-part', 'historia-da-barbearia', 'undercut', 'qual-pomada-usar'],
+  'historia-da-barbearia': ['barbearia-classica', 'cortes-classicos-masculinos', 'pompadour-masculino', 'crew-cut-ivy-league-flat-top', 'barba-desenhada'],
+  'crew-cut-ivy-league-flat-top': ['buzz-cut', 'cortes-classicos-masculinos', 'historia-da-barbearia', 'side-part', 'tipos-de-degrade'],
+  'micropigmentacao-capilar-masculina': ['cabelo-branco-masculino', 'buzz-cut', 'nevou-platinado-masculino', 'crew-cut-ivy-league-flat-top', 'corte-para-cada-rosto'],
+  'curto-com-textura': ['french-crop', 'low-taper', 'qual-pomada-usar', 'tipos-de-degrade', 'tendencias-cortes-masculinos-2027'],
+}
 
 /** Todas as figuras de um guia, na ordem em que aparecem na página. */
 export const figurasDoGuia = (g: Guia): Figura[] => g.secoes.flatMap((s) => s.figuras ?? [])

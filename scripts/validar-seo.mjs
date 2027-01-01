@@ -15,6 +15,9 @@
  * (data-casa="nao") sem texto que a faça passar por trabalho da casa e com
  * crédito em CREDITOS-IMAGENS.md; todo ImageObject do JSON-LD com arquivo no
  * dist e URL no sitemap de imagens.
+ *
+ * Guias: "Guias relacionados" com 3 a 6 guias, sem o próprio e sem repetir, e
+ * todo guia do sitemap listado ali por pelo menos 2 outros guias.
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import path from 'node:path'
@@ -27,6 +30,8 @@ const erros = []
 const avisos = []
 /** caminho → páginas que linkam para ele */
 const recebe = new Map()
+/** guia → guias que o listam em "Guias relacionados" (src/lib/guias.ts, RELACIONADOS_GUIA) */
+const relacionadoPor = new Map()
 
 function htmls(dir) {
   return readdirSync(dir).flatMap((nome) => {
@@ -109,6 +114,23 @@ for (const arquivo of htmls(DIST)) {
     }
   }
 
+  // "Guias relacionados": poucos guias do mesmo assunto, não a lista inteira
+  // (rodada 7 de SEO: a lista completa repetia quase mil palavras em cada guia).
+  if (/^\/guias\/[^/]+$/.test(origem)) {
+    const secao = corpo.match(/<section[^>]*aria-labelledby="guias-relacionados"[\s\S]*?<\/section>/)?.[0]
+    if (!secao) falha('guia sem a seção "Guias relacionados"')
+    else {
+      const alvos = [...secao.matchAll(/<a\s[^>]*href="(\/guias\/[^"#?]+)"/g)].map((m) => m[1])
+      if (alvos.length < 3 || alvos.length > 6) falha(`"Guias relacionados" com ${alvos.length} guias (esperado de 3 a 6)`)
+      if (alvos.includes(origem)) falha('"Guias relacionados" lista o próprio guia')
+      if (new Set(alvos).size !== alvos.length) falha('"Guias relacionados" com guia repetido')
+      for (const alvo of alvos) {
+        if (!relacionadoPor.has(alvo)) relacionadoPor.set(alvo, new Set())
+        relacionadoPor.get(alvo).add(origem)
+      }
+    }
+  }
+
   for (const img of corpo.match(/<img\s[^>]*>/g) ?? [])
     if (!/\salt=/.test(img)) falha(`imagem sem alt: ${img.slice(0, 80)}`)
 
@@ -188,6 +210,11 @@ for (const [, loc] of sitemap.matchAll(/<loc>https:\/\/barbeariasilverado\.com\.
   const caminho = loc || '/'
   if (!recebe.get(caminho)?.size) erros.push(`${caminho}: no sitemap, mas nenhuma página linka para ela`)
 }
+// Todo guia aparece nos "Guias relacionados" de pelo menos 2 outros guias,
+// para nenhum depender só do link de /guias.
+for (const [, loc] of sitemap.matchAll(/<loc>https:\/\/barbeariasilverado\.com\.br(\/guias\/[^<]+)<\/loc>/g))
+  if ((relacionadoPor.get(loc)?.size ?? 0) < 2)
+    erros.push(`${loc}: listado nos "Guias relacionados" de ${relacionadoPor.get(loc)?.size ?? 0} guias (mínimo 2)`)
 for (const [url, pagina] of imagensMarcadas)
   if (!sitemap.includes(`<image:loc>${url}</image:loc>`)) erros.push(`${pagina}: ImageObject ${url} fora do sitemap de imagens`)
 if (/<lastmod>(?!\d{4}-\d{2}-\d{2}<)/.test(sitemap)) erros.push('sitemap com lastmod fora do formato AAAA-MM-DD')

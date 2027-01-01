@@ -378,7 +378,8 @@
    os robôs, mas o navegador nem calcula o layout dele. O HTML da home tem
    ~230 kB, e só o layout do que ninguém via atrasava a primeira tela. */
 /* Páginas de conteúdo (serviços, cortes, guias e as locais): a trilha e o
-   cabeçalho (os 2 primeiros filhos do main) aparecem JÁ, como na home. Antes
+   cabeçalho (os 2 primeiros filhos do main) aparecem JÁ, como na home; em
+   /agendar e /produtos ('pagina1'), só o cabeçalho, que é o 1º filho. Antes
    a tela ficava vazia até o JavaScript, e o LCP no celular passava de 2,9 s
    (rodada 8 de SEO, 01/01/2027). O resto espera o React, que monta a página
    inteira de uma vez (ver iniciar.tsx). */
@@ -386,10 +387,13 @@
 #root[data-pre='home'] main > :not(:first-child),
 #root[data-pre='home'] footer,
 #root[data-pre='pagina'] main > :nth-child(n + 3),
-#root[data-pre='pagina'] footer {
+#root[data-pre='pagina'] footer,
+#root[data-pre='pagina1'] main > :not(:first-child),
+#root[data-pre='pagina1'] footer {
   display: none;
 }
 #root[data-pre='home'] [data-badge],
-#root[data-pre='pagina'] [data-badge] {
+#root[data-pre='pagina'] [data-badge],
+#root[data-pre='pagina1'] [data-badge] {
   visibility: hidden;
 }

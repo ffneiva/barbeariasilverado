@@ -79,9 +79,15 @@ for (const { arquivo, rel, url } of alvos) {
     window.scrollTo(0, 0)
   })
   await p.waitForTimeout(500)
-  // Páginas de conteúdo (trilha + cabeçalho no começo do main): o topo
-  // aparece antes do JavaScript, como na home (ver index.css e PageHero).
-  const topoPronto = await p.evaluate(() => Boolean(document.querySelector('#root main > nav[aria-label="Você está em"] + header')))
+  // Páginas com o cabeçalho PageHero no começo do main: o topo aparece antes
+  // do JavaScript, como na home (ver index.css e PageHero). 'pagina': trilha
+  // + cabeçalho (serviços, cortes, guias, locais); 'pagina1': só o cabeçalho
+  // (/agendar e /produtos, destino de anúncio).
+  const topo = await p.evaluate(() => {
+    if (document.querySelector('#root main > nav[aria-label="Você está em"]:first-child + header img[src*="leather"]')) return 'pagina'
+    if (document.querySelector('#root main > header:first-child img[src*="leather"]')) return 'pagina1'
+    return ''
+  })
   const html = await p.evaluate(() => {
     const raiz = document.getElementById('root').cloneNode(true)
     // Camadas decorativas (3D, cursor, grão, abertura) e o que não é conteúdo.
@@ -92,7 +98,7 @@ for (const { arquivo, rel, url } of alvos) {
   const original = readFileSync(arquivo, 'utf8')
   if (!original.includes('<div id="root"></div>')) throw new Error(`prerender: #root vazio não encontrado em ${arquivo}`)
   // "home": a primeira tela da home aparece antes do JavaScript (ver index.css).
-  const pre = rel === '' ? 'home' : topoPronto ? 'pagina' : ''
+  const pre = rel === '' ? 'home' : rel === '404' ? '' : topo
   // Função, não string: com string, o "$&" de "R$&nbsp;47" no HTML vira o padrão do replace.
   writeFileSync(arquivo, original.replace('<div id="root"></div>', () => `<div id="root" data-pre="${pre}">${html}</div>`))
   const palavras = html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length

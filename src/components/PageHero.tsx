@@ -35,7 +35,7 @@ export function PageHero({
   // Montado tira o atributo logo depois, e numa navegação interna a entrada
   // volta a acontecer (rodada 8 de SEO, 01/01/2027).
   const [parado] = useState(
-    () => typeof document !== 'undefined' && document.getElementById('root')?.getAttribute('data-pre') === 'pagina',
+    () => typeof document !== 'undefined' && (document.getElementById('root')?.getAttribute('data-pre') ?? '').startsWith('pagina'),
   )
 
   return (

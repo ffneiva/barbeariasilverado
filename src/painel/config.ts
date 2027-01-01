@@ -8,6 +8,7 @@ const SERVICOS: Record<string, string> = { servicos: 'Serviços', cortes: 'Corte
 const NOMES: Record<string, string> = {
   '/': 'Início', '/agendar': 'Agendar', '/produtos': 'Produtos', '/loja': 'Loja (antiga)', '/servicos': 'Serviços', '/cortes': 'Tipos de corte',
   '/perguntas-frequentes': 'Perguntas frequentes', '/como-chegar': 'Como chegar', '/barbearia-em-goiania': 'Barbearia em Goiânia',
+  '/sobre-a-barbearia': 'Sobre a barbearia',
   '/politica-de-privacidade': 'Privacidade',
 }
 

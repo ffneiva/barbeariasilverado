@@ -143,6 +143,12 @@ export const ROUTES: Route[] = [
       'Barbearia em Goiânia para degradê, fade, social e barba, com acabamento na navalha. Corte R$ 47, seg a sáb. Na divisa do Jardim América com o Setor Bueno.',
   },
   {
+    path: '/sobre-a-barbearia',
+    title: 'Sobre a Barbearia Silverado: barbearia clássica em Goiânia',
+    description:
+      'Quem é a Barbearia Silverado: barbearia clássica do Lucas no Jardim América, Goiânia. O que faz, o que não faz, endereço, horário, telefone e preços.',
+  },
+  {
     path: '/como-chegar',
     title: 'Barbearia perto do Setor Bueno e da Videira · Silverado',
     description:

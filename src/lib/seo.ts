@@ -1,6 +1,6 @@
 import { BUSINESS, CUTS, FAQ, GOOGLE_PERFIL_KG, PRODUCTS, SCHEDULE, SERVICES, type Product } from './business.ts'
 import { GUIAS } from './guias.ts'
-import { PAGINAS_CORTE, PAGINAS_SERVICO, PERGUNTAS_CHEGAR, PERGUNTAS_CORTES, PERGUNTAS_GERAIS, PERGUNTAS_GOIANIA, type Pergunta } from './paginas.ts'
+import { PAGINAS_CORTE, PAGINAS_SERVICO, PERGUNTAS_CHEGAR, PERGUNTAS_CORTES, PERGUNTAS_GERAIS, PERGUNTAS_GOIANIA, PERGUNTAS_SOBRE, type Pergunta } from './paginas.ts'
 import { canonicalFor, routeFor } from './routes.ts'
 
 /**
@@ -18,6 +18,21 @@ import { canonicalFor, routeFor } from './routes.ts'
  */
 
 const ID_NEGOCIO = `${BUSINESS.url}/#barbearia`
+
+/**
+ * O barbeiro e dono, pelo primeiro nome, como aparece nos guias e nas
+ * avaliações do Google ("Lucas", "Luca"). Liga a casa a uma pessoa, que é
+ * como os assistentes de IA descrevem uma barbearia de bairro. O nome completo
+ * fica só na razão social (legalName), que já está no rodapé de toda página.
+ */
+const BARBEIRO = {
+  '@type': 'Person',
+  '@id': `${BUSINESS.url}/sobre-a-barbearia#lucas`,
+  name: 'Lucas',
+  jobTitle: 'Barbeiro',
+  worksFor: { '@id': ID_NEGOCIO },
+  knowsAbout: ['Corte masculino na tesoura', 'Cabelo longo masculino', 'Barba na navalha', 'Cortes clássicos masculinos'],
+}
 
 /** Rotas que renderizam a seção de produtos (ver App.tsx e pages/Loja.tsx). */
 const ROTAS_COM_PRODUTOS = new Set(['/', '/produtos', '/loja'])
@@ -280,6 +295,10 @@ function nosDaRota(caminho: string) {
 
   if (rota.path === '/perguntas-frequentes') return [trilha, pagina(), faq(PERGUNTAS_GERAIS)]
 
+  // A ficha da casa: AboutPage cujo assunto principal é o próprio negócio.
+  if (rota.path === '/sobre-a-barbearia')
+    return [trilha, pagina({ '@type': 'AboutPage', mainEntity: { '@id': ID_NEGOCIO } }), faq(PERGUNTAS_SOBRE)]
+
   if (rota.path === '/como-chegar') return [trilha, pagina(), faq(PERGUNTAS_CHEGAR)]
 
   if (rota.path === '/agendar') {
@@ -342,6 +361,9 @@ export function buildJsonLd(caminho = '/') {
         // O segundo nome é o da ficha no Google Maps: o mesmo nome nos dois
         // lugares ajuda buscadores e IAs a tratar site e ficha como uma casa só.
         alternateName: [BUSINESS.shortName, BUSINESS.nomeNoGoogle],
+        legalName: BUSINESS.legal.razaoSocial,
+        taxID: BUSINESS.legal.cnpj,
+        employee: BARBEIRO,
         slogan: BUSINESS.tagline,
         description: BUSINESS.description,
         url: BUSINESS.url,

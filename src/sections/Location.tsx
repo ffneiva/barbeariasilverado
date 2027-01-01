@@ -7,6 +7,7 @@ import { Button } from '@/components/Button'
 import { OpenBadge } from '@/components/OpenBadge'
 import { BUSINESS, SCHEDULE } from '@/lib/business'
 import { label, todayIndex } from '@/lib/hours'
+import { emPreRender } from '@/lib/prerender'
 import { cn } from '@/lib/utils'
 
 /**
@@ -19,7 +20,8 @@ import { cn } from '@/lib/utils'
  * a rota no app de mapas.
  */
 export function Location() {
-  const today = todayIndex()
+  // No pré-render nenhum dia é "hoje" (ver lib/prerender).
+  const today = emPreRender() ? -1 : todayIndex()
   const [interativo, setInterativo] = useState(false)
 
   return (

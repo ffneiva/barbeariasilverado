@@ -50,6 +50,11 @@ const base = servidor.resolvedUrls.local[0].replace(/\/$/, '')
 // Movimento reduzido: sem abertura nem animações de entrada; o texto já nasce
 // na posição final. ?sem=marca: o 3D não monta (o canvas sairia de qualquer jeito).
 const ctx = await browser.newContext({ viewport: { width: 1366, height: 900 }, reducedMotion: 'reduce' })
+// O que depende da hora (selo "aberto agora", o "Hoje" da tabela de horário)
+// sai na versão fixa, e não no estado da hora do build (ver src/lib/prerender.ts).
+await ctx.addInitScript(() => {
+  window.__PRERENDER__ = true
+})
 
 const alvos = [
   ...paginas().map((arquivo) => {

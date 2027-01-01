@@ -1,19 +1,23 @@
+import type { ReactNode } from 'react'
 import { ArrowRight, Clock, MapPin, MessageCircle } from 'lucide-react'
 import { Button } from '@/components/Button'
 import { PageHero } from '@/components/PageHero'
 import { Picture } from '@/components/Picture'
 import { Reveal } from '@/components/Reveal'
-import { BUSINESS, CUTS, SERVICES, whatsappUrl } from '@/lib/business'
+import { BUSINESS, CUTS, GOOGLE_PROFILE, SERVICES, whatsappUrl } from '@/lib/business'
 import { cutMessage } from '@/lib/booking'
 import { GUIAS } from '@/lib/guias'
 import {
   COMO_ESCOLHER,
+  HORARIO,
+  NAO_FAZ,
   PAGINAS_CORTE,
   PAGINAS_SERVICO,
   PERGUNTAS_CHEGAR,
   PERGUNTAS_CORTES,
   PERGUNTAS_GERAIS,
   PERGUNTAS_GOIANIA,
+  PERGUNTAS_SOBRE,
   type Pergunta,
   precoTexto,
 } from '@/lib/paginas'
@@ -382,8 +386,9 @@ export function Perguntas() {
       <Respostas itens={PERGUNTAS_GERAIS} titulo="Respostas" />
       <section className={cls.secao}>
         <p className="container-x text-sm text-steel-500">
-          Veja também a <a href="/servicos" className={cls.link}>tabela de serviços</a> e os{' '}
-          <a href="/cortes" className={cls.link}>modelos de corte</a>.
+          Veja também a <a href="/servicos" className={cls.link}>tabela de serviços</a>, os{' '}
+          <a href="/cortes" className={cls.link}>modelos de corte</a> e quem é a casa, em{' '}
+          <a href="/sobre-a-barbearia" className={cls.link}>sobre a barbearia</a>.
         </p>
       </section>
     </main>
@@ -509,6 +514,8 @@ export function EmGoiania() {
               São o forte da casa. Os guias de <a href="/guias/corte-na-tesoura" className={cls.link}>corte na tesoura</a>,{' '}
               <a href="/guias/cabelo-longo-masculino" className={cls.link}>cabelo longo masculino</a> e{' '}
               <a href="/guias/barba-desenhada" className={cls.link}>barba desenhada</a> explicam como a casa trabalha.
+              Quem atende e o que a casa não faz estão em{' '}
+              <a href="/sobre-a-barbearia" className={cls.link}>sobre a barbearia</a>.
             </p>
             <h2 className="mt-12 text-2xl text-steel-100">Ainda escolhendo o corte</h2>
             <p className="mt-3 leading-relaxed text-steel-400">
@@ -519,6 +526,160 @@ export function EmGoiania() {
         </div>
       </section>
       <Respostas itens={PERGUNTAS_GOIANIA} titulo="Perguntas de quem procura barbearia em Goiânia" />
+    </main>
+  )
+}
+
+// ── Sobre ───────────────────────────────────────────────────────────────────
+
+/**
+ * A ficha da casa num lugar só: quem é, quem atende, o que faz, o que não faz
+ * e os dados de contato. É a página que um assistente de IA (ChatGPT,
+ * Perplexity, Copilot) cita quando alguém pergunta "o que é a Barbearia
+ * Silverado". Por isso o primeiro parágrafo se sustenta sozinho, em terceira
+ * pessoa e com o nome da casa, e tudo sai de business.ts e paginas.ts.
+ */
+export function Sobre() {
+  const a = BUSINESS.address
+  const endereco = `${a.street}, ${a.district}, ${a.city}/${a.state}, CEP ${a.zip}`
+  const dados: [string, ReactNode][] = [
+    ['Nome', BUSINESS.name],
+    [
+      'No Google Maps',
+      <>
+        Aparece como{' '}
+        <a href={GOOGLE_PROFILE} target="_blank" rel="noopener noreferrer" className={cls.link}>
+          {BUSINESS.nomeNoGoogle}
+        </a>
+        : é o mesmo endereço, na divisa do Jardim América com o Setor Bueno.
+      </>,
+    ],
+    ['Endereço', `${endereco}. Na divisa com o Setor Bueno, na continuação da Avenida T-7.`],
+    [
+      'Telefone e WhatsApp',
+      <a href={whatsappUrl('Olá! Vim pelo site da Silverado.')} target="_blank" rel="noopener noreferrer" className={cls.link}>
+        {BUSINESS.phoneDisplay}
+      </a>,
+    ],
+    ['Horário', `Abre ${HORARIO}.`],
+    [
+      'Agendamento',
+      <>
+        Pelo WhatsApp ou na página{' '}
+        <a href="/agendar" className={cls.link}>
+          agendar
+        </a>
+        . Sem hora marcada também dá: é chegar e fazer o encaixe.
+      </>,
+    ],
+    ['Pagamento', 'Pix, dinheiro e cartões de débito e crédito.'],
+    ['Crianças', 'Atende. Avise ao agendar.'],
+    [
+      'Instagram',
+      <a href={BUSINESS.instagram} target="_blank" rel="noopener noreferrer" className={cls.link}>
+        {BUSINESS.instagramHandle}
+      </a>,
+    ],
+    ['E-mail', BUSINESS.email],
+    ['Razão social', `${BUSINESS.legal.razaoSocial}, CNPJ ${BUSINESS.legal.cnpj} (${BUSINESS.legal.regime}).`],
+  ]
+
+  return (
+    <main id="conteudo">
+      <Trilha itens={[['Início', '/'], ['Sobre a barbearia']]} />
+      <PageHero
+        compacto
+        eyebrow="Barbearia Silverado · Jardim América, Goiânia"
+        title="Sobre a Barbearia Silverado"
+        lead="Barbearia clássica na Avenida C-4, nº 73, Jardim América, Goiânia, na divisa com o Setor Bueno. O dono e barbeiro é o Lucas, e o forte da casa é tesoura, cabelo comprido, cortes clássicos e barba desenhada na navalha."
+      >
+        <Chamada mensagem="Olá! Queria agendar um horário na Silverado." />
+      </PageHero>
+
+      <section className={cls.secao}>
+        <div className="container-x grid gap-x-16 gap-y-12 lg:grid-cols-2">
+          <div>
+            <h2 className="text-3xl text-steel-100 sm:text-4xl">Em poucas palavras</h2>
+            <p className="mt-5 leading-relaxed text-steel-300">
+              A {BUSINESS.name} é uma barbearia clássica na {a.street}, {a.district}, {a.city}/{a.state}, na divisa
+              com o Setor Bueno. O barbeiro e dono é o Lucas. O forte da casa é o corte na tesoura, o cabelo médio e
+              comprido, os cortes clássicos e a barba desenhada na navalha, e o degradê sai todos os dias. O corte
+              custa {precoTexto(SERVICES[0])}, a barba R$ 47 e os dois juntos R$ 80. Atende {HORARIO}, com horário
+              marcado pelo WhatsApp {BUSINESS.phoneDisplay} ou por encaixe.
+            </p>
+            <h2 className="mt-12 text-2xl text-steel-100">Quem atende</h2>
+            <p className="mt-3 leading-relaxed text-steel-400">
+              O Lucas, barbeiro e dono da casa, cresceu dentro de barbearia tradicional e trabalha do mesmo jeito até
+              hoje. O atendimento começa pela conversa: você mostra a foto de referência ou explica o que quer, e ele
+              confere o formato do rosto e o tipo de cabelo antes de começar. O contorno e a nuca terminam na navalha.
+              Os guias de <a href="/guias/corte-na-tesoura" className={cls.link}>corte na tesoura</a> e de{' '}
+              <a href="/guias/barbearia-classica" className={cls.link}>barbearia clássica</a> contam como a casa
+              trabalha.
+            </p>
+          </div>
+          <div>
+            <h2 className="text-3xl text-steel-100 sm:text-4xl">O que a casa faz</h2>
+            <ul className="mt-6 divide-y divide-steel-900 border-y border-steel-900">
+              {PAGINAS_SERVICO.map(({ servico: sv, path }) => (
+                <li key={sv.id}>
+                  <a href={path} className="group flex items-baseline justify-between gap-6 py-3">
+                    <span className="text-steel-100 transition-colors group-hover:text-steel-50">{sv.name}</span>
+                    <span className="text-right text-sm whitespace-nowrap text-steel-500">{precoTexto(sv)}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 leading-relaxed text-steel-400">
+              Cortes com página e foto:{' '}
+              <ListaDeLinks itens={PAGINAS_CORTE.map(({ corte: c, path }) => [c.name, path] as [string, string])} />.
+              Todos saem pelo preço do corte.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className={cls.secao} aria-labelledby="nao-faz">
+        <div className="container-x">
+          <h2 id="nao-faz" className="text-3xl text-steel-100 sm:text-4xl">
+            O que a casa não faz
+          </h2>
+          <div className="mt-8 grid gap-x-12 gap-y-8 border-t border-steel-900 pt-8 lg:grid-cols-3">
+            {NAO_FAZ.map((n) => (
+              <div key={n.titulo}>
+                <h3 className="text-lg font-medium text-steel-100">{n.titulo}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-steel-400 sm:text-base">
+                  {n.texto} Mais em{' '}
+                  <a href={n.link[1]} className={cls.link}>
+                    {n.link[0]}
+                  </a>
+                  .
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={cls.secao} aria-labelledby="dados">
+        <div className="container-x">
+          <h2 id="dados" className="text-3xl text-steel-100 sm:text-4xl">
+            Dados da casa
+          </h2>
+          <dl className="mt-8 divide-y divide-steel-900 border-y border-steel-900">
+            {dados.map(([rotulo, valor]) => (
+              <div key={rotulo} className="grid gap-2 py-4 sm:grid-cols-[0.5fr_1.5fr] sm:gap-10">
+                <dt className="text-sm font-medium text-steel-100 sm:text-base">{rotulo}</dt>
+                <dd className="text-sm leading-relaxed text-steel-400 sm:text-base">{valor}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-6 text-sm text-steel-500">
+            O caminho no mapa está em <a href="/como-chegar" className={cls.link}>como chegar</a>.
+          </p>
+        </div>
+      </section>
+
+      <Respostas itens={PERGUNTAS_SOBRE} />
     </main>
   )
 }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { BUSINESS, whatsappUrl, WHATSAPP_DEFAULT_MESSAGE } from '@/lib/business'
 import { getOpenState } from '@/lib/hours'
+import { emPreRender } from '@/lib/prerender'
 import { cn } from '@/lib/utils'
 import { useScrolledPast } from '@/hooks/useScroll'
 import { WhatsAppIcon } from './BrandIcons'
@@ -19,9 +20,10 @@ export function WhatsAppFab() {
   // Aparece depois de ~85% da primeira tela — no topo ele competiria com os
   // dois CTAs que já estão visíveis.
   const visible = useScrolledPast(typeof window === 'undefined' ? 600 : window.innerHeight * 0.85)
-  const [open, setOpen] = useState(() => getOpenState().open)
+  const [open, setOpen] = useState(() => !emPreRender() && getOpenState().open)
 
   useEffect(() => {
+    if (emPreRender()) return
     const id = window.setInterval(() => setOpen(getOpenState().open), 60_000)
     return () => window.clearInterval(id)
   }, [])

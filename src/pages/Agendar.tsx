@@ -5,6 +5,7 @@ import { Button } from '@/components/Button'
 import { Booking } from '@/sections/Booking'
 import { BUSINESS, SCHEDULE, whatsappUrl, WHATSAPP_DEFAULT_MESSAGE } from '@/lib/business'
 import { label, todayIndex } from '@/lib/hours'
+import { emPreRender } from '@/lib/prerender'
 import { cn } from '@/lib/utils'
 
 /**
@@ -18,7 +19,8 @@ import { cn } from '@/lib/utils'
  * mesma seção com outra moldura.
  */
 export function Agendar({ onNavigate }: { onNavigate: (path: string) => void }) {
-  const today = todayIndex()
+  // No pré-render nenhum dia é "hoje" (ver lib/prerender).
+  const today = emPreRender() ? -1 : todayIndex()
 
   return (
     <main id="conteudo">

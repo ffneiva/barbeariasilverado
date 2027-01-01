@@ -128,6 +128,11 @@ for (const arquivo of htmls(DIST)) {
   const visivelTexto = visivel.replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/\s+/g, ' ')
   for (const q of perguntasMarcadas)
     if (!visivelTexto.includes(q)) falha(`pergunta do FAQPage não aparece na página: ${q}`)
+  // Estado da hora do build congelado no HTML (ver src/lib/prerender.ts): um
+  // robô de IA leria "Fechado · Abre amanhã" como fato.
+  const congelado = visivelTexto.match(/Aberto agora|Aberto até|Abre amanhã|Abre às|Volta do almoço|Fecha às/)
+  if (congelado) falha(`estado de horário congelado no HTML: "${congelado[0]}"`)
+  if (/<span class="label-mono">Hoje<\/span>/.test(corpo)) falha('"Hoje" congelado na tabela de horário')
   const metas = [titulo, ...(cabeca.match(/content="[^"]*"/g) ?? [])].join(' ')
   if (/[–—]/.test(visivel + metas)) falha('travessão (— ou –) no texto visível ou nos metadados')
 }

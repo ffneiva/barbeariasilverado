@@ -58,6 +58,31 @@ bash ../_infra-sites/indexnow-silverado.sh   # avisa Bing/IndexNow das páginas
 - **Fotos novas no Perfil:** cortes, fachada, ambiente.
 - **Uma postagem no Perfil.** Pode ser a mesma do Instagram, com link para a página do serviço.
 
+### Ficha para colar em qualquer cadastro
+
+Os mesmos valores do site (`src/lib/business.ts`), letra por letra. Nome, endereço e telefone iguais em todo lugar é o sinal que buscadores e IAs cruzam para saber que é a mesma casa.
+
+- Nome: Barbearia Silverado
+- Categoria: Barbearia
+- Endereço: Avenida C-4, nº 73, Qd. 490, Lt. 09, Jardim América, Goiânia/GO, CEP 74265-040 (divisa com o Setor Bueno)
+- Telefone e WhatsApp: (62) 99857-5858
+- Site: `https://barbeariasilverado.com.br/?utm_source=<cadastro>&utm_medium=referral` (ex.: `utm_source=bing`, `apple`, `telelistas`), para o painel mostrar de onde veio
+- Horário: segunda a sábado, das 9h às 12h e das 13h às 19h; domingo fechado
+- Descrição curta: Barbearia clássica no Jardim América, em Goiânia. Corte na tesoura, degradê, cabelo comprido e barba desenhada na navalha. Você explica o corte que quer e sai com ele. Agendamento pelo WhatsApp.
+- Instagram: https://instagram.com/barbeariasilverado
+
+O nome da ficha do Google é "Barbearia Silverado | Setor Bueno". O site já trata isso (alternateName no JSON-LD e a frase "é o mesmo endereço" no llms.txt e em /sobre-a-barbearia). Se o nome mudar, mudar no Google e em `BUSINESS.nomeNoGoogle` juntos, nunca num lugar só.
+
+### Onde cadastrar, por ordem (rodada 4 de SEO, 31/12/2026)
+
+Fora do Google, a busca não acha a Silverado nem pelo nome, nem pelo domínio, nem pelo CNPJ. Os concorrentes aparecem por Booksy, Telelistas, GetNinjas e listas de portal, que são as fontes que Perplexity, Copilot e Claude citam.
+
+1. **Bing Places** (importa do Perfil do Google). O Bing alimenta o ChatGPT e o Copilot, e o ChatGPT já é a origem que mais converte no painel.
+2. **Apple Business Connect** (o TXT de verificação já está no DNS). Mapas e Siri no iPhone.
+3. **Telelistas**, gratuito, categoria Barbeiros, bairro Jardim América. Em 31/12 a lista "barbeiros em Jardim América, Goiânia" tinha 1 empresa só, e era um salão.
+4. **Booksy ou Trinks**, só se o Lucas quiser agenda por lá.
+5. **Portais locais** (Mais Goiás, O Popular) já publicaram listas de barbearias de Goiânia: dá para sugerir a casa como pauta, sem promessa de nada.
+
 ### Sempre
 
 - **Mesmo nome, endereço e telefone** em todo lugar: Instagram, Google, Bing, Apple, WhatsApp Business.

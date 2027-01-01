@@ -19,6 +19,7 @@ const PAGES = [
   { path: '/perguntas-frequentes', label: 'Perguntas frequentes' },
   { path: '/como-chegar', label: 'Como chegar' },
   { path: '/barbearia-em-goiania', label: 'Barbearia em Goiânia' },
+  { path: '/sobre-a-barbearia', label: 'Sobre a barbearia' },
 ]
 
 const NAV = [
@@ -48,8 +49,8 @@ export function Footer({
           <div>
             <Logo variant="wordmark" className="w-40" />
             <p className="mt-6 max-w-xs text-sm leading-relaxed text-steel-500">
-              {BUSINESS.tagline}. Barbearia no Jardim América, em Goiânia: corte, barba e
-              sobrancelha, com acabamento na navalha.
+              {BUSINESS.tagline}. Barbearia clássica no Jardim América, em Goiânia: corte na tesoura,
+              degradê, cabelo comprido e barba desenhada na navalha.
             </p>
             <div className="mt-6 flex gap-3">
               <a

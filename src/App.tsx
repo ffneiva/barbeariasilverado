@@ -40,6 +40,7 @@ const Guia = lazy(() => conteudo().then((m) => ({ default: m.Guia })))
 const Perguntas = lazy(() => conteudo().then((m) => ({ default: m.Perguntas })))
 const ComoChegar = lazy(() => conteudo().then((m) => ({ default: m.ComoChegar })))
 const EmGoiania = lazy(() => conteudo().then((m) => ({ default: m.EmGoiania })))
+const Sobre = lazy(() => conteudo().then((m) => ({ default: m.Sobre })))
 
 function useOcioso(liberado: boolean) {
   const [ok, setOk] = useState(false)
@@ -193,6 +194,7 @@ export default function App() {
       {route.path === '/perguntas-frequentes' && <Perguntas />}
       {route.path === '/como-chegar' && <ComoChegar />}
       {route.path === '/barbearia-em-goiania' && <EmGoiania />}
+      {route.path === '/sobre-a-barbearia' && <Sobre />}
       </Suspense>
       {route.path === '/404' && <NaoEncontrada onNavigate={navigate} />}
 

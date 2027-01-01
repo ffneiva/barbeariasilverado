@@ -254,6 +254,7 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'barbearia-classica',
     publicado: '2026-12-06',
+    atualizado: '2026-12-31',
     titulo: 'Barbearia clássica em Goiânia: o que é · Silverado',
     h1: 'Barbearia clássica',
     descricao:
@@ -300,6 +301,7 @@ export const GUIAS: Guia[] = [
     links: [
       ['Cortes clássicos masculinos', '/guias/cortes-classicos-masculinos'],
       ['Barba desenhada', '/guias/barba-desenhada'],
+      ['Sobre a Barbearia Silverado', '/sobre-a-barbearia'],
       ['Serviços e preços', '/servicos'],
       ['Como chegar', '/como-chegar'],
     ],

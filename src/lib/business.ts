@@ -516,7 +516,7 @@ export const FAQ = [
   },
   {
     q: 'Onde fica a barbearia?',
-    a: 'Na Avenida C-4, nº 73, no Jardim América, em Goiânia, na divisa com o Setor Bueno: a C-4 é a continuação da Avenida T-7. Fica a cerca de 300 metros da Igreja Videira do Setor Bueno e a poucos minutos do Marista, do Setor Oeste e do Jardim Goiás. Tem o mapa e a rota aqui embaixo, na seção Onde estamos.',
+    a: 'Na Avenida C-4, nº 73, no Jardim América, em Goiânia, na divisa com o Setor Bueno: a C-4 é a continuação da Avenida T-7. Fica a cerca de 300 metros da Igreja Videira do Setor Bueno e a poucos minutos do Marista, do Setor Oeste e do Jardim Goiás. O mapa e o caminho estão em barbeariasilverado.com.br/como-chegar.',
   },
   {
     q: 'Tem barbearia perto da Igreja Videira do Setor Bueno?',
@@ -528,7 +528,7 @@ export const FAQ = [
   },
   {
     q: 'Quanto custa o corte?',
-    a: 'O corte de cabelo sai R$ 47 e o corte com barba, R$ 80. A tabela inteira está na seção Serviços, com o preço de cada item.',
+    a: 'O corte de cabelo sai R$ 47 e o corte com barba, R$ 80. A tabela completa, com o preço de cada serviço, está em barbeariasilverado.com.br/servicos.',
   },
   {
     q: 'Vocês fazem os cortes da moda, como mullet, flow e side part?',

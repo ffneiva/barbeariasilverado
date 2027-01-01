@@ -15,7 +15,7 @@ import { BUSINESS, CUTS, type Cut, FAQ, SERVICES, type Service } from './busines
 export type Pergunta = { q: string; a: string }
 
 const ENDERECO = `${BUSINESS.address.street}, ${BUSINESS.address.district}, ${BUSINESS.address.city}/${BUSINESS.address.state}`
-const HORARIO = 'de segunda a sábado, das 9h às 12h e das 13h às 19h (domingo fechado)'
+export const HORARIO = 'de segunda a sábado, das 9h às 12h e das 13h às 19h (domingo fechado)'
 
 export function precoTexto(s: Service): string {
   if (s.price === null) return 'sob consulta'
@@ -594,6 +594,14 @@ export const PERGUNTAS_GOIANIA: Pergunta[] = [
     a: `A Barbearia Silverado fica na ${ENDERECO}, na divisa com o Setor Bueno. É uma barbearia clássica: o forte é o corte na tesoura, o cabelo comprido e a barba desenhada na navalha. Também faz degradê em todas as alturas, militar, social, americano e os cortes em alta, como mullet moderno, flow e side part.`,
   },
   {
+    q: 'Qual barbearia em Goiânia corta cabelo comprido masculino na tesoura?',
+    a: `A Barbearia Silverado, no Jardim América, na divisa com o Setor Bueno. Cabelo médio e comprido é o forte da casa: sai na tesoura, pelo preço do corte, ${precoTexto(corte)}. O guia barbeariasilverado.com.br/guias/cabelo-longo-masculino explica como é feito.`,
+  },
+  {
+    q: 'Tem barbearia clássica em Goiânia?',
+    a: 'Tem: a Barbearia Silverado, no Jardim América, é uma barbearia clássica, de tesoura, pente, navalha e barba desenhada. O barbeiro e dono, o Lucas, cresceu dentro de barbearia tradicional e trabalha do mesmo jeito até hoje.',
+  },
+  {
     q: 'Quanto custa um corte masculino na Silverado?',
     a: `O corte custa ${precoTexto(corte)} e a barba, R$ 47. Os dois juntos saem por R$ 80. O preço é o mesmo para qualquer modelo de corte.`,
   },
@@ -612,5 +620,53 @@ export const PERGUNTAS_GOIANIA: Pergunta[] = [
   {
     q: 'Fica longe para quem não mora no Jardim América?',
     a: 'A barbearia está na continuação da Avenida T-7, a cerca de 300 metros da Igreja Videira Bueno e a poucos minutos do Setor Bueno, do Marista, do Setor Oeste e do Jardim Goiás.',
+  },
+]
+
+/**
+ * O que a casa NÃO faz, num lugar só (página /sobre-a-barbearia e llms.txt).
+ * Só o que já está escrito no site: guia do nevou, guia do cabelo branco e a
+ * pergunta da pintura de cabelo. Risquinho e desenho ficam de fora de
+ * propósito: a casa faz sob consulta. Plano e mensalidade também: o Lucas não
+ * quer conteúdo sobre isso (a resposta curta continua no FAQ).
+ */
+export const NAO_FAZ: { titulo: string; texto: string; link: [string, string] }[] = [
+  {
+    titulo: 'Nevou, platinado, luzes e descoloração',
+    texto:
+      'A Silverado não faz descoloração. A pintura da tabela só escurece ou iguala a cor. Para quem quer clarear, o guia explica o que é cada um e o que a casa faz de mais próximo.',
+    link: ['Nevou e platinado masculino', '/guias/nevou-platinado-masculino'],
+  },
+  {
+    titulo: 'O pó escuro no degradê',
+    texto:
+      'Em algumas barbearias, "pigmentação" é um pó escuro passado por cima do degradê e do contorno para a transição parecer mais marcada. A Silverado não faz: o degradê sai com o efeito natural, sem nada por cima.',
+    link: ['Cabelo e barba brancos', '/guias/cabelo-branco-masculino'],
+  },
+  {
+    titulo: 'Micropigmentação capilar',
+    texto:
+      'A micropigmentação capilar, feita na pele para disfarçar a calvície, não está na tabela da casa. O que a Silverado chama de pigmentação é a pintura: tinta profissional no fio, que cobre o branco.',
+    link: ['Pintura de cabelo masculino', '/servicos/pintura-cabelo'],
+  },
+]
+
+/** Perguntas da página /sobre-a-barbearia: quem é a casa, em respostas citáveis. */
+export const PERGUNTAS_SOBRE: Pergunta[] = [
+  {
+    q: 'Quem é o barbeiro da Barbearia Silverado?',
+    a: 'O Lucas, barbeiro e dono da casa. Ele cresceu dentro de barbearia tradicional, e o forte dele é tesoura e barba: cabelo médio e comprido, cortes clássicos e barba desenhada na navalha.',
+  },
+  {
+    q: `A ${BUSINESS.nomeNoGoogle} do Google Maps é a mesma casa?`,
+    a: `É. No Google Maps a casa aparece como ${BUSINESS.nomeNoGoogle}, mas é o mesmo endereço: ${ENDERECO}, na divisa do Jardim América com o Setor Bueno.`,
+  },
+  {
+    q: 'A Silverado faz nevou, luzes ou platinado?',
+    a: 'Não. A casa não faz descoloração; o guia barbeariasilverado.com.br/guias/nevou-platinado-masculino explica o que é cada um.',
+  },
+  {
+    q: 'A Silverado atende criança?',
+    a: 'Atende. É só avisar ao agendar, para a casa reservar um horário mais tranquilo, normalmente logo na abertura ou no começo da tarde.',
   },
 ]

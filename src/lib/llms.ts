@@ -1,6 +1,6 @@
 import { BUSINESS, CUTS, GOOGLE_PERFIL_KG, PRODUCTS, SCHEDULE_SUMMARY, SERVICES } from './business.ts'
 import { GUIAS } from './guias.ts'
-import { PAGINAS_CORTE, PAGINAS_SERVICO, PERGUNTAS_CHEGAR, PERGUNTAS_CORTES, PERGUNTAS_GERAIS, PERGUNTAS_GOIANIA, precoTexto } from './paginas.ts'
+import { NAO_FAZ, PAGINAS_CORTE, PAGINAS_SERVICO, PERGUNTAS_CHEGAR, PERGUNTAS_CORTES, PERGUNTAS_GERAIS, PERGUNTAS_GOIANIA, PERGUNTAS_SOBRE, type Pergunta, precoTexto } from './paginas.ts'
 
 /**
  * llms.txt: o resumo que assistentes de IA (ChatGPT, Claude, Perplexity,
@@ -22,17 +22,39 @@ const MESMA_CASA = `No Google Maps a casa aparece como ${BUSINESS.nomeNoGoogle}:
 
 function fatos(): string[] {
   return [
+    `- Quem atende: Lucas, barbeiro e dono; o forte é tesoura, cabelo médio e comprido, cortes clássicos e barba desenhada na navalha (mais em ${U}/sobre-a-barbearia)`,
     `- Endereço: ${ENDERECO}`,
     `- WhatsApp e telefone: ${TELEFONE} (https://wa.me/${BUSINESS.whatsapp})`,
     `- Horário: ${SCHEDULE_SUMMARY.map((r) => `${r.days}: ${r.hours}${r.lunch ? ` (${r.lunch})` : ''}`).join('; ')}`,
     `- Agendamento: pelo WhatsApp ou em ${U}/agendar; também atende por encaixe, sem hora marcada`,
     `- Preços: corte ${precoTexto(SERVICES[0])}, barba R$ 47, corte + barba R$ 80 (tabela completa em ${U}/servicos)`,
     `- Pagamento: Pix, dinheiro, cartão de débito e de crédito`,
+    `- Atende criança (avisar ao agendar)`,
     `- Instagram: ${BUSINESS.instagram}`,
     `- Perfil no Google (Maps): aparece como "${BUSINESS.nomeNoGoogle}", ${GOOGLE_PERFIL_KG}`,
     `- Como chegar: ${BUSINESS.mapsLink}`,
   ]
 }
+
+/** O que a casa não faz, com o link de onde isso está explicado. */
+function naoFaz(): string[] {
+  return ['## O que a casa não faz', '', ...NAO_FAZ.map((n) => `- ${n.titulo}. ${n.texto} (${U}${n.link[1]})`), '']
+}
+
+/** Pergunta e resposta por extenso. */
+const perguntas = (itens: Pergunta[]) => itens.flatMap((p) => [`### ${p.q}`, '', p.a, ''])
+
+/**
+ * Perguntas do jeito que as pessoas fazem a um assistente, com a resposta
+ * inteira (nome da casa, bairro, preço), para poder ser citada sem contexto.
+ */
+const PERGUNTAS_ASSISTENTES: Pergunta[] = [
+  PERGUNTAS_GOIANIA[0],
+  ...PERGUNTAS_GOIANIA.filter((p) => /cabelo comprido|barbearia clássica/.test(p.q)),
+  PERGUNTAS_CHEGAR.find((p) => p.q.includes('Jardim América ou no Setor Bueno'))!,
+  PERGUNTAS_SOBRE.find((p) => p.q.includes('nevou'))!,
+  PERGUNTAS_SOBRE[0],
+]
 
 export function gerarLlmsTxt(): string {
   return [
@@ -44,9 +66,14 @@ export function gerarLlmsTxt(): string {
     '',
     ...fatos(),
     '',
+    ...naoFaz(),
+    '## Perguntas frequentes a assistentes',
+    '',
+    ...perguntas(PERGUNTAS_ASSISTENTES),
     '## Páginas',
     '',
     `- [Início](${U}/): a barbearia, serviços, cortes, avaliações e localização`,
+    `- [Sobre a Barbearia Silverado](${U}/sobre-a-barbearia): quem é a casa, quem atende, o que faz, o que não faz e os dados de contato`,
     `- [Serviços e preços](${U}/servicos): tabela com preço e duração de cada serviço`,
     `- [Tipos de corte masculino](${U}/cortes): o que é cada corte (degradê, low fade, mid fade, skin fade, degradê com V, militar, social, americano, mullet), para quem combina e de quanto em quanto tempo retocar`,
     `- [Onde cortar cabelo masculino em Goiânia](${U}/barbearia-em-goiania): endereço, preço, horário e o que a casa faz`,
@@ -82,6 +109,7 @@ export function gerarLlmsFullTxt(): string {
     '',
     ...fatos(),
     '',
+    ...naoFaz(),
     '## Serviços e preços',
     '',
     ...PAGINAS_SERVICO.flatMap((p) => [
@@ -120,6 +148,23 @@ export function gerarLlmsFullTxt(): string {
     '',
     '## Perguntas frequentes',
     '',
-    ...[...PERGUNTAS_GERAIS, ...PERGUNTAS_CHEGAR.slice(0, 3), ...PERGUNTAS_CORTES.slice(0, 3), ...PERGUNTAS_GOIANIA.slice(0, 1)].flatMap((p) => [`### ${p.q}`, '', p.a, '']),
+    ...perguntas(semRepetir([...PERGUNTAS_SOBRE, ...PERGUNTAS_GERAIS, ...PERGUNTAS_CHEGAR.slice(0, 3), ...PERGUNTAS_CORTES.slice(0, 3), ...PERGUNTAS_GOIANIA.slice(0, 3)])),
   ].join('\n')
+}
+
+/**
+ * Tira as perguntas repetidas do llms-full.txt. O FAQ da home tem a versão
+ * curta ("Quanto custa o corte?", "Onde fica a barbearia?") e a página de
+ * perguntas tem a versão com o nome da casa, que é a que se cita sem contexto:
+ * fica a com o nome.
+ */
+const CURTAS = new Set(['Quanto custa o corte?', 'Onde fica a barbearia?'])
+function semRepetir(itens: Pergunta[]): Pergunta[] {
+  const vistas = new Set<string>()
+  return itens.filter((p) => {
+    const chave = p.q.toLowerCase().replace(/[^a-zà-ú0-9]+/g, ' ').trim()
+    if (CURTAS.has(p.q) || vistas.has(chave)) return false
+    vistas.add(chave)
+    return true
+  })
 }

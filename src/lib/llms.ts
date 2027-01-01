@@ -86,11 +86,18 @@ export function gerarLlmsTxt(): string {
     '',
     '## Guias',
     '',
+    `- [Todos os guias](${U}/guias): índice dos guias de cortes, barba, cabelo comprido, química e história da barbearia`,
     ...GUIAS.map((g) => `- [${g.h1}](${U}${g.path}): ${g.lead}`),
     '',
     '## Serviços',
     '',
     ...PAGINAS_SERVICO.map((p) => `- [${p.servico.name}](${U}${p.path}): ${precoTexto(p.servico)}, cerca de ${p.servico.minutes} min`),
+    '',
+    // Uma linha por corte (o texto longo fica no llms-full). São as páginas
+    // para onde o ChatGPT mais manda gente (rodada 8 de SEO, 01/01/2027).
+    '## Cortes',
+    '',
+    ...PAGINAS_CORTE.map((p) => `- [${p.h1}](${U}${p.path}): ${p.lead}`),
     '',
     '## Opcional',
     '',

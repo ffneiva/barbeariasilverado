@@ -235,3 +235,24 @@ export function canonicalFor(route: Route): string {
   const path = route.canonical ?? route.path
   return path === '/' ? `${BUSINESS.url}/` : `${BUSINESS.url}${path}`
 }
+
+/**
+ * Arquivo de página (chunk) que cada rota precisa, além do app.
+ *
+ * O App monta estas páginas com `lazy`; o iniciar.tsx espera o arquivo chegar
+ * ANTES da primeira montagem, e o build põe <link rel="modulepreload"> dele no
+ * HTML da rota (vite.config.ts). Sem isso o React pintava cabeçalho e rodapé
+ * antes da página, o rodapé ocupava a tela e depois saltava para baixo: CLS de
+ * ~1,0 em todas as internas (medido na rodada 8 de SEO, 01/01/2027).
+ */
+export type ArquivoDePagina = 'conteudo' | 'loja' | 'privacidade'
+
+export function arquivoDaRota(path: string): ArquivoDePagina | null {
+  if (path === '/produtos' || path === '/loja') return 'loja'
+  if (path === '/politica-de-privacidade') return 'privacidade'
+  if (/^\/(servicos|cortes|guias)(\/|$)/.test(path)) return 'conteudo'
+  if (['/perguntas-frequentes', '/como-chegar', '/barbearia-em-goiania', '/sobre-a-barbearia'].includes(path)) {
+    return 'conteudo'
+  }
+  return null
+}

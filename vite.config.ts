@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { buildJsonLd } from './src/lib/seo.ts'
-import { ROUTES, NAO_ENCONTRADA, canonicalFor } from './src/lib/routes.ts'
+import { ROUTES, NAO_ENCONTRADA, arquivoDaRota, canonicalFor } from './src/lib/routes.ts'
 import { BUSINESS, CUTS, PRODUCTS } from './src/lib/business.ts'
 import { caminhoImagem } from './src/lib/figuras.ts'
 import { figurasDoGuia, GUIAS } from './src/lib/guias.ts'
@@ -60,6 +60,7 @@ function perRouteHtmlPlugin(): Plugin {
       const index = bundle['index.html']
       if (!index || index.type !== 'asset') return
       const base = String(index.source)
+      const preloads = modulePreloads(bundle, base)
 
       // A rota de 404 entra junto: vira dist/404.html, que a distribuição
       // serve com status 404 de verdade (ver CustomErrorResponses no
@@ -127,6 +128,25 @@ function perRouteHtmlPlugin(): Plugin {
             `$1${JSON.stringify(buildJsonLd(route.path))}$2`,
           )
 
+        // Guias: og:type article, com as datas do próprio guia (as mesmas do
+        // Article no JSON-LD e do lastmod do sitemap). As demais, website.
+        const guia = GUIAS.find((g) => g.path === route.path)
+        const comTipo = guia
+          ? html.replace(
+              /<meta property="og:type" content="website" \/>/,
+              () =>
+                `<meta property="og:type" content="article" />\n    <meta property="article:published_time" content="${guia.publicado}" />\n    <meta property="article:modified_time" content="${guia.atualizado ?? guia.publicado}" />`,
+            )
+          : html
+
+        // Páginas internas: o app (iniciar) e o arquivo da página começam a
+        // baixar junto com o HTML, e não em fila depois do site.js (ver
+        // modulePreloads). A home fica como está: lá a primeira tela é o HTML.
+        const comPreload = comTipo.replace(
+          /(<link rel="modulepreload"[^>]*>|<script type="module"[^>]*><\/script>)/,
+          (tag) => `${tag}${preloads(arquivoDaRota(route.path))}`,
+        )
+
         // O 404 fica na raiz como 404.html, que é o caminho apontado pelo
         // CustomErrorResponse da distribuição. As demais rotas viram
         // <rota>/index.html, alcançadas pela reescrita da CloudFront Function.
@@ -134,10 +154,51 @@ function perRouteHtmlPlugin(): Plugin {
           type: 'asset',
           fileName:
             route.path === '/404' ? '404.html' : `${route.path.replace(/^\//, '')}/index.html`,
-          source: html,
+          source: comPreload,
         })
       }
     },
+  }
+}
+
+/**
+ * <link rel="modulepreload"> do app e do arquivo da página, para as internas.
+ *
+ * Sem isto a rede ia em fila: HTML, site.js, iniciar.js (o app) e só então
+ * Conteudo.js, cada um esperando o anterior rodar (rodada 8 de SEO,
+ * 01/01/2027). Os nomes saem do próprio bundle, com hash; entram também os
+ * imports estáticos de cada um, menos o que o HTML já pede.
+ */
+function modulePreloads(bundle: Record<string, { type: string }>, html: string) {
+  type Chunk = { type: 'chunk'; fileName: string; facadeModuleId: string | null; imports: string[] }
+  const chunks = Object.values(bundle).filter((c): c is Chunk => c.type === 'chunk') as Chunk[]
+  const achar = (fim: RegExp) => {
+    const c = chunks.find((x) => x.facadeModuleId && fim.test(x.facadeModuleId))
+    if (!c) throw new Error(`modulePreloads: chunk ${fim} não encontrado no bundle`)
+    return c
+  }
+  const porNome = new Map(chunks.map((c) => [c.fileName, c]))
+  const arvore = (c: Chunk, lista: string[] = []) => {
+    if (lista.includes(c.fileName)) return lista
+    lista.push(c.fileName)
+    for (const i of c.imports) {
+      const dep = porNome.get(i)
+      if (dep) arvore(dep, lista)
+    }
+    return lista
+  }
+  const app = arvore(achar(/[\\/]src[\\/]iniciar\.tsx$/))
+  const paginas = {
+    conteudo: arvore(achar(/[\\/]src[\\/]pages[\\/]Conteudo\.tsx$/)),
+    loja: arvore(achar(/[\\/]src[\\/]pages[\\/]Loja\.tsx$/)),
+    privacidade: arvore(achar(/[\\/]src[\\/]pages[\\/]Privacy\.tsx$/)),
+  }
+  return (arquivo: ReturnType<typeof arquivoDaRota>) => {
+    const lista = [...new Set([...app, ...(arquivo ? paginas[arquivo] : [])])]
+    return lista
+      .filter((f) => !html.includes(`/${f}"`))
+      .map((f) => `\n    <link rel="modulepreload" crossorigin href="/${f}">`)
+      .join('')
   }
 }
 

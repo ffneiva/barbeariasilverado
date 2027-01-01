@@ -30,9 +30,11 @@ export function PageHero({
   return (
     <header className={`relative overflow-hidden pb-10 sm:pb-14 ${compacto ? 'pt-6 sm:pt-8' : 'pt-32 sm:pt-40'}`}>
       {/* Mesma textura do Hero, bem mais discreta: identidade sem competir
-          com o conteúdo que vem logo abaixo. */}
+          com o conteúdo que vem logo abaixo. `priority`: é o maior elemento
+          da primeira tela (o LCP) em todas as internas, e com lazy ele só
+          começava a baixar depois do layout (rodada 8 de SEO). */}
       <div aria-hidden className="absolute inset-0 -z-10">
-        <Picture name="leather" alt="" className="h-full w-full opacity-[0.18]" sizes="100vw" />
+        <Picture name="leather" alt="" className="h-full w-full opacity-[0.18]" sizes="100vw" priority />
         <div className="absolute inset-0 bg-linear-to-b from-void/70 via-void/85 to-void" />
       </div>
 

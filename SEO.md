@@ -35,7 +35,8 @@ bash ../_infra-sites/indexnow-silverado.sh   # avisa Bing/IndexNow das páginas
 
 - **Mudou preço, horário ou texto?** Edite só `src/lib/business.ts`: a página, o JSON-LD, o `llms.txt` e as perguntas acompanham.
 - **Serviço novo?** Entre em `SERVICES` e acrescente um texto em `DETALHE` (`src/lib/paginas.ts`). A página nova nasce sozinha.
-- **O que `scripts/validar-seo.mjs` barra:** mais de um `h1`, título acima de 60 caracteres, descrição fora de 50 a 160, canonical ausente, `og:image` inexistente, imagem sem `alt`, JSON-LD quebrado e travessão.
+- **O que `scripts/validar-seo.mjs` barra:** mais de um `h1`, título acima de 60 caracteres, descrição fora de 50 a 160, canonical ausente, `og:image` inexistente, imagem sem `alt`, JSON-LD quebrado e travessão. Desde a rodada 8: Product sem `image`, página indexável sem nó WebPage, guia sem `og:type` article ou sem o Article ligado à página, e URL do sitemap sem link no `llms.txt`.
+- **Velocidade (CLS e LCP):** `node scripts/medir-cls.mjs` mede no ar (celular com CPU 4x e 4G lento, e computador); `node scripts/medir-cls.mjs http://localhost:4173` mede o build local (`npx vite preview --port 4173`). No Git Bash, rode com `MSYS_NO_PATHCONV=1` quando passar caminhos (`/cortes`). Meta: CLS abaixo de 0,05 e LCP abaixo de 2,5 s nas internas. As páginas internas esperam o arquivo da página (`src/pages/carregar.ts`) antes da primeira montagem; montar sem ele deixava o rodapé no topo e dava CLS de ~1,0.
 
 ## O que só a barbearia pode fazer (pesa mais que o site)
 

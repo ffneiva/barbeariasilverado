@@ -1,5 +1,5 @@
 import { BUSINESS, CUTS, FAQ, GOOGLE_PERFIL_KG, PRODUCTS, SCHEDULE, SERVICES, type Product } from './business.ts'
-import { imageObject, medidas } from './figuras.ts'
+import { caminhoImagem, imageObject, medidas } from './figuras.ts'
 import { figurasDoGuia, GUIAS } from './guias.ts'
 import { PAGINAS_CORTE, PAGINAS_SERVICO, PERGUNTAS_CHEGAR, PERGUNTAS_CORTES, PERGUNTAS_GERAIS, PERGUNTAS_GOIANIA, PERGUNTAS_SOBRE, type Pergunta } from './paginas.ts'
 import { canonicalFor, routeFor } from './routes.ts'
@@ -63,6 +63,19 @@ function produtoJsonLd(product: Product) {
     description: product.description,
     sku: product.id,
     ...(product.brand ? { brand: { '@type': 'Brand', name: product.brand } } : {}),
+    // A foto do card (a mesma do sitemap de imagens). Sem ela o Google acusa
+    // "image ausente", campo obrigatório de listagem de produto (rodada 8).
+    ...(product.image
+      ? {
+          image: {
+            '@type': 'ImageObject',
+            contentUrl: `${BUSINESS.url}${caminhoImagem(product.image)}`,
+            width: medidas(product.image).largura,
+            height: medidas(product.image).altura,
+            caption: `${product.name} ${product.size}`,
+          },
+        }
+      : {}),
     offers: {
       '@type': 'Offer',
       url,
@@ -110,7 +123,34 @@ function nosDaRota(caminho: string) {
       ]
     : []
 
-  if (rota.path === '/') return produtos
+  // Home: o nó da página, como nas demais (rodada 8). A foto principal é a do
+  // cliente na cadeira, a primeira foto da casa na home e no sitemap.
+  if (rota.path === '/') {
+    const foto = 'cliente-degrade'
+    return [
+      {
+        '@type': 'WebPage',
+        '@id': `${BUSINESS.url}/#pagina`,
+        url: `${BUSINESS.url}/`,
+        name: rota.title,
+        description: rota.description,
+        inLanguage: 'pt-BR',
+        isPartOf: { '@id': `${BUSINESS.url}/#site` },
+        about: { '@id': ID_NEGOCIO },
+        primaryImageOfPage: { '@id': `${BUSINESS.url}/#foto` },
+      },
+      {
+        '@type': 'ImageObject',
+        '@id': `${BUSINESS.url}/#foto`,
+        contentUrl: `${BUSINESS.url}${caminhoImagem(foto)}`,
+        width: medidas(foto).largura,
+        height: medidas(foto).altura,
+        caption: 'Cliente na cadeira da Barbearia Silverado, com degradê e barba recém-feitos',
+        creditText: BUSINESS.name,
+      },
+      ...produtos,
+    ]
+  }
 
   const trilha = {
     '@type': 'BreadcrumbList',
@@ -120,8 +160,6 @@ function nosDaRota(caminho: string) {
       { '@type': 'ListItem', position: 2, name: rota.title.split('·')[0].split(':')[0].trim(), item: canonicalFor(rota) },
     ],
   }
-
-  if (rota.path === '/produtos' || rota.path === '/loja') return [trilha, ...produtos]
 
   // Páginas de conteúdo: cada uma marca o que mostra (serviço com preço,
   // corte com foto, perguntas abertas na tela).
@@ -138,6 +176,10 @@ function nosDaRota(caminho: string) {
     breadcrumb: { '@id': `${url}#trilha` },
     ...extra,
   })
+  // /produtos (e /loja, que tem canônica para /produtos): a página é a lista.
+  if (rota.path === '/produtos' || rota.path === '/loja')
+    return [trilha, pagina({ '@type': 'CollectionPage', mainEntity: { '@id': `${BUSINESS.url}/produtos#produtos` } }), ...produtos]
+
   const faq = (itens: Pergunta[]) => ({
     '@type': 'FAQPage',
     '@id': `${url}#faq`,
@@ -267,7 +309,10 @@ function nosDaRota(caminho: string) {
     const imagens = figuras.map((f, i) => imageObject(f, `${url}#figura-${i + 1}`))
     return [
       trilha3(['Guias', '/guias'], guia.h1),
-      pagina(imagens.length ? { primaryImageOfPage: { '@id': `${url}#figura-1` } } : {}),
+      pagina({
+        mainEntity: { '@id': `${url}#artigo` },
+        ...(imagens.length ? { primaryImageOfPage: { '@id': `${url}#figura-1` } } : {}),
+      }),
       ...imagens,
       {
         '@type': 'Article',
@@ -275,6 +320,8 @@ function nosDaRota(caminho: string) {
         headline: guia.h1,
         description: guia.descricao,
         inLanguage: 'pt-BR',
+        url,
+        isPartOf: { '@id': `${url}#pagina` },
         mainEntityOfPage: url,
         datePublished: guia.publicado,
         dateModified: guia.atualizado ?? guia.publicado,
@@ -314,6 +361,10 @@ function nosDaRota(caminho: string) {
         url: canonicalFor(rota),
         name: rota.title,
         description: rota.description,
+        inLanguage: 'pt-BR',
+        isPartOf: { '@id': `${BUSINESS.url}/#site` },
+        about: { '@id': ID_NEGOCIO },
+        breadcrumb: { '@id': `${canonicalFor(rota)}#trilha` },
         // Declara que daqui se marca horário, e por qual canal. É o que
         // permite ao Google entender a página como ponto de agendamento.
         potentialAction: {
@@ -333,6 +384,8 @@ function nosDaRota(caminho: string) {
       },
     ]
   }
+
+  if (rota.path === '/politica-de-privacidade') return [trilha, pagina()]
 
   return [trilha]
 }

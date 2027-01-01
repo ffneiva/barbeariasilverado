@@ -20,6 +20,7 @@ import { Agendar } from '@/pages/Agendar'
 import { routeFor } from '@/lib/routes'
 import { sem } from '@/lib/utils'
 import { iniciarProfundidade } from '@/lib/profundidade'
+import { pagina } from '@/pages/carregar'
 
 // three.js só chega depois da abertura, quando a thread fica livre: o texto do
 // herói pinta antes. Fora da home não é baixado.
@@ -28,19 +29,20 @@ const FogoFixo = lazy(() => import('@/components/FogoFixo'))
 
 // Páginas internas em arquivo próprio: o texto delas (guias, cortes, serviços)
 // pesava no bundle que a home precisa rodar antes de aparecer (06/12/2026).
-const Privacy = lazy(() => import('@/pages/Privacy').then((m) => ({ default: m.Privacy })))
-const Loja = lazy(() => import('@/pages/Loja').then((m) => ({ default: m.Loja })))
-const conteudo = () => import('@/pages/Conteudo')
-const Servicos = lazy(() => conteudo().then((m) => ({ default: m.Servicos })))
-const Servico = lazy(() => conteudo().then((m) => ({ default: m.Servico })))
-const Cortes = lazy(() => conteudo().then((m) => ({ default: m.Cortes })))
-const Corte = lazy(() => conteudo().then((m) => ({ default: m.Corte })))
-const Guias = lazy(() => conteudo().then((m) => ({ default: m.Guias })))
-const Guia = lazy(() => conteudo().then((m) => ({ default: m.Guia })))
-const Perguntas = lazy(() => conteudo().then((m) => ({ default: m.Perguntas })))
-const ComoChegar = lazy(() => conteudo().then((m) => ({ default: m.ComoChegar })))
-const EmGoiania = lazy(() => conteudo().then((m) => ({ default: m.EmGoiania })))
-const Sobre = lazy(() => conteudo().then((m) => ({ default: m.Sobre })))
+// O arquivo da página de entrada chega antes da primeira montagem (ver
+// pages/carregar.ts e iniciar.tsx).
+const Privacy = pagina<{ onBack: () => void }>('privacidade', 'Privacy')
+const Loja = pagina<{ onNavigate: (path: string) => void }>('loja', 'Loja')
+const Servicos = pagina('conteudo', 'Servicos')
+const Servico = pagina<{ path: string }>('conteudo', 'Servico')
+const Cortes = pagina('conteudo', 'Cortes')
+const Corte = pagina<{ path: string }>('conteudo', 'Corte')
+const Guias = pagina('conteudo', 'Guias')
+const Guia = pagina<{ path: string }>('conteudo', 'Guia')
+const Perguntas = pagina('conteudo', 'Perguntas')
+const ComoChegar = pagina('conteudo', 'ComoChegar')
+const EmGoiania = pagina('conteudo', 'EmGoiania')
+const Sobre = pagina('conteudo', 'Sobre')
 
 function useOcioso(liberado: boolean) {
   const [ok, setOk] = useState(false)
@@ -182,7 +184,9 @@ export default function App() {
           navegação por teclado recomeçar do início do conteúdo novo. */}
       <div ref={alvoRef} tabIndex={-1} className="outline-none">
       {route.path === '/agendar' && <Agendar onNavigate={navigate} />}
-      <Suspense fallback={null}>
+      {/* Numa navegação interna para página ainda não baixada: segura a altura
+          da tela, para o rodapé não subir e depois saltar (rodada 8 de SEO). */}
+      <Suspense fallback={<div className="min-h-[100svh]" aria-hidden />}>
       {(route.path === '/produtos' || route.path === '/loja') && <Loja onNavigate={navigate} />}
       {route.path === '/politica-de-privacidade' && <Privacy onBack={() => navigate('/')} />}
       {route.path === '/servicos' && <Servicos />}

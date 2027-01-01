@@ -18,6 +18,11 @@
  *
  * Guias: "Guias relacionados" com 3 a 6 guias, sem o próprio e sem repetir, e
  * todo guia do sitemap listado ali por pelo menos 2 outros guias.
+ *
+ * Rodada 8: todo Product com image; toda página indexável com nó WebPage (ou
+ * AboutPage/CollectionPage); guia com WebPage.mainEntity no Article, Article
+ * com url e isPartOf, og:type article e article:modified_time; e toda URL do
+ * sitemap (menos a privacidade) com link no llms.txt.
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import path from 'node:path'
@@ -181,6 +186,32 @@ for (const arquivo of htmls(DIST)) {
       Object.values(no).forEach(visitar)
     }
     visitar(dado)
+    // Rodada 8: todo Product com imagem; toda página indexável com o nó da
+    // página (WebPage, AboutPage ou CollectionPage); guia com a página
+    // apontando para o Article (mainEntity) e o Article para a página.
+    const grafo = dado['@graph'] ?? [dado]
+    const todos = []
+    const coletar = (no) => {
+      if (Array.isArray(no)) return no.forEach(coletar)
+      if (!no || typeof no !== 'object') return
+      todos.push(no)
+      Object.values(no).forEach(coletar)
+    }
+    coletar(grafo)
+    for (const prod of todos.filter((n) => n['@type'] === 'Product'))
+      if (!prod.image) falha(`Product ${prod.name} sem image`)
+    const paginaNo = grafo.find((n) => ['WebPage', 'AboutPage', 'CollectionPage'].includes(n['@type']))
+    if (!noindex && !paginaNo) falha('sem nó WebPage/AboutPage/CollectionPage no JSON-LD')
+    if (/^\/guias\/[^/]+$/.test(origem)) {
+      const artigo = grafo.find((n) => n['@type'] === 'Article')
+      if (!artigo) falha('guia sem Article no JSON-LD')
+      else {
+        if (paginaNo?.mainEntity?.['@id'] !== artigo['@id']) falha('guia: WebPage.mainEntity não aponta para o Article')
+        if (artigo.isPartOf?.['@id'] !== paginaNo?.['@id'] || !artigo.url) falha('guia: Article sem url ou sem isPartOf da página')
+      }
+      if (!/<meta property="og:type" content="article" \/>/.test(cabeca)) falha('guia sem og:type article')
+      if (!/<meta property="article:modified_time" content="\d{4}-\d{2}-\d{2}" \/>/.test(cabeca)) falha('guia sem article:modified_time')
+    }
     const existentes = ids(dado)
     for (const ref of referencias(dado))
       if (!existentes.has(ref)) falha(`JSON-LD aponta para ${ref}, que não existe nesta página`)
@@ -203,6 +234,8 @@ for (const arquivo of htmls(DIST)) {
 }
 
 if (!existsSync(path.join(DIST, 'llms-full.txt'))) erros.push('llms-full.txt não foi gerado')
+const llms = existsSync(path.join(DIST, 'llms.txt')) ? readFileSync(path.join(DIST, 'llms.txt'), 'utf8') : ''
+if (!llms) erros.push('llms.txt não foi gerado')
 
 // Página órfã: está no sitemap, mas nenhuma outra página tem <a href> para ela.
 const sitemap = readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8')
@@ -210,6 +243,10 @@ for (const [, loc] of sitemap.matchAll(/<loc>https:\/\/barbeariasilverado\.com\.
   const caminho = loc || '/'
   if (!recebe.get(caminho)?.size) erros.push(`${caminho}: no sitemap, mas nenhuma página linka para ela`)
 }
+// llms.txt: toda página do sitemap tem link ali (menos a privacidade), para o
+// assistente achar /cortes/<id> e /guias sem abrir o site (rodada 8).
+for (const [, loc] of sitemap.matchAll(/<loc>(https:\/\/barbeariasilverado\.com\.br[^<]*)<\/loc>/g))
+  if (!loc.endsWith('/politica-de-privacidade') && !llms.includes(`(${loc})`)) erros.push(`${loc}: no sitemap, mas sem link no llms.txt`)
 // Todo guia aparece nos "Guias relacionados" de pelo menos 2 outros guias,
 // para nenhum depender só do link de /guias.
 for (const [, loc] of sitemap.matchAll(/<loc>https:\/\/barbeariasilverado\.com\.br(\/guias\/[^<]+)<\/loc>/g))

@@ -154,15 +154,18 @@ const G = {
   branco: ['Cabelo e barba brancos', '/guias/cabelo-branco-masculino'],
   crew: ['Crew cut, Ivy League e flat top', '/guias/crew-cut-ivy-league-flat-top'],
   micro: ['Micropigmentação capilar', '/guias/micropigmentacao-capilar-masculina'],
+  tiposBarba: ['Tipos de barba e de bigode', '/guias/tipos-de-barba'],
+  intervalo: ['De quanto em quanto tempo cortar o cabelo', '/guias/de-quanto-em-quanto-tempo-cortar-o-cabelo'],
+  entradas: ['Corte para quem tem entradas', '/guias/corte-masculino-para-entradas'],
 } satisfies Record<string, [string, string]>
 
 /** Guias que tratam do assunto de cada serviço (só onde o guia fala dele). */
 const GUIAS_DO_SERVICO: Record<string, [string, string][]> = {
-  corte: [G.tesoura, G.degrade, G.classicos, G.crew],
-  barba: [G.barba],
-  'corte-barba': [G.barba, G.tesoura],
-  pezinho: [G.degrade, G.jit],
-  'pintura-barba': [G.branco, G.barba],
+  corte: [G.tesoura, G.degrade, G.classicos, G.crew, G.intervalo, G.entradas],
+  barba: [G.tiposBarba, G.barba],
+  'corte-barba': [G.tiposBarba, G.barba, G.tesoura],
+  pezinho: [G.intervalo, G.degrade, G.jit],
+  'pintura-barba': [G.tiposBarba, G.branco, G.barba],
   'pintura-cabelo': [G.branco, G.micro],
   'pintura-barba-cabelo': [G.branco, G.barba],
   hidratacao: [G.quimica, G.longo, G.crescer, G.cacheado],
@@ -180,7 +183,7 @@ const GUIAS_DO_CORTE: Record<string, [string, string][]> = {
   mullet: [G.mullet],
   social: [G.sidePart, G.classicos],
   americano: [G.sidePart, G.classicos, G.crew],
-  militar: [G.buzz, G.classicos, G.crew],
+  militar: [G.buzz, G.classicos, G.crew, G.entradas],
 }
 
 /**
@@ -224,6 +227,17 @@ function perguntasProprias(id: string): Pergunta[] {
         {
           q: 'Vocês fazem risquinho ou desenho na lateral?',
           a: 'Sob consulta: depende do desenho. Mande a foto pelo WhatsApp antes de agendar. O forte da casa são os cortes clássicos, na tesoura e no degradê.',
+        },
+      ]
+    case 'barba':
+      return [
+        {
+          q: 'Serve para barba cheia ou só para o desenho?',
+          a: 'Para os dois: a barba é aparada e desenhada no formato do seu rosto, tanto para manter uma barba cheia quanto para deixar só o desenho limpo. O nome de cada estilo está no guia em barbeariasilverado.com.br/guias/tipos-de-barba.',
+        },
+        {
+          q: 'De quanto em quanto tempo refazer a barba?',
+          a: 'A cada 10 a 15 dias para manter o contorno. Quem usa a barba mais cheia pode esticar para 3 semanas.',
         },
       ]
     case 'botox':

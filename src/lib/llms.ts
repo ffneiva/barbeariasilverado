@@ -45,6 +45,13 @@ function naoFaz(): string[] {
 /** Pergunta e resposta por extenso. */
 const perguntas = (itens: Pergunta[]) => itens.flatMap((p) => [`### ${p.q}`, '', p.a, ''])
 
+/** "De quanto em quanto tempo cortar o cabelo masculino?", com as faixas e o endereço. */
+function intervaloAssistente(): Pergunta {
+  const g = GUIAS.find((x) => x.id === 'de-quanto-em-quanto-tempo-cortar-o-cabelo')!
+  const onde = g.perguntas.find((p) => p.q.includes('Goiânia'))!
+  return { q: 'De quanto em quanto tempo cortar o cabelo masculino?', a: `${g.lead} ${onde.a} Prazo de cada corte em ${U}${g.path}.` }
+}
+
 /**
  * Perguntas do jeito que as pessoas fazem a um assistente, com a resposta
  * inteira (nome da casa, bairro, preço), para poder ser citada sem contexto.
@@ -56,6 +63,9 @@ const PERGUNTAS_ASSISTENTES: Pergunta[] = [
   PERGUNTAS_SOBRE.find((p) => p.q.includes('nevou'))!,
   PERGUNTAS_SOBRE[0],
   GUIAS.find((g) => g.id === 'crew-cut-ivy-league-flat-top')!.perguntas.find((p) => p.q.includes('Goiânia'))!,
+  // Rodada 9 (01/01/2027): as duas perguntas gerais que os guias novos respondem.
+  intervaloAssistente(),
+  GUIAS.find((g) => g.id === 'tipos-de-barba')!.perguntas.find((p) => p.q.includes('Goiânia'))!,
 ]
 
 export function gerarLlmsTxt(): string {

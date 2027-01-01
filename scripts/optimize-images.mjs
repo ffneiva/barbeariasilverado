@@ -40,6 +40,7 @@ const LIVRES = new Set([
   'henrique-viii-e-os-barbeiros-cirurgioes-holbein-1543',
   'poste-de-barbeiro-listrado',
   'afiacao-da-navalha-na-pedra-ilustracao-1895',
+  'autorretrato-van-dyck-girassol-1633',
 ])
 
 function profileFor(name) {

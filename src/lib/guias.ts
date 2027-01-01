@@ -57,6 +57,7 @@ const pinturaCabelo = servico('pintura-cabelo')
 const pinturaAmbas = servico('pintura-barba-cabelo')
 const barba = servico('barba')
 const corteBarba = servico('corte-barba')
+const pezinho = servico('pezinho')
 const ENDERECO = `${BUSINESS.address.street}, ${BUSINESS.address.district}, ${BUSINESS.address.city}/${BUSINESS.address.state}`
 const HORARIO = 'de segunda a sábado, das 9h às 12h e das 13h às 19h'
 const ONDE = `Na Barbearia Silverado: ${ENDERECO}, na divisa com o Setor Bueno. A casa abre ${HORARIO}.`
@@ -209,7 +210,7 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'cortes-classicos-masculinos',
     publicado: '2026-12-06',
-    atualizado: '2026-12-31',
+    atualizado: '2027-01-01',
     titulo: 'Cortes clássicos masculinos: guia · Silverado, Goiânia',
     h1: 'Cortes clássicos masculinos',
     descricao:
@@ -271,6 +272,7 @@ export const GUIAS: Guia[] = [
         titulo: 'Na Silverado',
         paragrafos: [
           `Corte clássico é o que a casa faz desde sempre: tesoura, pente e navalha. Todos saem pelo preço do corte, ${precoTexto(corte)}.`,
+          'O prazo de retoque de cada corte, do clássico ao degradê, está no guia de quanto em quanto tempo cortar o cabelo.',
         ],
       },
     ],
@@ -298,13 +300,14 @@ export const GUIAS: Guia[] = [
       ['Crew cut, Ivy League e flat top', '/guias/crew-cut-ivy-league-flat-top'],
       ['História da barbearia', '/guias/historia-da-barbearia'],
       ['Corte na tesoura', '/guias/corte-na-tesoura'],
+      ['De quanto em quanto tempo cortar', '/guias/de-quanto-em-quanto-tempo-cortar-o-cabelo'],
     ],
   }),
 
   guia({
     id: 'barbearia-classica',
     publicado: '2026-12-06',
-    atualizado: '2026-12-31',
+    atualizado: '2027-01-01',
     titulo: 'Barbearia clássica em Goiânia: o que é · Silverado',
     h1: 'Barbearia clássica',
     descricao:
@@ -374,7 +377,7 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'barba-desenhada',
     publicado: '2026-12-06',
-    atualizado: '2026-12-31',
+    atualizado: '2027-01-01',
     titulo: 'Barba desenhada: formatos e cuidados · Silverado',
     h1: 'Barba desenhada na navalha',
     descricao:
@@ -396,6 +399,7 @@ export const GUIAS: Guia[] = [
         paragrafos: [
           'Rosto redondo pede barba mais curta nas laterais e com mais comprimento no queixo, para alongar. Rosto comprido pede o contrário: volume dos lados e queixo curto.',
           'Maxilar marcado combina com barba baixa, que mostra a linha do rosto. Para quem tem falhas, a barba mais curta e bem desenhada disfarça melhor do que deixar crescer.',
+          'O nome de cada estilo, do cavanhaque ao Van Dyke, e qual combina com cada rosto estão no guia de tipos de barba.',
         ],
       },
       {
@@ -438,6 +442,7 @@ export const GUIAS: Guia[] = [
       ['Serviço de barba e preço', '/servicos/barba'],
       ['Corte + barba', '/servicos/corte-barba'],
       ['Pintura de barba', '/servicos/pintura-barba'],
+      ['Tipos de barba e de bigode', '/guias/tipos-de-barba'],
       ['Cabelo e barba brancos', '/guias/cabelo-branco-masculino'],
       ['Óleo e produtos', '/produtos'],
     ],
@@ -446,7 +451,7 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'low-taper',
     publicado: '2026-12-06',
-    atualizado: '2026-12-31',
+    atualizado: '2027-01-01',
     titulo: 'Low taper: o que é e diferença do fade · Silverado',
     h1: 'Low taper',
     descricao:
@@ -482,7 +487,7 @@ export const GUIAS: Guia[] = [
       {
         titulo: 'Quanto dura e como pedir',
         paragrafos: [
-          'A parte raspada é pequena e cresce disfarçada: de 2 a 3 semanas para manter nítido. Na cadeira, peça "taper baixo na costeleta e na nuca" e diga se a base vai na pele ou na máquina.',
+          'A parte raspada é pequena e cresce disfarçada: de 2 a 3 semanas para manter nítido, e quem aceita que a transição cresça estica até 4 ou 5. O prazo dos outros cortes está no guia de quanto em quanto tempo cortar o cabelo. Na cadeira, peça "taper baixo na costeleta e na nuca" e diga se a base vai na pele ou na máquina.',
           `Na Silverado o low taper sai pelo preço do corte, ${precoTexto(corte)}.`,
         ],
       },
@@ -498,7 +503,7 @@ export const GUIAS: Guia[] = [
       },
       {
         q: 'Quanto tempo dura um low taper?',
-        a: 'De 2 a 3 semanas com a transição nítida. Como a área raspada é pequena, ele cresce de forma discreta.',
+        a: 'De 2 a 3 semanas com a transição nítida. Como a área raspada é pequena, ele cresce de forma discreta, e quem aceita que a transição cresça estica até 4 ou 5 semanas.',
       },
       { q: 'Onde fazer low taper em Goiânia?', a: ONDE },
     ],
@@ -506,6 +511,7 @@ export const GUIAS: Guia[] = [
       ['Low fade', '/cortes/low-fade'],
       ['Mid fade', '/cortes/mid-fade'],
       ['Tipos de degradê', '/guias/tipos-de-degrade'],
+      ['De quanto em quanto tempo cortar', '/guias/de-quanto-em-quanto-tempo-cortar-o-cabelo'],
       ['Tipos de corte masculino', '/cortes'],
     ],
   }),
@@ -513,7 +519,7 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'corte-para-cada-rosto',
     publicado: '2026-12-06',
-    atualizado: '2026-12-31',
+    atualizado: '2027-01-01',
     titulo: 'Qual corte combina com seu rosto · Silverado, Goiânia',
     h1: 'Qual corte combina com o seu rosto',
     descricao:
@@ -535,7 +541,7 @@ export const GUIAS: Guia[] = [
           'Liso e fino: cortes com camadas na tesoura dão volume. Comprimento demais deixa o fio escorrido.',
           'Ondulado: é o mais versátil. Segura bem o médio penteado para trás e os cortes clássicos.',
           'Cacheado e crespo: laterais em degradê ou taper com o topo solto valorizam o cacho. O corte é feito pensando no cabelo seco, que encolhe.',
-          'Entradas e cabelo ralo: cortes mais curtos disfarçam melhor do que tentar cobrir com comprimento.',
+          'Entradas e cabelo ralo: cortes mais curtos disfarçam melhor do que tentar cobrir com comprimento. O guia de corte para entradas mostra o que funciona, o que piora e quando raspar.',
         ],
       },
       {
@@ -567,6 +573,7 @@ export const GUIAS: Guia[] = [
       ['Degradê com foto', '/cortes/degrade'],
       ['Tipos de corte masculino', '/cortes'],
       ['Cortes clássicos masculinos', '/guias/cortes-classicos-masculinos'],
+      ['Corte para quem tem entradas', '/guias/corte-masculino-para-entradas'],
       ['Barba para cada rosto', '/guias/barba-desenhada'],
     ],
   }),
@@ -581,7 +588,7 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'tendencias-cortes-masculinos-2027',
     publicado: '2026-12-08',
-    atualizado: '2026-12-31',
+    atualizado: '2027-01-01',
     titulo: 'Tendências de cortes masculinos 2027 · Silverado',
     h1: 'Tendências de cortes masculinos para 2027',
     descricao:
@@ -627,7 +634,7 @@ export const GUIAS: Guia[] = [
         paragrafos: [
           'Undercut: lateral curta por igual e topo comprido, penteado para trás ou para o lado, sem degradê no meio.',
           'Shag masculino: médio todo em camadas, com franja desfiada. Corte de tesoura do começo ao fim.',
-          'French crop texturizado: topo curto e picotado, franja curta caindo para a frente. Pouca manutenção e disfarça bem as entradas leves.',
+          'French crop texturizado: topo curto e picotado, franja curta caindo para a frente. Pouca manutenção e disfarça bem as entradas leves; o guia de corte para entradas compara as outras opções.',
           'Raspado sob medida (buzz cut): máquina por igual, na altura certa para a sua cabeça, com o contorno fechado na navalha.',
           'Slick flow e flow cut: o médio penteado para trás, com brilho, ou solto com caimento. Pede paciência para crescer.',
           'Mullet moderno e volume médio com mullet: a nuca mais longa, agora com transição suave e lateral discreta.',
@@ -672,6 +679,7 @@ export const GUIAS: Guia[] = [
       ['Jit fade', '/guias/jit-fade'],
       ['Mod cut', '/guias/mod-cut'],
       ['Corte masculino na tesoura', '/guias/corte-na-tesoura'],
+      ['Corte para quem tem entradas', '/guias/corte-masculino-para-entradas'],
       ['Nevou e platinado (a casa não faz)', '/guias/nevou-platinado-masculino'],
     ],
   }),
@@ -904,7 +912,7 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'french-crop',
     publicado: '2026-12-08',
-    atualizado: '2026-12-31',
+    atualizado: '2027-01-01',
     titulo: 'French crop texturizado: o que é e como pedir · Silverado',
     h1: 'French crop texturizado',
     descricao:
@@ -927,6 +935,7 @@ export const GUIAS: Guia[] = [
         titulo: 'Para quem combina',
         paragrafos: [
           'Para quem tem entradas leves: a franja para a frente disfarça. Para cabelo grosso, liso ou ondulado, e rosto oval ou comprido. Quem tem o rosto redondo costuma preferir o topo com um pouco mais de altura.',
+          'Em entrada mais funda, o guia de corte para entradas mostra os cortes que funcionam melhor.',
         ],
       },
       {
@@ -956,6 +965,7 @@ export const GUIAS: Guia[] = [
       ['Low fade com foto', '/cortes/low-fade'],
       ['Serviço de corte e preço', '/servicos/corte'],
       ['Corte curto com textura', '/guias/curto-com-textura'],
+      ['Corte para quem tem entradas', '/guias/corte-masculino-para-entradas'],
       ['Qual corte combina com o seu rosto', '/guias/corte-para-cada-rosto'],
       ['Tendências de cortes para 2027', '/guias/tendencias-cortes-masculinos-2027'],
     ],
@@ -1114,7 +1124,7 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'buzz-cut',
     publicado: '2026-12-08',
-    atualizado: '2026-12-31',
+    atualizado: '2027-01-01',
     titulo: 'Buzz cut e raspado sob medida · Silverado',
     h1: 'Buzz cut, o raspado sob medida',
     descricao:
@@ -1145,6 +1155,7 @@ export const GUIAS: Guia[] = [
         titulo: 'Para quem combina',
         paragrafos: [
           'Para quem tem entradas ou cabelo fino, que no raspado deixam de aparecer. Para quem quer rotina zero, e para o calor de Goiânia. Rosto oval e quadrado ficam bem; com barba, o conjunto fica mais equilibrado ainda.',
+          'Quem está em dúvida entre raspar e manter um pouco de cabelo encontra as outras opções no guia de corte para entradas.',
         ],
       },
       {
@@ -1172,6 +1183,7 @@ export const GUIAS: Guia[] = [
     ],
     links: [
       ['Militar', '/cortes/militar'],
+      ['Corte para quem tem entradas', '/guias/corte-masculino-para-entradas'],
       ['Crew cut, Ivy League e flat top', '/guias/crew-cut-ivy-league-flat-top'],
       ['Barba desenhada', '/guias/barba-desenhada'],
       ['Tendências de cortes para 2027', '/guias/tendencias-cortes-masculinos-2027'],
@@ -1333,7 +1345,7 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'mod-cut',
     publicado: '2026-12-14',
-    atualizado: '2026-12-31',
+    atualizado: '2027-01-01',
     titulo: 'Mod cut (mood cut) masculino na tesoura · Silverado',
     h1: 'Mod cut masculino',
     descricao:
@@ -1357,7 +1369,7 @@ export const GUIAS: Guia[] = [
         titulo: 'Para quem combina',
         paragrafos: [
           'Liso e ondulado com volume médio a grosso. Funciona bem para quem tem testa alta, porque a franja cobre. Em cabelo muito fino, as camadas ficam ralas e vale um modelo mais curto.',
-          'Precisa de comprimento: em média 8 a 12 centímetros no topo. Quem vem de um degradê leva de 3 a 5 meses deixando crescer, com aparos no caminho.',
+          'Precisa de comprimento: em média 8 a 12 centímetros no topo. Quem vem de um degradê leva de 5 a 6 meses deixando crescer, com aparos no caminho, porque o cabelo cresce em média 1 centímetro por mês.',
         ],
       },
       {
@@ -1534,7 +1546,7 @@ export const GUIAS: Guia[] = [
     id: 'tipos-de-degrade',
     foto: 'corte-degrade',
     publicado: '2026-12-14',
-    atualizado: '2026-12-31',
+    atualizado: '2027-01-01',
     titulo: 'Tipos de degradê: low, mid, high, skin e taper · Silverado',
     h1: 'Tipos de degradê masculino',
     descricao:
@@ -1591,7 +1603,7 @@ export const GUIAS: Guia[] = [
           ),
         ],
         paragrafos: [
-          'Quanto mais alto e mais perto da pele, mais o corte chama atenção e mais rápido ele cresce no olho: um skin fade alto pede retoque a cada 2 semanas; um taper baixo aguenta de 4 a 5.',
+          'Quanto mais alto e mais perto da pele, mais o corte chama atenção e mais rápido ele cresce no olho: um skin fade alto pede retoque a cada 2 semanas; um taper baixo fica nítido por 2 a 3 semanas, e quem aceita que a transição cresça estica até 4 ou 5. O prazo de cada corte está no guia de quanto em quanto tempo cortar o cabelo.',
           'Rosto mais redondo ganha com o degradê mais alto, que afina a lateral; rosto mais fino fica melhor com low fade ou taper, que mantêm volume dos lados.',
           `Na Silverado todos saem pelo preço do corte, ${precoTexto(corte)}. A casa faz degradê, mas o forte é o corte que conversa com o topo: a transição pensada junto com a tesoura.`,
         ],
@@ -1608,7 +1620,7 @@ export const GUIAS: Guia[] = [
       },
       {
         q: 'Qual degradê dura mais?',
-        a: 'O taper e o low fade, que crescem sem perder a forma por 4 a 5 semanas. O skin fade alto precisa de retoque a cada 2 semanas.',
+        a: 'O taper e o low fade: ficam nítidos por 2 a 3 semanas, e quem aceita que a transição cresça estica até 4 ou 5. O skin fade alto precisa de retoque a cada 2 semanas.',
       },
       { q: 'Onde fazer degradê em Goiânia?', a: ONDE },
     ],
@@ -1620,12 +1632,14 @@ export const GUIAS: Guia[] = [
       ['Degradê com V', '/cortes/degrade-v'],
       ['Low taper', '/guias/low-taper'],
       ['Jit fade', '/guias/jit-fade'],
+      ['De quanto em quanto tempo cortar', '/guias/de-quanto-em-quanto-tempo-cortar-o-cabelo'],
     ],
   }),
 
   guia({
     id: 'como-deixar-o-cabelo-crescer',
     publicado: '2026-12-14',
+    atualizado: '2027-01-01',
     titulo: 'Como deixar o cabelo masculino crescer · Silverado',
     h1: 'Como deixar o cabelo masculino crescer',
     descricao:
@@ -1680,6 +1694,7 @@ export const GUIAS: Guia[] = [
       ['Cabelo longo masculino', '/guias/cabelo-longo-masculino'],
       ['Cabelo flow masculino', '/guias/cabelo-flow-masculino'],
       ['Mod cut masculino', '/guias/mod-cut'],
+      ['De quanto em quanto tempo cortar', '/guias/de-quanto-em-quanto-tempo-cortar-o-cabelo'],
       ['Hidratação capilar', '/servicos/hidratacao'],
     ],
   }),
@@ -2262,6 +2277,7 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'micropigmentacao-capilar-masculina',
     publicado: '2026-12-31',
+    atualizado: '2027-01-01',
     titulo: 'Micropigmentação capilar masculina: o que é · Silverado',
     h1: 'Micropigmentação capilar masculina',
     descricao:
@@ -2313,7 +2329,7 @@ export const GUIAS: Guia[] = [
         paragrafos: [
           `O raspado sob medida. No buzz cut e no corte militar, a altura é escolhida para a sua cabeça e o contorno é fechado na navalha; com o cabelo todo curto, a entrada aparece menos. Sai pelo preço do corte, ${precoTexto(corte)}.`,
           `A pintura de cabelo, ${precoTexto(pinturaCabelo)}, para quem quer cobrir o branco no fio.`,
-          'Nenhum dos dois disfarça a calvície como a micropigmentação, e a casa não promete isso. A micropigmentação capilar fica de fora: a Silverado não faz.',
+          'Nenhum dos dois disfarça a calvície como a micropigmentação, e a casa não promete isso. O guia de corte para entradas compara os cortes que deixam a entrada menos aparente. A micropigmentação capilar fica de fora: a Silverado não faz.',
         ],
       },
     ],
@@ -2338,11 +2354,317 @@ export const GUIAS: Guia[] = [
     ],
     links: [
       ['Buzz cut', '/guias/buzz-cut'],
+      ['Corte para quem tem entradas', '/guias/corte-masculino-para-entradas'],
       ['Corte militar', '/cortes/militar'],
       ['Pintura de cabelo masculino', '/servicos/pintura-cabelo'],
       ['Cabelo e barba brancos', '/guias/cabelo-branco-masculino'],
       ['Nevou e platinado', '/guias/nevou-platinado-masculino'],
       ['Serviço de corte e preço', '/servicos/corte'],
+    ],
+  }),
+
+  // ── Rodada 9 de SEO (01/01/2027) ─────────────────────────────────────────
+  // Tipos de barba: nomes e origens conferidos no verbete "List of facial hair
+  // styles" da Wikipedia em inglês (01/01/2027). Italo Balbo fica sem
+  // biografia de propósito: o estilo é descrito, o político não aparece. O
+  // serviço de barba da tabela é "aparo, desenho no formato do seu rosto e
+  // acabamento com navalha aberta": o guia não afirma que a casa faz cada
+  // estilo (cavanhaque, bigode só) até o Lucas confirmar. Nada de toalha
+  // quente nem navalhete, que também seguem sem confirmação.
+
+  guia({
+    id: 'tipos-de-barba',
+    publicado: '2027-01-01',
+    titulo: 'Tipos de barba: nomes, estilos e como pedir · Silverado',
+    h1: 'Tipos de barba e de bigode',
+    descricao:
+      'Cavanhaque, Van Dyke, barba cheia, por fazer, costeletas e bigode: o que é cada estilo de barba, de onde vem o nome e como pedir na barbearia.',
+    lead: `Os estilos de barba se separam por três coisas: onde fica o pelo (queixo, bochecha, costeleta), se o bigode se liga ou não ao queixo e o comprimento. Na Silverado, a barba é aparada e desenhada no formato do rosto, com o contorno na navalha aberta: ${precoTexto(barba)}.`,
+    secoes: [
+      {
+        titulo: 'Barba cheia, curta e por fazer',
+        paragrafos: [
+          'A barba cheia ocupa tudo o que cresce no rosto: bigode, queixo, bochecha e costeleta. É a definição do verbete "List of facial hair styles" da Wikipedia em inglês, que serve de base para os nomes deste guia. Ela pode ser curta, aparada rente, ou longa. A barba por fazer é o pelo que já aparece, mas ainda não cobre a pele.',
+          'Entre as longas, a Garibaldi é a barba cheia que desce por igual abaixo do queixo, até cerca de 20 centímetros, e leva o nome de Giuseppe Garibaldi.',
+          'O que muda a cara de qualquer barba cheia são duas linhas: a da bochecha, que pode ficar natural ou ser baixada, e a do pescoço. Esta fica cerca de dois dedos acima do pomo de adão, como explica o guia de barba desenhada; mais alta, parece um queixo postiço.',
+        ],
+      },
+      {
+        titulo: 'Cavanhaque e as variações',
+        figuras: [LIVRES.vanDyck],
+        paragrafos: [
+          'O cavanhaque (goatee, em inglês) é a barba só no queixo, sem pelo na bochecha. Quando o bigode se liga ao queixo e forma um círculo em volta da boca, o nome em inglês é circle beard; no Brasil muita gente chama de cavanhaque fechado.',
+          'O Van Dyke é o cavanhaque com o bigode separado do queixo, sem pelo entre os dois. O nome vem do pintor flamengo Anthony van Dyck, do século 17. O Balbo é uma versão maior do Van Dyke, que contorna a boca. O Verdi, com o nome do compositor Giuseppe Verdi, é uma barba curta com o bigode separado do resto.',
+          'A barba em ponta, que em inglês se chama ducktail (rabo de pato), desce do queixo e termina pontuda. Diferente do cavanhaque comprido, ela inclui as costeletas.',
+        ],
+      },
+      {
+        titulo: 'Barba sem bigode e costeletas',
+        paragrafos: [
+          'A chin curtain é a barba cheia sem bigode e sem pelo no pescoço, que em inglês também chamam de "juba de leão". A chinstrap é uma linha fina de pelo ao longo do maxilar, ligando uma costeleta à outra, como a alça de um capacete presa no queixo.',
+          'As costeletas são o pelo na frente da orelha, que liga o cabelo à barba. O nome em inglês, sideburns, começou como "burnsides", por causa do general americano Ambrose Burnside, do século 19, cujas costeletas deram origem à palavra.',
+          'As mutton chops são costeletas grandes que se alargam em direção ao queixo, no formato de uma costeleta de carneiro com o osso. O estilo é inglês e já aparecia nos Estados Unidos no começo do século 19.',
+        ],
+      },
+      {
+        titulo: 'Bigodes',
+        paragrafos: [
+          'Chevron: bigode cheio, que cobre o espaço entre o nariz e o lábio e vai até os cantos da boca, sem passar deles.',
+          'Guidão (handlebar): as pontas crescem bem mais compridas e se abrem para fora, como o guidão de uma bicicleta.',
+          'Ferradura: bigode cheio com as pontas descendo em linha reta dos lados da boca até o maxilar, como um U de cabeça para baixo.',
+          'Morsa: grosso e volumoso, caindo por cima da boca, como os bigodes do animal.',
+          'Lápis: uma linha fina logo acima do lábio, estreita a ponto de parecer desenhada a lápis.',
+        ],
+      },
+      {
+        titulo: 'Como escolher pelo rosto',
+        paragrafos: [
+          'A lógica é a mesma do corte de cabelo: o pelo dá o que falta no rosto. Rosto redondo pede laterais curtas e mais comprimento no queixo, para alongar, e por isso combina com o cavanhaque, o Van Dyke e a barba em ponta. Rosto comprido pede o contrário: volume dos lados e queixo curto, como uma barba cheia curta. Maxilar marcado combina com barba baixa, que mostra a linha do rosto.',
+          `Para quem tem falhas, a barba curta e bem desenhada disfarça melhor do que deixar crescer, e os estilos que usam só o queixo e o bigode, como o cavanhaque, dispensam a bochecha. A pintura de barba, ${precoTexto(pinturaBarba)}, escurece os fios em volta e deixa o contorno mais cheio, mas não faz nascer pelo novo.`,
+        ],
+      },
+      {
+        titulo: 'Como pedir na barbearia',
+        paragrafos: [
+          'Leve foto de frente e de lado. Os nomes mudam de uma pessoa para outra, e o que um chama de cavanhaque outro chama de Van Dyke; a foto não deixa dúvida.',
+          'Diga três coisas: se o bigode se liga ao queixo, até onde vai a linha da bochecha e a altura da linha do pescoço. Se a ideia é trocar de estilo, chegue com a barba um pouco maior do que o desejado: é mais fácil tirar pelo do que esperar ele voltar.',
+        ],
+      },
+      {
+        titulo: 'Na Silverado',
+        figuras: [
+          daCasa(
+            'cliente-barba',
+            'Barba cheia aparada, com a linha da bochecha marcada, em cliente deitado na cadeira da Barbearia Silverado',
+            'Barba cheia aparada na Barbearia Silverado, em Goiânia: a linha da bochecha marcada e a do pescoço fechada embaixo do maxilar.',
+          ),
+        ],
+        paragrafos: [
+          `Barba é um dos fortes da casa: o barbeiro apara, desenha no formato do rosto e fecha o contorno na navalha aberta. Custa ${precoTexto(barba)}, ou ${precoTexto(corteBarba)} junto com o corte. Para um estilo específico, leve a foto e combine na cadeira.`,
+          'O desenho dura de 10 a 15 dias. Em casa, lavar, secar e passar óleo mantém o fio macio; o óleo para barba usado na cadeira está na página de produtos.',
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        q: 'Qual a diferença entre cavanhaque e Van Dyke?',
+        a: 'O cavanhaque é a barba só no queixo, ligada ou não ao bigode. O Van Dyke é o cavanhaque com o bigode separado, sem pelo entre os dois. O nome vem do pintor flamengo Anthony van Dyck, do século 17.',
+      },
+      {
+        q: 'Barba sem bigode tem nome?',
+        a: 'Tem. A barba cheia sem bigode e sem pelo no pescoço se chama chin curtain, em inglês. Se for só uma linha fina ao longo do maxilar, ligando as costeletas, é a chinstrap.',
+      },
+      {
+        q: 'Que barba combina com rosto redondo?',
+        a: 'A que alonga: laterais curtas e mais comprimento no queixo, como o cavanhaque, o Van Dyke ou a barba em ponta.',
+      },
+      {
+        q: 'De quanto em quanto tempo refazer o desenho da barba?',
+        a: 'A cada 10 a 15 dias para manter o contorno. Barba mais cheia aguenta até 3 semanas.',
+      },
+      {
+        q: 'Onde fazer o desenho da barba em Goiânia?',
+        a: `${ONDE} A barba custa ${precoTexto(barba)}, com o contorno fechado na navalha aberta.`,
+      },
+    ],
+    links: [
+      ['Serviço de barba e preço', '/servicos/barba'],
+      ['Corte + barba', '/servicos/corte-barba'],
+      ['Pintura de barba', '/servicos/pintura-barba'],
+      ['Barba desenhada na navalha', '/guias/barba-desenhada'],
+      ['Óleo para barba e produtos', '/produtos'],
+    ],
+  }),
+
+  // De quanto em quanto tempo cortar: nenhum prazo novo. Junta os que já
+  // estavam em GUIA_CORTE.manutencao (paginas.ts) e nas perguntas dos guias.
+  // Nesta rodada o taper baixo foi alinhado (2 a 3 semanas nítido, até 4 ou 5
+  // para quem aceita que cresça) no low-taper e no tipos-de-degrade.
+
+  guia({
+    id: 'de-quanto-em-quanto-tempo-cortar-o-cabelo',
+    publicado: '2027-01-01',
+    titulo: 'De quanto em quanto tempo cortar o cabelo · Silverado',
+    h1: 'De quanto em quanto tempo cortar o cabelo masculino',
+    descricao:
+      'De quanto em quanto tempo cortar cada corte masculino: degradê, taper, social, tesoura, cabelo longo e barba, com o prazo de retoque de cada um.',
+    lead: 'Quanto mais curto e mais marcado o corte, mais cedo ele pede retoque: de 10 a 15 dias no skin fade, de 3 a 4 semanas nos clássicos e de 2 a 3 meses no cabelo comprido, só para tirar o peso.',
+    secoes: [
+      {
+        titulo: 'Degradês e fades',
+        figuras: [
+          daCasa(
+            'corte-skin-fade',
+            'Skin fade alto em cabelo cacheado, visto de perfil, feito na Barbearia Silverado, Goiânia',
+            'Skin fade feito na Barbearia Silverado, em Goiânia: a lateral raspada até a pele e o topo cacheado. É o degradê que mais cedo mostra o crescimento.',
+          ),
+        ],
+        paragrafos: [
+          'O degradê é o corte que mais cedo mostra que cresceu, porque a parte rente à pele é a primeira a mudar. O skin fade, que chega na pele, perde a nitidez em 10 a 15 dias; quando é alto, o retoque vem a cada 2 semanas.',
+          'O degradê comum e o mid fade pedem retoque a cada 2 a 3 semanas, porque a transição começa a perder a nitidez em 15 a 20 dias. O degradê com V começa a fechar o desenho em cerca de 2 semanas. O jit fade, degradê alto e marcado, o flat top, com a linha reta do topo, e o buzz cut, em que qualquer centímetro aparece, ficam na mesma faixa de 2 a 3 semanas.',
+          'O low fade e o low taper crescem mais disfarçados, porque a parte raspada é pequena: de 2 a 3 semanas com a transição nítida, e quem aceita que ela cresça estica até 4 ou 5 semanas.',
+        ],
+      },
+      {
+        titulo: 'Clássicos',
+        paragrafos: [
+          'Os cortes sem degradê marcado perdem a forma devagar. Social, americano, side part clássico e french crop seguram de 3 a 4 semanas. No americano e no side part, a risca marcada na navalha pede acerto antes disso. O side part moderno, com taper na lateral, volta a cada 2 a 3 semanas. No pompadour, a lateral pede retoque de 3 a 4 semanas, ou de 2 a 3 quando é em taper baixo.',
+          'O militar cresce por igual e dura de 3 a 4 semanas, mas o contorno da testa e da nuca perde o desenho antes, em cerca de 15 dias. O curto com textura também fica entre 3 e 4 semanas. No undercut, a lateral pede retoque a cada 3 semanas e o topo, a cada 6 a 8.',
+        ],
+      },
+      {
+        titulo: 'Médio e comprido na tesoura',
+        paragrafos: [
+          'O cabelo médio na tesoura segue um ritmo de 4 a 6 semanas, como o mod cut e o mullet; no mullet, as laterais em degradê pedem retoque antes. O flow, o shag e o wolf cut, com mais peso solto, aguentam de 6 a 8 semanas.',
+          'Cabelo comprido aguenta de 2 a 3 meses entre um corte e outro, só para tirar o peso e alinhar as pontas. Quem está deixando crescer apara a lateral e a nuca a cada 6 a 8 semanas e deixa o topo seguir, para o cabelo não armar em cima da orelha.',
+        ],
+      },
+      {
+        titulo: 'Barba e pezinho',
+        paragrafos: [
+          'O desenho da barba dura de 10 a 15 dias; barba mais cheia estica até 3 semanas.',
+          `Entre um corte e outro existe o acabamento pezinho: nuca, lateral e costeleta alinhadas de novo, em cerca de ${pezinho.minutes} minutos, por ${precoTexto(pezinho)}. É o que mantém o degradê e o militar com cara de recém-feitos até o próximo corte.`,
+        ],
+      },
+      {
+        titulo: 'Cortar faz crescer mais rápido?',
+        paragrafos: [
+          'Não. O cabelo cresce em média 1 centímetro por mês, com corte ou sem. O que o corte faz é tirar as pontas quebradas e manter a forma. Por isso quem deixa crescer continua indo à barbearia, só que com intervalos maiores e tirando menos.',
+        ],
+      },
+      {
+        titulo: 'Na Silverado',
+        paragrafos: [
+          `Qualquer corte sai por ${precoTexto(corte)}, com o contorno terminado na navalha, e a barba por ${precoTexto(barba)}. Dá para agendar pelo WhatsApp ou pelo site, ou chegar e fazer o encaixe.`,
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        q: 'De quanto em quanto tempo cortar o degradê?',
+        a: 'A cada 2 a 3 semanas para manter a transição nítida. O skin fade, que chega na pele, pede de 10 a 15 dias; o low fade e o taper baixo esticam até 4 ou 5 semanas para quem aceita que a transição cresça.',
+      },
+      {
+        q: 'De quanto em quanto tempo cortar o cabelo social?',
+        a: 'De 3 a 4 semanas. Sem degradê marcado, ele cresce sem perder a forma de uma vez.',
+      },
+      {
+        q: 'Cabelo comprido precisa cortar?',
+        a: 'Precisa, com menos frequência: a cada 2 a 3 meses, só para tirar o peso e as pontas quebradas. Quem está deixando crescer apara a lateral e a nuca a cada 6 a 8 semanas.',
+      },
+      {
+        q: 'Cortar sempre faz o cabelo crescer mais rápido?',
+        a: 'Não. O cabelo cresce cerca de 1 centímetro por mês de qualquer jeito. O corte mantém a forma e tira as pontas quebradas.',
+      },
+      {
+        q: 'Onde manter o corte em dia em Goiânia?',
+        a: `${ONDE} Corte ${precoTexto(corte)} e acabamento pezinho ${precoTexto(pezinho)}; dá para agendar pelo WhatsApp ou chegar e fazer o encaixe.`,
+      },
+    ],
+    links: [
+      ['Tipos de corte masculino', '/cortes'],
+      ['Serviço de corte e preço', '/servicos/corte'],
+      ['Acabamento pezinho', '/servicos/pezinho'],
+      ['Skin fade com foto', '/cortes/skin-fade'],
+      ['Corte social com foto', '/cortes/social'],
+      ['Agendar horário', '/agendar'],
+    ],
+  }),
+
+  // Corte para entradas: só o que os outros guias já dizem (corte para cada
+  // rosto, french crop, buzz cut, curto com textura, pomada, /cortes/militar),
+  // mais um fato conferido: raspar não muda espessura, cor nem ritmo do fio
+  // (estudo de Mildred Trotter, 1928, citado em textos de divulgação).
+  // O minoxidil da loja fica de fora: em business.ts ele é para a rotina de
+  // crescimento de barba, não para o couro cabeludo.
+
+  guia({
+    id: 'corte-masculino-para-entradas',
+    publicado: '2027-01-01',
+    titulo: 'Corte masculino para entradas e calvície · Silverado',
+    h1: 'Corte masculino para quem tem entradas',
+    descricao:
+      'Qual corte masculino disfarça entradas e calvície, o que piora, quando raspar e o que a barbearia não resolve: tratamento é com dermatologista.',
+    lead: 'Para entradas, o corte que funciona é o mais curto, e não o que tenta cobrir: laterais baixas e topo curto ou texturizado deixam a entrada menos visível. Corte disfarça, não trata.',
+    secoes: [
+      {
+        titulo: 'O que funciona',
+        figuras: [
+          daCasa(
+            'corte-militar',
+            'Corte militar com topo curto na máquina e lateral descendo até a pele, visto de lado, feito na Barbearia Silverado, Goiânia',
+            'Corte militar feito na Barbearia Silverado, em Goiânia: topo curto na máquina e a lateral descendo até a pele.',
+          ),
+        ],
+        paragrafos: [
+          'Cortes curtos. Com o cabelo todo mais baixo, a diferença entre a entrada e o resto da cabeça quase não aparece. Por isso o militar e o buzz cut, o raspado na máquina, são os primeiros da lista: no raspado, a entrada e o cabelo fino deixam de chamar atenção.',
+          'Para quem não quer raspar, há o degradê com o topo baixo e o curto com textura, em que a tesoura picota o topo e os fios se separam. O french crop texturizado, com a franja curta penteada para a frente, disfarça as entradas leves; em entrada mais funda, um corte mais curto funciona melhor.',
+        ],
+      },
+      {
+        titulo: 'O que costuma piorar',
+        paragrafos: [
+          'Deixar o cabelo crescer para cobrir a entrada. O comprimento puxado para a frente ou para o lado costuma chamar mais atenção justamente para a área que se quer esconder.',
+        ],
+      },
+      {
+        titulo: 'Cabelo fino e ralo no topo',
+        paragrafos: [
+          'Com o fio fino, comprimento demais deixa o cabelo escorrido, e o fio deita. O topo mais curto e texturizado ganha volume, e camadas na tesoura ajudam o cabelo a parecer mais cheio.',
+          'No produto, pouco: pomada leve sem brilho ou pó modelador, espalhados com a ponta dos dedos. Produto pesado deita o fio fino. O guia de pomadas explica cada tipo.',
+        ],
+      },
+      {
+        titulo: 'Raspar tudo',
+        paragrafos: [
+          'Quando a entrada já foi longe ou o topo está ralo, o raspado costuma ser a saída mais limpa. Vale conversar com o barbeiro antes, porque o raspado mostra o formato da cabeça. A altura do pente é escolhida pelo formato da cabeça e pela cor do couro cabeludo, e o contorno é fechado na navalha.',
+          'Raspar não trata e não piora a queda: o corte atua só no fio que está fora da pele. Os estudos sobre o barbear, desde o de Mildred Trotter, de 1928, não encontraram mudança na espessura, na cor nem na velocidade de crescimento do fio.',
+        ],
+      },
+      {
+        titulo: 'O que a barbearia não resolve',
+        paragrafos: [
+          'A causa da queda e o tratamento são com o dermatologista. Corte nenhum faz o cabelo nascer de novo, e a Silverado não promete disfarçar calvície avançada.',
+          'A Silverado também não faz micropigmentação capilar, a tatuagem no couro cabeludo que imita a raiz do fio raspado. O guia de micropigmentação explica o que é e quem faz.',
+        ],
+      },
+      {
+        titulo: 'Na Silverado',
+        paragrafos: [
+          `O corte sai por ${precoTexto(corte)}, qualquer que seja o modelo, com o contorno terminado na navalha. Leve uma foto do que você gosta: o barbeiro olha a entrada, o tipo de fio e o formato da cabeça antes de sugerir, e quem decide é você.`,
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        q: 'Que corte disfarça entradas?',
+        a: 'Os curtos: militar, buzz cut, degradê com topo baixo e curto com textura. O french crop disfarça as entradas leves com a franja para a frente.',
+      },
+      {
+        q: 'Cabelo comprido esconde entrada?',
+        a: 'Costuma fazer o contrário: o comprimento puxado para cobrir a entrada chama mais atenção para ela. Corte mais curto disfarça melhor.',
+      },
+      {
+        q: 'Raspar o cabelo piora a calvície?',
+        a: 'Não. Raspar não trata e não piora a queda: atua só no fio fora da pele, sem mudar a espessura nem o ritmo de crescimento. A causa da queda e o tratamento são com o dermatologista.',
+      },
+      {
+        q: 'A barbearia faz micropigmentação capilar?',
+        a: 'A Silverado não faz. Quem faz é o micropigmentador, em estúdio ou clínica; o guia de micropigmentação capilar do site explica o que é.',
+      },
+      {
+        q: 'Onde cortar cabelo com entradas em Goiânia?',
+        a: `${ONDE} O corte custa ${precoTexto(corte)}.`,
+      },
+    ],
+    links: [
+      ['Corte militar com foto', '/cortes/militar'],
+      ['Low fade com foto', '/cortes/low-fade'],
+      ['Serviço de corte e preço', '/servicos/corte'],
+      ['Buzz cut', '/guias/buzz-cut'],
+      ['French crop', '/guias/french-crop'],
+      ['Qual pomada usar', '/guias/qual-pomada-usar'],
+      ['Micropigmentação capilar (a casa não faz)', '/guias/micropigmentacao-capilar-masculina'],
     ],
   }),
 
@@ -2360,10 +2682,10 @@ export const RELACIONADOS_GUIA: Record<string, string[]> = {
   'corte-na-tesoura': ['cabelo-longo-masculino', 'shag-masculino', 'mod-cut', 'cortes-classicos-masculinos', 'barbearia-classica'],
   'cabelo-longo-masculino': ['como-deixar-o-cabelo-crescer', 'cabelo-flow-masculino', 'corte-na-tesoura', 'selagem-botox-progressiva-masculina', 'corte-cabelo-cacheado-masculino'],
   'cortes-classicos-masculinos': ['side-part', 'pompadour-masculino', 'crew-cut-ivy-league-flat-top', 'historia-da-barbearia', 'buzz-cut'],
-  'barbearia-classica': ['historia-da-barbearia', 'corte-na-tesoura', 'barba-desenhada', 'cortes-classicos-masculinos', 'pompadour-masculino'],
-  'barba-desenhada': ['barbearia-classica', 'cabelo-branco-masculino', 'historia-da-barbearia', 'corte-para-cada-rosto', 'cortes-classicos-masculinos'],
+  'barbearia-classica': ['historia-da-barbearia', 'corte-na-tesoura', 'barba-desenhada', 'cortes-classicos-masculinos', 'tipos-de-barba'],
+  'barba-desenhada': ['tipos-de-barba', 'barbearia-classica', 'cabelo-branco-masculino', 'historia-da-barbearia', 'corte-para-cada-rosto'],
   'low-taper': ['tipos-de-degrade', 'curto-com-textura', 'french-crop', 'side-part', 'jit-fade'],
-  'corte-para-cada-rosto': ['tendencias-cortes-masculinos-2027', 'cortes-classicos-masculinos', 'tipos-de-degrade', 'barba-desenhada', 'qual-pomada-usar'],
+  'corte-para-cada-rosto': ['corte-masculino-para-entradas', 'tendencias-cortes-masculinos-2027', 'cortes-classicos-masculinos', 'tipos-de-degrade', 'barba-desenhada'],
   'tendencias-cortes-masculinos-2027': ['cabelo-flow-masculino', 'mullet-moderno', 'shag-masculino', 'mod-cut', 'low-taper'],
   'cabelo-flow-masculino': ['como-deixar-o-cabelo-crescer', 'cabelo-longo-masculino', 'shag-masculino', 'mod-cut', 'qual-pomada-usar'],
   'mullet-moderno': ['wolf-cut-masculino', 'shag-masculino', 'tendencias-cortes-masculinos-2027', 'tipos-de-degrade', 'como-deixar-o-cabelo-crescer'],
@@ -2371,13 +2693,13 @@ export const RELACIONADOS_GUIA: Record<string, string[]> = {
   'french-crop': ['curto-com-textura', 'low-taper', 'tipos-de-degrade', 'qual-pomada-usar', 'corte-para-cada-rosto'],
   'undercut': ['tipos-de-degrade', 'pompadour-masculino', 'side-part', 'buzz-cut', 'qual-pomada-usar'],
   'shag-masculino': ['wolf-cut-masculino', 'mod-cut', 'cabelo-flow-masculino', 'mullet-moderno', 'corte-na-tesoura'],
-  'buzz-cut': ['crew-cut-ivy-league-flat-top', 'tipos-de-degrade', 'micropigmentacao-capilar-masculina', 'cortes-classicos-masculinos', 'jit-fade'],
+  'buzz-cut': ['crew-cut-ivy-league-flat-top', 'corte-masculino-para-entradas', 'tipos-de-degrade', 'micropigmentacao-capilar-masculina', 'cortes-classicos-masculinos'],
   'jit-fade': ['tipos-de-degrade', 'corte-cabelo-cacheado-masculino', 'low-taper', 'buzz-cut', 'tendencias-cortes-masculinos-2027'],
   'mod-cut': ['shag-masculino', 'cabelo-flow-masculino', 'wolf-cut-masculino', 'como-deixar-o-cabelo-crescer', 'corte-na-tesoura'],
   'wolf-cut-masculino': ['shag-masculino', 'mullet-moderno', 'mod-cut', 'cabelo-flow-masculino', 'cabelo-longo-masculino'],
   'corte-cabelo-cacheado-masculino': ['jit-fade', 'cabelo-longo-masculino', 'como-deixar-o-cabelo-crescer', 'selagem-botox-progressiva-masculina', 'corte-para-cada-rosto'],
-  'tipos-de-degrade': ['low-taper', 'jit-fade', 'undercut', 'buzz-cut', 'curto-com-textura'],
-  'como-deixar-o-cabelo-crescer': ['cabelo-longo-masculino', 'cabelo-flow-masculino', 'mod-cut', 'corte-cabelo-cacheado-masculino', 'selagem-botox-progressiva-masculina'],
+  'tipos-de-degrade': ['low-taper', 'jit-fade', 'undercut', 'buzz-cut', 'de-quanto-em-quanto-tempo-cortar-o-cabelo'],
+  'como-deixar-o-cabelo-crescer': ['cabelo-longo-masculino', 'cabelo-flow-masculino', 'mod-cut', 'corte-cabelo-cacheado-masculino', 'de-quanto-em-quanto-tempo-cortar-o-cabelo'],
   'qual-pomada-usar': ['curto-com-textura', 'french-crop', 'side-part', 'pompadour-masculino', 'cabelo-flow-masculino'],
   'selagem-botox-progressiva-masculina': ['cabelo-longo-masculino', 'cabelo-branco-masculino', 'corte-cabelo-cacheado-masculino', 'nevou-platinado-masculino', 'como-deixar-o-cabelo-crescer'],
   'cabelo-branco-masculino': ['barba-desenhada', 'micropigmentacao-capilar-masculina', 'nevou-platinado-masculino', 'selagem-botox-progressiva-masculina', 'buzz-cut'],
@@ -2385,7 +2707,10 @@ export const RELACIONADOS_GUIA: Record<string, string[]> = {
   'pompadour-masculino': ['cortes-classicos-masculinos', 'side-part', 'historia-da-barbearia', 'undercut', 'qual-pomada-usar'],
   'historia-da-barbearia': ['barbearia-classica', 'cortes-classicos-masculinos', 'pompadour-masculino', 'crew-cut-ivy-league-flat-top', 'barba-desenhada'],
   'crew-cut-ivy-league-flat-top': ['buzz-cut', 'cortes-classicos-masculinos', 'historia-da-barbearia', 'side-part', 'tipos-de-degrade'],
-  'micropigmentacao-capilar-masculina': ['cabelo-branco-masculino', 'buzz-cut', 'nevou-platinado-masculino', 'crew-cut-ivy-league-flat-top', 'corte-para-cada-rosto'],
+  'micropigmentacao-capilar-masculina': ['corte-masculino-para-entradas', 'cabelo-branco-masculino', 'buzz-cut', 'crew-cut-ivy-league-flat-top', 'corte-para-cada-rosto'],
+  'tipos-de-barba': ['barba-desenhada', 'cabelo-branco-masculino', 'historia-da-barbearia', 'corte-para-cada-rosto', 'barbearia-classica'],
+  'de-quanto-em-quanto-tempo-cortar-o-cabelo': ['tipos-de-degrade', 'cortes-classicos-masculinos', 'como-deixar-o-cabelo-crescer', 'low-taper', 'barba-desenhada'],
+  'corte-masculino-para-entradas': ['buzz-cut', 'french-crop', 'curto-com-textura', 'micropigmentacao-capilar-masculina', 'corte-para-cada-rosto'],
   'curto-com-textura': ['french-crop', 'low-taper', 'qual-pomada-usar', 'tipos-de-degrade', 'tendencias-cortes-masculinos-2027'],
 }
 

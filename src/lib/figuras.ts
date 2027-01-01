@@ -146,4 +146,14 @@ export const LIVRES = {
     licenca: { nome: 'Sem restrição de direitos conhecida', url: 'https://www.flickr.com/commons/usage/' },
     fonte: 'https://commons.wikimedia.org/wiki/File:Image_from_page_20_of_%22Essay_on_barbers%27_razors,_razor_hones,_razor_strops_and_razor_honing_..%22_(1895)_(14581593297).jpg',
   },
+  vanDyck: {
+    imagem: 'autorretrato-van-dyck-girassol-1633',
+    alt: 'Pintura de um homem de cabelo comprido e ondulado, bigode com as pontas para cima e um tufo curto no queixo, de roupa vermelha, apontando para um girassol',
+    legenda:
+      '"Autorretrato com girassol", de Anthony van Dyck, pintado depois de 1633: o bigode com as pontas para cima e um tufo curto no queixo, sem ligação entre os dois, no estilo de barba que hoje leva o nome dele. Domínio público, via Wikimedia Commons.',
+    casa: false,
+    autor: 'Anthony van Dyck',
+    licenca: DOMINIO_PUBLICO,
+    fonte: 'https://commons.wikimedia.org/wiki/File:Anthony_van_Dyck_-_Self-portrait_with_a_Sunflower.jpg',
+  },
 } satisfies Record<string, Figura>

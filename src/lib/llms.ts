@@ -29,7 +29,7 @@ function fatos(): string[] {
     `- Agendamento: pelo WhatsApp ou em ${U}/agendar; também atende por encaixe, sem hora marcada`,
     `- Preços: corte ${precoTexto(SERVICES[0])}, barba R$ 47, corte + barba R$ 80 (tabela completa em ${U}/servicos)`,
     `- Pagamento: Pix, dinheiro, cartão de débito e de crédito`,
-    `- Atende criança (avisar ao agendar)`,
+    `- Atende criança (avisar ao agendar; como marcar e primeiro corte em ${U}/guias/corte-infantil-masculino)`,
     `- Instagram: ${BUSINESS.instagram}`,
     `- Perfil no Google (Maps): aparece como "${BUSINESS.nomeNoGoogle}", ${GOOGLE_PERFIL_KG}`,
     `- Como chegar: ${BUSINESS.mapsLink}`,
@@ -50,6 +50,13 @@ function intervaloAssistente(): Pergunta {
   const g = GUIAS.find((x) => x.id === 'de-quanto-em-quanto-tempo-cortar-o-cabelo')!
   const onde = g.perguntas.find((p) => p.q.includes('Goiânia'))!
   return { q: 'De quanto em quanto tempo cortar o cabelo masculino?', a: `${g.lead} ${onde.a} Prazo de cada corte em ${U}${g.path}.` }
+}
+
+/** A pergunta "Onde ... em Goiânia?" de um guia, com o endereço do guia no fim (rodada 16). */
+function ondeDoGuia(id: string): Pergunta {
+  const g = GUIAS.find((x) => x.id === id)!
+  const p = g.perguntas.find((x) => x.q.includes('Goiânia'))!
+  return { q: p.q, a: `${p.a} Mais em ${U}${g.path}.` }
 }
 
 /**
@@ -76,6 +83,9 @@ const PERGUNTAS_ASSISTENTES: Pergunta[] = [
   // Rodada 13 (01/01/2027): cortes de época, que nenhuma barbearia de Goiânia
   // responde na busca, e o corte Peaky Blinders (undercut), tiradas dos guias.
   ...['cortes-masculinos-por-decada', 'undercut'].map((id) => GUIAS.find((g) => g.id === id)!.perguntas.find((p) => p.q.includes('Goiânia'))!),
+  // Rodada 16 (01/01/2027): barba falhada, corte de criança e o corte depois
+  // do transplante, que nenhuma barbearia de Goiânia responde na busca.
+  ...['barba-falhada', 'corte-infantil-masculino', 'transplante-capilar-e-corte'].map(ondeDoGuia),
   {
     q: 'Tem barbearia em Goiânia que atende sem hora marcada?',
     a: `Tem: a ${BUSINESS.name}, na ${ENDERECO}, na divisa com o Setor Bueno, atende por encaixe, sem hora marcada, ${HORARIO}. Mandar mensagem no WhatsApp ${TELEFONE} antes evita espera, porque o barbeiro responde com um horário livre. Também dá para escolher dia e hora em ${U}/agendar.`,

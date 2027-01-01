@@ -29,6 +29,8 @@ import { cn } from '@/lib/utils'
  * linha de baixo). Só na hora de desenhar: o texto de guias.ts, o llms.txt e o
  * JSON-LD continuam com espaço comum. Replace por função, nunca por string
  * com "$" (rodada 5: o "$&" colava o #root no HTML). Rodada 10 de SEO.
+ * Rodada 16: também nos parágrafos dos guias ("R$ 47" quebrava no corpo do
+ * guia do permanente no celular).
  */
 const precoSemQuebra = (texto: string) => texto.replace(/R\$ (?=\d)/g, () => 'R$\u00a0')
 
@@ -824,7 +826,7 @@ export function Guia({ path }: { path: string }) {
               <div className="space-y-4">
                 {s.paragrafos.map((p) => (
                   <p key={p} className="leading-relaxed text-steel-300">
-                    {p}
+                    {precoSemQuebra(p)}
                   </p>
                 ))}
                 {s.figuras && <Figuras itens={s.figuras} />}

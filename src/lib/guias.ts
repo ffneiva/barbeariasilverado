@@ -1,4 +1,4 @@
-import { BUSINESS, PRODUCTS, SERVICES } from './business.ts'
+import { BUSINESS, PRODUCT_GROUPS, PRODUCTS, SERVICES } from './business.ts'
 import { daCasa, type Figura, LIVRES } from './figuras.ts'
 import { type Pergunta, precoTexto } from './paginas.ts'
 
@@ -61,6 +61,8 @@ const pezinho = servico('pezinho')
 const produto = (id: string) => PRODUCTS.find((p) => p.id === id)!
 /** Preço de produto na legenda da figura, com espaço fixo depois do R$ (como precoNaLegenda dos serviços). */
 const precoProduto = (id: string) => `R$\u00a0${produto(id).price}`
+/** O grupo de /produtos para quem está fazendo a barba preencher (minoxidil, derma roller e óleo). */
+const grupoBarba = PRODUCT_GROUPS.find((g) => g.items.some((p) => p.id === 'minoxidil'))!
 const ENDERECO = `${BUSINESS.address.street}, ${BUSINESS.address.district}, ${BUSINESS.address.city}/${BUSINESS.address.state}`
 const HORARIO = 'de segunda a sábado, das 9h às 12h e das 13h às 19h'
 const ONDE = `Na Barbearia Silverado: ${ENDERECO}, na divisa com o Setor Bueno. A casa abre ${HORARIO}.`
@@ -410,7 +412,7 @@ export const GUIAS: Guia[] = [
         titulo: 'Formato para cada rosto',
         paragrafos: [
           'Rosto redondo pede barba mais curta nas laterais e com mais comprimento no queixo, para alongar. Rosto comprido pede o contrário: volume dos lados e queixo curto.',
-          'Maxilar marcado combina com barba baixa, que mostra a linha do rosto. Para quem tem falhas, a barba mais curta e bem desenhada disfarça melhor do que deixar crescer.',
+          'Maxilar marcado combina com barba baixa, que mostra a linha do rosto. Para quem tem falhas, a barba mais curta e bem desenhada disfarça melhor do que deixar crescer. O guia de barba falhada junta o que disfarça, a rotina em casa e quando procurar o dermatologista.',
           'O nome de cada estilo, do cavanhaque ao Van Dyke, e qual combina com cada rosto estão no guia de tipos de barba.',
         ],
       },
@@ -455,6 +457,7 @@ export const GUIAS: Guia[] = [
       ['Corte + barba', '/servicos/corte-barba'],
       ['Pintura de barba', '/servicos/pintura-barba'],
       ['Tipos de barba e de bigode', '/guias/tipos-de-barba'],
+      ['Barba falhada', '/guias/barba-falhada'],
       ['Cabelo e barba brancos', '/guias/cabelo-branco-masculino'],
       ['Óleo e produtos', '/produtos'],
     ],
@@ -1979,7 +1982,7 @@ export const GUIAS: Guia[] = [
         titulo: 'Pintura e pigmentação',
         paragrafos: [
           'Na Silverado o serviço se chama pintura: tinta profissional que cobre o branco e iguala a cor. É o que muita gente procura como pigmentação de barba ou de cabelo.',
-          'Na barba, a tinta também disfarça as falhas, porque escurece os fios em volta e o contorno fica mais cheio. Ela não faz nascer pelo novo: para isso existe o tratamento de longo prazo com minoxidil, que o barbeiro explica no atendimento.',
+          'Na barba, a tinta também disfarça as falhas, porque escurece os fios em volta e o contorno fica mais cheio. Ela não faz nascer pelo novo: para isso existe o tratamento de longo prazo com minoxidil, que o barbeiro explica no atendimento. O guia de barba falhada junta as outras saídas.',
           'No cabelo, a pintura cobre o branco sem mexer no corte. Ela escurece ou iguala a cor; não serve para clarear.',
         ],
       },
@@ -2036,6 +2039,7 @@ export const GUIAS: Guia[] = [
       ['Pintura de barba e cabelo', '/servicos/pintura-barba-cabelo'],
       ['Micropigmentação capilar', '/guias/micropigmentacao-capilar-masculina'],
       ['Barba desenhada', '/guias/barba-desenhada'],
+      ['Barba falhada', '/guias/barba-falhada'],
       ['Cortes clássicos masculinos', '/guias/cortes-classicos-masculinos'],
       ['Corte social com foto', '/cortes/social'],
     ],
@@ -2422,7 +2426,7 @@ export const GUIAS: Guia[] = [
       {
         titulo: 'Para quem',
         paragrafos: [
-          'Para quem tem calvície e quer o efeito de cabeça raspada, para quem tem o cabelo ralo no alto da cabeça e para disfarçar cicatriz no couro cabeludo, como a do transplante capilar ou a de queimadura.',
+          'Para quem tem calvície e quer o efeito de cabeça raspada, para quem tem o cabelo ralo no alto da cabeça e para disfarçar cicatriz no couro cabeludo, como a do transplante capilar ou a de queimadura. O transplante a Silverado também não faz; o guia dele explica quando dá para voltar a cortar depois da cirurgia.',
         ],
       },
       {
@@ -2487,6 +2491,7 @@ export const GUIAS: Guia[] = [
       ['Pintura de cabelo masculino', '/servicos/pintura-cabelo'],
       ['Cabelo e barba brancos', '/guias/cabelo-branco-masculino'],
       ['Nevou e platinado', '/guias/nevou-platinado-masculino'],
+      ['Transplante capilar e o corte', '/guias/transplante-capilar-e-corte'],
       ['Serviço de corte e preço', '/servicos/corte'],
     ],
   }),
@@ -2548,7 +2553,7 @@ export const GUIAS: Guia[] = [
         titulo: 'Como escolher pelo rosto',
         paragrafos: [
           'A lógica é a mesma do corte de cabelo: o pelo dá o que falta no rosto. Rosto redondo pede laterais curtas e mais comprimento no queixo, para alongar, e por isso combina com o cavanhaque, o Van Dyke e a barba em ponta. Rosto comprido pede o contrário: volume dos lados e queixo curto, como uma barba cheia curta. Maxilar marcado combina com barba baixa, que mostra a linha do rosto.',
-          `Para quem tem falhas, a barba curta e bem desenhada disfarça melhor do que deixar crescer, e os estilos que usam só o queixo e o bigode, como o cavanhaque, dispensam a bochecha. A pintura de barba, ${precoTexto(pinturaBarba)}, escurece os fios em volta e deixa o contorno mais cheio, mas não faz nascer pelo novo.`,
+          `Para quem tem falhas, a barba curta e bem desenhada disfarça melhor do que deixar crescer, e os estilos que usam só o queixo e o bigode, como o cavanhaque, dispensam a bochecha. A pintura de barba, ${precoTexto(pinturaBarba)}, escurece os fios em volta e deixa o contorno mais cheio, mas não faz nascer pelo novo. O guia de barba falhada explica as outras saídas e quando a falha é caso de médico.`,
         ],
       },
       {
@@ -2600,6 +2605,7 @@ export const GUIAS: Guia[] = [
       ['Corte + barba', '/servicos/corte-barba'],
       ['Pintura de barba', '/servicos/pintura-barba'],
       ['Barba desenhada na navalha', '/guias/barba-desenhada'],
+      ['Barba falhada', '/guias/barba-falhada'],
       ['Óleo para barba e produtos', '/produtos'],
     ],
   }),
@@ -2759,6 +2765,7 @@ export const GUIAS: Guia[] = [
         paragrafos: [
           'A causa da queda e o tratamento são com o dermatologista. Corte nenhum faz o cabelo nascer de novo, e a Silverado não promete disfarçar calvície avançada.',
           'A Silverado também não faz micropigmentação capilar, a tatuagem no couro cabeludo que imita a raiz do fio raspado. O guia de micropigmentação explica o que é e quem faz.',
+          'Nem transplante capilar, que é cirurgia feita por médico. O guia de transplante explica o que é e quando dá para voltar a cortar depois dele.',
         ],
       },
       {
@@ -2798,6 +2805,7 @@ export const GUIAS: Guia[] = [
       ['French crop', '/guias/french-crop'],
       ['Qual pomada usar', '/guias/qual-pomada-usar'],
       ['Micropigmentação capilar (a casa não faz)', '/guias/micropigmentacao-capilar-masculina'],
+      ['Transplante capilar e o corte (a casa não faz)', '/guias/transplante-capilar-e-corte'],
     ],
   }),
 
@@ -3027,6 +3035,332 @@ export const GUIAS: Guia[] = [
     ],
   }),
 
+  // ── Rodada 16 de SEO (01/01/2027) ────────────────────────────────────────
+  // Barba falhada: junta o que já estava espalhado em barba-desenhada,
+  // tipos-de-barba e cabelo-branco-masculino e o grupo "Barba que ainda está
+  // vindo" de /produtos (preço e tamanho saem de PRODUCTS, nunca à mão).
+  // Fatos conferidos em 01/01/2027 na Wikipedia em inglês: "Beard"
+  // (di-hidrotestosterona, ritmo genético), "Shaving" (mito do fio mais
+  // grosso), "Alopecia areata" (placas redondas ou ovais, alopecia areata
+  // barbae, não contagiosa) e "Hair transplantation" (barba). Sem prazo de
+  // resultado, sem dosagem e sem promessa: o barbeiro explica a rotina.
+
+  guia({
+    id: 'barba-falhada',
+    publicado: '2027-01-01',
+    titulo: 'Barba falhada: o que fazer e como disfarçar · Silverado',
+    h1: 'Barba falhada',
+    descricao:
+      'Por que a barba falha, o que disfarça na cadeira, a rotina com óleo e minoxidil e quando procurar o dermatologista. Barba na Silverado, em Goiânia.',
+    lead: `Barba falhada se disfarça na cadeira, com a barba curta e bem desenhada ou com a pintura de barba; fazer o pelo nascer é rotina de longo prazo, e falha redonda que aparece de repente é caso de dermatologista. Na Silverado a barba sai por ${precoTexto(barba)}.`,
+    foto: 'cliente-barba',
+    secoes: [
+      {
+        titulo: 'Por que a barba falha',
+        paragrafos: [
+          'A barba aparece na puberdade, e o crescimento dela depende do estímulo da di-hidrotestosterona, um hormônio feito a partir da testosterona, nos folículos do rosto. Esse estímulo continua depois da puberdade, e o ritmo de crescimento da barba também é genético. É o que diz o verbete "Beard" da Wikipedia em inglês.',
+          'Por isso a maior parte das falhas é do jeito de cada barba: a bochecha que fecha devagar, o espaço entre o bigode e o queixo, o pelo mais ralo perto da costeleta. Não é falta de cuidado, e não se resolve na hora.',
+        ],
+      },
+      {
+        titulo: 'O que disfarça na cadeira',
+        figuras: [
+          daCasa(
+            'cliente-barba',
+            'Barba aparada e desenhada na navalha, com a linha da bochecha marcada, na cadeira da Barbearia Silverado',
+            'Barba aparada na Barbearia Silverado, em Goiânia: volume baixo e as linhas da bochecha e do pescoço fechadas na navalha.',
+          ),
+        ],
+        paragrafos: [
+          'Barba curta e bem desenhada. Com o volume baixo e as linhas da bochecha e do pescoço fechadas na navalha, o espaço vazio aparece menos do que numa barba comprida e irregular. Deixar crescer para cobrir a falha costuma mostrá-la ainda mais.',
+          'Um estilo que dispensa a bochecha. O cavanhaque e o Van Dyke usam só o queixo e o bigode, e a linha da bochecha pode ser baixada até onde o pelo fecha. O guia de tipos de barba explica cada estilo e qual combina com cada rosto.',
+          `A pintura de barba, ${precoTexto(pinturaBarba)}. A tinta escurece os fios em volta da falha, e o contorno fica mais cheio por alguns dias. Ela não faz nascer pelo: cobre o que já existe.`,
+        ],
+      },
+      {
+        titulo: 'Rotina em casa',
+        figuras: [
+          daCasa(
+            'produto-minoxidil',
+            `Frasco de ${produto('minoxidil').name.toLowerCase()}, à venda na Barbearia Silverado`,
+            `${produto('minoxidil').name}, à venda na Barbearia Silverado, em Goiânia: frasco de ${produto('minoxidil').size}, ${precoProduto('minoxidil')}. Uso externo, na rotina de crescimento de barba.`,
+          ),
+          daCasa(
+            'produto-derma-roller',
+            'Derma roller, o rolo de microagulhas usado antes do minoxidil, à venda na Barbearia Silverado',
+            `Derma roller, à venda na Barbearia Silverado: prepara a pele antes da aplicação do minoxidil. ${precoProduto('derma-roller')}.`,
+          ),
+          daCasa(
+            'produto-oleo-classe-a',
+            'Frasco de óleo para barba Classe A, à venda na Barbearia Silverado',
+            `Óleo para barba Classe A, à venda na Barbearia Silverado: hidrata o fio e a pele por baixo. Frasco de ${produto('oleo-classe-a').size}, ${precoProduto('oleo-classe-a')}.`,
+          ),
+        ],
+        paragrafos: [
+          `Na loja da casa, o grupo "${grupoBarba.title}" junta os três itens que o barbeiro monta para quem está fazendo a barba preencher. Ele explica a rotina no atendimento.`,
+          `O ${produto('minoxidil').name.toLowerCase()} (${produto('minoxidil').size}, ${precoProduto('minoxidil')}) é manipulado na farmácia, de uso externo, e entra na rotina de crescimento de barba. É tratamento de longo prazo, e o resultado varia de pessoa para pessoa. O derma roller (${precoProduto('derma-roller')}) acompanha o minoxidil e prepara a pele antes da aplicação.`,
+          `O óleo para barba Classe A (${produto('oleo-classe-a').size}, ${precoProduto('oleo-classe-a')}) hidrata o fio e a pele por baixo e tira a coceira da barba em crescimento, a fase em que muita gente desiste e raspa.`,
+          'Quem tem doença de pele ou faz algum tratamento médico pergunta ao médico antes de começar o minoxidil.',
+        ],
+      },
+      {
+        titulo: 'Raspar faz a barba engrossar?',
+        paragrafos: [
+          'Não. O fio que nunca foi cortado sai da pele com a ponta fina; depois de raspado, ele volta com a ponta reta, e por isso parece mais grosso e fica mais áspero ao toque. É a explicação do verbete "Shaving" da Wikipedia em inglês para o mito.',
+          'Os estudos sobre o barbear, desde o de Mildred Trotter, de 1928, não encontraram mudança na espessura, na cor nem na velocidade de crescimento do fio. Raspar não faz a falha fechar.',
+        ],
+      },
+      {
+        titulo: 'Quando procurar o dermatologista',
+        paragrafos: [
+          'Quando a falha aparece de repente, numa barba que antes fechava, em placa redonda ou oval com a pele lisa por baixo. Pode ser alopecia areata. Segundo o verbete "Alopecia areata" da Wikipedia em inglês, ela atinge mais o couro cabeludo e a barba, as placas costumam ser redondas ou ovais, não é contagiosa, e quando fica só na barba se chama alopecia areata barbae.',
+          'Nesse caso, quem avalia e trata é o dermatologista, antes de qualquer produto. O implante de barba, em que fios de outra parte da cabeça são transplantados para o rosto, é cirurgia feita por médico: a Silverado não faz.',
+        ],
+      },
+      {
+        titulo: 'Na Silverado',
+        paragrafos: [
+          `A barba custa ${precoTexto(barba)}, ou ${precoTexto(corteBarba)} junto com o corte: o barbeiro apara, desenha no formato do rosto e fecha o contorno na navalha aberta. Mostre onde a barba falha e como você quer que ela fique.`,
+          `A pintura de barba, ${precoTexto(pinturaBarba)}, pode ser pedida junto, e os produtos da rotina em casa ficam no balcão e na página de produtos.`,
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        q: 'Barba falhada tem solução?',
+        a: 'Depende da causa. A falha que é do jeito da barba se disfarça na cadeira, com a barba curta e desenhada ou com a pintura, e o minoxidil é tratamento de longo prazo, com resultado que varia de pessoa para pessoa. Falha redonda que aparece de repente é caso de dermatologista.',
+      },
+      {
+        q: 'Como disfarçar barba falhada?',
+        a: 'Com a barba mais curta e as linhas fechadas na navalha, com um estilo que use só o queixo e o bigode, como o cavanhaque, ou escurecendo os fios em volta com a pintura de barba. O guia de barba desenhada mostra o formato para cada rosto.',
+      },
+      {
+        q: 'Raspar a barba faz ela crescer mais grossa?',
+        a: 'Não. O fio raspado volta com a ponta reta e por isso parece mais grosso, mas os estudos sobre o barbear, desde o de Mildred Trotter, de 1928, não encontraram mudança na espessura, na cor nem na velocidade de crescimento.',
+      },
+      {
+        q: 'Quando a falha na barba é caso de médico?',
+        a: 'Quando aparece de repente, em placa redonda ou oval com a pele lisa, numa barba que antes fechava. Pode ser alopecia areata, que o dermatologista avalia e trata.',
+      },
+      {
+        q: 'Onde arrumar barba falhada em Goiânia?',
+        a: `${ONDE} A barba custa ${precoTexto(barba)}, com o contorno fechado na navalha aberta, e a pintura de barba, ${precoTexto(pinturaBarba)}.`,
+      },
+    ],
+    links: [
+      ['Serviço de barba e preço', '/servicos/barba'],
+      ['Corte + barba', '/servicos/corte-barba'],
+      ['Pintura de barba', '/servicos/pintura-barba'],
+      ['Barba desenhada na navalha', '/guias/barba-desenhada'],
+      ['Tipos de barba e de bigode', '/guias/tipos-de-barba'],
+      ['Cabelo e barba brancos', '/guias/cabelo-branco-masculino'],
+      ['Minoxidil, óleo e produtos', '/produtos'],
+    ],
+  }),
+
+  // Corte infantil: o fato da casa é o do FAQ (business.ts e PERGUNTAS_SOBRE):
+  // atende criança, avisar ao agendar, horário mais tranquilo na abertura ou
+  // no começo da tarde. A tabela não tem linha de corte infantil: o guia não
+  // dá preço de criança nem diz que a casa corta bebê (pendência do Lucas).
+  // Primeiro corte: pediatra ouvida pelo Bem Paraná (14/10/2021), conferido
+  // em 01/01/2027. Modelos e prazos só os que o site já tem. Nenhuma foto de
+  // criança: as figuras são cortes da casa, com legenda só do corte.
+
+  guia({
+    id: 'corte-infantil-masculino',
+    publicado: '2027-01-01',
+    titulo: 'Corte de cabelo infantil masculino em Goiânia · Silverado',
+    h1: 'Corte de cabelo infantil masculino',
+    descricao:
+      'Como marcar o corte de criança na Silverado, em Goiânia, quando fazer o primeiro corte, os modelos que funcionam em menino e o prazo de cada um.',
+    lead: 'A Barbearia Silverado, no Jardim América, em Goiânia, atende criança: avise ao agendar para a casa reservar um horário mais tranquilo, normalmente logo na abertura, às 9h, ou no começo da tarde, a partir das 13h.',
+    foto: 'corte-low-fade',
+    secoes: [
+      {
+        titulo: 'Como marcar',
+        paragrafos: [
+          'Pelo WhatsApp ou pela página de agendamento, dizendo que o corte é de criança. Com o aviso, a casa reserva um horário mais tranquilo, normalmente logo na abertura ou no começo da tarde.',
+          `A casa abre ${HORARIO}. O pagamento é por Pix, dinheiro ou cartão de débito e de crédito.`,
+        ],
+      },
+      {
+        titulo: 'Primeiro corte',
+        paragrafos: [
+          'Não existe idade certa. Numa matéria do Bem Paraná de 2021, uma pediatra explica que o ideal é esperar o bebê ter controle do pescoço, o que pode acontecer a partir do terceiro ou quarto mês, e que nesses primeiros meses o corte deve ser só simples e higiênico, sem modelo. Deixar para mais tarde também não traz prejuízo.',
+          'Para bebê, pergunte pelo WhatsApp antes de marcar.',
+        ],
+      },
+      {
+        titulo: 'Cortes que funcionam em menino',
+        figuras: [
+          daCasa(
+            'corte-low-fade',
+            'Low fade visto de lado, com a lateral raspada só na parte de baixo, feito na Barbearia Silverado, Goiânia',
+            'Low fade feito na Barbearia Silverado, em Goiânia: a parte raspada fica pequena, perto da orelha e da nuca.',
+          ),
+          daCasa(
+            'corte-social',
+            'Corte social masculino visto de lado, com laterais curtas e topo para pentear, feito na Barbearia Silverado',
+            'Corte social feito na Barbearia Silverado: laterais curtas e o topo com comprimento para pentear.',
+          ),
+        ],
+        paragrafos: [
+          'Na criança, o que mais pesa é quanto o corte aguenta entre uma ida e outra e quanto trabalho ele dá em casa.',
+          'O low fade e o degradê baixo têm a parte raspada pequena e crescem mais disfarçados: de 2 a 3 semanas com a transição nítida, e até 4 ou 5 para quem aceita que ela cresça.',
+          'O social, com as laterais curtas e o topo para pentear, é o mais discreto dos cortes clássicos e o que cresce melhor. O militar e o buzz cut deixam tudo curto na máquina, sem nada para pentear; o militar cresce por igual.',
+          'O curto com textura tem o topo picotado na tesoura, e o french crop, a franja curta penteada para a frente. No cabelo cacheado, o corte é na tesoura, com o comprimento decidido no cacho formado.',
+        ],
+      },
+      {
+        titulo: 'No dia',
+        paragrafos: [
+          'Se a criança ou a família tiver uma foto do corte, leve. Se não tiver, o barbeiro olha o tipo de cabelo e quanto se quer manter e sugere o que combina, como em qualquer corte da casa.',
+        ],
+      },
+      {
+        titulo: 'De quanto em quanto tempo cortar',
+        paragrafos: [
+          'Depende do corte. O degradê pede retoque de 2 a 3 semanas; o low fade estica até 4 ou 5 para quem aceita que a transição cresça; o social e o militar ficam de 3 a 4 semanas. O guia de quanto em quanto tempo cortar o cabelo tem o prazo de cada modelo.',
+        ],
+      },
+      {
+        titulo: 'Na Silverado',
+        paragrafos: [
+          `A tabela da casa não tem linha separada para corte infantil: confirme o valor pelo WhatsApp ao agendar. O corte da tabela sai por ${precoTexto(corte)}.`,
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        q: 'Barbearia corta cabelo de criança?',
+        a: 'A Barbearia Silverado, em Goiânia, corta. Avise ao agendar para a casa reservar um horário mais tranquilo, normalmente logo na abertura ou no começo da tarde.',
+      },
+      {
+        q: 'Com que idade fazer o primeiro corte de cabelo?',
+        a: 'Não há idade certa. A orientação de pediatra publicada pelo Bem Paraná é esperar o bebê ter controle do pescoço, o que pode acontecer a partir do terceiro ou quarto mês, com um corte simples e higiênico. Para bebê, pergunte à Silverado pelo WhatsApp antes de marcar.',
+      },
+      {
+        q: 'Qual o melhor corte para menino?',
+        a: 'O que aguenta a rotina: o low fade e o degradê baixo, que crescem mais disfarçados, o social, que cresce melhor, o militar e o buzz cut, sem nada para pentear, e o curto com textura. No cabelo cacheado, o corte na tesoura.',
+      },
+      {
+        q: 'De quanto em quanto tempo cortar o cabelo do menino?',
+        a: 'Depende do corte: degradê de 2 a 3 semanas, low fade até 4 ou 5 para quem aceita que a transição cresça, social e militar de 3 a 4 semanas.',
+      },
+      {
+        q: 'Onde cortar cabelo de criança em Goiânia?',
+        a: `${ONDE} Avise ao agendar que o corte é de criança, para a casa reservar um horário mais tranquilo.`,
+      },
+    ],
+    links: [
+      ['Agendar horário', '/agendar'],
+      ['Low fade com foto', '/cortes/low-fade'],
+      ['Corte social com foto', '/cortes/social'],
+      ['Corte militar com foto', '/cortes/militar'],
+      ['Buzz cut', '/guias/buzz-cut'],
+      ['Corte curto com textura', '/guias/curto-com-textura'],
+      ['Corte para cabelo cacheado', '/guias/corte-cabelo-cacheado-masculino'],
+      ['De quanto em quanto tempo cortar o cabelo', '/guias/de-quanto-em-quanto-tempo-cortar-o-cabelo'],
+      ['Serviço de corte e preço', '/servicos/corte'],
+    ],
+  }),
+
+  // Transplante capilar: do que a casa NÃO faz, no molde do nevou, da
+  // micropigmentação e do permanente (diz no começo, no fim e na primeira
+  // pergunta). Fatos do verbete "Hair transplantation" da Wikipedia em inglês,
+  // conferido em 01/01/2027 (FUT e FUE, unidades de 1 a 4 fios, cicatriz em
+  // linha da FUT coberta pelo cabelo mesmo curto, "shock loss" temporário,
+  // Hodara em 1897). Sem número de dias para voltar a cortar: quem libera é o
+  // cirurgião. Sem nome de clínica, sem preço de terceiros, sem foto de
+  // cabeça operada.
+
+  guia({
+    id: 'transplante-capilar-e-corte',
+    publicado: '2027-01-01',
+    titulo: 'Transplante capilar e o corte de cabelo · Silverado',
+    h1: 'Transplante capilar e o corte de cabelo',
+    descricao:
+      'A Silverado não faz transplante capilar. O que é, quem faz, quando dá para voltar a cortar e o que muda na cadeira depois da cirurgia, em Goiânia.',
+    lead: `A Silverado não faz transplante capilar: é cirurgia, feita por médico em clínica. Este guia explica o que é e o que muda no corte antes e depois. Quem libera o primeiro corte é o cirurgião; depois disso, o corte na casa sai por ${precoTexto(corte)}.`,
+    secoes: [
+      {
+        titulo: 'O que é',
+        paragrafos: [
+          'É a cirurgia que tira fios de uma área que não cai, normalmente a parte de trás da cabeça, e os implanta na área calva. Segundo o verbete "Hair transplantation" da Wikipedia em inglês, ela é usada principalmente na calvície masculina e também serve para barba, sobrancelha e cicatriz.',
+          'Os fios são tirados em unidades foliculares, os grupos naturais de 1 a 4 fios. Há duas formas de tirar: na FUT, o cirurgião retira uma faixa de pele da nuca e separa as unidades, o que deixa uma cicatriz fina em linha; na FUE, as unidades saem uma a uma, com anestesia local.',
+          'O verbete registra em 1897 o primeiro implante de fios bem-sucedido, feito por Menahem Hodara em cicatrizes do couro cabeludo.',
+        ],
+      },
+      {
+        titulo: 'Quem faz',
+        paragrafos: [
+          'Médico, em clínica. Para entender a causa da queda de cabelo e as opções de tratamento, quem orienta é o dermatologista, como explica o guia de corte para entradas. Este guia não indica clínica nem técnica.',
+        ],
+      },
+      {
+        titulo: 'Quando dá para voltar a cortar',
+        paragrafos: [
+          'Quem libera o primeiro corte, e a primeira máquina, é o cirurgião que fez a cirurgia. O prazo muda de uma clínica e de uma técnica para outra, e é a orientação dela que vale.',
+          'Nas semanas seguintes é comum o cabelo afinar. O verbete chama isso de "shock loss" e diz que costuma ser temporário. Por isso o corte desse período não mostra o resultado final da cirurgia.',
+        ],
+      },
+      {
+        titulo: 'Na cadeira, depois da liberação',
+        paragrafos: [
+          'Avise ao agendar, e de novo na cadeira, que fez transplante, há quanto tempo e o que a clínica orientou sobre máquina, tesoura e produto. O corte fica dentro do que foi liberado.',
+          'Quem fez FUT tem a cicatriz em linha na nuca. O verbete diz que ela costuma ficar coberta pelo cabelo mesmo curto; numa máquina muito rente, pode aparecer. Vale combinar antes a altura do pente na nuca.',
+          'Na área tratada, os cortes que funcionam são os mesmos de quem tem entradas e cabelo fino: laterais baixas e topo curto ou texturizado. O guia de corte para entradas compara cada um.',
+        ],
+      },
+      {
+        titulo: 'O que a Silverado faz de mais próximo',
+        figuras: [
+          daCasa(
+            'corte-militar',
+            'Corte militar com a máquina rente e o contorno da testa desenhado, feito na Barbearia Silverado, Goiânia',
+            'Corte militar feito na Barbearia Silverado, em Goiânia: máquina rente e o contorno da testa na navalha. É corte de cabelo, sem relação com transplante.',
+          ),
+        ],
+        paragrafos: [
+          `O corte, ${precoTexto(corte)}, qualquer que seja o modelo, inclusive o raspado sob medida do buzz cut e do militar, com a altura escolhida para a sua cabeça e o contorno fechado na navalha.`,
+          `A pintura de cabelo, ${precoTexto(pinturaCabelo)}, para cobrir o branco no fio.`,
+          'Nenhum dos dois faz o cabelo nascer nem disfarça a calvície avançada, e a casa não promete isso. A micropigmentação capilar, usada também para disfarçar a cicatriz do transplante, a Silverado também não faz; o guia dela explica o que é. Transplante capilar e implante de barba ficam de fora: a Silverado não faz.',
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        q: 'A Silverado faz transplante capilar?',
+        a: 'Não. A Barbearia Silverado, em Goiânia, é uma barbearia clássica e não faz transplante capilar nem implante de barba. É cirurgia, feita por médico em clínica.',
+      },
+      {
+        q: 'Quando posso cortar o cabelo depois do transplante capilar?',
+        a: 'Quando o cirurgião liberar. O prazo muda de uma clínica e de uma técnica para outra, e vale a orientação de quem fez a cirurgia. Leve essa orientação para o barbeiro.',
+      },
+      {
+        q: 'Posso passar máquina depois do transplante?',
+        a: 'Só depois que a clínica liberar, e na altura que ela permitir. Quem fez FUT deve combinar a altura na nuca, porque a cicatriz em linha pode aparecer numa máquina muito rente.',
+      },
+      {
+        q: 'Barbeiro pode cortar a área transplantada?',
+        a: 'Depois da liberação do cirurgião, pode, do jeito que a clínica orientou. Avise ao agendar e na cadeira que fez transplante e há quanto tempo.',
+      },
+      {
+        q: 'Onde cortar o cabelo depois do transplante em Goiânia?',
+        a: `${ONDE} Depois da liberação da clínica, o corte sai por ${precoTexto(corte)}. Avise ao agendar que fez transplante.`,
+      },
+    ],
+    links: [
+      ['Corte para quem tem entradas', '/guias/corte-masculino-para-entradas'],
+      ['Micropigmentação capilar (a casa não faz)', '/guias/micropigmentacao-capilar-masculina'],
+      ['Buzz cut', '/guias/buzz-cut'],
+      ['Corte militar com foto', '/cortes/militar'],
+      ['Barba falhada', '/guias/barba-falhada'],
+      ['Pintura de cabelo masculino', '/servicos/pintura-cabelo'],
+      ['Serviço de corte e preço', '/servicos/corte'],
+    ],
+  }),
+
 ]
 
 /**
@@ -3042,7 +3376,7 @@ export const RELACIONADOS_GUIA: Record<string, string[]> = {
   'cabelo-longo-masculino': ['como-deixar-o-cabelo-crescer', 'cabelo-flow-masculino', 'corte-na-tesoura', 'selagem-botox-progressiva-masculina', 'corte-cabelo-cacheado-masculino'],
   'cortes-classicos-masculinos': ['side-part', 'pompadour-masculino', 'crew-cut-ivy-league-flat-top', 'historia-da-barbearia', 'cortes-masculinos-por-decada'],
   'barbearia-classica': ['historia-da-barbearia', 'corte-na-tesoura', 'barba-desenhada', 'cortes-classicos-masculinos', 'tipos-de-barba'],
-  'barba-desenhada': ['tipos-de-barba', 'barbearia-classica', 'cabelo-branco-masculino', 'historia-da-barbearia', 'corte-para-cada-rosto'],
+  'barba-desenhada': ['tipos-de-barba', 'barba-falhada', 'barbearia-classica', 'cabelo-branco-masculino', 'corte-para-cada-rosto'],
   'low-taper': ['tipos-de-degrade', 'curto-com-textura', 'french-crop', 'side-part', 'jit-fade'],
   'corte-para-cada-rosto': ['corte-masculino-para-entradas', 'tendencias-cortes-masculinos-2027', 'cortes-classicos-masculinos', 'tipos-de-degrade', 'barba-desenhada'],
   'tendencias-cortes-masculinos-2027': ['cabelo-flow-masculino', 'mullet-moderno', 'shag-masculino', 'mod-cut', 'low-taper'],
@@ -3057,22 +3391,25 @@ export const RELACIONADOS_GUIA: Record<string, string[]> = {
   'mod-cut': ['shag-masculino', 'cabelo-flow-masculino', 'wolf-cut-masculino', 'como-deixar-o-cabelo-crescer', 'corte-na-tesoura'],
   'wolf-cut-masculino': ['shag-masculino', 'mullet-moderno', 'mod-cut', 'cabelo-flow-masculino', 'cabelo-longo-masculino'],
   'corte-cabelo-cacheado-masculino': ['jit-fade', 'cabelo-longo-masculino', 'como-deixar-o-cabelo-crescer', 'selagem-botox-progressiva-masculina', 'permanente-masculino'],
-  'tipos-de-degrade': ['low-taper', 'jit-fade', 'undercut', 'buzz-cut', 'de-quanto-em-quanto-tempo-cortar-o-cabelo'],
+  'tipos-de-degrade': ['low-taper', 'jit-fade', 'undercut', 'corte-infantil-masculino', 'de-quanto-em-quanto-tempo-cortar-o-cabelo'],
   'como-deixar-o-cabelo-crescer': ['cabelo-longo-masculino', 'cabelo-flow-masculino', 'mod-cut', 'corte-cabelo-cacheado-masculino', 'de-quanto-em-quanto-tempo-cortar-o-cabelo'],
   'qual-pomada-usar': ['curto-com-textura', 'french-crop', 'side-part', 'pompadour-masculino', 'cabelo-flow-masculino'],
   'selagem-botox-progressiva-masculina': ['cabelo-longo-masculino', 'cabelo-branco-masculino', 'corte-cabelo-cacheado-masculino', 'nevou-platinado-masculino', 'permanente-masculino'],
-  'cabelo-branco-masculino': ['barba-desenhada', 'micropigmentacao-capilar-masculina', 'nevou-platinado-masculino', 'selagem-botox-progressiva-masculina', 'buzz-cut'],
+  'cabelo-branco-masculino': ['barba-desenhada', 'barba-falhada', 'micropigmentacao-capilar-masculina', 'nevou-platinado-masculino', 'selagem-botox-progressiva-masculina'],
   'nevou-platinado-masculino': ['cabelo-branco-masculino', 'selagem-botox-progressiva-masculina', 'buzz-cut', 'curto-com-textura', 'permanente-masculino'],
   'pompadour-masculino': ['cortes-classicos-masculinos', 'side-part', 'historia-da-barbearia', 'undercut', 'qual-pomada-usar'],
   'historia-da-barbearia': ['barbearia-classica', 'cortes-classicos-masculinos', 'pompadour-masculino', 'crew-cut-ivy-league-flat-top', 'cortes-masculinos-por-decada'],
   'crew-cut-ivy-league-flat-top': ['buzz-cut', 'cortes-classicos-masculinos', 'historia-da-barbearia', 'side-part', 'tipos-de-degrade'],
-  'micropigmentacao-capilar-masculina': ['corte-masculino-para-entradas', 'cabelo-branco-masculino', 'buzz-cut', 'crew-cut-ivy-league-flat-top', 'corte-para-cada-rosto'],
-  'tipos-de-barba': ['barba-desenhada', 'cabelo-branco-masculino', 'historia-da-barbearia', 'corte-para-cada-rosto', 'barbearia-classica'],
-  'de-quanto-em-quanto-tempo-cortar-o-cabelo': ['tipos-de-degrade', 'cortes-classicos-masculinos', 'como-deixar-o-cabelo-crescer', 'low-taper', 'barba-desenhada'],
-  'corte-masculino-para-entradas': ['buzz-cut', 'french-crop', 'curto-com-textura', 'micropigmentacao-capilar-masculina', 'corte-para-cada-rosto'],
+  'micropigmentacao-capilar-masculina': ['corte-masculino-para-entradas', 'transplante-capilar-e-corte', 'cabelo-branco-masculino', 'buzz-cut', 'crew-cut-ivy-league-flat-top'],
+  'tipos-de-barba': ['barba-desenhada', 'barba-falhada', 'cabelo-branco-masculino', 'corte-para-cada-rosto', 'barbearia-classica'],
+  'de-quanto-em-quanto-tempo-cortar-o-cabelo': ['tipos-de-degrade', 'corte-infantil-masculino', 'cortes-classicos-masculinos', 'como-deixar-o-cabelo-crescer', 'low-taper'],
+  'corte-masculino-para-entradas': ['buzz-cut', 'french-crop', 'transplante-capilar-e-corte', 'micropigmentacao-capilar-masculina', 'corte-para-cada-rosto'],
   'curto-com-textura': ['french-crop', 'low-taper', 'qual-pomada-usar', 'tipos-de-degrade', 'tendencias-cortes-masculinos-2027'],
   'cortes-masculinos-por-decada': ['cortes-classicos-masculinos', 'pompadour-masculino', 'crew-cut-ivy-league-flat-top', 'undercut', 'mullet-moderno'],
   'permanente-masculino': ['corte-cabelo-cacheado-masculino', 'selagem-botox-progressiva-masculina', 'nevou-platinado-masculino', 'curto-com-textura', 'qual-pomada-usar'],
+  'barba-falhada': ['barba-desenhada', 'tipos-de-barba', 'cabelo-branco-masculino', 'barbearia-classica', 'qual-pomada-usar'],
+  'corte-infantil-masculino': ['de-quanto-em-quanto-tempo-cortar-o-cabelo', 'tipos-de-degrade', 'corte-cabelo-cacheado-masculino', 'buzz-cut', 'curto-com-textura'],
+  'transplante-capilar-e-corte': ['corte-masculino-para-entradas', 'micropigmentacao-capilar-masculina', 'buzz-cut', 'cabelo-branco-masculino', 'barba-falhada'],
 }
 
 /**

@@ -166,15 +166,17 @@ const G = {
   entradas: ['Corte para quem tem entradas', '/guias/corte-masculino-para-entradas'],
   decada: ['Cortes masculinos por década', '/guias/cortes-masculinos-por-decada'],
   permanente: ['Permanente masculino (a casa não faz)', '/guias/permanente-masculino'],
+  falhada: ['Barba falhada', '/guias/barba-falhada'],
+  infantil: ['Corte de cabelo infantil masculino', '/guias/corte-infantil-masculino'],
 } satisfies Record<string, [string, string]>
 
 /** Guias que tratam do assunto de cada serviço (só onde o guia fala dele). */
 const GUIAS_DO_SERVICO: Record<string, [string, string][]> = {
-  corte: [G.tesoura, G.degrade, G.classicos, G.crew, G.intervalo, G.entradas],
-  barba: [G.tiposBarba, G.barba],
-  'corte-barba': [G.tiposBarba, G.barba, G.tesoura],
+  corte: [G.tesoura, G.degrade, G.classicos, G.crew, G.intervalo, G.entradas, G.infantil],
+  barba: [G.falhada, G.tiposBarba, G.barba],
+  'corte-barba': [G.falhada, G.tiposBarba, G.barba, G.tesoura],
   pezinho: [G.intervalo, G.degrade, G.jit],
-  'pintura-barba': [G.tiposBarba, G.branco, G.barba],
+  'pintura-barba': [G.falhada, G.tiposBarba, G.branco, G.barba],
   'pintura-cabelo': [G.branco, G.micro],
   'pintura-barba-cabelo': [G.branco, G.barba],
   hidratacao: [G.quimica, G.longo, G.crescer, G.cacheado],
@@ -739,8 +741,9 @@ export const PERGUNTAS_GOIANIA: Pergunta[] = [
 /**
  * O que a casa NÃO faz, num lugar só (página /sobre-a-barbearia e llms.txt).
  * Só o que já está escrito no site: guia do nevou, guia do cabelo branco e o
- * guia da micropigmentação capilar (rodada 6) e guia do permanente (rodada 13:
- * a tabela não tem química que forme cacho). Risquinho e desenho ficam de fora de
+ * guia da micropigmentação capilar (rodada 6), guia do permanente (rodada 13:
+ * a tabela não tem química que forme cacho) e guia do transplante capilar
+ * (rodada 16: é cirurgia, feita por médico). Risquinho e desenho ficam de fora de
  * propósito: a casa faz sob consulta. Plano e mensalidade também: o Lucas não
  * quer conteúdo sobre isso (a resposta curta continua no FAQ).
  */
@@ -769,6 +772,12 @@ export const NAO_FAZ: { titulo: string; texto: string; link: [string, string] }[
       'A Silverado não faz permanente nem outra química que forme onda ou cacho. A química da casa (selagem, progressiva, botox e pintura) reduz o volume, trata o fio ou cobre o branco. O guia explica o que é o permanente e o que a casa faz de mais próximo.',
     link: ['Permanente masculino', '/guias/permanente-masculino'],
   },
+  {
+    titulo: 'Transplante capilar e implante de barba',
+    texto:
+      'A Silverado não faz transplante capilar nem implante de barba: é cirurgia, feita por médico em clínica. O guia explica o que é, quando dá para voltar a cortar e o que a casa faz depois da liberação do cirurgião.',
+    link: ['Transplante capilar e o corte de cabelo', '/guias/transplante-capilar-e-corte'],
+  },
 ]
 
 /** Perguntas da página /sobre-a-barbearia: quem é a casa, em respostas citáveis. */
@@ -787,6 +796,6 @@ export const PERGUNTAS_SOBRE: Pergunta[] = [
   },
   {
     q: 'A Silverado atende criança?',
-    a: 'Atende. É só avisar ao agendar, para a casa reservar um horário mais tranquilo, normalmente logo na abertura ou no começo da tarde.',
+    a: 'Atende. É só avisar ao agendar, para a casa reservar um horário mais tranquilo, normalmente logo na abertura ou no começo da tarde. O guia barbeariasilverado.com.br/guias/corte-infantil-masculino explica como marcar e o primeiro corte.',
   },
 ]

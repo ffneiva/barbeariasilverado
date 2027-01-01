@@ -515,7 +515,7 @@ export const FAQ = [
   },
   {
     q: 'Vocês atendem criança?',
-    a: 'Sim, a Barbearia Silverado atende criança. Avise ao agendar para a casa reservar um horário mais tranquilo, normalmente logo na abertura ou no começo da tarde.',
+    a: 'Sim, a Barbearia Silverado atende criança. Avise ao agendar para a casa reservar um horário mais tranquilo, normalmente logo na abertura ou no começo da tarde. O guia barbeariasilverado.com.br/guias/corte-infantil-masculino explica como marcar e o primeiro corte.',
   },
   {
     q: 'E se eu precisar remarcar?',

@@ -37,8 +37,8 @@ export type Totais = {
 export type PorItem = { itemId: string; tipo: string; nome: string; quantidade: number; faturamentoCentavos: number; descontoCentavos: number; custoCentavos: number; lucroCentavos: number; semCusto: boolean }
 /** GET /periodo: o que as telas Início e Relatório mostram. */
 export type Periodo = {
-  de: string; ate: string; hoje: string; totais: Totais; mesesComFixos: string[]
-  fixos: { id: string; mes: string; categoria: Categoria; descricao: string; valorCentavos: number }[]
+  de: string; ate: string; hoje: string; totais: Totais
+  fixos: Fixo[]
   porItem: PorItem[]
   porPagamento: { forma: Forma; nome: string; pagamentos: number; valorCentavos: number; taxasCentavos: number }[]
   porMes: { mes: string; atendimentos: number; faturamentoCentavos: number; lucroCentavos: number }[]
@@ -46,7 +46,11 @@ export type Periodo = {
   ano: { ano: string; faturamentoCentavos: number; limiteMeiCentavos: number } | null
   avisos: (Aviso & { mes?: string })[]
 }
-export type Fixo = { id: string; mes: string; categoria: Categoria; descricao: string; valorCentavos: number; versao: number }
+/** Conta ou despesa paga num dia (aluguel, água, compras...). origem 'banco' fica para a importação do extrato. */
+export type Fixo = {
+  id: string; dia: string; mes: string; categoria: Categoria; descricao: string; valorCentavos: number
+  forma: Forma | null; origem: 'manual' | 'banco'; idExterno: string | null; versao: number
+}
 export type Sugestao = { categoria: Categoria; descricao: string; mesAnteriorCentavos: number | null }
 export type Ajustes = {
   taxas: Record<Forma, { desde: string | null; bps: number }[]>; limiteMeiCentavos: number

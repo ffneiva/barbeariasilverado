@@ -1,8 +1,8 @@
 // Peças comuns das telas da gestão: formatação, mensagens de erro e avisos.
-import { brasilia, diasEntre, reais, NOMES_CATEGORIAS, NOMES_FORMAS } from '../../../api/gestao/calculo.mjs'
+import { brasilia, diasEntre, reais, somarDias, NOMES_CATEGORIAS, NOMES_FORMAS } from '../../../api/gestao/calculo.mjs'
 import type { Categoria, Forma } from '../../../api/gestao/calculo.mjs'
 import { E, ErroGestao } from './api'
-import type { Atendimento, Pagamento } from './api'
+import type { Pagamento } from './api'
 
 export const esc = (v: unknown) => E.ctx.util.esc(v)
 export { reais }
@@ -14,6 +14,13 @@ export const nomeMes = (mes: string) => `${MESES[Number(mes.slice(5, 7)) - 1]} d
 export const nomeMesCurto = (mes: string) => MESES[Number(mes.slice(5, 7)) - 1]
 const SEMANA = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado']
 export const diaCurto = (d: string) => `${d.slice(8)}/${d.slice(5, 7)}`
+const SEMANA_M = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado']
+/** "Hoje", "Ontem", "Quinta, 14/01" (com o ano se for outro). */
+export function nomeDia(d: string, h = hoje()) {
+  if (d === h) return 'Hoje'
+  if (d === somarDias(h, -1)) return 'Ontem'
+  return `${SEMANA_M[new Date(`${d}T12:00:00Z`).getUTCDay()]}, ${diaCurto(d)}${d.slice(0, 4) !== h.slice(0, 4) ? `/${d.slice(2, 4)}` : ''}`
+}
 export const diaSemana = (d: string) => `${SEMANA[new Date(`${d}T12:00:00Z`).getUTCDay()]}, ${diaCurto(d)}`
 /** "hoje", "ontem", "há 12 dias". */
 export function haQuanto(d: string | null) {
@@ -25,7 +32,12 @@ export function haQuanto(d: string | null) {
 export const valorCampo = (c: number | null | undefined) => (c == null ? '' : `${Math.floor(c / 100)},${String(c % 100).padStart(2, '0')}`)
 /** Nas listas cabe só o nome das formas; com valores, para a ficha e os avisos. */
 export const pagamentosTexto = (ps: Pagamento[], comValores = false) => ps.map((p) => (comValores && ps.length > 1 ? `${nomeForma(p.forma)} ${reais(p.valorCentavos)}` : nomeForma(p.forma))).join(' + ')
-export const itensTexto = (a: Atendimento) => a.itens.map((l) => `${l.quantidade > 1 ? `${l.quantidade}× ` : ''}${l.nome}`).join(', ')
+/** "Corte + Barba, 2× Pomada Vision": linhas do mesmo item (o desconto pode dividir uma) aparecem juntas. */
+export function itensTexto(a: { itens: { itemId: string; nome: string; quantidade: number }[] }, sep = ', ') {
+  const q = new Map<string, { nome: string; n: number }>()
+  for (const l of a.itens) q.set(l.itemId, { nome: l.nome, n: (q.get(l.itemId)?.n ?? 0) + l.quantidade })
+  return [...q.values()].map((x) => `${x.n > 1 ? `${x.n}× ` : ''}${x.nome}`).join(sep)
+}
 
 /** "1 visita", "3 visitas", "1 item", "2 itens". */
 export const plural = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : varios}`

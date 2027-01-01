@@ -36,7 +36,8 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import path from 'node:path'
 
-const DIST = path.resolve('dist')
+// DIST=<pasta> roda contra outro build (rodada 21: conferir um aviso novo no dist antigo).
+const DIST = path.resolve(process.env.DIST ?? 'dist')
 const CREDITOS = existsSync(path.resolve('CREDITOS-IMAGENS.md')) ? readFileSync(path.resolve('CREDITOS-IMAGENS.md'), 'utf8') : ''
 /** contentUrl dos ImageObject das páginas indexáveis: conferidos contra o sitemap no fim. */
 const imagensMarcadas = new Map()
@@ -273,6 +274,8 @@ for (const arquivo of htmls(DIST)) {
   if (/^\/(guias|servicos)\/[^/]+$/.test(origem) && !figurasComImagem) semFigura.push(origem)
 
   const perguntasMarcadas = []
+  /** Rodada 21: [pergunta, resposta] do FAQPage, para os avisos de repetição e de nome da casa. */
+  const respostasMarcadas = []
   for (const bloco of cabeca.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g) ??
     []) {
     let dado
@@ -288,6 +291,7 @@ for (const arquivo of htmls(DIST)) {
       if (no?.['@type'] === 'FAQPage')
         for (const q of no.mainEntity ?? []) {
           perguntasMarcadas.push(q.name)
+          respostasMarcadas.push([q.name, q.acceptedAnswer?.text ?? ''])
           // Rodada 18: resposta citável sozinha, em terceira pessoa.
           const primeira = primeiraPessoa(q.acceptedAnswer?.text ?? '')
           if (primeira) falha(`FAQPage: a resposta de "${q.name}" diz "${primeira}" (escrever em terceira pessoa, com o nome da casa)`)
@@ -364,6 +368,26 @@ for (const arquivo of htmls(DIST)) {
   const visivelTexto = visivel.replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/\s+/g, ' ')
   for (const q of perguntasMarcadas)
     if (!visivelTexto.includes(q)) falha(`pergunta do FAQPage não aparece na página: ${q}`)
+
+  // Rodada 21: resposta do FAQPage igual a um parágrafo visível da mesma
+  // página fora da lista de perguntas (nas 9 páginas de corte, a resposta de
+  // "De quanto em quanto tempo retocar" era o parágrafo da seção logo acima).
+  // Aviso, não falha: a pergunta deve trazer algo que a página ainda não diz.
+  const normal = (t) =>
+    t.replace(/<[^>]+>/g, ' ').replace(/&nbsp;|\u00a0/g, ' ').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/\s+/g, ' ').trim()
+  // Fora da lista: as <dl> das páginas internas e os painéis do FAQ da home.
+  const foraDasPerguntas = corpo.replace(/<dl[\s\S]*?<\/dl>/g, ' ').replace(/id="faq-panel-[^"]*"[^>]*>[\s\S]*?<\/p>/g, ' ')
+  const paragrafos = new Set([...foraDasPerguntas.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)].map((m) => normal(m[1])).filter((t) => t.length >= 40))
+  for (const [q, a] of respostasMarcadas)
+    if (paragrafos.has(normal(a))) avisos.push(`${rel}: a resposta de "${q}" repete palavra por palavra um parágrafo da página`)
+
+  // Rodada 21 (ideia da 18): pergunta sobre a casa (preço, horário, agenda,
+  // endereço, pagamento, tempo) cuja resposta não diz "Silverado" nem a
+  // pergunta diz: citada sozinha por uma IA, não diz de quem é. Aviso, não
+  // falha. As respostas de guia sobre o corte em si ficam de fora.
+  const DA_CASA = /\b(agendar|marcar|custa|preço|horário|abre|pagamento|aceita|demora|encaixe)\b|\b(onde fica|fica longe)\b/i
+  for (const [q, a] of respostasMarcadas)
+    if (DA_CASA.test(q) && !/Silverado/.test(q) && !/Silverado/.test(a)) avisos.push(`${rel}: a resposta de "${q}" não diz o nome da casa`)
   // Estado da hora do build congelado no HTML (ver src/lib/prerender.ts): um
   // robô de IA leria "Fechado · Abre amanhã" como fato.
   const congelado = visivelTexto.match(/Aberto agora|Aberto até|Abre amanhã|Abre às|Volta do almoço|Fecha às/)

@@ -110,7 +110,8 @@ export const ROUTES: Route[] = [
     // como "Serviços e preços" (seo.ts corta no primeiro ":").
     title: `Serviços e preços: corte ${precoTexto(SERVICES.find((s) => s.id === 'corte')!)} em Goiânia · Silverado`,
     description:
-      'Tabela de serviços e preços da Barbearia Silverado no Jardim América, Goiânia: corte R$ 47, barba R$ 47, corte + barba R$ 80, sobrancelha, pintura e mais.',
+      // Rodada 21: preços de SERVICES, não escritos à mão.
+      `Tabela de serviços e preços da Barbearia Silverado no Jardim América, Goiânia: corte ${precoTexto(SERVICES.find((s) => s.id === 'corte')!)}, barba ${precoTexto(SERVICES.find((s) => s.id === 'barba')!)}, corte + barba ${precoTexto(SERVICES.find((s) => s.id === 'corte-barba')!)}, sobrancelha, pintura e mais.`,
     // Rodada 19: prévia com foto da casa (corte e barba), no lugar do /og.jpg.
     og: ogDe('cliente-degrade', 'Cliente na cadeira da Barbearia Silverado, com degradê e barba recém-feitos'),
   },

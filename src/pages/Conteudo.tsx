@@ -165,6 +165,17 @@ function Trilha({ itens }: { itens: [string, string?][] }) {
 
 // ── Serviços ────────────────────────────────────────────────────────────────
 
+/**
+ * Rodada 21: o lead dizia "Selagem e botox variam com o comprimento do
+ * cabelo", mas desde 06/12/2026 o botox tem preço fechado (R$ 80) e só a
+ * selagem é "a partir de". A frase agora sai de SERVICES (fromPrice).
+ */
+const VARIAM = SERVICES.filter((s) => s.fromPrice).map((s) => s.id)
+const TEXTO_PRECO_VARIA =
+  VARIAM.join() === 'selagem'
+    ? 'Só a selagem varia com o comprimento do cabelo, e o valor é combinado antes de começar.'
+    : 'Os serviços "a partir de" variam com o comprimento do cabelo, e o valor é combinado antes de começar.'
+
 export function Servicos() {
   return (
     <main id="conteudo">
@@ -173,7 +184,9 @@ export function Servicos() {
         compacto
         eyebrow="Barbearia Silverado · Jardim América, Goiânia"
         title="Serviços e preços"
-        lead="A tabela da parede, com preço fechado. Selagem e botox variam com o comprimento do cabelo, e o valor é combinado antes de começar."
+        lead={precoSemQuebra(
+          `Tabela de preços da Barbearia Silverado, no Jardim América, em Goiânia: corte ${precoTexto(SERVICES[0])} em qualquer modelo, com preço fechado, igual ao da parede. ${TEXTO_PRECO_VARIA}`,
+        )}
       >
         <Chamada mensagem="Olá! Queria agendar um horário na Silverado." />
       </PageHero>
@@ -545,6 +558,33 @@ export function ComoChegar() {
  * Página da cidade. Quem pergunta "onde cortar cabelo em Goiânia" não cita
  * bairro; esta página responde no nível da cidade, com o que a casa faz.
  */
+/**
+ * "O que a casa faz" da página da cidade, cada serviço com link para a página
+ * dele (rodada 21 de SEO): antes a lista era texto corrido, sem caminho para
+ * os serviços que geram contato pelo Google de Goiânia (selagem, botox,
+ * pintura). Caminho sempre de PAGINAS_SERVICO; o build falha se faltar um.
+ */
+const SERVICOS_NA_CIDADE: [string, string][] = (
+  [
+    ['Corte masculino em todos os modelos', 'corte'],
+    ['barba', 'barba'],
+    ['corte e barba', 'corte-barba'],
+    ['acabamento pezinho', 'pezinho'],
+    ['sobrancelha', 'sobrancelha'],
+    ['pintura de barba', 'pintura-barba'],
+    ['pintura de cabelo', 'pintura-cabelo'],
+    ['as duas juntas', 'pintura-barba-cabelo'],
+    ['hidratação', 'hidratacao'],
+    ['selagem ou progressiva', 'selagem'],
+    ['botox capilar', 'botox'],
+    ['depilação de nariz e orelha', 'depilacao'],
+  ] as const
+).map(([rotulo, id]) => {
+  const pagina = PAGINAS_SERVICO.find((p) => p.servico.id === id)
+  if (!pagina) throw new Error(`serviço sem página: ${id}`)
+  return [rotulo, pagina.path]
+})
+
 export function EmGoiania() {
   return (
     <main id="conteudo">
@@ -562,9 +602,15 @@ export function EmGoiania() {
           <div>
             <h2 className="text-3xl text-steel-100 sm:text-4xl">O que a casa faz</h2>
             <p className="mt-5 leading-relaxed text-steel-300">
-              Corte masculino em todos os modelos, barba, sobrancelha, pintura de barba e de cabelo, hidratação,
-              selagem e botox capilar. A <a href="/servicos" className={cls.link}>tabela de serviços</a> tem o preço
-              e a duração de cada um.
+              {SERVICOS_NA_CIDADE.map(([rotulo, path], i) => (
+                <span key={path}>
+                  {i === 0 ? '' : i === SERVICOS_NA_CIDADE.length - 1 ? ' e ' : rotulo === 'as duas juntas' ? ' ou ' : ', '}
+                  <a href={path} className={cls.link}>
+                    {rotulo}
+                  </a>
+                </span>
+              ))}
+              . A <a href="/servicos" className={cls.link}>tabela de serviços</a> tem o preço e a duração de cada um.
             </p>
             <ul className="mt-6 divide-y divide-steel-900 border-y border-steel-900">
               {PAGINAS_CORTE.map(({ corte: c, path }) => (
@@ -600,8 +646,10 @@ export function EmGoiania() {
             </p>
             <h2 className="mt-12 text-2xl text-steel-100">Ainda escolhendo o corte</h2>
             <p className="mt-3 leading-relaxed text-steel-400">
-              O guia de <a href="/cortes" className={cls.link}>tipos de corte masculino</a> explica a diferença
-              entre degradê, low fade, mid fade e skin fade, e diz qual pede menos manutenção.
+              A página de <a href="/cortes" className={cls.link}>tipos de corte masculino</a> mostra cada corte com
+              foto de corte feito na casa, e o guia de{' '}
+              <a href="/guias/tipos-de-degrade" className={cls.link}>tipos de degradê</a> explica a diferença entre
+              low, mid e skin fade e qual dura mais.
             </p>
           </div>
         </div>

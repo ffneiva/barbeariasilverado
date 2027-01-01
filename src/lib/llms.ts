@@ -214,6 +214,11 @@ export function gerarLlmsFullTxt(): string {
       '',
       `${p.guia.oque} Para quem combina: ${p.guia.combina} Manutenção: ${p.guia.manutencao} Como pedir: ${p.guia.pedir} Página: ${U}${p.path}`,
       '',
+      // Rodada 21: a pergunta própria do corte (a diferença que se busca), no molde das dos serviços.
+      `#### ${p.guia.pergunta.q}`,
+      '',
+      p.guia.pergunta.a,
+      '',
     ]),
     '',
     `Todos os cortes saem pelo preço do corte (${precoTexto(SERVICES[0])}). ${CUTS.length} modelos no cardápio, e qualquer outro pela foto de referência.`,

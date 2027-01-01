@@ -18,6 +18,7 @@ Perplexity, Claude, Copilot) por uma barbearia em Goiânia.
   - `HairSalon` com endereço, coordenadas, horário, faixa de preço, pagamento, `sameAs` (Instagram, Threads e perfil do Google) e catálogo de serviços.
   - Por página: `Service` com `Offer`, `FAQPage` (só onde as perguntas aparecem na tela), `ImageObject`, `BreadcrumbList` e `WebPage`.
   - Avaliações do Google NÃO são marcadas: é proibido republicar como dado estruturado.
+  - Rodada 22: o grafo é um só, serviço a serviço. Cada oferta do catálogo (`hasOfferCatalog`, em toda página) tem `url` da página do serviço e o `itemOffered` com o `@id` do nó `Service` daquela página (`/servicos/<id>#servico`); na própria página do serviço o item do catálogo é só a referência ao `#servico` dela, para não ficar com duas descrições. As 9 `/cortes/<id>` têm um `Service` próprio ("Corte X", com o preço do corte da tabela em `Offer` e `isRelatedTo` o serviço Corte) e o `WebPage.mainEntity` aponta para ele. O `validar-seo.mjs` FALHA com oferta do catálogo sem `url` (ou fora do sitemap) ou sem `@id`, com serviço cujo item do catálogo não é o `#servico` da página e com corte sem `mainEntity` num `Service` com o preço do corte. Não voltar ao `Service` anônimo no catálogo.
 - **Para assistentes de IA.**
   - `/llms.txt` (resumo) e `/llms-full.txt` (tudo por extenso), gerados no build.
   - `robots.txt` libera GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended e outros, e bloqueia `/painel/`.

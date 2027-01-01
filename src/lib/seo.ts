@@ -20,6 +20,11 @@ import { canonicalFor, routeFor } from './routes.ts'
 
 const ID_NEGOCIO = `${BUSINESS.url}/#barbearia`
 
+/** Caminho da página do serviço (/servicos/<id>), se ele tiver uma. */
+function paginaDoServico(id: string): string | undefined {
+  return PAGINAS_SERVICO.find((p) => p.servico.id === id)?.path
+}
+
 /**
  * O barbeiro e dono, pelo primeiro nome, como aparece nos guias e nas
  * avaliações do Google ("Lucas", "Luca"). Liga a casa a uma pessoa, que é
@@ -210,6 +215,7 @@ function nosDaRota(caminho: string) {
         name: s.name,
         serviceType: s.name,
         description: ps.detalhe,
+        url,
         ...(foto ? { image: { '@id': `${url}#foto` } } : {}),
         provider: { '@id': ID_NEGOCIO },
         areaServed: { '@type': 'City', name: 'Goiânia' },
@@ -231,9 +237,35 @@ function nosDaRota(caminho: string) {
 
   const pc = PAGINAS_CORTE.find((p) => p.path === rota.path)
   if (pc) {
+    // Rodada 22: o corte como serviço da casa, com o preço do corte da tabela
+    // (o mesmo que o lead mostra). Antes a página só tinha WebPage, foto e
+    // FAQ, e o preço existia só no texto.
+    const servicoCorte = SERVICES.find((s) => s.id === 'corte')
     return [
       trilha3(['Cortes', '/cortes'], pc.corte.name),
-      pagina({ primaryImageOfPage: { '@id': `${url}#foto` } }),
+      pagina({ mainEntity: { '@id': `${url}#servico` }, primaryImageOfPage: { '@id': `${url}#foto` } }),
+      {
+        '@type': 'Service',
+        '@id': `${url}#servico`,
+        name: pc.h1,
+        serviceType: 'Corte de cabelo masculino',
+        description: pc.lead,
+        url,
+        image: { '@id': `${url}#foto` },
+        // O serviço "Corte" da tabela, que o catálogo da casa descreve nesta página.
+        ...(paginaDoServico('corte') ? { isRelatedTo: { '@id': `${BUSINESS.url}${paginaDoServico('corte')}#servico` } } : {}),
+        provider: { '@id': ID_NEGOCIO },
+        areaServed: { '@type': 'City', name: 'Goiânia' },
+        ...(servicoCorte?.price != null && {
+          offers: {
+            '@type': 'Offer',
+            url,
+            price: servicoCorte.price.toFixed(2),
+            priceCurrency: 'BRL',
+            seller: { '@id': ID_NEGOCIO },
+          },
+        }),
+      },
       {
         '@type': 'ImageObject',
         '@id': `${url}#foto`,
@@ -504,13 +536,24 @@ export function buildJsonLd(caminho = '/') {
           name: 'Serviços da Barbearia Silverado',
           itemListElement: SERVICES.map((service) => ({
             '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: service.name,
-              description: service.description,
-              serviceType: service.name,
-              provider: { '@id': ID_NEGOCIO },
-            },
+            // Rodada 22: cada oferta liga à página do serviço (url) e ao nó
+            // Service daquela página (@id), em vez de um Service anônimo. Na
+            // própria página do serviço o item vira só a referência, para o
+            // nó #servico dela (com o "Como é feito") não ganhar uma segunda
+            // description.
+            ...(paginaDoServico(service.id) ? { url: `${BUSINESS.url}${paginaDoServico(service.id)}` } : {}),
+            itemOffered: paginaDoServico(service.id) === rota.path
+              ? { '@id': `${BUSINESS.url}${rota.path}#servico` }
+              : {
+                  '@type': 'Service',
+                  ...(paginaDoServico(service.id)
+                    ? { '@id': `${BUSINESS.url}${paginaDoServico(service.id)}#servico`, url: `${BUSINESS.url}${paginaDoServico(service.id)}` }
+                    : {}),
+                  name: service.name,
+                  description: service.description,
+                  serviceType: service.name,
+                  provider: { '@id': ID_NEGOCIO },
+                },
             ...(service.price !== null && {
               price: service.price.toFixed(2),
               priceCurrency: 'BRL',

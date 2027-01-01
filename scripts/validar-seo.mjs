@@ -32,6 +32,10 @@
  * Rodada 14: /cortes com no máximo 10 guias em "Para ir mais fundo" (a lista
  * completa fica em /guias), e aviso quando o "Como é feito" de um serviço ou
  * o "O que é" de um corte repete o lead da página.
+ *
+ * Rodada 22: toda oferta do catálogo da casa com url (no sitemap) e Service
+ * com @id; na página do serviço, o item do catálogo é o nó #servico dela; nas
+ * /cortes/<id>, WebPage.mainEntity num Service com o preço do corte da tabela.
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import path from 'node:path'
@@ -58,6 +62,8 @@ const LICENCAS_ACEITAS = [
   /^https:\/\/unsplash\.com\/license\/?$/,
   /^https:\/\/www\.flickr\.com\/commons\/usage\/?$/,
 ]
+/** Rodada 22: url das ofertas do catálogo da casa → uma página onde aparecem (conferidas contra o sitemap no fim). */
+const ofertasDoCatalogo = new Map()
 /** caminho → páginas que linkam para ele */
 const recebe = new Map()
 /** guia → guias que o listam em "Guias relacionados" (src/lib/guias.ts, RELACIONADOS_GUIA) */
@@ -356,6 +362,37 @@ for (const arquivo of htmls(DIST)) {
       for (const [tipo, no] of [['WebSite', site], ['HairSalon', negocio]])
         if (no && no.url !== canonica) falha(`${tipo} da home com url "${no.url}", diferente da canônica "${canonica}"`)
     }
+    // Rodada 22: o catálogo da casa (hasOfferCatalog do HairSalon, em toda
+    // página) liga cada oferta à página do serviço (Offer.url, conferido
+    // contra o sitemap no fim) e ao nó Service dela (itemOffered.@id). Na
+    // página do serviço, o item do catálogo é o mesmo nó #servico da página.
+    // Nas /cortes/<id>, a página aponta (mainEntity) para um Service com o
+    // preço do corte da tabela.
+    const negocioNo = grafo.find((n) => n['@type'] === 'HairSalon')
+    const ofertas = negocioNo?.hasOfferCatalog?.itemListElement ?? []
+    if (negocioNo && !ofertas.length) falha('HairSalon sem hasOfferCatalog')
+    for (const oferta of ofertas) {
+      const nome = oferta.itemOffered?.name ?? oferta.itemOffered?.['@id'] ?? '?'
+      if (typeof oferta.url !== 'string') falha(`OfferCatalog: oferta "${nome}" sem url da página do serviço`)
+      else ofertasDoCatalogo.set(oferta.url, rel)
+      if (!oferta.itemOffered?.['@id']) falha(`OfferCatalog: oferta "${nome}" com Service sem @id`)
+    }
+    const canonicaPagina = cabeca.match(/<link rel="canonical" href="([^"]+)"/)?.[1]
+    if (/^\/servicos\/[^/]+$/.test(origem)) {
+      const servicoNo = grafo.find((n) => n['@type'] === 'Service' && n['@id'] === `${canonicaPagina}#servico`)
+      const daPagina = ofertas.find((o) => o.url === canonicaPagina)
+      if (!servicoNo) falha('serviço sem o nó Service #servico no JSON-LD')
+      if (!daPagina) falha('serviço sem oferta no catálogo da casa apontando para a página')
+      else if (daPagina.itemOffered?.['@id'] !== servicoNo?.['@id']) falha('catálogo da casa: o item deste serviço não é o nó #servico da página')
+    }
+    if (/^\/cortes\/[^/]+$/.test(origem)) {
+      const alvo = paginaNo?.mainEntity?.['@id']
+      const servicoNo = grafo.find((n) => n['@type'] === 'Service' && n['@id'] === alvo)
+      const precoCorte = ofertas.find((o) => /\/servicos\/corte$/.test(o.url ?? ''))?.price
+      if (!servicoNo) falha('corte: WebPage.mainEntity não aponta para um Service')
+      else if (!precoCorte || servicoNo.offers?.price !== precoCorte)
+        falha(`corte: Service com preço "${servicoNo.offers?.price ?? 'nenhum'}", diferente do corte na tabela ("${precoCorte ?? '?'}")`)
+    }
     const existentes = ids(dado)
     for (const ref of referencias(dado))
       if (!existentes.has(ref)) falha(`JSON-LD aponta para ${ref}, que não existe nesta página`)
@@ -449,6 +486,8 @@ for (const [, loc] of sitemap.matchAll(/<loc>https:\/\/barbeariasilverado\.com\.
     erros.push(`${loc}: listado nos "Guias relacionados" de ${relacionadoPor.get(loc)?.size ?? 0} guias (mínimo 2)`)
 for (const [url, pagina] of imagensMarcadas)
   if (!sitemap.includes(`<image:loc>${url}</image:loc>`)) erros.push(`${pagina}: ImageObject ${url} fora do sitemap de imagens`)
+for (const [url, pagina] of ofertasDoCatalogo)
+  if (!sitemap.includes(`<loc>${url}</loc>`)) erros.push(`${pagina}: OfferCatalog com url ${url} fora do sitemap`)
 if (/<lastmod>(?!\d{4}-\d{2}-\d{2}<)/.test(sitemap)) erros.push('sitemap com lastmod fora do formato AAAA-MM-DD')
 
 // Rodada 19: o Google Imagens costuma mostrar cada arquivo com uma página só,

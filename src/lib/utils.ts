@@ -23,5 +23,8 @@ export function sem(efeito: string): boolean {
  * função, nunca por string com "$" (rodada 5: o "$&" colava o #root no HTML).
  * Rodada 18: também nas respostas do FAQ da home e das listas de perguntas
  * ("R$ 45" quebrava no celular na resposta dos produtos).
+ * Rodada 31: também entre o número e "mm"/"cm" ("25 mm" quebrava no lead do
+ * guia do pente no celular, e o lead do buzz cut passou a ter "3 mm a 13 mm").
  */
-export const precoSemQuebra = (texto: string) => texto.replace(/R\$ (?=\d)/g, () => 'R$\u00a0')
+export const precoSemQuebra = (texto: string) =>
+  texto.replace(/R\$ (?=\d)/g, () => 'R$\u00a0').replace(/(\d) (?=(?:mm|cm)\b)/g, (_, d: string) => `${d}\u00a0`)

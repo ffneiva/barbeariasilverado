@@ -275,14 +275,19 @@ for (const arquivo of htmls(DIST)) {
   // Rodada 14: o primeiro parágrafo de "Como é feito" (serviços) e de "O que
   // é o <corte>" (cortes) não deve repetir o lead com outras palavras. Aviso
   // (não falha) quando a semelhança por palavras (2 × maior subsequência comum
-  // ÷ total de palavras) passa de 0,5.
-  if (/^\/(servicos|cortes)\/[^/]+$/.test(origem)) {
-    const limpo = (t) => t.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ')
+  // ÷ total de palavras) passa de 0,5. Rodada 31: também nos guias, contra o
+  // primeiro parágrafo da primeira seção (o lead ganhou prazo e preço em 8
+  // guias e não pode virar cópia do parágrafo logo abaixo).
+  if (/^\/(servicos|cortes|guias)\/[^/]+$/.test(origem)) {
+    const limpo = (t) => t.replace(/<[^>]+>/g, ' ').replace(/&nbsp;|\u00a0/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ')
     const palavrasDe = (t) => limpo(t).toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []
     const depois = corpo.slice(corpo.indexOf('</h1>'))
     const lead = depois.match(/<p[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? ''
-    const marca = origem.startsWith('/servicos/') ? />Como é feito<\/h2>/ : />O que é o [^<]*<\/h2>/
-    const i = corpo.search(marca)
+    const marca = origem.startsWith('/servicos/') ? />Como é feito<\/h2>/ : origem.startsWith('/guias/') ? /<h2[\s>]/ : />O que é o [^<]*<\/h2>/
+    // Nos guias, a primeira seção depois do h1 (o cabeçalho pode ter h2 antes).
+    const base = origem.startsWith('/guias/') ? Math.max(corpo.indexOf('</h1>'), 0) : 0
+    const achado = corpo.slice(base).search(marca)
+    const i = achado >= 0 ? base + achado : -1
     const texto = i >= 0 ? (corpo.slice(i).match(/<p[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? '') : ''
     const a = palavrasDe(lead)
     const b = palavrasDe(texto)

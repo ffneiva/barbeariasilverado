@@ -88,11 +88,14 @@ export const GUIAS: Guia[] = [
     id: 'corte-na-tesoura',
     publicado: '2026-12-06',
     atualizado: '2027-01-01',
-    titulo: 'Corte masculino na tesoura em Goiânia · Silverado',
+    // Rodada 31: título em pergunta, a que a primeira seção responde (era
+    // "Corte masculino na tesoura em Goiânia · Silverado"; Goiânia segue na
+    // descrição e na resposta "Onde").
+    titulo: 'Corte masculino na tesoura ou na máquina? · Silverado',
     h1: 'Corte masculino na tesoura',
     descricao:
       'O que muda entre o corte na tesoura e o corte na máquina, para quem ele serve, quanto tempo leva e onde fazer em Goiânia. Corte R$ 47 na Silverado.',
-    lead: 'Na tesoura, o barbeiro corta mecha por mecha; na máquina, todos os fios ficam na altura do pente. Assim não fica degrau, e o corte perde a forma aos poucos quando cresce. Serve para cabelo médio, comprido, ondulado e cacheado e para o social sem degradê, e é o forte da Silverado.',
+    lead: `Corte masculino na tesoura é o corte mecha por mecha, sem a altura fixa do pente da máquina: não deixa degrau e perde a forma aos poucos. Serve para cabelo médio, comprido, ondulado e cacheado e para o social sem degradê; o médio volta à cadeira a cada 4 a 6 semanas. É o forte da Silverado e sai por ${precoTexto(corte)}.`,
     secoes: [
       {
         titulo: 'O que muda em relação à máquina',
@@ -166,11 +169,14 @@ export const GUIAS: Guia[] = [
     id: 'cabelo-longo-masculino',
     publicado: '2026-12-06',
     atualizado: '2027-01-01',
-    titulo: 'Cabelo longo masculino: corte e cuidado · Silverado',
+    // Rodada 31: título, descrição e lead com o prazo e o preço (eram
+    // "Cabelo longo masculino: corte e cuidado · Silverado" e "Como cortar,
+    // cuidar e finalizar cabelo médio e comprido de homem: de quanto em quanto
+    // tempo aparar, que produto usar e onde cortar em Goiânia.").
+    titulo: 'Cabelo longo masculino: corte na tesoura e aparo · Silverado',
     h1: 'Cabelo longo masculino',
-    descricao:
-      'Como cortar, cuidar e finalizar cabelo médio e comprido de homem: de quanto em quanto tempo aparar, que produto usar e onde cortar em Goiânia.',
-    lead: 'Cabelo longo masculino se corta na tesoura, com as mechas ligadas para não armar nem fazer degrau. Com o comprimento feito, o aparo é a cada 2 ou 3 meses, só para tirar o peso; quem ainda está deixando crescer apara a lateral e a nuca a cada 6 a 8 semanas.',
+    descricao: `Cabelo longo masculino se corta na tesoura e, com o comprimento feito, pede aparo a cada 2 ou 3 meses. Como deixar crescer e cuidar. Em Goiânia: ${precoTexto(corte)}.`,
+    lead: `Cabelo longo masculino se corta na tesoura, com as mechas ligadas para não armar nem fazer degrau. Com o comprimento feito, o aparo é a cada 2 ou 3 meses; quem ainda está deixando crescer apara a lateral e a nuca a cada 6 a 8 semanas. Na Silverado, sai por ${precoTexto(corte)}.`,
     secoes: [
       {
         titulo: 'Deixar crescer não é parar de cortar',
@@ -433,11 +439,14 @@ export const GUIAS: Guia[] = [
     id: 'barba-desenhada',
     publicado: '2026-12-06',
     atualizado: '2027-01-01',
-    titulo: 'Barba desenhada: formatos e cuidados · Silverado',
+    // Rodada 31: título, descrição e lead com quanto dura e o preço (eram
+    // "Barba desenhada: formatos e cuidados · Silverado" e "Como é feita a
+    // barba desenhada na navalha, que formato combina com cada rosto, de quanto
+    // em quanto tempo refazer e como cuidar em casa. Goiânia.").
+    titulo: 'Barba desenhada: formatos, linhas e quanto dura · Silverado',
     h1: 'Barba desenhada na navalha',
-    descricao:
-      'Como é feita a barba desenhada na navalha, que formato combina com cada rosto, de quanto em quanto tempo refazer e como cuidar em casa. Goiânia.',
-    lead: 'Barba desenhada é a barba com o volume aparado e as linhas da bochecha e do pescoço definidas na navalha aberta. A do pescoço fica cerca de dois dedos acima do pomo de adão, e o desenho dura de 10 a 15 dias.',
+    descricao: `Barba desenhada tem as linhas da bochecha e do pescoço feitas na navalha e dura de 10 a 15 dias. Formato para cada rosto e cuidados. Em Goiânia: ${precoTexto(barba)}.`,
+    lead: `Barba desenhada é a barba com o volume aparado e as linhas da bochecha e do pescoço definidas na navalha aberta, a do pescoço cerca de dois dedos acima do pomo de adão. O desenho dura de 10 a 15 dias e, na Silverado, a barba sai por ${precoTexto(barba)}, em cerca de ${barba.minutes} minutos.`,
     secoes: [
       {
         titulo: 'O que é desenhar a barba',
@@ -516,8 +525,10 @@ export const GUIAS: Guia[] = [
     atualizado: '2027-01-01',
     titulo: 'Low taper: o que é e diferença do fade · Silverado',
     h1: 'Low taper',
-    descricao:
-      'Low taper é o degradê só na costeleta e na nuca. Veja a diferença para low fade, para quem combina, quanto dura e onde fazer em Goiânia.',
+    // Rodada 31: descrição com o prazo e o preço (era "Low taper é o degradê só
+    // na costeleta e na nuca. Veja a diferença para low fade, para quem
+    // combina, quanto dura e onde fazer em Goiânia.").
+    descricao: `Low taper é o degradê só na costeleta e na nuca, sem contornar a orelha, e fica nítido por 2 a 3 semanas. Diferença do low fade e preço em Goiânia: ${precoTexto(corte)}.`,
     lead: `Low taper é o degradê que aparece só na costeleta e na nuca, baixo e curto, sem dar a volta por cima da orelha como o low fade. Fica nítido por 2 a 3 semanas, e na Silverado sai pelo preço do corte: ${precoTexto(corte)}.`,
     secoes: [
       {
@@ -772,9 +783,14 @@ export const GUIAS: Guia[] = [
     atualizado: '2027-01-01',
     titulo: 'Cabelo flow masculino: o que é e como chegar lá · Silverado',
     h1: 'Cabelo flow masculino',
+    // Rodada 31: "alguns meses" virou o prazo do guia de como deixar crescer
+    // (5 a 6 meses saindo de um degradê) no lead, na descrição, em "Como
+    // chegar lá" e no FAQ. Descrição antiga: "Flow é o cabelo masculino médio,
+    // com movimento e caimento natural. Surf flow, slick flow, flow cut e
+    // maracá: diferenças, como deixar crescer e manter."
     descricao:
-      'Flow é o cabelo masculino médio, com movimento e caimento natural. Surf flow, slick flow, flow cut e maracá: diferenças, como deixar crescer e manter.',
-    lead: 'Flow é o cabelo médio que cai sozinho, com movimento e sem ficar armado, cortado em camadas na tesoura. Saindo do curto, são alguns meses de crescimento, com aparos na tesoura no caminho. Surf flow, slick flow e maracá são variações dele.',
+      'Flow é o cabelo masculino médio, em camadas na tesoura, que leva de 5 a 6 meses saindo do degradê. Surf flow, slick flow e maracá: diferenças e manutenção.',
+    lead: `Flow é o cabelo médio que cai sozinho, com movimento e sem armar, cortado em camadas na tesoura. Saindo de um degradê, são de 5 a 6 meses de crescimento, com aparo a cada 6 a 8 semanas no caminho; pronto, ele volta à cadeira no mesmo prazo e, na Silverado, sai por ${precoTexto(corte)}.`,
     secoes: [
       {
         titulo: 'O que é',
@@ -809,7 +825,7 @@ export const GUIAS: Guia[] = [
         titulo: 'Como chegar lá',
         figuras: [LIVRES.tesouraPente],
         paragrafos: [
-          'Saindo do curto, são alguns meses de crescimento, e no meio existe a fase em que o cabelo não tem forma nenhuma. Quem desiste costuma desistir ali.',
+          'Saindo de um degradê, são de 5 a 6 meses de crescimento, porque o fio cresce perto de 1 centímetro por mês, e no meio existe a fase em que o cabelo não tem forma nenhuma. Quem desiste costuma desistir ali.',
           'O que resolve é aparar na tesoura a cada 6 a 8 semanas: tira o volume que estufa em cima da orelha e na nuca e mantém um desenho enquanto o comprimento chega. Aparar não é cortar curto: sai o mínimo.',
         ],
       },
@@ -832,7 +848,7 @@ export const GUIAS: Guia[] = [
       },
       {
         q: 'Quanto tempo leva para o cabelo ficar flow?',
-        a: 'Depende do ponto de partida. Saindo do curto, alguns meses. Aparar na tesoura a cada 6 a 8 semanas no caminho evita a fase sem forma.',
+        a: 'Depende do ponto de partida: saindo de um degradê, de 5 a 6 meses até o comprimento médio, da orelha à nuca. Aparar na tesoura a cada 6 a 8 semanas no caminho evita a fase sem forma.',
       },
       {
         q: 'Cabelo cacheado fica flow?',
@@ -871,9 +887,12 @@ export const GUIAS: Guia[] = [
     atualizado: '2027-01-01',
     titulo: 'Mullet moderno e baby mullet: diferenças · Silverado',
     h1: 'Mullet moderno e baby mullet',
-    descricao:
-      'Mullet moderno, baby mullet e volume médio com mullet: o que muda entre eles, para quem combina, manutenção e como pedir o mullet em Goiânia.',
-    lead: 'Mullet moderno é o mullet de transição suave: nuca mais comprida que o resto, lateral curta ou em taper baixo e topo com textura, sem o degrau dos anos 80. O baby mullet é a versão curta, em que a nuca passa só alguns centímetros do resto.',
+    // Rodada 31: descrição e lead com o prazo do baby mullet e o preço (a
+    // descrição era "Mullet moderno, baby mullet e volume médio com mullet: o
+    // que muda entre eles, para quem combina, manutenção e como pedir o mullet
+    // em Goiânia.").
+    descricao: `Mullet moderno liga a nuca comprida à lateral sem degrau; o baby mullet aparece em 2 a 4 meses. Diferenças, retoque e preço em Goiânia: ${precoTexto(corte)}.`,
+    lead: `Mullet moderno é o mullet sem degrau: nuca mais comprida que o resto, ligada na tesoura à lateral curta ou em taper baixo. O baby mullet, a versão curta, aparece em 2 a 4 meses saindo do curto. A lateral volta à cadeira a cada 3 ou 4 semanas e, na Silverado, qualquer versão sai por ${precoTexto(corte)}.`,
     secoes: [
       {
         titulo: 'Mullet moderno',
@@ -940,9 +959,11 @@ export const GUIAS: Guia[] = [
     atualizado: '2027-01-01',
     titulo: 'Side part: corte social com risca lateral · Silverado',
     h1: 'Side part, o corte com risca lateral',
-    descricao:
-      'Side part é o corte social com risca lateral. O que é, a versão clássica e a moderna, para quem combina, como pentear e onde fazer em Goiânia.',
-    lead: 'Side part é o corte social com risca lateral: lateral curta, topo com comprimento penteado para um lado e a risca marcando a divisão. No clássico a lateral é na tesoura e o topo leva pomada de brilho; no moderno, a lateral desce em taper baixo e o topo fica com textura.',
+    // Rodada 31: descrição e lead com o retoque e o preço (a descrição era
+    // "Side part é o corte social com risca lateral. O que é, a versão clássica
+    // e a moderna, para quem combina, como pentear e onde fazer em Goiânia.").
+    descricao: `Side part é o corte social com risca lateral, clássico na tesoura ou moderno em taper baixo, com retoque a cada 3 a 4 semanas. Na Silverado: ${precoTexto(corte)}.`,
+    lead: `Side part é o corte social com risca lateral: lateral curta, topo penteado para um lado e a risca marcando a divisão, só penteada ou desenhada na navalha. O clássico aguenta de 3 a 4 semanas; o moderno, com taper baixo, de 2 a 3 semanas. Na Silverado, sai por ${precoTexto(corte)}.`,
     secoes: [
       {
         titulo: 'O que é',
@@ -1013,9 +1034,12 @@ export const GUIAS: Guia[] = [
     atualizado: '2027-01-01',
     titulo: 'French crop texturizado: o que é e como pedir · Silverado',
     h1: 'French crop texturizado',
-    descricao:
-      'French crop é o corte curto com franja reta e topo texturizado. Para quem combina, como pedir, quanto dura e onde fazer o french crop em Goiânia.',
-    lead: 'French crop é o corte curto de topo picotado e penteado para a frente, com a franja curta acima da testa e a lateral em taper ou degradê baixo. Pede pouca manutenção no dia a dia e fica com cara de corte recém-feito.',
+    // Rodada 31: descrição e lead com quanto dura e o preço; saiu "fica com
+    // cara de corte recém-feito" (a descrição era "French crop é o corte curto
+    // com franja reta e topo texturizado. Para quem combina, como pedir, quanto
+    // dura e onde fazer o french crop em Goiânia.").
+    descricao: `French crop é o corte curto de franja reta e topo texturizado, que fica no lugar por 3 a 4 semanas. Como pedir e preço na Silverado, em Goiânia: ${precoTexto(corte)}.`,
+    lead: `French crop é o corte curto de topo picotado e penteado para a frente, com a franja curta acima da testa e a lateral em taper ou degradê baixo. A franja fica no lugar por 3 a 4 semanas e, na Silverado, o corte sai por ${precoTexto(corte)}.`,
     secoes: [
       {
         titulo: 'O que é',
@@ -1285,9 +1309,12 @@ export const GUIAS: Guia[] = [
     atualizado: '2027-01-01',
     titulo: 'Buzz cut: o que é e números do pente · Silverado',
     h1: 'Buzz cut, o raspado sob medida',
-    descricao:
-      'Buzz cut é o cabelo raspado na máquina, com a mesma altura em tudo ou quase. Números de pente, para quem combina, manutenção e onde fazer em Goiânia.',
-    lead: 'Buzz cut é o raspado na máquina, do pente 1 ao 4, igual na cabeça toda ou com o topo um número acima. O sob medida está na altura escolhida para o formato da sua cabeça e no contorno da testa, da orelha e da nuca, fechado na navalha.',
+    // Rodada 31: descrição e lead com os milímetros que o título promete, o
+    // retoque e o preço (a descrição era "Buzz cut é o cabelo raspado na
+    // máquina, com a mesma altura em tudo ou quase. Números de pente, para
+    // quem combina, manutenção e onde fazer em Goiânia.").
+    descricao: `Buzz cut é o raspado na máquina do pente 1 ao 4, de 3 mm a 13 mm, igual em tudo ou com o topo maior. Retoque a cada 2 a 3 semanas; em Goiânia, ${precoTexto(corte)}.`,
+    lead: `Buzz cut é o cabelo todo raspado na máquina, entre 3 mm e 13 mm (do pente 1 ao 4 na numeração mais usada), por igual ou com o topo um pente acima. O que deixa sob medida é a altura pensada para a sua cabeça e o contorno fechado na navalha; o retoque é a cada 2 a 3 semanas, por ${precoTexto(corte)} na Silverado.`,
     secoes: [
       {
         titulo: 'O que é',
@@ -1781,8 +1808,11 @@ export const GUIAS: Guia[] = [
     atualizado: '2027-01-01',
     titulo: 'Tipos de degradê: low, mid, high, skin e taper · Silverado',
     h1: 'Tipos de degradê masculino',
-    descricao:
-      'A diferença entre low fade, mid fade, high fade, skin fade e taper: onde começa cada degradê, para quem combina e quanto tempo dura. Onde fazer em Goiânia.',
+    // Rodada 31: descrição com quanto dura e o preço (era "A diferença entre
+    // low fade, mid fade, high fade, skin fade e taper: onde começa cada
+    // degradê, para quem combina e quanto tempo dura. Onde fazer em Goiânia.").
+    // O lead fica como a rodada 17 deixou.
+    descricao: `Low, mid, high, skin fade e taper: onde termina cada degradê e quanto dura (2 semanas no skin fade alto, 2 a 3 semanas no taper). Em Goiânia: ${precoTexto(corte)}.`,
     lead: 'Os tipos de degradê se separam pela altura e pelo acabamento: o low fade termina baixo, acima da orelha; o mid fade, na altura das têmporas; o high fade, perto do alto da cabeça; o skin fade leva a parte de baixo até a pele; e o taper encurta só a costeleta e a nuca.',
     secoes: [
       {

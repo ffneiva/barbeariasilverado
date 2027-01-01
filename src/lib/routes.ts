@@ -1,7 +1,7 @@
-import { BUSINESS } from './business.ts'
+import { BUSINESS, SERVICES } from './business.ts'
 import { caminhoImagem, type Figura, medidas } from './figuras.ts'
 import { figurasDoGuia, GUIAS, type Guia } from './guias.ts'
-import { PAGINAS_CORTE, PAGINAS_SERVICO } from './paginas.ts'
+import { PAGINAS_CORTE, PAGINAS_SERVICO, precoTexto } from './paginas.ts'
 
 /**
  * As rotas do site, com os metadados de cada uma.
@@ -100,7 +100,7 @@ const PAGEVIEW = {
 export const ROUTES: Route[] = [
   {
     path: '/',
-    title: 'Barbearia no Jardim América, Goiânia · Barbearia Silverado',
+    title: 'Barbearia Jardim América e Setor Bueno, Goiânia · Silverado',
     description:
       'Barbearia clássica no Jardim América, Goiânia: corte na tesoura, degradê e barba na navalha. Corte R$ 47. Seg a sáb, 9h às 19h. Agende pelo WhatsApp.',
     adsConversion: PAGEVIEW.home,
@@ -129,7 +129,9 @@ export const ROUTES: Route[] = [
   },
   {
     path: '/servicos',
-    title: 'Serviços e preços · Barbearia Silverado, Goiânia',
+    // Preço no título (rodada 10 de SEO); o ":" mantém a trilha do JSON-LD
+    // como "Serviços e preços" (seo.ts corta no primeiro ":").
+    title: `Serviços e preços: corte ${precoTexto(SERVICES.find((s) => s.id === 'corte')!)} em Goiânia · Silverado`,
     description:
       'Tabela de serviços e preços da Barbearia Silverado no Jardim América, Goiânia: corte R$ 47, barba R$ 47, corte + barba R$ 80, sobrancelha, pintura e mais.',
   },
@@ -153,9 +155,9 @@ export const ROUTES: Route[] = [
   })),
   {
     path: '/guias',
-    title: 'Guias de corte, barba e cabelo · Barbearia Silverado',
+    title: 'Guias de corte, barba e cabelo masculino · Silverado',
     description:
-      'Corte na tesoura, cabelo longo masculino, cortes clássicos, barba desenhada e low taper, explicados por uma barbearia clássica de Goiânia.',
+      'Tipos de degradê, mullet, flow, cortes clássicos, tipos de barba, cabelo longo e de quanto em quanto tempo cortar, explicados por uma barbearia de Goiânia.',
   },
   ...GUIAS.map((g) => ({
     path: g.path,

@@ -68,12 +68,12 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'corte-na-tesoura',
     publicado: '2026-12-06',
-    atualizado: '2026-12-31',
+    atualizado: '2027-01-01',
     titulo: 'Corte masculino na tesoura em Goiânia · Silverado',
     h1: 'Corte masculino na tesoura',
     descricao:
       'O que muda entre o corte na tesoura e o corte na máquina, para quem ele serve, quanto tempo leva e onde fazer em Goiânia. Corte R$ 47 na Silverado.',
-    lead: 'Tesoura é o forte da casa. É o corte que dá mais trabalho de aprender e o que melhor acompanha o cabelo conforme ele cresce.',
+    lead: 'Na tesoura, o barbeiro corta mecha por mecha; na máquina, todos os fios ficam na altura do pente. Assim não fica degrau, e o corte perde a forma aos poucos quando cresce. Serve para cabelo médio, comprido, ondulado e cacheado e para o social sem degradê, e é o forte da Silverado.',
     secoes: [
       {
         titulo: 'O que muda em relação à máquina',
@@ -138,17 +138,17 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'cabelo-longo-masculino',
     publicado: '2026-12-06',
-    atualizado: '2026-12-31',
+    atualizado: '2027-01-01',
     titulo: 'Cabelo longo masculino: corte e cuidado · Silverado',
     h1: 'Cabelo longo masculino',
     descricao:
       'Como cortar, cuidar e finalizar cabelo médio e comprido de homem: de quanto em quanto tempo aparar, que produto usar e onde cortar em Goiânia.',
-    lead: 'Cabelo comprido de homem precisa de corte, sim. O que muda é a ferramenta: sai a máquina, entra a tesoura.',
+    lead: 'Cabelo longo masculino se corta na tesoura, com as mechas ligadas para não armar nem fazer degrau. Com o comprimento feito, o aparo é a cada 2 ou 3 meses, só para tirar o peso; quem ainda está deixando crescer apara a lateral e a nuca a cada 6 a 8 semanas.',
     secoes: [
       {
         titulo: 'Deixar crescer não é parar de cortar',
         paragrafos: [
-          'Quem some da barbearia por seis meses passa pela fase em que o cabelo não tem forma nenhuma. Aparar na tesoura a cada 2 ou 3 meses resolve: tira o peso das laterais, alinha a nuca e mantém o comprimento do topo.',
+          'Quem some da barbearia por seis meses passa pela fase em que o cabelo não tem forma nenhuma. Aparar na tesoura a cada 6 a 8 semanas no caminho resolve: tira o peso das laterais, alinha a nuca e mantém o comprimento do topo. Com o comprimento feito, o aparo passa a ser a cada 2 ou 3 meses.',
           'O corte acompanha o crescimento. O barbeiro decide o que sai pensando em como o cabelo vai estar daqui a dois meses, e não só em como fica na hora.',
         ],
       },
@@ -312,7 +312,7 @@ export const GUIAS: Guia[] = [
     h1: 'Barbearia clássica',
     descricao:
       'O que é uma barbearia clássica: tesoura, navalha, conversa antes do corte e preço de tabela. Como é o atendimento na Silverado, em Goiânia.',
-    lead: 'Barbearia clássica é ofício: tesoura, pente, navalha e um barbeiro que escuta antes de começar.',
+    lead: 'Barbearia clássica é a casa de tesoura e navalha, em que o barbeiro conversa antes de começar e fecha nuca, contorno e barba na lâmina. A máquina entra de apoio, e cada serviço tem o preço da tabela: você paga o que fez, quando fez.',
     secoes: [
       {
         titulo: 'O que define uma barbearia clássica',
@@ -382,7 +382,7 @@ export const GUIAS: Guia[] = [
     h1: 'Barba desenhada na navalha',
     descricao:
       'Como é feita a barba desenhada na navalha, que formato combina com cada rosto, de quanto em quanto tempo refazer e como cuidar em casa. Goiânia.',
-    lead: 'Barba bem feita é contorno: a linha da bochecha e a do pescoço no lugar certo mudam o rosto inteiro.',
+    lead: 'Barba desenhada é a barba com o volume aparado e as linhas da bochecha e do pescoço definidas na navalha aberta. A do pescoço fica cerca de dois dedos acima do pomo de adão, e o desenho dura de 10 a 15 dias.',
     secoes: [
       {
         titulo: 'O que é desenhar a barba',
@@ -524,7 +524,7 @@ export const GUIAS: Guia[] = [
     h1: 'Qual corte combina com o seu rosto',
     descricao:
       'Como escolher o corte masculino pelo formato do rosto e pelo tipo de cabelo: redondo, quadrado, oval, comprido; liso, ondulado, cacheado e crespo.',
-    lead: 'Escolher corte é equilibrar: o cabelo dá o que falta no rosto e tira o que sobra. É a conversa que todo bom barbeiro faz antes de começar.',
+    lead: 'O corte que combina com rosto redondo tem laterais baixas e volume no topo, para alongar; no rosto comprido, menos altura no topo encurta; o quadrado e o oval aceitam quase tudo. Depois do formato, pesam o tipo de cabelo e a rotina.',
     secoes: [
       {
         titulo: 'Pelo formato do rosto',
@@ -687,7 +687,7 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'cabelo-flow-masculino',
     publicado: '2026-12-08',
-    atualizado: '2026-12-31',
+    atualizado: '2027-01-01',
     titulo: 'Cabelo flow masculino: o que é e como chegar lá · Silverado',
     h1: 'Cabelo flow masculino',
     descricao:
@@ -727,7 +727,7 @@ export const GUIAS: Guia[] = [
         titulo: 'Como chegar lá',
         paragrafos: [
           'Saindo do curto, são alguns meses de crescimento, e no meio existe a fase em que o cabelo não tem forma nenhuma. Quem desiste costuma desistir ali.',
-          'O que resolve é aparar na tesoura a cada 2 ou 3 meses: tira o volume que estufa em cima da orelha e na nuca e mantém um desenho enquanto o comprimento chega. Aparar não é cortar curto: sai o mínimo.',
+          'O que resolve é aparar na tesoura a cada 6 a 8 semanas: tira o volume que estufa em cima da orelha e na nuca e mantém um desenho enquanto o comprimento chega. Aparar não é cortar curto: sai o mínimo.',
         ],
       },
       {
@@ -749,7 +749,7 @@ export const GUIAS: Guia[] = [
       },
       {
         q: 'Quanto tempo leva para o cabelo ficar flow?',
-        a: 'Depende do ponto de partida. Saindo do curto, alguns meses. Aparar na tesoura a cada 2 ou 3 meses no caminho evita a fase sem forma.',
+        a: 'Depende do ponto de partida. Saindo do curto, alguns meses. Aparar na tesoura a cada 6 a 8 semanas no caminho evita a fase sem forma.',
       },
       {
         q: 'Cabelo cacheado fica flow?',
@@ -779,12 +779,12 @@ export const GUIAS: Guia[] = [
     id: 'mullet-moderno',
     foto: 'corte-mullet',
     publicado: '2026-12-08',
-    atualizado: '2026-12-31',
+    atualizado: '2027-01-01',
     titulo: 'Mullet moderno e baby mullet: diferenças · Silverado',
     h1: 'Mullet moderno e baby mullet',
     descricao:
       'Mullet moderno, baby mullet e volume médio com mullet: o que muda entre eles, para quem combina, manutenção e como pedir o mullet em Goiânia.',
-    lead: 'O mullet voltou mais discreto: a nuca mais comprida continua, mas a transição para a lateral é suave e o topo tem textura.',
+    lead: 'Mullet moderno é o mullet de transição suave: nuca mais comprida que o resto, lateral curta ou em taper baixo e topo com textura, sem o degrau dos anos 80. O baby mullet é a versão curta, em que a nuca passa só alguns centímetros do resto.',
     secoes: [
       {
         titulo: 'Mullet moderno',
@@ -845,12 +845,12 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'side-part',
     publicado: '2026-12-08',
-    atualizado: '2026-12-31',
+    atualizado: '2027-01-01',
     titulo: 'Side part: corte social com risca lateral · Silverado',
     h1: 'Side part, o corte com risca lateral',
     descricao:
       'Side part é o corte social com risca lateral. O que é, a versão clássica e a moderna, para quem combina, como pentear e onde fazer em Goiânia.',
-    lead: 'É o corte de barbearia clássica por excelência: lateral curta, topo penteado para um lado e uma risca separando os dois.',
+    lead: 'Side part é o corte social com risca lateral: lateral curta, topo com comprimento penteado para um lado e a risca marcando a divisão. No clássico a lateral é na tesoura e o topo leva pomada de brilho; no moderno, a lateral desce em taper baixo e o topo fica com textura.',
     secoes: [
       {
         titulo: 'O que é',
@@ -917,7 +917,7 @@ export const GUIAS: Guia[] = [
     h1: 'French crop texturizado',
     descricao:
       'French crop é o corte curto com franja reta e topo texturizado. Para quem combina, como pedir, quanto dura e onde fazer o french crop em Goiânia.',
-    lead: 'Topo curto e picotado, franja curta caindo para a frente e lateral baixa. Pouca manutenção no dia a dia e cara de corte recém-feito.',
+    lead: 'French crop é o corte curto de topo picotado e penteado para a frente, com a franja curta acima da testa e a lateral em taper ou degradê baixo. Pede pouca manutenção no dia a dia e fica com cara de corte recém-feito.',
     secoes: [
       {
         titulo: 'O que é',
@@ -1129,7 +1129,7 @@ export const GUIAS: Guia[] = [
     h1: 'Buzz cut, o raspado sob medida',
     descricao:
       'Buzz cut é o cabelo raspado na máquina, com a mesma altura em tudo ou quase. Números de pente, para quem combina, manutenção e onde fazer em Goiânia.',
-    lead: 'O raspado ficou sob medida: a máquina passa por igual, mas a altura é escolhida para a sua cabeça e o contorno é fechado na navalha.',
+    lead: 'Buzz cut é o raspado na máquina, do pente 1 ao 4, igual na cabeça toda ou com o topo um número acima. O sob medida está na altura escolhida para o formato da sua cabeça e no contorno da testa, da orelha e da nuca, fechado na navalha.',
     secoes: [
       {
         titulo: 'O que é',
@@ -1193,12 +1193,12 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'curto-com-textura',
     publicado: '2026-12-08',
-    atualizado: '2026-12-31',
+    atualizado: '2027-01-01',
     titulo: 'Corte curto com textura masculino · Silverado',
     h1: 'Corte curto com textura',
     descricao:
       'O corte curto com textura tem topo picotado, com movimento, e lateral baixa. O que é, para quem combina, como finalizar e onde fazer em Goiânia.',
-    lead: 'É o curto que não parece capacete: o topo é picotado para os fios se separarem e a lateral desce em taper ou degradê baixo.',
+    lead: 'Corte curto com textura é o curto que não parece capacete: o topo é picotado para os fios se separarem e a lateral desce em taper ou degradê baixo.',
     secoes: [
       {
         titulo: 'O que é',
@@ -1258,12 +1258,12 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'jit-fade',
     publicado: '2026-12-14',
-    atualizado: '2026-12-31',
+    atualizado: '2027-01-01',
     titulo: 'Jit fade: o que é e como pedir · Silverado',
     h1: 'Jit fade',
     descricao:
       'Jit fade é o degradê alto e bem marcado, com contorno reto e topo com textura ou cachos. O que é, para quem combina, manutenção e onde fazer em Goiânia.',
-    lead: 'É o degradê alto que viralizou no TikTok: lateral e nuca bem curtas subindo rápido até o topo, contorno da testa reto e o cabelo de cima com textura, cacho ou twist.',
+    lead: 'Jit fade é o degradê alto que viralizou no TikTok: lateral e nuca bem curtas subindo rápido até o topo, contorno da testa reto e o cabelo de cima com textura, cacho ou twist.',
     secoes: [
       {
         titulo: 'De onde vem o nome',
@@ -1490,11 +1490,12 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'corte-cabelo-cacheado-masculino',
     publicado: '2026-12-14',
+    atualizado: '2027-01-01',
     titulo: 'Corte para cabelo cacheado masculino · Silverado',
     h1: 'Corte para cabelo cacheado masculino',
     descricao:
       'Como cortar cabelo cacheado masculino sem perder o cacho: tesoura, camadas, degradê baixo e finalização. Cortes que combinam e onde fazer em Goiânia.',
-    lead: 'Cacho pede tesoura e paciência: cortado do jeito errado, ele arma em triângulo ou perde a forma. Cortado mecha por mecha, ele cai do jeito que nasceu.',
+    lead: 'Cabelo cacheado masculino se corta na tesoura, mecha por mecha, com o comprimento decidido no cacho formado, porque ele encolhe ao secar: um centímetro tirado com o cabelo molhado pode virar três a menos no seco. O volume sai com camadas, não com desbaste.',
     secoes: [
       {
         titulo: 'Por que o cacheado é diferente',
@@ -1643,8 +1644,8 @@ export const GUIAS: Guia[] = [
     titulo: 'Como deixar o cabelo masculino crescer · Silverado',
     h1: 'Como deixar o cabelo masculino crescer',
     descricao:
-      'Quanto tempo leva, como passar pela fase estranha e por que aparar ajuda o cabelo masculino a crescer bonito. Passo a passo e onde fazer em Goiânia.',
-    lead: 'Deixar crescer não é parar de cortar. Quem some da barbearia por seis meses passa pela fase em que nada para no lugar; quem apara no caminho chega ao comprimento sem parecer desleixado.',
+      'O cabelo cresce cerca de 1 cm por mês: 3 meses até um curto com textura e 5 a 6 meses até um médio. Como passar pela fase estranha e quando aparar.',
+    lead: 'Saindo de um degradê, são cerca de 3 meses até um curto com textura e de 5 a 6 meses até um médio como o flow, porque o fio cresce perto de 1 centímetro por mês. No caminho, aparar a lateral e a nuca a cada 6 a 8 semanas evita a fase desleixada.',
     secoes: [
       {
         titulo: 'Quanto tempo leva',

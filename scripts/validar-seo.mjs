@@ -136,6 +136,25 @@ for (const arquivo of htmls(DIST)) {
     }
   }
 
+  // Rodada 10: o lead do guia é o que o Google e as IAs tendem a usar como
+  // resumo. Aviso (não falha) quando ele não tem nenhum algarismo e não traz
+  // nem metade das palavras do termo do h1 (o h1 até o primeiro ":" ou ",",
+  // sem artigo), como em "Tesoura é o forte da casa.": frase de efeito em vez
+  // de resposta.
+  if (/^\/guias\/[^/]+$/.test(origem)) {
+    const semAcento = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    const h1Texto = (corpo.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+    const depois = corpo.slice(corpo.indexOf('</h1>'))
+    const lead = (depois.match(/<p[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ')
+    const termo = semAcento(h1Texto.split(/[:,]/)[0]).replace(/^(o|a|os|as)\s+/, '')
+    const FORA = new Set(['qual', 'como', 'para', 'quem', 'usar', 'masculino', 'masculina', 'masculinos', 'masculinas'])
+    const palavras = termo.split(/[^a-z0-9]+/).filter((p) => p.length >= 4 && !FORA.has(p))
+    const leadNorm = semAcento(lead)
+    const faltam = palavras.filter((p) => !leadNorm.includes(p))
+    // Basta metade das palavras ("Barba desenhada na navalha" com "barba desenhada").
+    if (!/\d/.test(lead) && (palavras.length - faltam.length) * 2 < palavras.length) avisos.push(`${rel}: lead sem número e sem "${faltam.join('", "')}" do h1 (responde a busca logo de cara?)`)
+  }
+
   for (const img of corpo.match(/<img\s[^>]*>/g) ?? [])
     if (!/\salt=/.test(img)) falha(`imagem sem alt: ${img.slice(0, 80)}`)
 

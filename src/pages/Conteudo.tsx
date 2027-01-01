@@ -25,6 +25,14 @@ import {
 import { cn } from '@/lib/utils'
 
 /**
+ * "R$" e o número na mesma linha no lead (no celular o "47" caía sozinho na
+ * linha de baixo). Só na hora de desenhar: o texto de guias.ts, o llms.txt e o
+ * JSON-LD continuam com espaço comum. Replace por função, nunca por string
+ * com "$" (rodada 5: o "$&" colava o #root no HTML). Rodada 10 de SEO.
+ */
+const precoSemQuebra = (texto: string) => texto.replace(/R\$ (?=\d)/g, () => 'R$\u00a0')
+
+/**
  * As páginas de conteúdo: serviços, cortes e perguntas frequentes.
  *
  * Existem para a busca: cada serviço e cada corte tem uma URL própria que
@@ -202,7 +210,7 @@ export function Servico({ path }: { path: string }) {
   return (
     <main id="conteudo">
       <Trilha itens={[['Início', '/'], ['Serviços', '/servicos'], [s.name]]} />
-      <PageHero compacto eyebrow={`${BUSINESS.shortName} · ${BUSINESS.address.district}, Goiânia`} title={p.h1} lead={s.description}>
+      <PageHero compacto eyebrow={`${BUSINESS.shortName} · ${BUSINESS.address.district}, Goiânia`} title={p.h1} lead={precoSemQuebra(s.description)}>
         <dl className="mb-8 flex flex-wrap gap-x-10 gap-y-4">
           <div>
             <dt className="label-mono">Preço</dt>
@@ -358,7 +366,7 @@ export function Corte({ path }: { path: string }) {
   return (
     <main id="conteudo">
       <Trilha itens={[['Início', '/'], ['Cortes', '/cortes'], [c.name]]} />
-      <PageHero compacto eyebrow={`${c.family} · ${BUSINESS.shortName}, Goiânia`} title={p.h1} lead={p.lead} showStatus={false}>
+      <PageHero compacto eyebrow={`${c.family} · ${BUSINESS.shortName}, Goiânia`} title={p.h1} lead={precoSemQuebra(p.lead)} showStatus={false}>
         <Chamada mensagem={cutMessage(c.name)} />
       </PageHero>
       <section className={cls.secao}>
@@ -763,7 +771,7 @@ function ListaGuias({ ids }: { ids?: string[] }) {
             <span className="text-xl text-steel-100 transition-colors group-hover:text-steel-50 sm:text-2xl">
               {g.h1}
             </span>
-            <span className="text-sm leading-relaxed text-steel-400 sm:text-base">{g.lead}</span>
+            <span className="text-sm leading-relaxed text-steel-400 sm:text-base">{precoSemQuebra(g.lead)}</span>
           </a>
         </li>
       ))}
@@ -779,7 +787,7 @@ export function Guias() {
         compacto
         eyebrow="Barbearia Silverado · Goiânia"
         title="Guias de corte, barba e cabelo"
-        lead="O que a casa aprendeu na cadeira, por escrito: tesoura, cabelo comprido, cortes clássicos e barba. Para ler antes de escolher o corte e onde fazer."
+        lead="O que a casa aprendeu na cadeira, por escrito: cortes e degradês, cabelo comprido e cacheado, barba, química, a história do ofício e o que a casa não faz. Para ler antes de escolher o corte e onde fazer."
       >
         <Chamada mensagem="Olá! Queria agendar um horário na Silverado." />
       </PageHero>
@@ -798,7 +806,7 @@ export function Guia({ path }: { path: string }) {
   return (
     <main id="conteudo">
       <Trilha itens={[['Início', '/'], ['Guias', '/guias'], [g.h1]]} />
-      <PageHero compacto eyebrow="Guia · Barbearia Silverado, Goiânia" title={g.h1} lead={g.lead}>
+      <PageHero compacto eyebrow="Guia · Barbearia Silverado, Goiânia" title={g.h1} lead={precoSemQuebra(g.lead)}>
         <Chamada mensagem={`Olá! Li o guia "${g.h1}" no site e queria agendar um horário.`} />
       </PageHero>
       <article className={cls.secao}>

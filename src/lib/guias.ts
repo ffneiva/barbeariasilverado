@@ -282,7 +282,7 @@ export const GUIAS: Guia[] = [
           'Social: laterais curtas e alinhadas, topo proporcional penteado de lado. É o mais discreto e o que cresce melhor.',
           'Risca lateral: o social com a divisão marcada, no pente ou na navalha. Pede cabelo liso ou levemente ondulado.',
           'Americano: laterais e nuca curtas na máquina, com transição suave para um topo mais comprido.',
-          'Penteado para trás (slicked back): topo médio levado para trás com pomada, laterais mais baixas. Valoriza quem tem bastante cabelo. Com a lateral curta por igual e a linha marcada até o topo, vira o undercut.',
+          'Penteado para trás (slicked back): topo médio levado para trás com pomada, laterais mais baixas. Valoriza quem tem bastante cabelo. Com a lateral curta por igual e a linha marcada até o topo, vira o undercut. Tem guia próprio, o do slicked back, com a origem e as laterais que ele aceita.',
           'Militar: rente na cabeça toda, com a testa desenhada. É o clássico de quem não quer pentear.',
           'Pompadour: o topete alto na frente e penteado para trás, com as laterais curtas, que ficou famoso no rock dos anos 1950. Tem guia próprio, com a origem do nome.',
           'Crew cut, Ivy League e flat top: os curtos clássicos de origem americana, com o topo mais comprido que a lateral. Também têm guia próprio, com a origem de cada um.',
@@ -330,7 +330,7 @@ export const GUIAS: Guia[] = [
       },
       {
         q: 'O que é o corte slicked back?',
-        a: `É o nome em inglês do penteado para trás: topo médio levado para trás com pomada, normalmente de brilho, e laterais mais baixas, na tesoura, em taper ou em undercut. Na Barbearia Silverado sai pelo preço do corte, ${precoTexto(corte)}.`,
+        a: `É o penteado para trás, com o nome em inglês: o cabelo do topo deitado da testa à nuca com pomada, sobre uma lateral mais baixa. Na Barbearia Silverado sai pelo preço do corte, ${precoTexto(corte)}; o guia do slicked back explica de onde vem e como pedir.`,
       },
       {
         q: 'Onde fazer corte clássico masculino em Goiânia?',
@@ -346,6 +346,7 @@ export const GUIAS: Guia[] = [
       ['Undercut e corte Peaky Blinders', '/guias/undercut'],
       ['Side part', '/guias/side-part'],
       ['Pompadour', '/guias/pompadour-masculino'],
+      ['Slicked back, o penteado para trás', '/guias/slicked-back-masculino'],
       ['Crew cut, Ivy League e flat top', '/guias/crew-cut-ivy-league-flat-top'],
       ['História da barbearia', '/guias/historia-da-barbearia'],
       ['Corte na tesoura', '/guias/corte-na-tesoura'],
@@ -1115,6 +1116,7 @@ export const GUIAS: Guia[] = [
         titulo: 'Como usar o topo',
         paragrafos: [
           'Penteado para trás com pomada, que é a versão mais pedida a partir dos 30; de lado, com risca; ou solto, caindo sobre a lateral. O mesmo corte vira três, dependendo de como você penteia.',
+          'O penteado para trás tem guia próprio, o do slicked back, que também serve com a lateral em degradê, em taper ou na tesoura.',
         ],
       },
       {
@@ -1163,6 +1165,7 @@ export const GUIAS: Guia[] = [
       ['Side part', '/guias/side-part'],
       ['Cortes masculinos por década', '/guias/cortes-masculinos-por-decada'],
       ['Qual pomada usar', '/guias/qual-pomada-usar'],
+      ['Slicked back, o penteado para trás', '/guias/slicked-back-masculino'],
       ['Serviço de corte e preço', '/servicos/corte'],
       ['Tendências de cortes para 2027', '/guias/tendencias-cortes-masculinos-2027'],
     ],
@@ -1938,6 +1941,18 @@ export const GUIAS: Guia[] = [
           'Óleo para barba: amacia o fio e a pele embaixo dele. Não é para o cabelo da cabeça.',
         ],
       },
+      // Rodada 27 (01/01/2027): a história do produto que define a barbearia
+      // clássica. Fatos dos verbetes "Pomade", "Brilliantine" e "Brylcreem"
+      // da Wikipedia em inglês, conferidos em 01/01/2027. Brylcreem citado
+      // como fato histórico, sem foto de embalagem.
+      {
+        titulo: 'De onde vem a pomada',
+        paragrafos: [
+          'O nome vem do italiano pomata, de pomo, maçã. No começo da Idade Moderna, pomada era um unguento de gordura para a pele e o rosto, perfumado com maçã amassada, segundo o verbete "Pomade" da Wikipedia em inglês. Nos séculos 18 e 19, a pomada de cabelo era feita principalmente de gordura de urso ou de porco; no começo do século 20, a vaselina, a cera de abelha e a banha já eram mais comuns.',
+          'A brilhantina tem nome francês. Segundo o verbete "Brilliantine", um produto chamado Brillantine, de brillant, brilhante, foi apresentado na Exposição Universal de Paris de 1900: um líquido oleoso, perfumado e colorido, para amaciar o cabelo, a barba e o bigode e deixá-los com brilho. Em 1928, em Birmingham, na Inglaterra, surgiu o Brylcreem, um creme de água e óleo mineral com cera de abelha, cujo nome junta brilliantine e cream, segundo o verbete dele.',
+          'A pomada foi muito mais usada dos anos 1920 aos 1950, a época do cabelo penteado para trás e do pompadour, e voltou nos anos 2010, junto com o undercut. Hoje há as pomadas à base de óleo, mais brilhantes quanto mais óleo levam, e as à base de água, que saem mais fácil na lavagem, segundo o mesmo verbete "Pomade". Os guias do slicked back e do pompadour mostram os dois penteados clássicos que dependem dela.',
+        ],
+      },
       {
         titulo: 'Quanto usar',
         paragrafos: [
@@ -1983,6 +1998,10 @@ export const GUIAS: Guia[] = [
         a: 'Pomada leve sem brilho ou pó modelador, em pouca quantidade. Produto pesado deita o fio fino.',
       },
       {
+        q: 'O que é brilhantina?',
+        a: 'É um produto oleoso de cabelo, de fixação leve e muito brilho, que deixa o fio com aparência molhada. Com o nome Brillantine, apareceu na Exposição Universal de Paris de 1900; hoje, segundo o verbete "Pomade" da Wikipedia em inglês, também se chama assim a pomada à base de óleo de fixação leve.',
+      },
+      {
         q: 'Onde comprar pomada de cabelo masculino em Goiânia?',
         a: `Na Barbearia Silverado: ${ENDERECO}. A lista de produtos está em barbeariasilverado.com.br/produtos.`,
       },
@@ -1992,6 +2011,8 @@ export const GUIAS: Guia[] = [
       ['Produtos à venda', '/produtos'],
       ['Curto com textura', '/guias/curto-com-textura'],
       ['Side part', '/guias/side-part'],
+      ['Slicked back, o penteado para trás', '/guias/slicked-back-masculino'],
+      ['Pompadour', '/guias/pompadour-masculino'],
     ],
   }),
 
@@ -2295,6 +2316,7 @@ export const GUIAS: Guia[] = [
         paragrafos: [
           'O quiff é o parente mais próximo. Segundo o verbete "Quiff" da Wikipedia em inglês, ele junta o pompadour e o flat top dos anos 1950, às vezes com moicano, e nasceu como reação aos cortes curtos e rígidos do pós-guerra. Foi marca dos Teddy Boys britânicos, voltou na Europa no começo dos anos 1980 e de novo nos anos 1990.',
           'A origem do nome é incerta: pode vir do francês coiffe, que quer dizer penteado, ou do holandês kuif, que quer dizer crista. Na cadeira, a diferença é a direção: o pompadour vai para trás, e o quiff fica mais para cima e para a frente, com o cabelo mais comprido na frente e mais curto atrás.',
+          'Sem o topete, com o topo deitado rente à cabeça da testa à nuca, o penteado vira o slicked back, que tem guia próprio.',
         ],
       },
       {
@@ -2349,6 +2371,7 @@ export const GUIAS: Guia[] = [
     links: [
       ['Cortes clássicos masculinos', '/guias/cortes-classicos-masculinos'],
       ['Side part', '/guias/side-part'],
+      ['Slicked back, o penteado para trás', '/guias/slicked-back-masculino'],
       ['Qual pomada usar', '/guias/qual-pomada-usar'],
       ['Corte social', '/cortes/social'],
       ['História da barbearia', '/guias/historia-da-barbearia'],
@@ -2606,6 +2629,7 @@ export const GUIAS: Guia[] = [
         paragrafos: [
           'Não é a pintura de cabelo da tabela da casa. A pintura é tinta no fio, que cobre o branco e vai embora com o crescimento e o corte; a micropigmentação é pigmento na pele e não sai com o corte.',
           'Também não é o pó escuro que algumas barbearias passam por cima do degradê, que a Silverado também não faz.',
+          'Nem é a prótese capilar, a peça de fios colada por cima da área calva, sem cirurgia, que a Silverado também não faz; o guia da prótese explica como ela é presa e os cuidados.',
         ],
       },
       {
@@ -2654,6 +2678,7 @@ export const GUIAS: Guia[] = [
       ['Cabelo e barba brancos', '/guias/cabelo-branco-masculino'],
       ['Nevou e platinado', '/guias/nevou-platinado-masculino'],
       ['Transplante capilar e o corte', '/guias/transplante-capilar-e-corte'],
+      ['Prótese capilar (a casa não faz)', '/guias/protese-capilar-masculina'],
       ['Serviço de corte e preço', '/servicos/corte'],
     ],
   }),
@@ -2930,6 +2955,7 @@ export const GUIAS: Guia[] = [
           'A causa da queda e o tratamento são com o dermatologista. Corte nenhum faz o cabelo nascer de novo, e a Silverado não promete disfarçar calvície avançada.',
           'A Silverado também não faz micropigmentação capilar, a tatuagem no couro cabeludo que imita a raiz do fio raspado. O guia de micropigmentação explica o que é e quem faz.',
           'Nem transplante capilar, que é cirurgia feita por médico. O guia de transplante explica o que é e quando dá para voltar a cortar depois dele.',
+          'Nem prótese capilar, a peça de fios colada sobre a área calva. O guia de prótese explica como ela é presa e os cuidados com a peça.',
         ],
       },
       {
@@ -2970,6 +2996,7 @@ export const GUIAS: Guia[] = [
       ['Qual pomada usar', '/guias/qual-pomada-usar'],
       ['Micropigmentação capilar (a casa não faz)', '/guias/micropigmentacao-capilar-masculina'],
       ['Transplante capilar e o corte (a casa não faz)', '/guias/transplante-capilar-e-corte'],
+      ['Prótese capilar (a casa não faz)', '/guias/protese-capilar-masculina'],
     ],
   }),
 
@@ -3006,7 +3033,7 @@ export const GUIAS: Guia[] = [
         paragrafos: [
           'O ducktail é o cabelo com pomada, penteado para trás nas laterais e dividido no meio da nuca, como o rabo de um pato. Segundo o verbete "Ducktail" da Wikipedia em inglês, o barbeiro Joe Cirello, de Filadélfia, dizia ter criado o corte em 1940. Nos anos 1950 ele virou marca dos jovens rebeldes nos países de língua inglesa e, no Reino Unido, dos teddy boys e dos rockers.',
           'O pompadour, o topete alto penteado para trás, virou a marca do rock dos anos 1950, com Elvis Presley e Johnny Cash. O flat top, com o topo curto, em pé e reto, era arrumado nessa época com a butch wax, uma cera feita para isso.',
-          'Os cortes dessas décadas dependiam de produto: o ducktail, por exemplo, pedia bastante pomada para ficar no lugar o dia todo.',
+          'Os cortes dessas décadas dependiam de produto: o ducktail, por exemplo, pedia bastante pomada para ficar no lugar o dia todo. O slicked back, o topo inteiro penteado para trás com pomada, é da mesma família; o guia dele conta a ligação com a pomada e com o ator Rudolph Valentino, dos anos 1920.',
         ],
       },
       {
@@ -3094,6 +3121,7 @@ export const GUIAS: Guia[] = [
       ['Cortes clássicos masculinos', '/guias/cortes-classicos-masculinos'],
       ['Undercut e corte Peaky Blinders', '/guias/undercut'],
       ['Pompadour', '/guias/pompadour-masculino'],
+      ['Slicked back, o penteado para trás', '/guias/slicked-back-masculino'],
       ['Crew cut, Ivy League e flat top', '/guias/crew-cut-ivy-league-flat-top'],
       ['Mod cut', '/guias/mod-cut'],
       ['Mullet moderno e baby mullet', '/guias/mullet-moderno'],
@@ -3456,6 +3484,7 @@ export const GUIAS: Guia[] = [
           'É a cirurgia que tira fios de uma área que não cai, normalmente a parte de trás da cabeça, e os implanta na área calva. Segundo o verbete "Hair transplantation" da Wikipedia em inglês, ela é usada principalmente na calvície masculina e também serve para barba, sobrancelha e cicatriz.',
           'Os fios são tirados em unidades foliculares, os grupos naturais de 1 a 4 fios. Há duas formas de tirar: na FUT, o cirurgião retira uma faixa de pele da nuca e separa as unidades, o que deixa uma cicatriz fina em linha; na FUE, as unidades saem uma a uma, com anestesia local.',
           'O verbete registra em 1897 o primeiro implante de fios bem-sucedido, feito por Menahem Hodara em cicatrizes do couro cabeludo.',
+          'Sem cirurgia, existe a prótese capilar, uma peça de fios presa com adesivo sobre a área calva, que sai e precisa ser trocada. A Silverado também não faz; o guia da prótese explica o que é.',
         ],
       },
       {
@@ -3520,6 +3549,7 @@ export const GUIAS: Guia[] = [
     links: [
       ['Corte para quem tem entradas', '/guias/corte-masculino-para-entradas'],
       ['Micropigmentação capilar (a casa não faz)', '/guias/micropigmentacao-capilar-masculina'],
+      ['Prótese capilar (a casa não faz)', '/guias/protese-capilar-masculina'],
       ['Buzz cut', '/guias/buzz-cut'],
       ['Corte militar com foto', '/cortes/militar'],
       ['Barba falhada', '/guias/barba-falhada'],
@@ -3950,6 +3980,227 @@ export const GUIAS: Guia[] = [
     ],
   }),
 
+  // ── Rodada 27 de SEO (01/01/2027) ────────────────────────────────────────
+  // Prótese capilar: conteúdo do que a casa NÃO faz (PLANO.md), no molde da
+  // micropigmentação e do transplante, que já têm guia. Fecha as três saídas
+  // para a calvície. A base para dizer que a casa não faz: a tabela de
+  // SERVICES não tem prótese, nem colagem nem manutenção de peça (o mesmo
+  // critério do permanente, rodada 13). Fatos do verbete "Toupée" da
+  // Wikipedia em inglês, conferido em 01/01/2027: toupet = tufo, século 18,
+  // peça feita sob medida com fio sintético ou humano, adesivo ou elástico,
+  // renda cor de pele de Max Factor, primeira patente em 1921, a peça fina com
+  // adesivo médico usada por semanas, água salgada, cloro e xampu gastam o fio,
+  // troca regular, duas ou três peças, e o hair weave (alopecia por tração em
+  // cerca de 6 meses). Sem preço de terceiros, sem "dura X meses", sem indicar
+  // estúdio. Pendência com o Lucas: se ele corta o cabelo de quem usa
+  // prótese; até lá o texto não diz nada sobre isso.
+
+  guia({
+    id: 'protese-capilar-masculina',
+    publicado: '2027-01-01',
+    titulo: 'Prótese capilar masculina: o que é e cuidados · Silverado',
+    h1: 'Prótese capilar masculina',
+    descricao:
+      'Prótese capilar é uma peça de fios colada sobre a área calva, sem cirurgia: como é feita, como é presa, manutenção e cuidados. A Silverado não faz.',
+    lead: 'A Silverado não faz prótese capilar: é uma barbearia clássica, de tesoura, barba e navalha. Prótese capilar é uma peça de fios, sintéticos ou humanos, feita sob medida e presa com adesivo sobre a área calva, sem cirurgia; a versão de base fina fica colada por semanas seguidas.',
+    secoes: [
+      {
+        titulo: 'O que é',
+        figuras: [LIVRES.perucasEnciclopedia],
+        paragrafos: [
+          'É uma peça de cabelo que cobre só a parte calva da cabeça, e não a cabeça inteira como a peruca. O resto continua sendo o cabelo da própria pessoa.',
+          'Em inglês, o nome antigo é toupée, do francês toupet, tufo de cabelo. Segundo o verbete "Toupée" da Wikipedia em inglês, a peça surgiu no século 18, na mesma época das perucas da gravura abaixo, e a primeira patente dela nos Estados Unidos é de 1921.',
+          'No século 20, Max Factor, maquiador que fornecia para Hollywood, fazia peças quase invisíveis, com cada fio costurado numa renda fina cor de pele, segundo o mesmo verbete.',
+        ],
+      },
+      {
+        titulo: 'Como é presa',
+        paragrafos: [
+          'Na maioria das vezes, com adesivo. As peças mais simples usam só um elástico. E a que o verbete chama de reposição capilar não cirúrgica é uma peça bem fina, colada com adesivo de uso médico e usada por semanas seguidas.',
+          'A peça é feita sob medida, com fio sintético ou humano, para a área que ela vai cobrir.',
+        ],
+      },
+      {
+        titulo: 'Manutenção e cuidados',
+        paragrafos: [
+          'A peça não é para sempre. Segundo o verbete, ela precisa ser trocada de tempos em tempos: pelo desgaste, porque a área calva cresce com os anos e porque a cor do cabelo em volta muda.',
+          'Água salgada e cloro gastam a peça rápido, e muitos xampus e sabonetes estragam o fio, que não cresce de novo como o cabelo natural. Por isso muita gente tem duas ou três peças: uma no uso, outra na limpeza e, às vezes, uma reserva.',
+          'Adesivo, removedor e xampu quem indica é o profissional que fez a peça.',
+        ],
+      },
+      {
+        titulo: 'O entrelaçamento',
+        paragrafos: [
+          'Existe também o entrelaçamento (hair weave, em inglês), em que a base da peça é trançada no cabelo natural que sobrou. Segundo o verbete, ele incomoda e precisa ser apertado de novo conforme o cabelo cresce; depois de cerca de 6 meses, a pessoa pode começar a perder fio de vez ao longo da trança, a chamada alopecia por tração. Por isso o verbete diz que ele não costuma ser recomendado.',
+        ],
+      },
+      {
+        titulo: 'Prótese, micropigmentação ou transplante',
+        paragrafos: [
+          'São três caminhos diferentes para a calvície, e a Silverado não faz nenhum deles.',
+          'A prótese é cabelo por cima da pele: uma peça colada, sem cirurgia, que sai e precisa ser trocada. A micropigmentação capilar é pigmento na pele do couro cabeludo, em pontos que imitam o fio raspado; o guia dela explica como é feita. O transplante capilar é cirurgia, em que fios da parte de trás da cabeça vão para a área calva; o guia dele explica quando dá para voltar a cortar.',
+          'Para entender a causa da queda e o tratamento, quem orienta é o dermatologista.',
+        ],
+      },
+      {
+        titulo: 'Quem faz',
+        paragrafos: [
+          'O estúdio ou o profissional especializado em prótese capilar, que faz a peça sob medida, a colagem e a manutenção. Este guia não indica estúdio nem marca.',
+        ],
+      },
+      {
+        titulo: 'O que a Silverado faz de mais próximo',
+        paragrafos: [
+          `O corte. Para quem tem entradas ou o topo ralo, o guia de corte para entradas compara os cortes curtos que deixam a entrada menos visível, e o guia do buzz cut explica o raspado sob medida, com a altura do pente escolhida para a cabeça e o contorno fechado na navalha. Qualquer modelo sai por ${precoTexto(corte)}.`,
+          'O corte não faz o cabelo nascer nem cobre a área calva como a prótese, e a casa não promete isso. A prótese capilar fica de fora: a Silverado não faz.',
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        q: 'A Silverado faz prótese capilar?',
+        a: 'Não. A Barbearia Silverado, em Goiânia, é uma barbearia clássica e não faz prótese capilar, nem a colagem nem a manutenção da peça. Quem faz é o estúdio especializado em prótese.',
+      },
+      {
+        q: 'Qual a diferença entre prótese capilar e transplante?',
+        a: 'A prótese é uma peça de fios presa com adesivo por cima da área calva, sem cirurgia, e precisa ser trocada de tempos em tempos. O transplante é cirurgia feita por médico: os fios saem da parte de trás da cabeça e são implantados na área calva.',
+      },
+      {
+        q: 'Prótese capilar estraga o cabelo?',
+        a: 'Segundo o verbete "Toupée" da Wikipedia em inglês, o risco maior é o do entrelaçamento, em que a peça é trançada no cabelo natural: depois de cerca de 6 meses, pode começar a perda permanente de fio ao longo da trança, a alopecia por tração. Sobre a peça colada, quem orienta é o profissional que a fez e, se a pele reagir, o dermatologista.',
+      },
+      {
+        q: 'Pode nadar com prótese capilar?',
+        a: 'O mesmo verbete diz que água salgada e cloro desgastam a prótese rápido, mesmo com os anúncios mostrando gente nadando, e que a peça gasta não se recupera. Quem nada com frequência deve combinar os cuidados com o profissional que fez a peça.',
+      },
+      {
+        q: 'Onde cortar o cabelo de quem tem calvície em Goiânia?',
+        a: `A ${BUSINESS.name} não faz prótese capilar. ${onde(`O que a casa faz é o corte curto que deixa a entrada menos visível: militar, buzz cut ou degradê baixo, com testa e nuca terminadas na navalha, por ${precoTexto(corte)}.`)}`,
+      },
+    ],
+    links: [
+      ['Corte para quem tem entradas', '/guias/corte-masculino-para-entradas'],
+      ['Micropigmentação capilar (a casa não faz)', '/guias/micropigmentacao-capilar-masculina'],
+      ['Transplante capilar e o corte (a casa não faz)', '/guias/transplante-capilar-e-corte'],
+      ['Buzz cut', '/guias/buzz-cut'],
+      ['Corte militar com foto', '/cortes/militar'],
+      ['Serviço de corte e preço', '/servicos/corte'],
+    ],
+  }),
+
+  // ── Rodada 27 de SEO (01/01/2027) ────────────────────────────────────────
+  // Slicked back: o penteado clássico que só tinha uma pergunta em cortes
+  // clássicos. Na busca em português só há listas de pomada e matérias de
+  // tendência. Fatos conferidos em 01/01/2027 na Wikipedia em inglês: verbete
+  // "Undercut (hairstyle)" (moda de 1910 a 1940, a volta nos anos 2010 com
+  // pomada e o topo para trás), "Rudolph Valentino" (a imprensa da época
+  // comentava o cabelo com pomada dele), "Pomade" (mais usada dos anos 1920
+  // aos 1950, volta nos anos 2010 com o undercut, Peaky Blinders). Não existe
+  // verbete próprio para "slicked-back hair": nada de data ou inventor.
+  // A história da brilhantina e do Brylcreem fica no guia de pomadas.
+  // Retoque pelos prazos do guia de quanto em quanto tempo cortar o cabelo.
+
+  guia({
+    id: 'slicked-back-masculino',
+    publicado: '2027-01-01',
+    titulo: 'Slicked back masculino: o que é e como pedir · Silverado',
+    h1: 'Slicked back: o cabelo penteado para trás',
+    descricao: `Slicked back é o cabelo penteado para trás com pomada, com a lateral em taper, degradê ou undercut: origem, comprimento e como pedir. Na Silverado: ${precoTexto(corte)}.`,
+    lead: `Slicked back é o topo médio deitado inteiro para trás, da testa à nuca, e fixado com pomada, com brilho ou sem. Na tesoura ou em taper, a lateral volta à cadeira a cada 3 a 4 semanas; em degradê, a cada 2 a 3. Na Silverado sai pelo preço do corte: ${precoTexto(corte)}.`,
+    foto: 'corte-americano',
+    secoes: [
+      {
+        titulo: 'O que é',
+        figuras: [
+          daCasa(
+            'corte-americano',
+            'Corte masculino com o topo comprido penteado para trás e a lateral e a nuca em degradê, visto de lado, feito na Barbearia Silverado, Goiânia',
+            'Corte americano feito na Barbearia Silverado, em Goiânia: o topo comprido vai inteiro para trás, e a lateral e a nuca descem em degradê. É o slicked back com a lateral baixa.',
+          ),
+        ],
+        paragrafos: [
+          'É o jeito de pentear o topo: todo para trás, sem risca, com o cabelo deitado rente à cabeça. Em português é o penteado para trás; em inglês, slick quer dizer liso e escorregadio, pelo acabamento de cabelo molhado da versão clássica.',
+          'O que faz o slicked back é o comprimento do topo, mais longo que a lateral, e o produto. Fica melhor em quem tem bastante cabelo no topo.',
+        ],
+      },
+      {
+        titulo: 'De onde vem',
+        paragrafos: [
+          'Não há data nem inventor para o cabelo penteado para trás, mas ele anda junto com a história da pomada. O undercut, com o topo comprido e pomada, foi moda dos anos 1910 aos 1940, segundo o verbete "Undercut (hairstyle)" da Wikipedia em inglês.',
+          'Nos anos 1920, parte da imprensa comentava longamente o cabelo com pomada e as roupas do ator Rudolph Valentino, segundo o verbete dele. A pomada foi bem mais usada dos anos 1920 aos 1950 do que hoje, segundo o verbete "Pomade", e voltou nos anos 2010, junto com o undercut e as séries de época, como Peaky Blinders.',
+          'A brilhantina, apresentada em Paris em 1900, e os cremes de cabelo que vieram depois estão no guia de pomadas.',
+        ],
+      },
+      {
+        titulo: 'As laterais',
+        paragrafos: [
+          'O topo é o mesmo; o que muda o corte é a lateral. Na tesoura, fica o slicked back mais clássico, com a lateral curta penteada junto. Em taper, a lateral vai ficando mais curta até a nuca, como no corte social; o guia de taper clássico explica a nuca e a costeleta.',
+          'Em degradê, a lateral desce até quase a pele e o contraste com o topo aumenta; o guia de tipos de degradê mostra as alturas. Em undercut, a lateral é curta por igual, separada do topo por uma linha: é o corte Peaky Blinders, que tem guia próprio.',
+        ],
+      },
+      {
+        titulo: 'Comprimento do topo',
+        paragrafos: [
+          'Não há medida fixa: o topo precisa ser comprido o bastante para deitar para trás sem levantar na coroa.',
+          'Quem sai de um corte curto deixa o topo crescer antes e, enquanto isso, acerta só a lateral e a nuca. O guia de como deixar o cabelo crescer explica o caminho.',
+        ],
+      },
+      {
+        titulo: 'Brilho ou sem brilho',
+        paragrafos: [
+          'Com pomada de brilho, o cabelo fica alinhado e com cara de molhado, o acabamento dos anos 1920 aos 1950. Com pomada sem brilho, o topo vai para trás mais solto, com textura e cara de cabelo natural.',
+          `Na Silverado, a Pomada Vision, de fixação média com brilho, sai por ${precoProduto('pomada-vision')}, e a Infinity Classic, modeladora, por ${precoProduto('pomada-infinity-80')} o pote de ${produto('pomada-infinity-80').size}. O guia de pomadas explica os tipos e quanto usar.`,
+        ],
+      },
+      {
+        titulo: 'Como pedir',
+        paragrafos: [
+          'Leve uma foto de frente e de perfil e diga três coisas: como quer a lateral (tesoura, taper, degradê ou undercut), a altura da nuca e se vai usar o cabelo com brilho ou sem.',
+        ],
+      },
+      {
+        titulo: 'Na Silverado',
+        paragrafos: [
+          `O slicked back sai pelo preço do corte, ${precoTexto(corte)}, qualquer que seja a lateral, com a nuca e o contorno fechados na navalha. As fotos do corte americano e do corte social, na página de cada um, mostram o topo penteado para trás feito na casa.`,
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        q: 'Qual a diferença entre slicked back e pompadour?',
+        a: 'Os dois vão para trás, mas o pompadour tem o topete alto na frente, com volume feito na escova. No slicked back o topo fica deitado, rente à cabeça, da testa à nuca.',
+      },
+      {
+        q: 'Slicked back precisa de pomada com brilho?',
+        a: 'Não. A pomada com brilho dá o acabamento clássico, de cabelo molhado; a sem brilho deixa o topo para trás com textura e cara de cabelo natural. As duas seguram o penteado.',
+      },
+      {
+        q: 'Qual a diferença entre slicked back e undercut?',
+        a: 'Slicked back é o jeito de pentear o topo: para trás. Undercut é o corte da lateral: curta por igual, separada do topo por uma linha. O slicked back pode ir com undercut, com degradê, em taper ou com a lateral na tesoura.',
+      },
+      {
+        q: 'Slicked back precisa de cabelo comprido?',
+        a: 'Precisa de topo médio, comprido o bastante para deitar para trás sem levantar na coroa. A lateral pode ficar curta. Quem sai de um corte curto deixa o topo crescer antes, acertando só a lateral e a nuca.',
+      },
+      {
+        q: 'Onde fazer slicked back (cabelo penteado para trás) em Goiânia?',
+        a: onde(`O slicked back sai por ${precoTexto(corte)}, com o topo cortado na tesoura para deitar para trás e a nuca e o contorno fechados na navalha, e as pomadas de brilho e sem brilho estão à venda na casa.`),
+      },
+    ],
+    links: [
+      ['Corte americano com foto', '/cortes/americano'],
+      ['Corte social com foto', '/cortes/social'],
+      ['Undercut e corte Peaky Blinders', '/guias/undercut'],
+      ['Pompadour', '/guias/pompadour-masculino'],
+      ['Taper clássico: nuca e costeleta', '/guias/taper-classico-nuca-e-costeleta'],
+      ['Tipos de degradê', '/guias/tipos-de-degrade'],
+      ['Como deixar o cabelo crescer', '/guias/como-deixar-o-cabelo-crescer'],
+      ['Qual pomada usar', '/guias/qual-pomada-usar'],
+      ['Cortes clássicos masculinos', '/guias/cortes-classicos-masculinos'],
+      ['Serviço de corte e preço', '/servicos/corte'],
+    ],
+  }),
+
 ]
 
 /**
@@ -3963,7 +4214,7 @@ export const GUIAS: Guia[] = [
 export const RELACIONADOS_GUIA: Record<string, string[]> = {
   'corte-na-tesoura': ['cabelo-longo-masculino', 'shag-masculino', 'taper-classico-nuca-e-costeleta', 'cortes-classicos-masculinos', 'barbearia-classica'],
   'cabelo-longo-masculino': ['como-deixar-o-cabelo-crescer', 'cabelo-flow-masculino', 'corte-na-tesoura', 'selagem-botox-progressiva-masculina', 'corte-cabelo-cacheado-masculino'],
-  'cortes-classicos-masculinos': ['side-part', 'pompadour-masculino', 'crew-cut-ivy-league-flat-top', 'taper-classico-nuca-e-costeleta', 'cortes-masculinos-por-decada'],
+  'cortes-classicos-masculinos': ['side-part', 'pompadour-masculino', 'slicked-back-masculino', 'crew-cut-ivy-league-flat-top', 'taper-classico-nuca-e-costeleta'],
   'barbearia-classica': ['historia-da-barbearia', 'corte-na-tesoura', 'barba-desenhada', 'cortes-classicos-masculinos', 'tipos-de-barba'],
   'barba-desenhada': ['tipos-de-barba', 'barba-falhada', 'barbearia-classica', 'cabelo-branco-masculino', 'corte-para-cada-rosto'],
   'low-taper': ['tipos-de-degrade', 'curto-com-textura', 'taper-classico-nuca-e-costeleta', 'side-part', 'jit-fade'],
@@ -3973,7 +4224,7 @@ export const RELACIONADOS_GUIA: Record<string, string[]> = {
   'mullet-moderno': ['wolf-cut-masculino', 'shag-masculino', 'tendencias-cortes-masculinos-2027', 'tipos-de-degrade', 'como-deixar-o-cabelo-crescer'],
   'side-part': ['cortes-classicos-masculinos', 'pompadour-masculino', 'low-taper', 'qual-pomada-usar', 'taper-classico-nuca-e-costeleta'],
   'french-crop': ['curto-com-textura', 'low-taper', 'tipos-de-degrade', 'corte-cabelo-crespo-masculino', 'corte-para-cada-rosto'],
-  'undercut': ['tipos-de-degrade', 'pompadour-masculino', 'side-part', 'cortes-masculinos-por-decada', 'qual-pomada-usar'],
+  'undercut': ['slicked-back-masculino', 'pompadour-masculino', 'side-part', 'cortes-masculinos-por-decada', 'qual-pomada-usar'],
   'shag-masculino': ['wolf-cut-masculino', 'mod-cut', 'cabelo-flow-masculino', 'mullet-moderno', 'corte-na-tesoura'],
   'buzz-cut': ['crew-cut-ivy-league-flat-top', 'corte-masculino-para-entradas', 'tipos-de-degrade', 'micropigmentacao-capilar-masculina', 'cortes-classicos-masculinos'],
   'jit-fade': ['tipos-de-degrade', 'corte-cabelo-cacheado-masculino', 'low-taper', 'buzz-cut', 'corte-cabelo-crespo-masculino'],
@@ -3982,27 +4233,29 @@ export const RELACIONADOS_GUIA: Record<string, string[]> = {
   'corte-cabelo-cacheado-masculino': ['jit-fade', 'cabelo-longo-masculino', 'como-deixar-o-cabelo-crescer', 'selagem-botox-progressiva-masculina', 'corte-cabelo-crespo-masculino'],
   'tipos-de-degrade': ['low-taper', 'jit-fade', 'undercut', 'corte-infantil-masculino', 'de-quanto-em-quanto-tempo-cortar-o-cabelo'],
   'como-deixar-o-cabelo-crescer': ['cabelo-longo-masculino', 'cabelo-flow-masculino', 'mod-cut', 'corte-cabelo-cacheado-masculino', 'de-quanto-em-quanto-tempo-cortar-o-cabelo'],
-  'qual-pomada-usar': ['curto-com-textura', 'french-crop', 'side-part', 'pompadour-masculino', 'cabelo-flow-masculino'],
+  'qual-pomada-usar': ['slicked-back-masculino', 'curto-com-textura', 'side-part', 'pompadour-masculino', 'cabelo-flow-masculino'],
   'selagem-botox-progressiva-masculina': ['cabelo-longo-masculino', 'cabelo-branco-masculino', 'corte-cabelo-cacheado-masculino', 'nevou-platinado-masculino', 'permanente-masculino'],
   'cabelo-branco-masculino': ['barba-desenhada', 'barba-falhada', 'micropigmentacao-capilar-masculina', 'nevou-platinado-masculino', 'selagem-botox-progressiva-masculina'],
   'nevou-platinado-masculino': ['cabelo-branco-masculino', 'selagem-botox-progressiva-masculina', 'cabelo-colorido-masculino', 'curto-com-textura', 'permanente-masculino'],
-  'pompadour-masculino': ['cortes-classicos-masculinos', 'side-part', 'historia-da-barbearia', 'undercut', 'qual-pomada-usar'],
+  'pompadour-masculino': ['cortes-classicos-masculinos', 'slicked-back-masculino', 'side-part', 'undercut', 'qual-pomada-usar'],
   'historia-da-barbearia': ['barbearia-classica', 'cortes-classicos-masculinos', 'pompadour-masculino', 'crew-cut-ivy-league-flat-top', 'cortes-masculinos-por-decada'],
   'crew-cut-ivy-league-flat-top': ['buzz-cut', 'cortes-classicos-masculinos', 'historia-da-barbearia', 'side-part', 'tipos-de-degrade'],
-  'micropigmentacao-capilar-masculina': ['corte-masculino-para-entradas', 'transplante-capilar-e-corte', 'cabelo-branco-masculino', 'buzz-cut', 'crew-cut-ivy-league-flat-top'],
+  'micropigmentacao-capilar-masculina': ['corte-masculino-para-entradas', 'transplante-capilar-e-corte', 'protese-capilar-masculina', 'cabelo-branco-masculino', 'buzz-cut'],
   'tipos-de-barba': ['barba-desenhada', 'barba-falhada', 'cabelo-branco-masculino', 'corte-para-cada-rosto', 'pelo-encravado-barba-e-nuca'],
   'de-quanto-em-quanto-tempo-cortar-o-cabelo': ['tipos-de-degrade', 'corte-infantil-masculino', 'cortes-classicos-masculinos', 'como-deixar-o-cabelo-crescer', 'low-taper'],
-  'corte-masculino-para-entradas': ['buzz-cut', 'french-crop', 'transplante-capilar-e-corte', 'micropigmentacao-capilar-masculina', 'corte-para-cada-rosto'],
+  'corte-masculino-para-entradas': ['buzz-cut', 'french-crop', 'transplante-capilar-e-corte', 'micropigmentacao-capilar-masculina', 'protese-capilar-masculina'],
   'curto-com-textura': ['french-crop', 'low-taper', 'qual-pomada-usar', 'tipos-de-degrade', 'tendencias-cortes-masculinos-2027'],
-  'cortes-masculinos-por-decada': ['cortes-classicos-masculinos', 'pompadour-masculino', 'crew-cut-ivy-league-flat-top', 'undercut', 'mullet-moderno'],
+  'cortes-masculinos-por-decada': ['cortes-classicos-masculinos', 'pompadour-masculino', 'slicked-back-masculino', 'crew-cut-ivy-league-flat-top', 'undercut'],
   'permanente-masculino': ['corte-cabelo-cacheado-masculino', 'selagem-botox-progressiva-masculina', 'nevou-platinado-masculino', 'curto-com-textura', 'cabelo-colorido-masculino'],
   'barba-falhada': ['barba-desenhada', 'tipos-de-barba', 'cabelo-branco-masculino', 'barbearia-classica', 'pelo-encravado-barba-e-nuca'],
   'corte-infantil-masculino': ['de-quanto-em-quanto-tempo-cortar-o-cabelo', 'tipos-de-degrade', 'corte-cabelo-cacheado-masculino', 'buzz-cut', 'curto-com-textura'],
-  'transplante-capilar-e-corte': ['corte-masculino-para-entradas', 'micropigmentacao-capilar-masculina', 'buzz-cut', 'cabelo-branco-masculino', 'barba-falhada'],
+  'transplante-capilar-e-corte': ['corte-masculino-para-entradas', 'micropigmentacao-capilar-masculina', 'protese-capilar-masculina', 'buzz-cut', 'cabelo-branco-masculino'],
   'taper-classico-nuca-e-costeleta': ['cortes-classicos-masculinos', 'side-part', 'low-taper', 'corte-na-tesoura', 'cortes-masculinos-por-decada'],
   'cabelo-colorido-masculino': ['nevou-platinado-masculino', 'cabelo-branco-masculino', 'permanente-masculino', 'selagem-botox-progressiva-masculina', 'micropigmentacao-capilar-masculina'],
   'pelo-encravado-barba-e-nuca': ['barba-desenhada', 'barba-falhada', 'tipos-de-barba', 'tipos-de-degrade', 'corte-cabelo-crespo-masculino'],
   'corte-cabelo-crespo-masculino': ['corte-cabelo-cacheado-masculino', 'french-crop', 'crew-cut-ivy-league-flat-top', 'jit-fade', 'pelo-encravado-barba-e-nuca'],
+  'protese-capilar-masculina': ['micropigmentacao-capilar-masculina', 'transplante-capilar-e-corte', 'corte-masculino-para-entradas', 'buzz-cut', 'cabelo-branco-masculino'],
+  'slicked-back-masculino': ['pompadour-masculino', 'undercut', 'cortes-classicos-masculinos', 'qual-pomada-usar', 'taper-classico-nuca-e-costeleta'],
 }
 
 /**

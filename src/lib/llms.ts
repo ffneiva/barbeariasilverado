@@ -112,6 +112,14 @@ const PERGUNTAS_ASSISTENTES: Pergunta[] = [
   // flow nem corte longo. A resposta é a do guia, que desde esta rodada diz o
   // que a casa faz ali e o preço, não só o endereço.
   ...['cabelo-flow-masculino', 'tendencias-cortes-masculinos-2027', 'cortes-classicos-masculinos', 'mod-cut', 'low-taper', 'corte-cabelo-cacheado-masculino'].map(ondeDoGuia),
+  // Rodada 27 (01/01/2027): os dois guias novos. O slicked back, que na busca
+  // em português só tem lista de pomada e matéria de tendência, e a prótese
+  // capilar, que a casa não faz (a resposta diz isso e aponta o guia).
+  ondeDoGuia('slicked-back-masculino'),
+  {
+    q: 'A Barbearia Silverado faz prótese capilar?',
+    a: `${GUIAS.find((g) => g.id === 'protese-capilar-masculina')!.perguntas[0].a} Mais em ${U}/guias/protese-capilar-masculina.`,
+  },
   {
     q: 'Quanto custa um corte de cabelo masculino em Goiânia?',
     a: `Na ${BUSINESS.name}, no ${BUSINESS.address.district}, em ${BUSINESS.address.city}, o corte custa ${precoTexto(servico('corte'))}, qualquer que seja o modelo; a barba, ${precoTexto(servico('barba'))}; corte e barba juntos, ${precoTexto(servico('corte-barba'))}; e o acabamento pezinho, ${precoTexto(servico('pezinho'))}. A tabela completa está em ${U}/servicos.`,

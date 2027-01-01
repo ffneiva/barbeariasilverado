@@ -45,6 +45,11 @@ const PROFILES = {
   // a coluna do texto, então 1280 cobre a tela de densidade dupla e 640 o
   // celular. Fonte, autor e licença de cada uma em CREDITOS-IMAGENS.md.
   livre: { widths: [640, 1280], quality: 62, avif: 50 },
+  // Rodada 27: gravura em metal com muita hachura (a prancha de perucas da
+  // Encyclopédie). No AVIF 50 as linhas finas perdiam mais de 0,5 dB para o
+  // WebP; o AVIF começa mais alto e desce de 2 em 2 até caber abaixo de 90%
+  // do WebP, como nas outras.
+  gravura: { widths: [640, 1280], quality: 62, avif: 60 },
 }
 
 /** O AVIF tem que sair abaixo de 90% do WebP de mesma largura (validar-seo.mjs confere). */
@@ -128,6 +133,9 @@ const LIVRES = new Set([
   'tesoura-de-corte-e-pente-sobre-toalha',
   'navalha-tesoura-e-pente-sobre-pano-preto',
   'navalha-de-lamina-trocavel-cabo-de-madeira',
+  // Rodada 27 (01/01/2027): prancha de perucas da Encyclopédie (Wellcome
+  // Collection, domínio público) no guia de prótese capilar.
+  'perucas-prancha-perruquier-barbier-enciclopedia-1762',
 ])
 
 /**
@@ -136,7 +144,11 @@ const LIVRES = new Set([
  */
 const ILUSTRACOES = new Set(['formatos-de-rosto-masculino-esquema'])
 
+/** Imagens livres que são gravura de hachura fina (perfil `gravura`). */
+const GRAVURAS = new Set(['perucas-prancha-perruquier-barbier-enciclopedia-1762'])
+
 function profileFor(name) {
+  if (GRAVURAS.has(name)) return PROFILES.gravura
   if (LIVRES.has(name) || ILUSTRACOES.has(name)) return PROFILES.livre
   if (name.startsWith('corte-')) return PROFILES.cut
   if (name.startsWith('produto-')) return PROFILES.product

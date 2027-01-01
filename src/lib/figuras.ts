@@ -432,6 +432,23 @@ export const LIVRES = {
     licenca: PEXELS,
     fonte: 'https://www.pexels.com/photo/a-sharp-straight-razor-9456810/',
   },
+  // Rodada 27 (01/01/2027). Prancha da Encyclopédie na Wellcome Collection
+  // (V0019611EL, marca de domínio público, conferida na API do catálogo),
+  // recortada na parte de cima (figuras 1 a 9), para a imagem não passar de
+  // 280 kB em 1280 px. O retrato de Rudolph Valentino (Bain News Service,
+  // domínio público) ficou de fora: pessoa famosa num site comercial, mesma
+  // decisão das fotos de Elvis Presley e Jack Kerouac (CREDITOS-IMAGENS.md).
+  perucasEnciclopedia: {
+    imagem: 'perucas-prancha-perruquier-barbier-enciclopedia-1762',
+    alt: 'Gravura antiga com perucas do século 18 numeradas, umas vistas por dentro, com a trama da base aparente, e outras por trás, com cachos, rabichos e um saco de laço para o cabelo',
+    legenda:
+      'Parte de cima da prancha VII de "Perruquier Barbier, Perruques", da Encyclopédie de Diderot e d\'Alembert: perucas do século 18 vistas por dentro, com a trama da base em que o cabelo é preso, e por trás, com cachos e rabichos. Gravura de Robert Bénard a partir de desenho de Lucotte, datada de 1762 no catálogo. Wellcome Collection, domínio público, recortada.',
+    casa: false,
+    autor: 'Robert Bénard',
+    credito: 'Robert Bénard, a partir de J. R. Lucotte. Wellcome Collection, domínio público',
+    licenca: DOMINIO_PUBLICO,
+    fonte: 'https://wellcomecollection.org/works/jp8qjpja',
+  },
 } satisfies Record<string, Figura>
 
 /**

@@ -220,6 +220,7 @@ const G = {
   colorido: ['Cabelo colorido (a casa não faz)', '/guias/cabelo-colorido-masculino'],
   encravado: ['Pelo encravado na barba e na nuca', '/guias/pelo-encravado-barba-e-nuca'],
   crespo: ['Corte para cabelo crespo', '/guias/corte-cabelo-crespo-masculino'],
+  slicked: ['Slicked back, o penteado para trás', '/guias/slicked-back-masculino'],
 } satisfies Record<string, [string, string]>
 
 /** Guias que tratam do assunto de cada serviço (só onde o guia fala dele). */
@@ -244,8 +245,8 @@ const GUIAS_DO_CORTE: Record<string, [string, string][]> = {
   'skin-fade': [G.degrade, G.crespo, G.encravado],
   'degrade-v': [G.degrade],
   mullet: [G.mullet, G.decada],
-  social: [G.sidePart, G.taper, G.classicos],
-  americano: [G.sidePart, G.taper, G.classicos, G.crew],
+  social: [G.sidePart, G.slicked, G.taper, G.classicos],
+  americano: [G.slicked, G.sidePart, G.taper, G.classicos, G.crew],
   militar: [G.buzz, G.classicos, G.crew, G.entradas],
 }
 
@@ -438,9 +439,12 @@ function perguntasDoServico(s: Service): Pergunta[] {
       q: `Quanto tempo demora ${artigo}?`,
       a: `Na ${BUSINESS.name}, ${artigo} leva em média ${s.minutes} minutos.${TEMPO_MUDA[s.id] ?? ''}`,
     },
+    // Rodada 27: a resposta era a mesma em 8 FAQPage (aviso do validar-seo
+    // desde a rodada 25). Agora diz o serviço e o tempo de cadeira dele, de
+    // SERVICES; a regra (encaixe sem hora marcada) não muda.
     {
       q: agendar,
-      a: `Não é obrigatório: na ${BUSINESS.name} dá para chegar e fazer o encaixe. Mandar mensagem no WhatsApp antes evita espera, porque o barbeiro responde com um horário livre.`,
+      a: `Não é obrigatório: na ${BUSINESS.name} dá para chegar e fazer o encaixe. Como ${artigo} ocupa a cadeira por cerca de ${s.minutes} minutos, mandar mensagem no WhatsApp antes evita espera: o barbeiro responde com um horário livre que comporte o serviço.`,
     },
     {
       q: `Onde fazer ${onde} em Goiânia?`,
@@ -721,7 +725,9 @@ export const PAGINAS_CORTE: PaginaCorte[] = CUTS.map((c) => ({
     GUIA_CORTE[c.id].pergunta,
     {
       q: `Precisa agendar o corte ${c.name} na ${BUSINESS.name}?`,
-      a: `Não é obrigatório: na ${BUSINESS.name} dá para chegar e fazer o encaixe. Mandar mensagem no WhatsApp ${BUSINESS.phoneDisplay} antes evita espera.`,
+      // Rodada 27: a resposta era a mesma nas 9 páginas de corte; agora leva
+      // o nome do corte e o tempo do corte de SERVICES.
+      a: `Não é obrigatório: na ${BUSINESS.name} dá para chegar e fazer o encaixe para o ${c.name}, que leva em média ${corte.minutes} minutos, como todo corte. Mandar mensagem no WhatsApp ${BUSINESS.phoneDisplay} antes evita espera, e em ${BUSINESS.url.replace('https://', '')}/agendar dá para escolher dia e hora.`,
     },
   ],
 }))
@@ -877,7 +883,9 @@ export const PERGUNTAS_GOIANIA: Pergunta[] = [
  * guia da micropigmentação capilar (rodada 6), guia do permanente (rodada 13:
  * a tabela não tem química que forme cacho) e guia do transplante capilar
  * (rodada 16: é cirurgia, feita por médico) e guia do cabelo colorido
- * (rodada 20: cor fantasia pede descoloração, que a casa não faz). Risquinho e desenho ficam de fora de
+ * (rodada 20: cor fantasia pede descoloração, que a casa não faz) e guia da
+ * prótese capilar (rodada 27: a tabela não tem prótese, nem colagem nem
+ * manutenção de peça). Risquinho e desenho ficam de fora de
  * propósito: a casa faz sob consulta. Plano e mensalidade também: o Lucas não
  * quer conteúdo sobre isso (a resposta curta continua no FAQ).
  */
@@ -917,6 +925,12 @@ export const NAO_FAZ: { titulo: string; texto: string; link: [string, string] }[
     texto:
       'A Silverado não faz transplante capilar nem implante de barba: é cirurgia, feita por médico em clínica. O guia explica o que é, quando dá para voltar a cortar e o que a casa faz depois da liberação do cirurgião.',
     link: ['Transplante capilar e o corte de cabelo', '/guias/transplante-capilar-e-corte'],
+  },
+  {
+    titulo: 'Prótese capilar',
+    texto:
+      'A Silverado não faz prótese capilar, a peça de fios presa com adesivo sobre a área calva, nem a colagem ou a manutenção dela. O guia explica o que é, os cuidados com a peça e o que a casa faz de mais próximo.',
+    link: ['Prótese capilar masculina', '/guias/protese-capilar-masculina'],
   },
 ]
 

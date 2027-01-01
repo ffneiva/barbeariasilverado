@@ -3,9 +3,9 @@
  * devolvem { dados } normalizado ou { campos } com o código de cada erro.
  * Códigos: obrigatorio, centavos, quantidade, item-desconhecido, item-inativo,
  * itens, dia, dia-futuro, dia-antigo, hora, pagamento, pagamentos-soma,
- * telefone, nome, texto-longo, categoria, mes, cliente, tipo, escopos, numero.
+ * telefone, nome, texto-longo, categoria, mes, cliente, tipo, numero.
  */
-import { CATEGORIAS, ESCOPOS, FORMAS, normalizarTelefone, ratear, somarDias } from './calculo.mjs'
+import { CATEGORIAS, FORMAS, normalizarTelefone, ratear, somarDias } from './calculo.mjs'
 
 /** Tira caracteres de controle e espaços repetidos; corta no máximo. */
 export const limpar = (v, max = 120) => String(v ?? '').replace(/\p{Cc}/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, max)
@@ -223,14 +223,31 @@ export function validarAjustes(c) {
   return resultado(campos, dados)
 }
 
-/** POST /fixos (completo) ou PUT /fixos/{id} (parcial). */
-export function validarFixo(c, { parcial = false } = {}) {
+/** Origens de um custo: lançado à mão ou vindo do extrato do banco (importação futura). */
+export const ORIGENS_CUSTO = ['manual', 'banco']
+/** Custo pode ser lançado até 62 dias à frente (conta agendada) e até 400 para trás. */
+const DIAS_CUSTO_FRENTE = 62
+
+/**
+ * POST /fixos (completo) ou PUT /fixos/{id} (parcial): custo com o dia em que
+ * foi pago. Sem dia, aceita o mês antigo (mes) e usa o dia 1 (ou hoje, no mês
+ * corrente).
+ */
+export function validarFixo(c, { parcial = false, hoje } = {}) {
   const campos = {}
   if (!ehObjeto(c)) return { campos: { corpo: 'obrigatorio' } }
   const dados = {}
-  if (!parcial) {
+  let dia = c.dia
+  if (dia == null && c.mes != null) {
     if (!ehMes(c.mes)) campos.mes = 'mes'
-    dados.mes = c.mes
+    else dia = hoje && c.mes === hoje.slice(0, 7) ? hoje : `${c.mes}-01`
+  }
+  if (dia == null && !parcial && !campos.mes) dia = hoje
+  if (dia != null) {
+    if (!ehDia(dia)) campos.dia = 'dia'
+    else if (hoje && dia > somarDias(hoje, DIAS_CUSTO_FRENTE)) campos.dia = 'dia-futuro'
+    else if (hoje && dia < somarDias(hoje, -DIAS_PARA_TRAS)) campos.dia = 'dia-antigo'
+    dados.dia = dia
   }
   if (!parcial || c.categoria !== undefined) {
     if (!CATEGORIAS.includes(c.categoria)) campos.categoria = 'categoria'
@@ -240,38 +257,21 @@ export function validarFixo(c, { parcial = false } = {}) {
     if (!ehCentavos(c.valorCentavos, 10000000)) campos.valorCentavos = 'centavos'
     dados.valorCentavos = c.valorCentavos
   }
-  if (c.descricao !== undefined) {
+  if (c.descricao !== undefined || !parcial) {
     if (c.descricao != null && (!texto(c.descricao) || c.descricao.length > 60)) campos.descricao = 'texto-longo'
     dados.descricao = limpar(c.descricao, 60)
   }
+  if (c.forma !== undefined || !parcial) {
+    if (c.forma != null && c.forma !== '' && !FORMAS.includes(c.forma)) campos.forma = 'pagamento'
+    dados.forma = c.forma || null
+  }
+  if (!parcial) {
+    const origem = c.origem ?? 'manual'
+    if (!ORIGENS_CUSTO.includes(origem)) campos.origem = 'origem'
+    dados.origem = origem
+    if (c.idExterno != null && c.idExterno !== '' && (!texto(c.idExterno) || c.idExterno.length > 80)) campos.idExterno = 'texto-longo'
+    dados.idExterno = c.idExterno ? limpar(c.idExterno, 80) : null
+  }
   if (dados.categoria === 'outros' && !dados.descricao && !parcial) campos.descricao = 'obrigatorio'
   return resultado(campos, dados)
-}
-
-/** POST /rascunhos. */
-export function validarRascunho(c) {
-  const campos = {}
-  if (!ehObjeto(c)) return { campos: { corpo: 'obrigatorio' } }
-  if (!texto(c.texto) || !c.texto.trim()) campos.texto = 'obrigatorio'
-  else if (c.texto.length > 2000) campos.texto = 'texto-longo'
-  if (c.origem != null && (!texto(c.origem) || c.origem.length > 30)) campos.origem = 'texto-longo'
-  if (c.idExterno != null && (!texto(c.idExterno) || c.idExterno.length > 80)) campos.idExterno = 'texto-longo'
-  if (c.recebidoEm != null && (!texto(c.recebidoEm) || Number.isNaN(Date.parse(c.recebidoEm)))) campos.recebidoEm = 'dia'
-  // Texto livre guarda quebras de linha (transcrição), sem os demais controles.
-  const t = texto(c.texto) ? c.texto.replace(/[^\P{Cc}\n]/gu, ' ').trim().slice(0, 2000) : ''
-  return resultado(campos, {
-    texto: t, origem: limpar(c.origem, 30), idExterno: c.idExterno ? limpar(c.idExterno, 80) : null,
-    recebidoEm: c.recebidoEm ? new Date(c.recebidoEm).toISOString() : null,
-  })
-}
-
-/** POST /chaves. */
-export function validarChaveNova(c) {
-  const campos = {}
-  if (!ehObjeto(c)) return { campos: { corpo: 'obrigatorio' } }
-  const nome = limpar(c.nome, 60)
-  if (!nome) campos.nome = 'obrigatorio'
-  const escopos = c.escopos ?? undefined
-  if (escopos !== undefined && (!Array.isArray(escopos) || !escopos.length || escopos.some((e) => typeof e !== 'string' || !Object.hasOwn(ESCOPOS, e)))) campos.escopos = 'escopos'
-  return resultado(campos, { nome, escopos: escopos ? [...new Set(escopos)] : null })
 }

@@ -7,7 +7,7 @@
  *
  * Abre http://localhost:4195/painel/ . Entre com qualquer senha:
  *   lucas@teste    papel gestao (cai direto na Gestão)
- *   felipe@teste   papel admin (vê também Usuários e Chaves)
+ *   felipe@teste   papel admin (vê também Usuários)
  *   leitura@teste  papel leitura (não vê a Gestão)
  *
  * /api/gestao/* passa pelo MESMO código da Lambda (api/gestao/rotas.mjs) com o
@@ -98,9 +98,13 @@ async function exemplo(chamar) {
       } else await chamar('POST', '/atendimentos', corpo)
     }
   }
-  for (const [categoria, valorCentavos, descricao] of [['aluguel', 120000], ['agua', 9870], ['energia', 21040], ['internet', 9990], ['mei', 7590], ['outros', 4500, 'produto de limpeza']]) {
-    await chamar('POST', '/fixos', { mes: '2026-11', categoria, valorCentavos, ...(descricao ? { descricao } : {}) })
+  // Contas com o dia em que foram pagas (novembro e dezembro); janeiro fica vazio para aparecerem as sugestões.
+  for (const mes of ['2026-11', '2026-12']) {
+    for (const [dia, categoria, valorCentavos, descricao, forma] of [['05', 'aluguel', 120000, '', 'pix'], ['12', 'agua', mes === '2026-11' ? 9870 : 10430, '', 'pix'], ['15', 'energia', mes === '2026-11' ? 21040 : 23810, '', 'debito'], ['10', 'internet', 9990, '', 'debito'], ['20', 'mei', 7590, '', 'pix'], ['08', 'outros', 4500, 'Produto de limpeza', 'dinheiro']]) {
+      await chamar('POST', '/fixos', { dia: `${mes}-${dia}`, categoria, valorCentavos, forma, ...(descricao ? { descricao } : {}) })
+    }
   }
+  await chamar('POST', '/fixos', { dia: '2026-12-18', categoria: 'outros', valorCentavos: 38000, descricao: 'Lâminas e toalhas', forma: 'pix' })
 }
 
 export async function iniciar({ porta = 4195, comExemplo = false, silencioso = false } = {}) {
@@ -156,8 +160,6 @@ export async function iniciar({ porta = 4195, comExemplo = false, silencioso = f
     repo,
     verificarToken: (t) => (t.startsWith('dev.') ? { sub: t.slice(4), v: 1 } : null),
     buscarUsuario: async (email) => USUARIOS.get(email) ?? null,
-    pimenta: 'pimenta-so-para-desenvolvimento',
-    espera: async () => {},
     log: silencioso ? () => {} : (x) => { if (x.status >= 400) console.log('[gestao]', JSON.stringify(x)) },
   })
   if (comExemplo) {

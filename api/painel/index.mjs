@@ -15,11 +15,14 @@
  * Rotas:
  *   POST /e          evento do site (público, sem dado pessoal)
  *   POST /login      { email, senha } → { token, email, nome, papel }
- *   GET  /resumo     ?dias=1..90 indicadores do período + período anterior,
+ *   GET  /resumo     ?de=AAAA-MM-DD&ate=AAAA-MM-DD (dias de Brasília, até
+ *                    MAX_DIAS) ou ?dias=N (os últimos N dias até hoje)
+ *                    indicadores do período + período anterior (o mesmo
+ *                    número de dias logo antes de `de`),
  *                    de onde vêm os contatos (contatosOrigem) e os últimos
  *                    contatos com a jornada (ultimosContatos)
- *   GET  /visitantes ?dias=…     cada visitante (anônimo) com o caminho dele
- *   GET  /contatos   ?dias=…     contatos (idas com clique para falar) com a
+ *   GET  /visitantes ?de=&ate= ou ?dias=…  cada visitante (anônimo) com o caminho dele
+ *   GET  /contatos   ?de=&ate= ou ?dias=…  contatos (idas com clique para falar) com a
  *                    jornada inteira (jornadas), os números (agregados) e,
  *                    como antes, um item por clique (contatos)
  *   POST /senha      { atual, nova } troca a senha (derruba as outras sessões)
@@ -522,6 +525,63 @@ const SESSAO_MAX = 6 * 3600 * 1000
 const iso = (e) => semId(e.em)
 const diaMenos = (dia, n) => new Date(Date.parse(`${dia}T12:00:00Z`) - n * 86400000).toISOString().slice(0, 10)
 
+// ── Período pedido ─────────────────────────────────────────────────────────
+/**
+ * Maior período aceito, em dias. O /resumo lê 2 × dias + 60 dias (um Query
+ * do DynamoDB por dia, em paralelo), mas nunca além dos 13 meses do TTL
+ * (DIAS_GUARDADOS): com 366, são no máximo ~460 consultas pequenas (os sites
+ * gravam dezenas de eventos por dia), abaixo de 1 s e de 1 centavo por mil
+ * aberturas. Um ano inteiro cabe ("Este ano", "12 meses").
+ */
+export const MAX_DIAS = 366
+/** Dias que ainda existem na tabela (TTL de 396 dias, com 1 de folga). */
+export const DIAS_GUARDADOS = 397
+/** Dias de `de` a `ate`, contando os dois. */
+export const diasEntre = (de, ate) => Math.round((Date.parse(`${ate}T12:00:00Z`) - Date.parse(`${de}T12:00:00Z`)) / 86400000) + 1
+const diaValido = (s) => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false
+  const t = Date.parse(`${s}T12:00:00Z`)
+  return !Number.isNaN(t) && new Date(t).toISOString().slice(0, 10) === s
+}
+/**
+ * O período de uma consulta: `?de=AAAA-MM-DD&ate=AAAA-MM-DD` (dias de
+ * Brasília) ou, como antes, `?dias=N` (os últimos N dias até hoje). `ate` no
+ * futuro (ou ausente) vira hoje. Devolve `{ de, ate, dias }` ou
+ * `{ erro, mensagem }` (resposta 400).
+ */
+export function periodo(q = {}, hojeIso = new Date().toISOString()) {
+  const { dia: hoje } = horaLocal(hojeIso)
+  const temData = (q.de ?? '') !== '' || (q.ate ?? '') !== ''
+  if (!temData) {
+    const dias = Math.min(MAX_DIAS, Math.max(1, Math.floor(Number(q.dias ?? 30)) || 30))
+    return { de: diaMenos(hoje, dias - 1), ate: hoje, dias }
+  }
+  const de = String(q.de ?? '')
+  const ate0 = String(q.ate ?? '') || hoje
+  if (!diaValido(de)) return { erro: 'data', mensagem: 'Data inicial (de) inválida: use AAAA-MM-DD.' }
+  if (!diaValido(ate0)) return { erro: 'data', mensagem: 'Data final (ate) inválida: use AAAA-MM-DD.' }
+  const ate = ate0 > hoje ? hoje : ate0
+  if (de > ate) return { erro: 'periodo', mensagem: de > hoje ? 'A data inicial (de) está no futuro.' : 'A data inicial (de) é depois da final (ate).' }
+  const dias = diasEntre(de, ate)
+  if (dias > MAX_DIAS) return { erro: 'periodo', mensagem: `O período pode ter até ${MAX_DIAS} dias (pedido: ${dias}).` }
+  return { de, ate, dias }
+}
+/** Aceita um número de dias (até hoje, como antes) ou um período `{ de, ate }`. */
+function comoPeriodo(p, hojeIso) {
+  const r = typeof p === 'number' ? periodo({ dias: p }, hojeIso) : periodo(p, hojeIso)
+  if (r.erro) throw new Error(r.mensagem)
+  return r
+}
+/**
+ * Os dias que uma rota lê (AAAA-MM-DD, `de` e `ate`): /visitantes só o
+ * período; /contatos o período e o histórico; /resumo também o período
+ * anterior com o histórico dele (ver diasLidos).
+ */
+export function janelaLida(p, rota) {
+  const antes = rota === 'resumo' ? p.dias + HISTORICO_DIAS : rota === 'contatos' ? HISTORICO_DIAS : 0
+  return { de: diaMenos(p.de, antes), ate: p.ate }
+}
+
 /**
  * Idas ao site (sessões). Eventos do mesmo visitante com a mesma `sessao`
  * (aba do navegador; até 6 horas sem evento); sem `sessao` (eventos antigos),
@@ -862,11 +922,10 @@ function jornadaCurta(j) {
  * diasLidos(dias, 'resumo') dias: o período e o anterior, cada um com o seu
  * histórico de HISTORICO_DIAS (o mesmo que o /contatos usa).
  */
-export function resumoCompleto(todos, dias, hojeIso = new Date().toISOString()) {
-  const { dia: hoje } = horaLocal(hojeIso)
-  const corte = diaMenos(hoje, dias - 1)
+export function resumoCompleto(todos, per, hojeIso = new Date().toISOString()) {
+  const { de: corte, ate: hoje, dias } = comoPeriodo(per, hojeIso)
   const fimAnt = diaMenos(corte, 1)
-  const corteAnt = diaMenos(hoje, 2 * dias - 1)
+  const corteAnt = diaMenos(corte, dias)
   const ev = preparar(todos)
   // Cada período analisado com a própria janela de histórico.
   const an = analisar(comHistorico(ev, corte, hoje))
@@ -874,8 +933,8 @@ export function resumoCompleto(todos, dias, hojeIso = new Date().toISOString()) 
   const atual = ev.filter((e) => e.dia >= corte && e.dia <= hoje)
   const anterior = ev.filter((e) => e.dia >= corteAnt && e.dia <= fimAnt)
   // As idas já montadas servem aos indicadores (não monta de novo).
-  const base = indicadores(atual, dias, hojeIso, an.idas.filter((i) => i.dia >= corte && i.dia <= hoje))
-  const ant = indicadores(anterior, dias, new Date(Date.parse(hojeIso) - dias * 86400000).toISOString(), anAnt.idas.filter((i) => i.dia >= corteAnt && i.dia <= fimAnt))
+  const base = indicadores(atual, dias, hojeIso, an.idas.filter((i) => i.dia >= corte && i.dia <= hoje), hoje)
+  const ant = indicadores(anterior, dias, hojeIso, anAnt.idas.filter((i) => i.dia >= corteAnt && i.dia <= fimAnt), fimAnt)
   const js = jornadas(null, corte, hoje, an)
   const jsAnt = jornadas(null, corteAnt, fimAnt, anAnt)
   const ids = idasDoPeriodo(an.idas, corte, hoje)
@@ -885,7 +944,7 @@ export function resumoCompleto(todos, dias, hojeIso = new Date().toISOString()) 
   for (const j of js) { const d = porDia.get(horaLocal(j.em).dia); if (d) d.contatos++ }
   for (const i of ids) { const d = porDia.get(i.dia); if (d) d.idas++ }
   return {
-    dias, geradoEm: hojeIso, ...base,
+    dias, de: corte, ate: hoje, anteriorDe: corteAnt, anteriorAte: fimAnt, geradoEm: hojeIso, ...base,
     serieContatos: [...porDia.values()],
     origensContato: contatosOrigem.porOrigem.map((o) => ({ nome: o.nome, total: o.contatos })),
     anterior: ant.totais,
@@ -902,9 +961,8 @@ export function resumoCompleto(todos, dias, hojeIso = new Date().toISOString()) 
  * por clique) fica como antes, para os painéis antigos, mas com a origem da
  * ida em que a pessoa clicou.
  */
-export function contatosCompleto(todos, dias, hojeIso = new Date().toISOString(), limite = 500) {
-  const { dia: hoje } = horaLocal(hojeIso)
-  const corte = diaMenos(hoje, dias - 1)
+export function contatosCompleto(todos, per, hojeIso = new Date().toISOString(), limite = 500) {
+  const { de: corte, ate: hoje, dias } = comoPeriodo(per, hojeIso)
   const ev = comHistorico(preparar(todos), corte, hoje)
   const an = analisar(ev)
   const js = jornadas(null, corte, hoje, an)
@@ -921,7 +979,7 @@ export function contatosCompleto(todos, dias, hojeIso = new Date().toISOString()
       }
     })
   return {
-    dias,
+    dias, de: corte, ate: hoje,
     tipos: [...CONTATOS],
     contatos: cliques,
     jornadas: js.slice(0, limite),
@@ -948,7 +1006,7 @@ const faixas = (valores, tabela) => tabela.map(([de, ate, nome]) => ({ nome, tot
  * Indicadores de um período. `eventos` já filtrados pelo período. `idasProntas`
  * (opcional): as idas do período já montadas por analisar(), para não montar de novo.
  */
-export function indicadores(brutos, dias, hojeIso = new Date().toISOString(), idasProntas) {
+export function indicadores(brutos, dias, hojeIso = new Date().toISOString(), idasProntas, fim = horaLocal(hojeIso).dia) {
   const eventos = preparar(brutos)
   const visitas = eventos.filter((e) => e.tipo === 'visita')
   const contatos = eventos.filter((e) => CONTATOS.has(e.tipo))
@@ -972,7 +1030,6 @@ export function indicadores(brutos, dias, hojeIso = new Date().toISOString(), id
   const pessoas = [...primeira.values()]
   const novos = new Set(visitas.filter((e) => e.novo).map((e) => e.visitante))
 
-  const { dia: hoje } = horaLocal(hojeIso)
   const serie = []
   const porDia = new Map()
   for (const e of eventos) {
@@ -981,7 +1038,7 @@ export function indicadores(brutos, dias, hojeIso = new Date().toISOString(), id
     else porDia.set(e.dia, [e])
   }
   for (let i = dias - 1; i >= 0; i--) {
-    const d = new Date(Date.parse(`${hoje}T12:00:00Z`) - i * 86400000).toISOString().slice(0, 10)
+    const d = diaMenos(fim, i)
     const doDia = porDia.get(d) ?? []
     const vis = doDia.filter((e) => e.tipo === 'visita')
     const ponto = {
@@ -1283,13 +1340,15 @@ async function aws() {
   return sdk
 }
 
-async function eventosDoPeriodo(dias) {
+/** Eventos dos dias `de` a `ate` (um Query por dia; dias além do TTL não são lidos). */
+async function eventosDoPeriodo({ de, ate }) {
   const { cli, QueryCommand, unmarshall } = await aws()
   const { dia: hoje } = horaLocal(new Date().toISOString())
+  const inicio0 = de > diaMenos(hoje, DIAS_GUARDADOS) ? de : diaMenos(hoje, DIAS_GUARDADOS)
   const saida = []
   const consultas = []
-  for (let i = 0; i < dias; i++) {
-    const d = new Date(Date.parse(`${hoje}T12:00:00Z`) - i * 86400000).toISOString().slice(0, 10)
+  for (let i = 0, n = diasEntre(inicio0, ate); i < n; i++) {
+    const d = diaMenos(ate, i)
     consultas.push(
       (async () => {
         let inicio
@@ -1416,20 +1475,19 @@ export async function handler(evento) {
 
   const u = await autenticado(evento)
   if (!u) return resposta(401, { erro: 'sessao' })
-  const dias = Math.min(90, Math.max(1, Number(evento.queryStringParameters?.dias ?? 30) || 30))
-
-  if (metodo === 'GET' && rota === '/resumo') {
-    // O período e o anterior, cada um com o seu histórico (o mesmo do /contatos).
-    return resposta(200, resumoCompleto(await eventosDoPeriodo(diasLidos(dias, 'resumo')), dias))
-  }
-
-  if (metodo === 'GET' && rota === '/visitantes') {
-    return resposta(200, { dias, visitantes: listaVisitantes(await eventosDoPeriodo(dias)) })
-  }
-
-  if (metodo === 'GET' && rota === '/contatos') {
+  if (metodo === 'GET' && (rota === '/resumo' || rota === '/visitantes' || rota === '/contatos')) {
+    const agoraIso = new Date().toISOString()
+    const p = periodo(evento.queryStringParameters ?? {}, agoraIso)
+    if (p.erro) return resposta(400, p)
+    if (rota === '/resumo') {
+      // O período e o anterior, cada um com o seu histórico (o mesmo do /contatos).
+      return resposta(200, resumoCompleto(await eventosDoPeriodo(janelaLida(p, 'resumo')), p, agoraIso))
+    }
+    if (rota === '/visitantes') {
+      return resposta(200, { dias: p.dias, de: p.de, ate: p.ate, visitantes: listaVisitantes(await eventosDoPeriodo(p)) })
+    }
     // O período e o histórico (HISTORICO_DIAS).
-    return resposta(200, contatosCompleto(await eventosDoPeriodo(diasLidos(dias, 'contatos')), dias))
+    return resposta(200, contatosCompleto(await eventosDoPeriodo(janelaLida(p, 'contatos')), p, agoraIso))
   }
 
   if (metodo === 'POST' && rota === '/senha') {

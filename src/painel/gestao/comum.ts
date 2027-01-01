@@ -1,8 +1,8 @@
 // Peças comuns das telas da gestão: formatação, mensagens de erro e avisos.
-import { brasilia, diasEntre, reais, NOMES_CATEGORIAS, NOMES_FORMAS } from '../../../api/gestao/calculo.mjs'
+import { brasilia, diasEntre, reais, somarDias, NOMES_CATEGORIAS, NOMES_FORMAS } from '../../../api/gestao/calculo.mjs'
 import type { Categoria, Forma } from '../../../api/gestao/calculo.mjs'
 import { E, ErroGestao } from './api'
-import type { Atendimento, Pagamento } from './api'
+import type { Pagamento } from './api'
 
 export const esc = (v: unknown) => E.ctx.util.esc(v)
 export { reais }
@@ -14,6 +14,13 @@ export const nomeMes = (mes: string) => `${MESES[Number(mes.slice(5, 7)) - 1]} d
 export const nomeMesCurto = (mes: string) => MESES[Number(mes.slice(5, 7)) - 1]
 const SEMANA = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado']
 export const diaCurto = (d: string) => `${d.slice(8)}/${d.slice(5, 7)}`
+const SEMANA_M = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado']
+/** "Hoje", "Ontem", "Quinta, 14/01" (com o ano se for outro). */
+export function nomeDia(d: string, h = hoje()) {
+  if (d === h) return 'Hoje'
+  if (d === somarDias(h, -1)) return 'Ontem'
+  return `${SEMANA_M[new Date(`${d}T12:00:00Z`).getUTCDay()]}, ${diaCurto(d)}${d.slice(0, 4) !== h.slice(0, 4) ? `/${d.slice(2, 4)}` : ''}`
+}
 export const diaSemana = (d: string) => `${SEMANA[new Date(`${d}T12:00:00Z`).getUTCDay()]}, ${diaCurto(d)}`
 /** "hoje", "ontem", "há 12 dias". */
 export function haQuanto(d: string | null) {
@@ -25,7 +32,12 @@ export function haQuanto(d: string | null) {
 export const valorCampo = (c: number | null | undefined) => (c == null ? '' : `${Math.floor(c / 100)},${String(c % 100).padStart(2, '0')}`)
 /** Nas listas cabe só o nome das formas; com valores, para a ficha e os avisos. */
 export const pagamentosTexto = (ps: Pagamento[], comValores = false) => ps.map((p) => (comValores && ps.length > 1 ? `${nomeForma(p.forma)} ${reais(p.valorCentavos)}` : nomeForma(p.forma))).join(' + ')
-export const itensTexto = (a: Atendimento) => a.itens.map((l) => `${l.quantidade > 1 ? `${l.quantidade}× ` : ''}${l.nome}`).join(', ')
+/** "Corte + Barba, 2× Pomada Vision": linhas do mesmo item (o desconto pode dividir uma) aparecem juntas. */
+export function itensTexto(a: { itens: { itemId: string; nome: string; quantidade: number }[] }, sep = ', ') {
+  const q = new Map<string, { nome: string; n: number }>()
+  for (const l of a.itens) q.set(l.itemId, { nome: l.nome, n: (q.get(l.itemId)?.n ?? 0) + l.quantidade })
+  return [...q.values()].map((x) => `${x.n > 1 ? `${x.n}× ` : ''}${x.nome}`).join(sep)
+}
 
 /** "1 visita", "3 visitas", "1 item", "2 itens". */
 export const plural = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : varios}`
@@ -86,31 +98,18 @@ export function aviso(texto: string, acao?: { rotulo: string; fazer: () => void 
   toastTimer = window.setTimeout(() => t.remove(), segundos * 1000)
 }
 
-/** Seletor de mês (← dezembro de 2026 →). */
+/** Barra ‹ Janeiro de 2027 › de uma tela que é sempre por mês (Custos). Sem avançar depois de max. */
 export function seletorMes(mes: string, base: string, max?: string) {
   const [a, m] = mes.split('-').map(Number)
   const ant = m === 1 ? `${a - 1}-12` : `${a}-${String(m - 1).padStart(2, '0')}`
   const prox = m === 12 ? `${a + 1}-01` : `${a}-${String(m + 1).padStart(2, '0')}`
-  return `<div class="g-mes"><a class="botao-icone" href="#gestao/${base}/${ant}" aria-label="Mês anterior">‹</a><strong>${nomeMes(mes)}</strong>${!max || prox <= max ? `<a class="botao-icone" href="#gestao/${base}/${prox}" aria-label="Próximo mês">›</a>` : '<span class="botao-icone vazio" aria-hidden="true"></span>'}</div>`
+  const nome = nomeMes(mes)
+  return `<div class="g-mes"><a class="botao-icone" href="#gestao/${base}/${ant}" aria-label="Mês anterior">‹</a><strong>${nome.charAt(0).toUpperCase()}${nome.slice(1)}</strong>${!max || prox <= max ? `<a class="botao-icone" href="#gestao/${base}/${prox}" aria-label="Próximo mês">›</a>` : '<span class="botao-icone vazio" aria-hidden="true"></span>'}</div>`
 }
 
-/** Variação contra um valor anterior, no estilo do painel. */
-export const variacao = (atual: number, anterior: number, bomSobe = true) => E.ctx.util.delta(atual, anterior, bomSobe, (n) => reais(n))
-
-/**
- * Variação de um valor que pode ser negativo (lucro): (atual − anterior) ÷
- * |anterior|. De +R$ 1.000 para −R$ 3.000 é queda de 400%; de −R$ 1.000 para
- * −R$ 200 é melhora de 80%. Mesmas classes e dica do delta do painel.
- */
-export function variacaoComSinal(atual: number, anterior: number) {
-  const dica = `No período anterior: ${reais(anterior)}&#10;Agora: ${reais(atual)}`
-  if (!anterior && !atual) return '<span class="delta neutro">sem mudança</span>'
-  if (!anterior) return '<span class="delta neutro" tabindex="0" data-tip-l="No período anterior: R$ 0,00">antes: 0</span>'
-  const d = (atual - anterior) / Math.abs(anterior)
-  if (Math.abs(d) < 0.005) return `<span class="delta neutro" tabindex="0" data-tip-l="${dica}">igual</span>`
-  const pct = Math.round(Math.abs(d) * 100).toLocaleString('pt-BR')
-  return `<span class="delta ${d > 0 ? 'bom' : 'ruim'}" tabindex="0" data-tip-l="${dica}"><span aria-hidden="true">${d > 0 ? '▲' : '▼'}</span> ${pct}%</span>`
+/** Botão de lançar, fixo no rodapé (ao alcance do polegar). dia: lançar já nesse dia. */
+export function botaoLancar(opc: { cliente?: string; dia?: string } = {}) {
+  const partes = [opc.dia && opc.dia !== hoje() ? `dia/${opc.dia}` : '', opc.cliente ? `cliente/${opc.cliente}` : ''].filter(Boolean).join('/')
+  const texto = opc.dia && opc.dia !== hoje() ? `Lançar atendimento em ${diaCurto(opc.dia)}` : 'Lançar atendimento'
+  return `<div class="g-rodape-fixo"><a class="botao" href="#gestao/lancar${partes ? `/${partes}` : ''}" data-lancar>${texto}</a></div>`
 }
-
-/** Botão de lançar, fixo no rodapé (ao alcance do polegar). */
-export const botaoLancar = (alvoCliente?: string) => `<div class="g-rodape-fixo"><a class="botao" href="#gestao/lancar${alvoCliente ? `/${alvoCliente}` : ''}" data-lancar>Lançar atendimento</a></div>`

@@ -8,22 +8,25 @@
  *   - 403 e 404 viram a página HTML do site: esta API nunca responde 403 nem
  *     404 (permissão é 401 "permissao", registro inexistente é 422
  *     "nao-encontrado", rota inexistente é 400 "rota").
- *   - Só passam os cabeçalhos da lista: a chave de API vai em
- *     Authorization: Bearer slvg_<id>_<segredo> e a idempotência no corpo
+ *   - Só passam os cabeçalhos da lista: a idempotência vai no corpo
  *     (idExterno).
+ *
+ * Só o login do painel entra (papéis admin e gestao). As chaves de API e os
+ * rascunhos de texto livre foram desativados em 01/2027: a integração futura
+ * com o WhatsApp (Evolution) vai ganhar um desenho próprio quando for a hora.
  *
  * Os logs levam só rota, status, código de erro e duração: nunca corpo,
  * nome de cliente ou texto livre.
  */
-import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
+import { randomBytes, timingSafeEqual } from 'node:crypto'
 import {
-  AJUSTES_PADRAO, CATEGORIAS, ESCOPOS_PADRAO, FORMAS, NOMES_FORMAS,
+  AJUSTES_PADRAO, CATEGORIAS, FORMAS, NOMES_FORMAS,
   brasilia, calcularAtendimento, custoVigente, diasEntre, diasNoMes, estaSumido, indicadoresClientes, intervaloCliente,
   mesDe, normalizar, prazoSumido, resumoCliente, slug, somarDias, somarMeses, sugestoesFixos, totaisMes,
 } from './calculo.mjs'
 import {
-  ehDia, ehMes, validarAjustes, validarAtendimento, validarChaveNova, validarCliente, validarCusto, validarFixo,
-  validarItemEdicao, validarItemNovo, validarListaCustos, validarRascunho,
+  ehDia, ehMes, validarAjustes, validarAtendimento, validarCliente, validarCusto, validarFixo,
+  validarItemEdicao, validarItemNovo, validarListaCustos,
 } from './validacao.mjs'
 import { ErroCondicao } from './repo-memoria.mjs'
 
@@ -35,27 +38,20 @@ const CABECALHOS = {
   'x-robots-tag': 'noindex, nofollow',
 }
 const MAX_CORPO = 16 * 1024
-const LIMITE_POR_MINUTO = 60
 const DIA_S = 86400
-/** Teto de rascunhos pendentes: uma chave vazada não enche o banco nem deixa a tela inicial lenta. */
-const MAX_RASCUNHOS_PENDENTES = 200
-/** Rascunho pendente some sozinho depois deste prazo (TTL), com aviso na lista a partir de 30 dias. */
-const PRAZO_RASCUNHO_DIAS = 90
+/** Período mais longo de uma consulta (um ano e uns dias). */
+const MAX_DIAS_PERIODO = 370
 const MENSAGENS = {
   corpo: 'O corpo precisa ser um objeto JSON de até 16 kB.',
   rota: 'Essa rota não existe. Veja GESTAO.md, seção 5.',
   sessao: 'Sessão terminada. Entre de novo.',
-  chave: 'Chave de API inválida ou revogada.',
+  chave: 'As chaves de API foram desativadas. Entre pelo painel.',
   permissao: 'Este acesso não libera esta ação.',
   versao: 'Alguém mudou este registro antes. Confira e salve de novo.',
   'telefone-existe': 'Já existe um cliente com esse telefone.',
   validacao: 'Confira os campos marcados.',
   'nao-encontrado': 'Registro não encontrado.',
-  'cliente-ambiguo': 'Há mais de um cliente com esse nome. Mande o id ou o telefone.',
-  'rascunho-resolvido': 'Este rascunho já foi conferido ou descartado.',
-  limite: 'Muitas chamadas com esta chave. Espere um pouco.',
-  'rascunhos-cheio': 'Muitas mensagens esperando conferência. Confira ou descarte algumas no painel antes de mandar mais.',
-  'idexterno-rascunho': 'Esta mensagem já chegou como texto livre e espera conferência no painel.',
+  'cliente-ambiguo': 'Há mais de um cliente com esse nome. Escolha na lista.',
   proxy: 'Chame pelo endereço do site.',
   interno: 'Falha inesperada. Nada foi gravado pela metade.',
 }
@@ -72,27 +68,11 @@ const falha = (status, erro, extra) => { throw new ErroApi(status, erro, extra) 
 const invalido = (campos) => falha(422, 'validacao', { campos })
 const naoEncontrado = (campo) => falha(422, 'nao-encontrado', campo ? { campos: { [campo]: 'nao-encontrado' } } : {})
 
-// ── Identificadores e chaves ───────────────────────────────────────────────
+// ── Identificadores ───────────────────────────────────────────────────────
 
 const ALFABETO = '0123456789abcdefghjkmnpqrstvwxyz'
 export function idAleatorio(n = 10) {
   return [...randomBytes(n)].map((b) => ALFABETO[b & 31]).join('')
-}
-export const hashSegredo = (segredo, pimenta) => createHmac('sha256', pimenta).update(segredo).digest('hex')
-/** Chave nova: o texto completo aparece só na resposta; o banco guarda o HMAC. */
-export function gerarChave(pimenta) {
-  const id = idAleatorio(8)
-  const segredo = randomBytes(32).toString('base64url')
-  return { id, chave: `slvg_${id}_${segredo}`, hash: hashSegredo(segredo, pimenta), final: segredo.slice(-4) }
-}
-export function lerChave(texto) {
-  const m = /^slvg_([0-9a-z]{8})_([A-Za-z0-9_-]{43})$/.exec(String(texto ?? ''))
-  return m ? { id: m[1], segredo: m[2] } : null
-}
-function mesmoHash(a, b) {
-  const x = Buffer.from(String(a ?? ''), 'hex')
-  const y = Buffer.from(String(b ?? ''), 'hex')
-  return x.length === 32 && x.length === y.length && timingSafeEqual(x, y)
 }
 function iguais(a, b) {
   const x = Buffer.from(String(a ?? ''))
@@ -107,14 +87,13 @@ function iguais(a, b) {
  *   repo             banco (repo-dynamo.mjs ou repo-memoria.mjs)
  *   verificarToken   token do painel → { sub, v } ou null (verificar da Lambda do painel)
  *   buscarUsuario    email → usuário de silverado-usuarios ou null
- *   pimenta          segredo do HMAC das chaves de API (SEGREDO_CHAVES)
  *   segredoProxy, exigirProxy   cabeçalho x-geo-proxy do CloudFront
  *   papeis           papéis com acesso à gestão (padrão admin e gestao)
  *   agora, log                  relógio e log (injetáveis nos testes)
  */
 export function criarHandler(deps) {
   const {
-    repo, verificarToken, buscarUsuario, pimenta = '', segredoProxy = '', exigirProxy = false,
+    repo, verificarToken, buscarUsuario, segredoProxy = '', exigirProxy = false,
     papeis = ['admin', 'gestao'], agora = () => new Date(), log = () => {},
   } = deps
 
@@ -127,7 +106,8 @@ export function criarHandler(deps) {
   const lerClientes = async () => repo.query('CLIENTES')
   const lerMes = async (mes) => {
     const itens = await repo.query(`MES#${mes}`)
-    return { atendimentos: itens.filter((i) => i.sk.startsWith('A#')), fixos: itens.filter((i) => i.sk.startsWith('F#')) }
+    // Custo gravado antes de ter dia (só o mês) conta como pago no dia 1.
+    return { atendimentos: itens.filter((i) => i.sk.startsWith('A#')), fixos: itens.filter((i) => i.sk.startsWith('F#')).map((f) => (f.dia ? f : { ...f, dia: `${mes}-01` })) }
   }
   const lerAtendimento = async (id) => {
     const m = /^(\d{4})(\d{2})-[0-9a-z]{10}$/.exec(String(id ?? ''))
@@ -148,23 +128,15 @@ export function criarHandler(deps) {
   }
 
   // ── Formatação ──
-  const podeVerClientes = (ctx) => !ctx.chave || ctx.chave.escopos.includes('clientes:ler')
-  /** Chave nunca vê custo nem lucro; sem clientes:ler, também não vê o nome do cliente. */
-  const semCustoParaChave = (ctx, x) => {
-    if (!ctx.chave) return x
-    const { custoCentavos: _c, taxaCentavos: _t, lucroBrutoCentavos: _l, ...resto } = x
-    const cliente = x.cliente && !podeVerClientes(ctx) ? { id: x.cliente.id, ...(x.cliente.novo !== undefined ? { novo: x.cliente.novo } : {}) } : x.cliente
-    return { ...resto, cliente, itens: x.itens.map(({ custoCentavos: _a, lucroCentavos: _b, semCusto: _s, custoInformadoCentavos: _i, ...l }) => l) }
-  }
   function formatar(at, catalogo, ajustes, ctx, extra = {}) {
     const c = calcularAtendimento(at, catalogo, ajustes)
-    return semCustoParaChave(ctx, {
+    return ({
       id: at.id, dia: at.dia, hora: at.hora, versao: at.versao,
       cliente: at.cli ? { id: at.cli, nome: at.clienteNome ?? '', ...(extra.clienteNovo !== undefined ? { novo: extra.clienteNovo } : {}) } : null,
       itens: c.itens.map(({ receitaCentavos: _r, ...l }) => l),
       totalCentavos: c.totalCentavos, descontoCentavos: c.descontoCentavos, custoCentavos: c.custoCentavos,
       taxaCentavos: c.taxaCentavos, lucroBrutoCentavos: c.lucroBrutoCentavos,
-      pagamentos: at.pagamentos, observacao: at.observacao ?? '', origem: at.origem, rascunhoId: at.rascunhoId ?? null,
+      pagamentos: at.pagamentos, observacao: at.observacao ?? '', origem: at.origem,
       avisos: c.avisos,
     })
   }
@@ -175,7 +147,7 @@ export function criarHandler(deps) {
   })
   const itemPublico = (i, ctx) => ({
     id: i.sk, tipo: i.tipo, nome: i.nome, precoCentavos: i.precoCentavos, aPartirDe: !!i.aPartirDe, ativo: i.ativo !== false, ordem: i.ordem ?? 0,
-    ...(ctx.chave ? {} : { custos: i.custos ?? [], custoAtualCentavos: custoVigente(i, ctx.dia), versao: i.versao }),
+    custos: i.custos ?? [], custoAtualCentavos: custoVigente(i, ctx.dia), versao: i.versao,
   })
   const auditoria = (ctx, acao, alvo) => ({
     put: { pk: `LOG#${ctx.mes}`, sk: `${ctx.agoraIso}#${idAleatorio(6)}`, acao, alvo, quem: ctx.quem, expiraEm: ctx.epoch + 730 * DIA_S },
@@ -197,9 +169,7 @@ export function criarHandler(deps) {
     const nb = normalizar(entrada.nome)
     const mesmos = todos.filter((c) => c.nomeBusca === nb && (!entrada.telefone || !c.telefone))
     if (mesmos.length > 1) {
-      falha(422, 'cliente-ambiguo', podeVerClientes(ctx)
-        ? { candidatos: mesmos.map((c) => ({ id: c.sk, nome: c.nome, ultimaVisita: c.ultimaVisita ?? null })) }
-        : { quantidade: mesmos.length })
+      falha(422, 'cliente-ambiguo', { candidatos: mesmos.map((c) => ({ id: c.sk, nome: c.nome, ultimaVisita: c.ultimaVisita ?? null })) })
     }
     if (mesmos.length === 1) {
       const c = mesmos[0]
@@ -219,27 +189,22 @@ export function criarHandler(deps) {
       dia: d.dia, hora: d.hora, quando: `${d.dia}T${d.hora}`,
       ...(cliente ? { cli: cliente.id, clienteNome: cliente.nome } : {}),
       itens: d.itens, totalCentavos: d.totalCentavos, pagamentos: d.pagamentos, observacao: d.observacao,
-      origem: meta.origem, lancadoPor: meta.lancadoPor, rascunhoId: meta.rascunhoId ?? null, idExterno: d.idExterno ?? null, idemPk: meta.idemPk ?? null,
+      origem: meta.origem, lancadoPor: meta.lancadoPor, idExterno: d.idExterno ?? null, idemPk: meta.idemPk ?? null,
       versao: meta.versao, criadoEm: meta.criadoEm, atualizadoEm: meta.atualizadoEm,
     }
   }
   const novoIdMes = (dia) => `${mesDe(dia).replace('-', '')}-${idAleatorio(10)}`
 
-  /** POST /atendimentos e POST /rascunhos/{id}/confirmar. */
-  async function criarAtendimento(ctx, corpo, rascunho = null) {
+  /** POST /atendimentos. */
+  async function criarAtendimento(ctx, corpo) {
     const [catalogo, ajustes] = await Promise.all([lerCatalogo(), lerAjustes()])
     const v = validarAtendimento(corpo, { catalogo, hoje: ctx.dia, hora: ctx.hora })
     if (v.campos) invalido(v.campos)
     const d = v.dados
-    // Idempotência separada por tipo (A = atendimento, R = rascunho): um não
-    // sobrescreve o registro do outro.
+    // Idempotência: o painel manda um idExterno por lançamento; tocar duas
+    // vezes em Salvar (ou repetir depois de cair a internet) não duplica.
     const idem = d.idExterno ? { pk: `IDEM#A#${ctx.origemIdem}`, sk: d.idExterno } : null
     let idemVelho = false
-    if (idem && !rascunho) {
-      // A mesma mensagem já chegou como texto livre: lançar de novo duplicaria quando o Lucas conferir.
-      const r = await repo.get(`IDEM#R#${ctx.origemIdem}`, d.idExterno)
-      if (r?.rascunhoId) falha(409, 'idexterno-rascunho', { rascunho: { id: r.rascunhoId } })
-    }
     if (idem) {
       const r = await repo.get(idem.pk, idem.sk)
       if (r?.atendimentoId) {
@@ -251,18 +216,13 @@ export function criarHandler(deps) {
     const ops = []
     const cliente = await resolverCliente(d.cliente, ctx, ops)
     const at = montarAtendimento(d, cliente, {
-      id: novoIdMes(d.dia), origem: ctx.chave ? (corpo.origem ? String(corpo.origem).slice(0, 30) : 'api') : rascunho ? 'rascunho' : 'painel',
-      lancadoPor: ctx.quem, rascunhoId: rascunho?.id, versao: 1, criadoEm: ctx.agoraIso, atualizadoEm: ctx.agoraIso, idemPk: idem?.pk,
+      id: novoIdMes(d.dia), origem: 'painel',
+      lancadoPor: ctx.quem, versao: 1, criadoEm: ctx.agoraIso, atualizadoEm: ctx.agoraIso, idemPk: idem?.pk,
     })
     ops.push({ put: at, se: 'novo' })
     const iIdem = ops.length
     if (idem) ops.push({ put: { ...idem, atendimentoId: at.id, expiraEm: ctx.epoch + 30 * DIA_S }, se: idemVelho ? undefined : 'novo' })
-    const iRasc = ops.length
-    if (rascunho) {
-      const { texto: _t, ...resto } = rascunho
-      ops.push({ put: { ...resto, status: 'confirmado', atendimentoId: at.id, resolvidoPor: ctx.quem, resolvidoEm: ctx.agoraIso, expiraEm: ctx.epoch + 30 * DIA_S, versao: rascunho.versao + 1 }, se: { versao: rascunho.versao } })
-    }
-    ops.push(auditoria(ctx, rascunho ? 'rascunho-confirmado' : 'atendimento-criado', at.id))
+    ops.push(auditoria(ctx, 'atendimento-criado', at.id))
     try {
       await repo.transacao(ops)
     } catch (e) {
@@ -272,7 +232,6 @@ export function criarHandler(deps) {
         const existente = r?.atendimentoId && (await lerAtendimento(r.atendimentoId))
         if (existente) return { status: 200, corpo: { repetido: true, atendimento: formatar(existente, catalogo, ajustes, ctx) } }
       }
-      if (rascunho && e.indice === iRasc) falha(422, 'rascunho-resolvido')
       throw e
     }
     if (cliente?.telefoneNovo) await repo.atualizar('CLIENTES', cliente.id, { definir: { telefone: cliente.telefoneNovo } })
@@ -294,8 +253,8 @@ export function criarHandler(deps) {
   // Tela inicial
   rota('GET', '/inicio', 'sessao', async (ctx) => {
     const ant = somarMeses(ctx.mes, -1)
-    const [catalogo, ajustes, atual, anterior, antes, clientes, rascunhos] = await Promise.all([
-      lerCatalogo(), lerAjustes(), lerMes(ctx.mes), lerMes(ant), lerMes(somarMeses(ctx.mes, -2)), lerClientes(), lerRascunhosVivos(ctx),
+    const [catalogo, ajustes, atual, anterior, antes, clientes] = await Promise.all([
+      lerCatalogo(), lerAjustes(), lerMes(ctx.mes), lerMes(ant), lerMes(somarMeses(ctx.mes, -2)), lerClientes(),
     ])
     const mapaCli = new Map(clientes.map((c) => [c.sk, c]))
     // Mais recente primeiro; no mesmo minuto, o último lançado em cima.
@@ -314,7 +273,6 @@ export function criarHandler(deps) {
     if (semCusto.length) avisos.push({ tipo: 'sem-custo', itens: semCusto })
     const faltando = sugestoesFixos(atual.fixos, anterior.fixos)
     if (faltando.length) avisos.push({ tipo: 'fixo-faltando', categorias: faltando.map((f) => ({ categoria: f.categoria, descricao: f.descricao, mesAnteriorCentavos: f.mesAnteriorCentavos })) })
-    const pendentes = rascunhos.filter((r) => r.status === 'pendente')
     return {
       hoje: {
         dia: ctx.dia, atendimentos: th.atendimentos, faturamentoCentavos: th.faturamentoCentavos, lucroBrutoCentavos: th.lucroBrutoCentavos,
@@ -325,7 +283,6 @@ export function criarHandler(deps) {
         fixosLancadosCentavos: tm.fixosCentavos, lucroLiquidoAteAgoraCentavos: tm.lucroLiquidoCentavos,
         anteriorMesmoPeriodo: { atendimentos: ta.atendimentos, faturamentoCentavos: ta.faturamentoCentavos, lucroBrutoCentavos: ta.lucroBrutoCentavos },
       },
-      rascunhosPendentes: pendentes.length,
       avisos,
       maisUsados,
     }
@@ -376,8 +333,59 @@ export function criarHandler(deps) {
     }
   })
 
+  // Período qualquer (dia, semana, mês, ano, de/até): o que as telas Início e
+  // Relatório mostram. Os custos (aluguel, água, compras...) entram pelo dia
+  // em que foram pagos, como os atendimentos.
+  rota('GET', '/periodo', 'sessao', async (ctx) => {
+    const { de, ate } = ctx.query
+    if (!ehDia(de) || !ehDia(ate) || ate < de || diasEntre(de, ate) > MAX_DIAS_PERIODO) invalido({ de: 'dia', ate: 'dia' })
+    const meses = []
+    for (let m = mesDe(de); m <= mesDe(ate); m = somarMeses(m, 1)) meses.push(m)
+    // O aviso de contas que faltam só faz sentido quando o período é um mês inteiro.
+    const unico = meses.length === 1 && de === `${meses[0]}-01` && ate === `${meses[0]}-${String(diasNoMes(meses[0])).padStart(2, '0')}` ? meses[0] : null
+    const [catalogo, ajustes, clientes, anteriorUnico, ...dados] = await Promise.all([
+      lerCatalogo(), lerAjustes(), lerClientes(), unico ? lerMes(somarMeses(unico, -1)) : null, ...meses.map(lerMes),
+    ])
+    const mapaCli = new Map(clientes.map((c) => [c.sk, c]))
+    const ats = dados.flatMap((d) => d.atendimentos).filter((a) => a.dia >= de && a.dia <= ate)
+    const noPeriodo = (x) => x.dia >= de && x.dia <= ate
+    const fixos = dados.flatMap((d) => d.fixos).filter(noPeriodo).sort((a, b) => a.dia.localeCompare(b.dia) || String(a.criadoEm).localeCompare(String(b.criadoEm)))
+    const r = totaisMes({ mes: mesDe(de), inicio: de, atendimentos: ats, fixos, catalogo, ajustes, clientes: mapaCli })
+    const avisos = []
+    if (r.semCusto.length) avisos.push({ tipo: 'sem-custo', itens: r.semCusto })
+    if (unico && unico <= ctx.mes) {
+      const faltando = sugestoesFixos(dados[0].fixos, anteriorUnico.fixos)
+      if (faltando.length) avisos.push({ tipo: 'fixo-faltando', mes: unico, categorias: faltando })
+    }
+    // Mais recente primeiro; no mesmo minuto, o último lançado em cima.
+    const lista = ctx.query.lista === '0' ? [] : ats.sort((a, b) => b.quando.localeCompare(a.quando) || String(b.criadoEm).localeCompare(String(a.criadoEm)))
+    const ano = ate.slice(0, 4)
+    let fatAno = null
+    if (ctx.query.ano === '1') {
+      const mesesAno = []
+      for (let m = `${ano}-01`; m <= `${ano}-12` && m <= ctx.mes; m = somarMeses(m, 1)) mesesAno.push(m)
+      const doAno = await Promise.all(mesesAno.map((m) => (meses.includes(m) ? dados[meses.indexOf(m)] : lerMes(m))))
+      fatAno = doAno.reduce((t, d) => t + totaisMes({ mes: ano, atendimentos: d.atendimentos, catalogo, ajustes }).totais.faturamentoCentavos, 0)
+    }
+    return {
+      de, ate, hoje: ctx.dia,
+      totais: r.totais,
+      fixos: fixos.map(fixoPublico),
+      porItem: r.porItem,
+      porPagamento: r.porPagamento.map((p) => ({ ...p, nome: NOMES_FORMAS[p.forma] })),
+      porMes: meses.length > 1 ? meses.map((m, i) => {
+        const t = totaisMes({ mes: m, atendimentos: dados[i].atendimentos.filter((a) => a.dia >= de && a.dia <= ate), fixos: dados[i].fixos.filter(noPeriodo), catalogo, ajustes }).totais
+        return { mes: m, atendimentos: t.atendimentos, faturamentoCentavos: t.faturamentoCentavos, lucroCentavos: t.lucroLiquidoCentavos }
+      }) : [],
+      atendimentos: lista.slice(0, 400).map((a) => formatar(a, catalogo, ajustes, ctx)),
+      atendimentosTotal: ats.length,
+      ano: fatAno === null ? null : { ano, faturamentoCentavos: fatAno, limiteMeiCentavos: ajustes.limiteMeiCentavos },
+      avisos,
+    }
+  })
+
   // Atendimentos
-  rota('POST', '/atendimentos', 'atendimentos:criar', async (ctx, corpo) => criarAtendimento(ctx, corpo))
+  rota('POST', '/atendimentos', 'sessao', async (ctx, corpo) => criarAtendimento(ctx, corpo))
   rota('GET', '/atendimentos', 'sessao', async (ctx) => {
     const { mes, dia } = ctx.query
     if (dia != null && !ehDia(dia)) invalido({ dia: 'dia' })
@@ -406,7 +414,7 @@ export function criarHandler(deps) {
     const cliente = await resolverCliente(v.dados.cliente, ctx, ops)
     const trocaMes = mesDe(v.dados.dia) !== mesDe(atual.dia)
     const novo = montarAtendimento(v.dados, cliente, {
-      id: trocaMes ? novoIdMes(v.dados.dia) : atual.id, origem: atual.origem, lancadoPor: atual.lancadoPor, rascunhoId: atual.rascunhoId,
+      id: trocaMes ? novoIdMes(v.dados.dia) : atual.id, origem: atual.origem, lancadoPor: atual.lancadoPor,
       versao: atual.versao + 1, criadoEm: atual.criadoEm, atualizadoEm: ctx.agoraIso, idemPk: atual.idemPk,
     })
     novo.idExterno = atual.idExterno ?? null
@@ -438,10 +446,10 @@ export function criarHandler(deps) {
   })
 
   // Clientes
-  rota('GET', '/clientes', 'clientes:ler', async (ctx) => {
+  rota('GET', '/clientes', 'sessao', async (ctx) => {
     const [todos, ajustes] = await Promise.all([lerClientes(), lerAjustes()])
     const busca = ctx.query.busca
-    if (busca != null || ctx.chave) {
+    if (busca != null) {
       const b = normalizar(busca ?? '')
       const dig = String(busca ?? '').replace(/\D/g, '')
       if (b.length < 2 && dig.length < 4) return { clientes: [] }
@@ -449,7 +457,7 @@ export function criarHandler(deps) {
         .filter((c) => (b.length >= 2 && c.nomeBusca.includes(b)) || (dig.length >= 4 && (c.telefone ?? '').includes(dig)))
         .sort((a, b2) => String(b2.ultimaVisita ?? '').localeCompare(String(a.ultimaVisita ?? '')))
         .slice(0, 10)
-      return { clientes: achados.map((c) => (ctx.chave ? { id: c.sk, nome: c.nome, ultimaVisita: c.ultimaVisita ?? null } : clientePublico(c, ajustes, ctx.dia))) }
+      return { clientes: achados.map((c) => clientePublico(c, ajustes, ctx.dia)) }
     }
     return { clientes: todos.map((c) => clientePublico(c, ajustes, ctx.dia)), regraSumido: ajustes.sumido }
   })
@@ -529,15 +537,12 @@ export function criarHandler(deps) {
       if (await repo.atualizar(a.pk, a.sk, { definir: { anon, anonPrimeira: c.primeiraVisita ?? null }, remover: ['cli', 'clienteNome', 'observacao'] })) n++
     }
     await repo.transacao([{ apagar: { pk: 'CLIENTES', sk: c.sk } }, auditoria(ctx, 'cliente-apagado', c.sk)])
-    // Mensagens pendentes que citam o nome: o painel avisa para conferir ou descartar.
-    const nb = normalizar(c.nome)
-    const citam = nb.length >= 3 ? (await repo.query('RASCUNHOS')).filter((r) => r.status === 'pendente' && normalizar(r.texto ?? '').includes(nb)).length : 0
-    return { apagado: true, atendimentosAnonimizados: n, rascunhosCitam: citam }
+    return { apagado: true, atendimentosAnonimizados: n }
   })
 
   // Catálogo e ajustes
-  rota('GET', '/catalogo', 'catalogo:ler', async (ctx) => {
-    const itens = [...(await lerCatalogo()).values()].filter((i) => !ctx.chave || i.ativo !== false)
+  rota('GET', '/catalogo', 'sessao', async (ctx) => {
+    const itens = [...(await lerCatalogo()).values()]
       .sort((a, b) => (a.tipo === b.tipo ? (a.ordem ?? 0) - (b.ordem ?? 0) : a.tipo === 'servico' ? -1 : 1))
     return { itens: itens.map((i) => itemPublico(i, ctx)), formas: FORMAS.map((f) => ({ id: f, nome: NOMES_FORMAS[f] })) }
   })
@@ -627,42 +632,69 @@ export function criarHandler(deps) {
     return { ajustes: saida }
   })
 
-  // Custos fixos
-  const fixoPublico = (f) => ({ id: f.id, mes: f.mes, categoria: f.categoria, descricao: f.descricao ?? '', valorCentavos: f.valorCentavos, versao: f.versao })
+  // Custos com data (aluguel, água, compras...): cada um é um lançamento com o
+  // dia em que foi pago; o mês é o da data. origem e idExterno deixam o
+  // formato pronto para importar o extrato do banco sem duplicar.
+  const fixoPublico = (f) => ({
+    id: f.id, dia: f.dia, mes: mesDe(f.dia), categoria: f.categoria, descricao: f.descricao ?? '', valorCentavos: f.valorCentavos,
+    forma: f.forma ?? null, origem: f.origem ?? 'manual', idExterno: f.idExterno ?? null, versao: f.versao,
+  })
   const lerFixo = async (id) => {
     const m = /^(\d{4})(\d{2})-[0-9a-z]{10}$/.exec(String(id ?? ''))
-    return m ? repo.get(`MES#${m[1]}-${m[2]}`, `F#${id}`) : null
+    const f = m ? await repo.get(`MES#${m[1]}-${m[2]}`, `F#${id}`) : null
+    return f && !f.dia ? { ...f, dia: `${m[1]}-${m[2]}-01` } : f
   }
+  const ordemFixos = (a, b) => a.dia.localeCompare(b.dia) || String(a.criadoEm).localeCompare(String(b.criadoEm))
   rota('GET', '/fixos', 'sessao', async (ctx) => {
     const mes = ctx.query.mes ?? ctx.mes
     if (!ehMes(mes)) invalido({ mes: 'mes' })
     const [d, a] = await Promise.all([lerMes(mes), lerMes(somarMeses(mes, -1))])
-    const lista = d.fixos.sort((x, y) => CATEGORIAS.indexOf(x.categoria) - CATEGORIAS.indexOf(y.categoria) || x.criadoEm.localeCompare(y.criadoEm))
+    const lista = d.fixos.sort(ordemFixos)
     return { mes, fixos: lista.map(fixoPublico), totalCentavos: lista.reduce((s, f) => s + f.valorCentavos, 0), sugestoes: sugestoesFixos(d.fixos, a.fixos) }
   })
   rota('POST', '/fixos', 'sessao', async (ctx, corpo) => {
-    const v = validarFixo(corpo)
+    const v = validarFixo(corpo, { hoje: ctx.dia })
     if (v.campos) invalido(v.campos)
-    const id = `${v.dados.mes.replace('-', '')}-${idAleatorio(10)}`
-    const f = { pk: `MES#${v.dados.mes}`, sk: `F#${id}`, id, ...v.dados, descricao: v.dados.descricao ?? '', versao: 1, criadoEm: ctx.agoraIso, lancadoPor: ctx.quem }
-    await repo.transacao([{ put: f, se: 'novo' }, auditoria(ctx, 'fixo-criado', id)])
-    return { status: 201, corpo: { fixo: fixoPublico(f) } }
+    const d = v.dados
+    // Mesmo idExterno da mesma origem (ex.: a linha do extrato) não entra duas vezes.
+    const idem = d.idExterno ? { pk: 'IDEM#F', sk: `${d.origem}:${d.idExterno}` } : null
+    if (idem) {
+      const r = await repo.get(idem.pk, idem.sk)
+      const existente = r?.fixoId && (await lerFixo(r.fixoId))
+      if (existente) return { status: 200, corpo: { repetido: true, fixo: fixoPublico(existente) } }
+    }
+    const mes = mesDe(d.dia)
+    const id = `${mes.replace('-', '')}-${idAleatorio(10)}`
+    const f = { pk: `MES#${mes}`, sk: `F#${id}`, id, mes, ...d, versao: 1, criadoEm: ctx.agoraIso, lancadoPor: ctx.quem }
+    const ops = [{ put: f, se: 'novo' }]
+    if (idem) ops.push({ put: { ...idem, fixoId: id } })
+    ops.push(auditoria(ctx, 'fixo-criado', id))
+    await repo.transacao(ops)
+    return { status: 201, corpo: { repetido: false, fixo: fixoPublico(f) } }
   })
   rota('PUT', '/fixos/:id', 'sessao', async (ctx, corpo, p) => {
     const f = await lerFixo(p.id)
     if (!f) naoEncontrado()
     if (exigirVersao(corpo) !== f.versao) falha(409, 'versao', { atual: fixoPublico(f) })
-    const v = validarFixo(corpo, { parcial: true })
+    const v = validarFixo(corpo, { parcial: true, hoje: ctx.dia })
     if (v.campos) invalido(v.campos)
-    const novo = { ...f, ...v.dados, versao: f.versao + 1, atualizadoEm: ctx.agoraIso }
-    if (novo.categoria === 'outros' && !novo.descricao) invalido({ descricao: 'obrigatorio' })
+    const junto = { ...f, ...v.dados }
+    if (junto.categoria === 'outros' && !junto.descricao) invalido({ descricao: 'obrigatorio' })
+    const mes = mesDe(junto.dia)
+    // Mudou de mês: id novo na partição do mês novo (como no atendimento).
+    const trocaMes = mes !== mesDe(f.dia) || f.pk !== `MES#${mes}`
+    const id = trocaMes ? `${mes.replace('-', '')}-${idAleatorio(10)}` : f.id
+    const novo = { ...junto, pk: `MES#${mes}`, sk: `F#${id}`, id, mes, versao: f.versao + 1, atualizadoEm: ctx.agoraIso }
+    const ops = trocaMes
+      ? [{ apagar: { pk: f.pk, sk: f.sk }, se: { versao: f.versao } }, { put: novo, se: 'novo' }, ...(f.idExterno ? [{ put: { pk: 'IDEM#F', sk: `${f.origem ?? 'manual'}:${f.idExterno}`, fixoId: id } }] : [])]
+      : [{ put: novo, se: { versao: f.versao } }]
     try {
-      await repo.transacao([{ put: novo, se: { versao: f.versao } }, auditoria(ctx, 'fixo-editado', f.id)])
+      await repo.transacao([...ops, auditoria(ctx, 'fixo-editado', id)])
     } catch (e) {
       if (e instanceof ErroCondicao) falha(409, 'versao')
       throw e
     }
-    return { fixo: fixoPublico(novo) }
+    return { fixo: fixoPublico(novo), idAnterior: trocaMes ? f.id : undefined }
   })
   rota('DELETE', '/fixos/:id', 'sessao', async (ctx, _c, p) => {
     const f = await lerFixo(p.id)
@@ -671,140 +703,12 @@ export function criarHandler(deps) {
     return { apagado: true, id: f.id }
   })
 
-  // Rascunhos de texto livre
-  const rascunhoPublico = (r, ctx) => ({
-    id: r.id, status: r.status, texto: r.texto ?? '', origem: r.origem ?? '', recebidoEm: r.recebidoEm, proposta: r.proposta ?? null, avisos: r.avisos ?? [],
-    atendimentoId: r.atendimentoId ?? null, resolvidoEm: r.resolvidoEm ?? null, versao: r.versao,
-    antigo: r.status === 'pendente' && diasEntre(brasilia(new Date(r.recebidoEm)).dia, ctx.dia) > 30,
-    apagaEmDias: r.status === 'pendente' && r.expiraEm ? Math.max(0, Math.ceil((r.expiraEm - ctx.epoch) / DIA_S)) : null,
-  })
-  /** O TTL do DynamoDB apaga com atraso: o que já venceu não aparece. */
-  const lerRascunhosVivos = async (ctx) => (await repo.query('RASCUNHOS')).filter((r) => !(r.expiraEm && r.expiraEm <= ctx.epoch))
-  rota('POST', '/rascunhos', 'rascunhos:criar', async (ctx, corpo) => {
-    const v = validarRascunho(corpo)
-    if (v.campos) invalido(v.campos)
-    const d = v.dados
-    const idem = d.idExterno ? { pk: `IDEM#R#${ctx.origemIdem}`, sk: d.idExterno } : null
-    const repetido = async () => {
-      // A mesma mensagem já virou atendimento (a automação não viu a resposta e mandou o texto).
-      const a = await repo.get(`IDEM#A#${ctx.origemIdem}`, idem.sk)
-      const at = a?.atendimentoId && (await lerAtendimento(a.atendimentoId))
-      if (at) {
-        const [catalogo, ajustes] = await Promise.all([lerCatalogo(), lerAjustes()])
-        return { status: 200, corpo: { repetido: true, atendimento: formatar(at, catalogo, ajustes, ctx) } }
-      }
-      const r = await repo.get(idem.pk, idem.sk)
-      const x = r?.rascunhoId && (await repo.get('RASCUNHOS', r.rascunhoId))
-      if (x) return { status: 202, corpo: { repetido: true, rascunho: { id: x.id, status: x.status, recebidoEm: x.recebidoEm } } }
-      return null
-    }
-    if (idem) {
-      const r = await repetido()
-      if (r) return r
-    }
-    const pendentes = (await lerRascunhosVivos(ctx)).filter((r) => r.status === 'pendente').length
-    if (pendentes >= MAX_RASCUNHOS_PENDENTES) falha(429, 'rascunhos-cheio', { pendentes })
-    const id = `r-${idAleatorio(10)}`
-    // recebidoEm fora de uma janela razoável (400 dias para trás, 5 minutos para a frente) vira agora.
-    const t = d.recebidoEm ? Date.parse(d.recebidoEm) : NaN
-    const agoraMs = ctx.agora.getTime()
-    const recebidoEm = t >= agoraMs - 400 * DIA_S * 1000 && t <= agoraMs + 5 * 60 * 1000 ? d.recebidoEm : ctx.agoraIso
-    const item = {
-      pk: 'RASCUNHOS', sk: id, id, texto: d.texto, origem: d.origem || (ctx.chave ? 'api' : 'painel'), chave: ctx.chave?.id ?? null, lancadoPor: ctx.quem,
-      status: 'pendente', proposta: null, avisos: [], modelo: null, atendimentoId: null, resolvidoPor: null, resolvidoEm: null,
-      recebidoEm, versao: 1, criadoEm: ctx.agoraIso, expiraEm: ctx.epoch + PRAZO_RASCUNHO_DIAS * DIA_S,
-    }
-    const ops = [{ put: item, se: 'novo' }]
-    const iIdem = ops.length
-    if (idem) ops.push({ put: { ...idem, rascunhoId: id, expiraEm: ctx.epoch + 30 * DIA_S }, se: 'novo' })
-    ops.push(auditoria(ctx, 'rascunho-recebido', id))
-    try {
-      await repo.transacao(ops)
-    } catch (e) {
-      if (!(e instanceof ErroCondicao) || !idem || e.indice !== iIdem) throw e
-      const r = await repetido()
-      if (r) return r
-      throw e
-    }
-    return { status: 202, corpo: { repetido: false, rascunho: { id, status: 'pendente', recebidoEm } } }
-  })
-  rota('GET', '/rascunhos', 'sessao', async (ctx) => {
-    const status = ctx.query.status ?? 'pendente'
-    if (!['pendente', 'confirmado', 'descartado'].includes(status)) invalido({ status: 'obrigatorio' })
-    const limite = new Date(ctx.agora.getTime() - 30 * DIA_S * 1000).toISOString()
-    const lista = (await lerRascunhosVivos(ctx))
-      .filter((r) => r.status === status && (status === 'pendente' || (r.resolvidoEm ?? '') >= limite))
-      .sort((a, b) => b.recebidoEm.localeCompare(a.recebidoEm))
-    return { rascunhos: lista.map((r) => rascunhoPublico(r, ctx)) }
-  })
-  const lerRascunhoPendente = async (id, ctx) => {
-    const r = await repo.get('RASCUNHOS', id)
-    if (!r || (r.expiraEm && r.expiraEm <= ctx.epoch)) naoEncontrado()
-    if (r.status !== 'pendente') falha(422, 'rascunho-resolvido')
-    return r
-  }
-  rota('POST', '/rascunhos/:id/confirmar', 'sessao', async (ctx, corpo, p) => {
-    const r = await lerRascunhoPendente(p.id, ctx)
-    const quando = brasilia(new Date(r.recebidoEm))
-    const dia = corpo.dia ?? (quando.dia <= ctx.dia ? quando.dia : ctx.dia)
-    return criarAtendimento(ctx, { ...corpo, dia, hora: corpo.hora ?? (dia === quando.dia ? quando.hora : undefined) }, r)
-  })
-  rota('POST', '/rascunhos/:id/descartar', 'sessao', async (ctx, _c, p) => {
-    const r = await lerRascunhoPendente(p.id, ctx)
-    const { texto: _t, ...resto } = r
-    try {
-      await repo.transacao([
-        { put: { ...resto, status: 'descartado', resolvidoPor: ctx.quem, resolvidoEm: ctx.agoraIso, expiraEm: ctx.epoch + 30 * DIA_S, versao: r.versao + 1 }, se: { versao: r.versao } },
-        auditoria(ctx, 'rascunho-descartado', r.id),
-      ])
-    } catch (e) {
-      if (e instanceof ErroCondicao) falha(422, 'rascunho-resolvido')
-      throw e
-    }
-    return { rascunho: { id: r.id, status: 'descartado' } }
-  })
-
-  // Chaves de API (só admin, só por sessão)
-  const chavePublica = (k) => ({ id: k.sk, nome: k.nome, escopos: k.escopos, final: k.final, criadaPor: k.criadaPor, criadaEm: k.criadaEm, ultimoUso: k.ultimoUso ?? null, revogadaEm: k.revogadaEm ?? null })
-  rota('GET', '/chaves', 'admin', async () => ({ chaves: (await repo.query('CHAVES')).sort((a, b) => b.criadaEm.localeCompare(a.criadaEm)).map(chavePublica) }))
-  rota('POST', '/chaves', 'admin', async (ctx, corpo) => {
-    const v = validarChaveNova(corpo)
-    if (v.campos) invalido(v.campos)
-    if (!pimenta) throw new Error('sem SEGREDO_CHAVES')
-    const g = gerarChave(pimenta)
-    const k = { pk: 'CHAVES', sk: g.id, nome: v.dados.nome, hash: g.hash, final: g.final, escopos: v.dados.escopos ?? ESCOPOS_PADRAO, criadaPor: ctx.quem, criadaEm: ctx.agoraIso, ultimoUso: null, revogadaEm: null, versao: 1 }
-    await repo.transacao([{ put: k, se: 'novo' }, auditoria(ctx, 'chave-criada', g.id)])
-    return { status: 201, corpo: { ...chavePublica(k), chave: g.chave } }
-  })
-  rota('POST', '/chaves/:id/revogar', 'admin', async (ctx, _c, p) => {
-    const k = await repo.get('CHAVES', p.id)
-    if (!k) naoEncontrado()
-    if (!k.revogadaEm) {
-      k.revogadaEm = ctx.agoraIso
-      k.versao = (k.versao ?? 1) + 1
-      await repo.transacao([{ put: k }, auditoria(ctx, 'chave-revogada', k.sk)])
-    }
-    return { chave: chavePublica(k) }
-  })
-
   // ── Autenticação ──
   async function autenticar(cab, data) {
     const cred = String(cab.authorization ?? '').replace(/^Bearer\s+/i, '').trim()
     if (!cred) falha(401, 'sessao')
-    if (cred.startsWith('slvg_')) {
-      const lida = lerChave(cred)
-      const k = lida ? await repo.get('CHAVES', lida.id) : null
-      // Sem espera na chave errada: o segredo tem 256 bits e a comparação é em
-      // tempo constante, e uma pausa aqui deixaria chaves falsas ocuparem as
-      // execuções da Lambda (concorrência reservada) e travarem o balcão.
-      if (!k || k.revogadaEm || !mesmoHash(k.hash, hashSegredo(lida.segredo, pimenta))) falha(401, 'chave')
-      const epoch = Math.floor(data.getTime() / 1000)
-      const minuto = data.toISOString().slice(0, 16).replace(/\D/g, '')
-      const n = await repo.incrementar(`TAXA#${k.sk}`, minuto, epoch + 600)
-      if (n === 1) await repo.atualizar('CHAVES', k.sk, { definir: { ultimoUso: data.toISOString() } })
-      if (n > LIMITE_POR_MINUTO) falha(429, 'limite', { tentarEmSegundos: 60 - data.getUTCSeconds() })
-      return { chave: { id: k.sk, escopos: k.escopos ?? [] }, quem: `chave:${k.sk}`, origemIdem: `chave:${k.sk}` }
-    }
+    // Chaves de API (slvg_...) foram desativadas: quem ainda mandar recebe 401 "chave".
+    if (cred.startsWith('slvg_')) falha(401, 'chave')
     const dados = verificarToken(cred)
     if (!dados?.sub) falha(401, 'sessao')
     const u = await buscarUsuario(dados.sub)
@@ -814,11 +718,7 @@ export function criarHandler(deps) {
     return { usuario: { email: u.email, nome: u.nome ?? '', papel }, quem: u.email, origemIdem: `usuario:${u.email}` }
   }
   function liberar(acesso, ctx) {
-    if (acesso === 'admin') {
-      if (ctx.chave || ctx.usuario.papel !== 'admin') falha(401, 'permissao')
-    } else if (acesso === 'sessao') {
-      if (ctx.chave) falha(401, 'permissao')
-    } else if (ctx.chave && !ctx.chave.escopos.includes(acesso)) falha(401, 'permissao')
+    if (acesso === 'admin' && ctx.usuario.papel !== 'admin') falha(401, 'permissao')
   }
 
   function lerCorpo(evento) {

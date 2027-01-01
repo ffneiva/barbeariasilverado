@@ -9,8 +9,6 @@ export const NOMES_FORMAS: Record<Forma, string>
 export const CATEGORIAS: Categoria[]
 export const NOMES_CATEGORIAS: Record<Categoria, string>
 export const VARIAVEIS: Categoria[]
-export const ESCOPOS: Record<string, string>
-export const ESCOPOS_PADRAO: string[]
 export function brasilia(data?: Date): { dia: string; hora: string; mes: string }
 export function mesDe(dia: string): string
 export function somarDias(dia: string, n: number): string

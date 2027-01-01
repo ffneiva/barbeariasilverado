@@ -14,13 +14,6 @@ export const CATEGORIAS = ['aluguel', 'agua', 'energia', 'internet', 'mei', 'out
 export const NOMES_CATEGORIAS = { aluguel: 'Aluguel', agua: 'Água', energia: 'Energia', internet: 'Internet', mei: 'MEI', outros: 'Outros' }
 /** Categorias que mudam todo mês: a sugestão pede o valor em vez de repetir. */
 export const VARIAVEIS = ['agua', 'energia']
-export const ESCOPOS = {
-  'catalogo:ler': 'Ler o catálogo (nomes e preços, sem custo)',
-  'clientes:ler': 'Buscar clientes por nome (só nome e última visita)',
-  'atendimentos:criar': 'Lançar atendimentos',
-  'rascunhos:criar': 'Mandar texto livre para conferir',
-}
-export const ESCOPOS_PADRAO = ['catalogo:ler', 'atendimentos:criar', 'rascunhos:criar']
 export const AJUSTES_PADRAO = {
   taxas: Object.fromEntries(FORMAS.map((f) => [f, [{ desde: null, bps: 0 }]])),
   limiteMeiCentavos: 8100000,
@@ -215,8 +208,10 @@ const zero = () => ({ quantidade: 0, faturamentoCentavos: 0, descontoCentavos: 0
  *   atendimentos, fixos: itens do mês (partição MES#)
  *   clientes: Map id → cliente (com primeiraVisita, visitas...), para novos e voltaram
  *   ateDia: só conta atendimentos até este dia (comparação "mesmo período")
+ *   inicio: primeiro dia do período (padrão: dia 1 do mês); novo = primeira
+ *     visita a partir dele, voltou = primeira visita antes dele
  */
-export function totaisMes({ mes, atendimentos, fixos = [], catalogo, ajustes, clientes = new Map(), ateDia = null }) {
+export function totaisMes({ mes, atendimentos, fixos = [], catalogo, ajustes, clientes = new Map(), ateDia = null, inicio = null }) {
   const ats = ateDia ? atendimentos.filter((a) => a.dia <= ateDia) : atendimentos
   const t = {
     tabelaCentavos: 0, descontoCentavos: 0, faturamentoCentavos: 0, custoItensCentavos: 0, taxasCentavos: 0, lucroBrutoCentavos: 0,
@@ -277,8 +272,9 @@ export function totaisMes({ mes, atendimentos, fixos = [], catalogo, ajustes, cl
   for (const id of clis) {
     const primeira = clientes.get(id)?.primeiraVisita ?? anonPrimeira.get(id)
     if (!primeira) continue
-    if (primeira.startsWith(mes)) t.novos++
-    else if (primeira < `${mes}-01`) t.voltaram++
+    const desde = inicio ?? `${mes}-01`
+    if (primeira >= desde) t.novos++
+    else t.voltaram++
   }
   t.recorrencia = t.novos + t.voltaram ? t.voltaram / (t.novos + t.voltaram) : 0
   if (t.atendimentos) {
@@ -326,9 +322,12 @@ export function sugestoesFixos(fixosMes, fixosAnterior) {
     const k = chaveFixo(f)
     if (lancados.has(k) || vistos.has(k)) continue
     vistos.add(k)
-    saida.push({ categoria: f.categoria, descricao: f.descricao ?? '', mesAnteriorCentavos: fixosAnterior.filter((x) => chaveFixo(x) === k).reduce((a, x) => a + x.valorCentavos, 0) })
+    const doMes = fixosAnterior.filter((x) => chaveFixo(x) === k)
+    // Dia do mês em que foi pago no mês anterior (o último, se foram vários): atalho para lançar no mesmo dia.
+    const diaAnterior = doMes.map((x) => Number(String(x.dia ?? '').slice(8)) || 1).reduce((a, b) => Math.max(a, b), 1)
+    saida.push({ categoria: f.categoria, descricao: f.descricao ?? '', mesAnteriorCentavos: doMes.reduce((a, x) => a + x.valorCentavos, 0), diaAnterior })
   }
-  for (const v of VARIAVEIS) if (!lancados.has(v) && !vistos.has(v)) saida.push({ categoria: v, descricao: '', mesAnteriorCentavos: null })
+  for (const v of VARIAVEIS) if (!lancados.has(v) && !vistos.has(v)) saida.push({ categoria: v, descricao: '', mesAnteriorCentavos: null, diaAnterior: null })
   return saida.sort((a, b) => CATEGORIAS.indexOf(a.categoria) - CATEGORIAS.indexOf(b.categoria))
 }
 

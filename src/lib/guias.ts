@@ -202,6 +202,7 @@ export const GUIAS: Guia[] = [
       ['Corte na tesoura', '/guias/corte-na-tesoura'],
       ['Cabelo flow masculino', '/guias/cabelo-flow-masculino'],
       ['Mullet moderno e baby mullet', '/guias/mullet-moderno'],
+      ['Corte mullet com foto', '/cortes/mullet'],
       ['Como deixar o cabelo crescer', '/guias/como-deixar-o-cabelo-crescer'],
       ['Hidratação capilar', '/servicos/hidratacao'],
       ['Botox capilar', '/servicos/botox'],
@@ -779,6 +780,7 @@ export const GUIAS: Guia[] = [
     ],
     links: [
       ['Serviço de corte e preço', '/servicos/corte'],
+      ['Corte mullet com foto', '/cortes/mullet'],
       ['Cabelo longo masculino', '/guias/cabelo-longo-masculino'],
       ['Corte masculino na tesoura', '/guias/corte-na-tesoura'],
       ['Tendências de cortes para 2027', '/guias/tendencias-cortes-masculinos-2027'],
@@ -1301,6 +1303,7 @@ export const GUIAS: Guia[] = [
     ],
     links: [
       ['Low fade com foto', '/cortes/low-fade'],
+      ['Degradê com V com foto', '/cortes/degrade-v'],
       ['Serviço de corte e preço', '/servicos/corte'],
       ['French crop texturizado', '/guias/french-crop'],
       ['Low taper', '/guias/low-taper'],
@@ -1492,6 +1495,7 @@ export const GUIAS: Guia[] = [
       ['Serviço de corte e preço', '/servicos/corte'],
       ['Corte masculino na tesoura', '/guias/corte-na-tesoura'],
       ['Shag masculino', '/guias/shag-masculino'],
+      ['Corte mullet com foto', '/cortes/mullet'],
       ['Como deixar o cabelo crescer', '/guias/como-deixar-o-cabelo-crescer'],
       ['Qual pomada usar', '/guias/qual-pomada-usar'],
     ],
@@ -1628,6 +1632,9 @@ export const GUIAS: Guia[] = [
     ],
     links: [
       ['Hidratação capilar', '/servicos/hidratacao'],
+      ['Low fade com foto', '/cortes/low-fade'],
+      ['Mid fade com foto', '/cortes/mid-fade'],
+      ['Skin fade com foto', '/cortes/skin-fade'],
       ['Low taper', '/guias/low-taper'],
       ['Corte masculino na tesoura', '/guias/corte-na-tesoura'],
       ['Wolf cut masculino', '/guias/wolf-cut-masculino'],
@@ -2030,6 +2037,7 @@ export const GUIAS: Guia[] = [
       ['Micropigmentação capilar', '/guias/micropigmentacao-capilar-masculina'],
       ['Barba desenhada', '/guias/barba-desenhada'],
       ['Cortes clássicos masculinos', '/guias/cortes-classicos-masculinos'],
+      ['Corte social com foto', '/cortes/social'],
     ],
   }),
 
@@ -2104,6 +2112,7 @@ export const GUIAS: Guia[] = [
       ['Buzz cut', '/guias/buzz-cut'],
       ['Corte curto com textura', '/guias/curto-com-textura'],
       ['Hidratação capilar', '/servicos/hidratacao'],
+      ['Pintura de cabelo', '/servicos/pintura-cabelo'],
       ['Cabelo e barba brancos', '/guias/cabelo-branco-masculino'],
       ['Serviço de corte e preço', '/servicos/corte'],
     ],
@@ -2686,6 +2695,11 @@ export const GUIAS: Guia[] = [
       ['Acabamento pezinho', '/servicos/pezinho'],
       ['Skin fade com foto', '/cortes/skin-fade'],
       ['Corte social com foto', '/cortes/social'],
+      ['Low fade com foto', '/cortes/low-fade'],
+      ['Mid fade com foto', '/cortes/mid-fade'],
+      ['Corte americano com foto', '/cortes/americano'],
+      ['Corte militar com foto', '/cortes/militar'],
+      ['Corte mullet com foto', '/cortes/mullet'],
       ['Agendar horário', '/agendar'],
     ],
   }),
@@ -3004,6 +3018,8 @@ export const GUIAS: Guia[] = [
       ['Corte para cabelo cacheado', '/guias/corte-cabelo-cacheado-masculino'],
       ['Corte curto com textura', '/guias/curto-com-textura'],
       ['Selagem, progressiva ou botox', '/guias/selagem-botox-progressiva-masculina'],
+      ['Selagem / Progressiva', '/servicos/selagem'],
+      ['Botox capilar', '/servicos/botox'],
       ['Hidratação capilar', '/servicos/hidratacao'],
       ['Qual pomada usar', '/guias/qual-pomada-usar'],
       ['Cortes masculinos por década', '/guias/cortes-masculinos-por-decada'],
@@ -3058,6 +3074,26 @@ export const RELACIONADOS_GUIA: Record<string, string[]> = {
   'cortes-masculinos-por-decada': ['cortes-classicos-masculinos', 'pompadour-masculino', 'crew-cut-ivy-league-flat-top', 'undercut', 'mullet-moderno'],
   'permanente-masculino': ['corte-cabelo-cacheado-masculino', 'selagem-botox-progressiva-masculina', 'nevou-platinado-masculino', 'curto-com-textura', 'qual-pomada-usar'],
 }
+
+/**
+ * Guias que /cortes lista em "Para ir mais fundo": só os de corte. Rodada 14
+ * de SEO (01/01/2027): /cortes listava os 35 guias com o lead de cada um,
+ * 1.812 das 2.137 palavras da página (85%), o mesmo texto de /guias, e o
+ * conteúdo próprio dela (os 9 cortes, "Como escolher" e as perguntas) ficava
+ * afogado. A lista completa continua em /guias, com link logo abaixo.
+ * scripts/validar-seo.mjs falha se /cortes voltar a listar mais de 10 guias.
+ */
+export const GUIAS_DE_CORTE: string[] = [
+  'tipos-de-degrade',
+  'low-taper',
+  'mullet-moderno',
+  'side-part',
+  'cortes-classicos-masculinos',
+  'corte-na-tesoura',
+  'corte-para-cada-rosto',
+  'tendencias-cortes-masculinos-2027',
+  'de-quanto-em-quanto-tempo-cortar-o-cabelo',
+]
 
 /** Todas as figuras de um guia, na ordem em que aparecem na página. */
 export const figurasDoGuia = (g: Guia): Figura[] => g.secoes.flatMap((s) => s.figuras ?? [])

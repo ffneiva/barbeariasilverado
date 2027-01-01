@@ -28,6 +28,10 @@
  * DISTANCIAS, em business.ts) nas páginas nem nos llms, e toda resposta de
  * "Perguntas frequentes a assistentes" do llms.txt com "Silverado" e
  * "Goiânia", para ser citada sem contexto.
+ *
+ * Rodada 14: /cortes com no máximo 10 guias em "Para ir mais fundo" (a lista
+ * completa fica em /guias), e aviso quando o "Como é feito" de um serviço ou
+ * o "O que é" de um corte repete o lead da página.
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import path from 'node:path'
@@ -163,6 +167,41 @@ for (const arquivo of htmls(DIST)) {
     const faltam = palavras.filter((p) => !leadNorm.includes(p))
     // Basta metade das palavras ("Barba desenhada na navalha" com "barba desenhada").
     if (!/\d/.test(lead) && (palavras.length - faltam.length) * 2 < palavras.length) avisos.push(`${rel}: lead sem número e sem "${faltam.join('", "')}" do h1 (responde a busca logo de cara?)`)
+  }
+
+  // Rodada 14: /cortes lista só os guias de corte (GUIAS_DE_CORTE). Antes
+  // listava os 35 com o lead, 85% das palavras da página, o mesmo texto de /guias.
+  if (origem === '/cortes') {
+    const secao = corpo.match(/<section[^>]*aria-labelledby="guias"[\s\S]*?<\/section>/)?.[0] ?? ''
+    const guias = new Set([...secao.matchAll(/<a\s[^>]*href="(\/guias\/[^"#?]+)"/g)].map((m) => m[1]))
+    if (guias.size > 10) falha(`/cortes lista ${guias.size} guias em "Para ir mais fundo" (máximo 10; a lista completa fica em /guias)`)
+    if (!guias.size) falha('/cortes sem guias em "Para ir mais fundo"')
+  }
+
+  // Rodada 14: o primeiro parágrafo de "Como é feito" (serviços) e de "O que
+  // é o <corte>" (cortes) não deve repetir o lead com outras palavras. Aviso
+  // (não falha) quando a semelhança por palavras (2 × maior subsequência comum
+  // ÷ total de palavras) passa de 0,5.
+  if (/^\/(servicos|cortes)\/[^/]+$/.test(origem)) {
+    const limpo = (t) => t.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ')
+    const palavrasDe = (t) => limpo(t).toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []
+    const depois = corpo.slice(corpo.indexOf('</h1>'))
+    const lead = depois.match(/<p[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? ''
+    const marca = origem.startsWith('/servicos/') ? />Como é feito<\/h2>/ : />O que é o [^<]*<\/h2>/
+    const i = corpo.search(marca)
+    const texto = i >= 0 ? (corpo.slice(i).match(/<p[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? '') : ''
+    const a = palavrasDe(lead)
+    const b = palavrasDe(texto)
+    if (a.length && b.length) {
+      let linha = new Array(b.length + 1).fill(0)
+      for (const pa of a) {
+        const nova = [0]
+        for (let j = 0; j < b.length; j++) nova.push(pa === b[j] ? linha[j] + 1 : Math.max(linha[j + 1], nova[j]))
+        linha = nova
+      }
+      const semelhanca = (2 * linha[b.length]) / (a.length + b.length)
+      if (semelhanca > 0.5) avisos.push(`${rel}: o primeiro parágrafo repete o lead (semelhança ${semelhanca.toFixed(2)})`)
+    }
   }
 
   for (const img of corpo.match(/<img\s[^>]*>/g) ?? [])

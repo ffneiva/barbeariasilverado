@@ -7,7 +7,7 @@ import { Reveal } from '@/components/Reveal'
 import { BUSINESS, CUTS, GOOGLE_PROFILE, SERVICES, whatsappUrl } from '@/lib/business'
 import { cutMessage } from '@/lib/booking'
 import { type Figura, medidas } from '@/lib/figuras'
-import { GUIAS, RELACIONADOS_GUIA } from '@/lib/guias'
+import { GUIAS, GUIAS_DE_CORTE, RELACIONADOS_GUIA } from '@/lib/guias'
 import {
   COMO_ESCOLHER,
   HORARIO,
@@ -351,7 +351,14 @@ export function Cortes() {
           <h2 id="guias" className="text-3xl text-steel-100 sm:text-4xl">
             Para ir mais fundo
           </h2>
-          <ListaGuias />
+          <ListaGuias ids={GUIAS_DE_CORTE} />
+          <p className="mt-8 text-sm leading-relaxed text-steel-400 sm:text-base">
+            A lista completa está em{' '}
+            <a href="/guias" className={cls.link}>
+              todos os guias
+            </a>
+            .
+          </p>
         </div>
       </section>
       <Respostas itens={PERGUNTAS_CORTES} titulo="Dúvidas de quem está escolhendo" />
@@ -760,7 +767,7 @@ export function Sobre() {
 
 // ── Guias ───────────────────────────────────────────────────────────────────
 
-/** Sem `ids`, todos os guias (/guias e /cortes); com `ids`, só esses, na ordem dada. */
+/** Sem `ids`, todos os guias (/guias); com `ids`, só esses, na ordem dada (/cortes e os relacionados de cada guia). */
 function ListaGuias({ ids }: { ids?: string[] }) {
   const itens = ids ? ids.flatMap((id) => GUIAS.filter((g) => g.id === id)) : GUIAS
   return (

@@ -23,7 +23,15 @@ export function precoTexto(s: Service): string {
   return s.fromPrice ? `a partir de R$ ${s.price}` : `R$ ${s.price}`
 }
 
-/** Texto de apoio de cada serviço: o que é e como é feito na casa. */
+/**
+ * Texto de apoio de cada serviço ("Como é feito"): o que é e como é feito na
+ * casa. Não pode repetir o lead da página (a description do serviço em
+ * business.ts). Rodada 14 de SEO (01/01/2027): botox, selagem, hidratação e
+ * pintura de cabelo diziam o lead com outras palavras; agora trazem para quem
+ * é, o que avisar ao marcar e os cuidados, com os fatos dos guias de química
+ * e de cabelo branco. Nada de produto, formol ou duração em dias.
+ * scripts/validar-seo.mjs avisa quando o texto fica parecido com o lead.
+ */
 const DETALHE: Record<string, string> = {
   corte:
     'O corte começa pela conversa: você mostra a foto de referência ou explica o que quer, e o barbeiro confere o formato do rosto e o tipo de cabelo antes de ligar a máquina. Degradê, fade, social, militar ou o modelo da foto: máquina e tesoura no volume, e o contorno e a nuca terminados na navalha.',
@@ -37,16 +45,15 @@ const DETALHE: Record<string, string> = {
     'Alinhamento no traço natural: tira o excesso e os fios fora do desenho sem afinar demais nem mudar a sua expressão.',
   'pintura-barba':
     'Tinta profissional aplicada na barba para cobrir o branco e disfarçar as falhas. É o serviço que muita gente procura como pigmentação de barba.',
-  'pintura-cabelo':
-    'Tinta profissional no cabelo para cobrir o branco e igualar a cor, sem mexer no corte. Também procurada como pigmentação de cabelo.',
+  'pintura-cabelo': `A tinta profissional vai no fio, por cima do branco, e o corte fica como está. A pintura pede retoque de tempos em tempos, e na barba, que cresce rápido e é aparada com frequência, o branco aparece antes do que no cabelo: quem pinta os dois faz a pintura de barba e cabelo, por ${precoTexto(SERVICES.find((s) => s.id === 'pintura-barba-cabelo')!)}, com a cor igualada nos dois. Para quem prefere assumir o grisalho, os cortes clássicos, como o social e o side part, combinam bem com ele, porque não dependem de contraste de cor nas laterais.`,
   'pintura-barba-cabelo':
     'Pintura de barba e de cabelo na mesma sessão, com a cor igualada nos dois.',
   hidratacao:
-    'Tratamento que repõe a hidratação que o sol, o boné e a máquina tiram, e deixa o fio mais macio e fácil de arrumar.',
+    'É o tratamento para o fio ressecado do dia a dia. Cabelo comprido mostra o ressecamento que o curto esconde, e no cabelo médio ou longo a hidratação a cada 15 dias segura o brilho. Sol forte, piscina e água do mar ressecam o fio de novo; boné no sol ajuda. Ela melhora o toque e o brilho, mas não desfaz o dano de uma descoloração nem forma cacho.',
   selagem:
-    'Selagem ou progressiva para reduzir o volume e alinhar o fio. O valor final depende do comprimento do cabelo e é combinado antes de começar.',
+    'É para cabelo armado, com volume demais ou que não obedece ao pente, de quem quer o cabelo mais baixo e alinhado. Avise o comprimento quando for marcar, porque ele muda o tempo na cadeira. Depois, shampoo suave e condicionador ajudam o efeito a durar mais, e sol forte, piscina e água do mar o encurtam. Quem quer o contrário, formar onda ou cacho, está procurando o permanente, que a casa não faz.',
   botox:
-    'Botox capilar para preencher o fio danificado e devolver o brilho, sem alisar.',
+    'É para o fio opaco e áspero de quem quer manter o volume, a onda ou o cacho: o botox trata o fio sem mudar o formato do cabelo. Cabelo mais comprido pede mais tempo na cadeira, por isso vale avisar o comprimento quando for marcar. Depois, sol forte, piscina e água do mar ressecam o fio e encurtam o efeito; boné no sol ajuda.',
   depilacao:
     'Depilação de nariz e orelha com cera quente, feita no fim do atendimento. É rápida e entra junto com o corte ou a barba.',
 }
@@ -253,6 +260,10 @@ function perguntasProprias(id: string): Pergunta[] {
           a: 'A selagem reduz o volume e alinha o fio; o botox trata o fio sem mudar o formato. Na dúvida, o barbeiro olha o cabelo na cadeira e diz qual faz sentido. A comparação completa está no guia em barbeariasilverado.com.br/guias/selagem-botox-progressiva-masculina.',
         },
         {
+          q: 'Botox capilar tem toxina botulínica?',
+          a: 'Não. O nome só compara o efeito com o do botox da pele: o botox capilar é um tratamento do fio, sem toxina botulínica e sem agulha.',
+        },
+        {
           q: 'Quanto tempo dura o botox capilar?',
           a: 'Não existe um número único: depende do produto, do tipo de cabelo e de quantas vezes você lava. O efeito sai aos poucos com as lavagens; shampoo suave e condicionador ajudam a durar mais.',
         },
@@ -367,8 +378,8 @@ function perguntasDoServico(s: Service): Pergunta[] {
       a: `Na ${BUSINESS.name}: ${ENDERECO}, na divisa com o Setor Bueno. A casa abre ${HORARIO}, e ${artigo} ${preco}. Dá para marcar pelo WhatsApp ${BUSINESS.phoneDisplay} ou chegar e fazer o encaixe.`,
     },
   ]
-  // Com 3 perguntas próprias, a de agendar sai: a lista fica em 6 e a
-  // resposta já está na home e em /perguntas-frequentes.
+  // Com 3 perguntas próprias ou mais, a de agendar sai (a lista fica em 6, ou
+  // 7 no botox): a resposta já está na home e em /perguntas-frequentes.
   return p.length > 6 ? p.filter((x) => x.q !== agendar) : p
 }
 
@@ -440,6 +451,12 @@ export type GuiaCorte = { oque: string; combina: string; manutencao: string; ped
  * de corte masculino existem?" e só depois chegar em "onde eu corto em
  * Goiânia?": a página precisa responder a primeira pergunta para ser lembrada
  * na segunda. Os prazos são faixas de manutenção, não promessa.
+ *
+ * `oque` não repete o lead (RESUMO_CORTE), que já diz o que é o corte em uma
+ * frase logo acima. Rodada 14 de SEO (01/01/2027): mullet, social, low fade,
+ * mid fade, skin fade e militar ganharam versões, variações e a diferença
+ * para os vizinhos, com os fatos dos guias (mullet moderno, décadas, cortes
+ * clássicos, cabelo branco, tipos de degradê, low taper e buzz cut).
  */
 export const GUIA_CORTE: Record<string, GuiaCorte> = {
   degrade: {
@@ -455,13 +472,13 @@ export const GUIA_CORTE: Record<string, GuiaCorte> = {
     pedir: 'Avise de que lado você penteia, se quer a risca feita na navalha ou só no pente, e a altura do topo.',
   },
   'low-fade': {
-    oque: 'Low fade é o degradê baixo: a transição começa logo acima da orelha e contorna a nuca, deixando o resto da lateral mais cheio.',
+    oque: 'No fade a transição dá a volta na cabeça inteira, da costeleta até a nuca, passando por cima da orelha; no low fade ela fica baixa nessa volta toda. É o que o separa do low taper, em que o degradê aparece só na costeleta e na nuca. A base pode ir na pele ou parar na máquina.',
     combina: 'É o mais discreto dos fades, bom para o primeiro degradê e para quem trabalha em ambiente formal. Combina com topo médio ou comprido.',
     manutencao: 'De 2 a 3 semanas. Como a parte raspada é pequena, ele cresce de forma mais disfarçada que os fades altos.',
     pedir: 'Peça degradê baixo e diga se a base vai na pele ou na máquina. Mostrar onde você quer que a transição termine evita surpresa.',
   },
   militar: {
-    oque: 'O militar é o corte rente na máquina na cabeça toda, ou com o topo só um pouco maior que as laterais, e a testa desenhada.',
+    oque: 'É da família do buzz cut, o raspado na máquina. O que deixa o militar sob medida é a altura escolhida para o formato da cabeça e o contorno da testa, da orelha e da nuca, fechado na navalha. A nuca pode sair quadrada, arredondada ou com um taper baixo.',
     combina: 'Para quem quer praticidade: não precisa de pente nem de pomada. Disfarça bem entradas e cabelo ralo. Como mostra o formato da cabeça, vale conversar com o barbeiro antes.',
     manutencao: 'Cresce por igual e dura de 3 a 4 semanas. O contorno da testa e da nuca perde o desenho antes, em cerca de 15 dias.',
     pedir: 'Diga o número do pente nas laterais e no topo, ou mostre o comprimento com os dedos. Quanto menor o número, mais rente.',
@@ -473,26 +490,26 @@ export const GUIA_CORTE: Record<string, GuiaCorte> = {
     pedir: 'Diga se quer o V mais aberto ou mais fechado e a altura do degradê nas laterais.',
   },
   'skin-fade': {
-    oque: 'Skin fade é o degradê que começa na pele: a base é raspada no zero ou na navalha e sobe até o volume sem nenhum degrau.',
+    oque: 'A pele pode aparecer em qualquer altura da lateral: no low skin fade, logo acima da orelha e na nuca; no mid skin fade, no meio da lateral; no high skin fade, perto da curva da cabeça.',
     combina: 'É o fade de maior contraste. O efeito aparece mais em cabelo escuro e cheio. Como o couro cabeludo fica à mostra, avise se tiver cicatriz ou pele sensível.',
     manutencao: 'É o que perde a nitidez mais rápido: de 10 a 15 dias.',
     pedir: 'Diga a altura em que a pele deve aparecer (baixa, média ou alta) e quanto manter no topo.',
   },
   'mid-fade': {
-    oque: 'Mid fade é o degradê médio: a transição começa na altura da têmpora, no meio da lateral.',
+    oque: 'É o degradê mais pedido. A parte mais baixa pode chegar na pele, e aí ele vira o mid skin fade, ou parar na máquina; o topo fica no comprimento que você escolher.',
     combina: 'É o meio-termo entre o low fade discreto e o fade alto, e por isso funciona em quase todo formato de rosto e tipo de cabelo.',
     manutencao: 'De 2 a 3 semanas para manter a transição limpa.',
     pedir: 'Peça degradê médio e diga se a base vai na pele ou na máquina. Depois, só o comprimento do topo.',
   },
   mullet: {
-    oque: 'O mullet é curto na frente e nas laterais e comprido na nuca. A versão de agora costuma ter as laterais em degradê.',
-    combina: 'Cabelo ondulado e cacheado dão movimento à parte de trás. No liso, o barbeiro cria textura na tesoura para não ficar chapado.',
+    oque: 'Hoje ele aparece em três versões: o mullet moderno, com a nuca ligada à lateral numa passagem gradual, sem degrau, e o topo com textura; o baby mullet, em que a nuca passa só alguns centímetros do resto; e o de volume médio, com camadas em tudo e sem lateral raspada. O degrau marcado entre a nuca e a lateral é o do mullet dos anos 80, quando o corte estava em toda parte; o nome só se popularizou nos anos 1990.',
+    combina: 'Cabelo ondulado e cacheado dão movimento à parte de trás. No liso, o barbeiro cria textura na tesoura para não ficar chapado. O baby mullet serve para quem quer experimentar ou trabalha em lugar mais formal.',
     manutencao: 'De 4 a 6 semanas. As laterais pedem retoque antes, se forem em degradê.',
     pedir: 'Diga quanto comprimento quer na nuca e se as laterais vão em degradê ou na tesoura. Foto ajuda muito neste corte.',
   },
   social: {
-    oque: 'O social é feito na tesoura ou na máquina alta, sem degradê marcado: laterais curtas e alinhadas e topo proporcional, penteado de lado.',
-    combina: 'É o corte para ambiente formal e para quem não quer chamar atenção. Vai bem em cabelo liso e ondulado, em qualquer idade.',
+    oque: 'Feito na tesoura ou na máquina alta, é o mais discreto dos cortes clássicos e o que cresce melhor: as laterais acompanham o topo sem virar o assunto do corte. Com a divisão marcada no pente ou na navalha, vira a risca lateral, o side part; com o topo médio levado para trás com pomada e as laterais mais baixas, vira o penteado para trás.',
+    combina: 'É o corte para ambiente formal e para quem não quer chamar atenção. Vai bem em cabelo liso e ondulado, em qualquer idade, e combina com cabelo grisalho, porque não depende de contraste de cor nas laterais.',
     manutencao: 'De 3 a 4 semanas. Cresce sem perder a forma de uma vez.',
     pedir: 'Diga se prefere as laterais na tesoura ou na máquina alta e de que lado fica a risca.',
   },

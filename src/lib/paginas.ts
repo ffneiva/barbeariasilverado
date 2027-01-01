@@ -221,6 +221,10 @@ const G = {
   encravado: ['Pelo encravado na barba e na nuca', '/guias/pelo-encravado-barba-e-nuca'],
   crespo: ['Corte para cabelo crespo', '/guias/corte-cabelo-crespo-masculino'],
   slicked: ['Slicked back, o penteado para trás', '/guias/slicked-back-masculino'],
+  // Rodada 30 (01/01/2027).
+  pente: ['Números do pente da máquina em mm', '/guias/numeros-do-pente-da-maquina'],
+  liso: ['Corte para cabelo liso', '/guias/corte-cabelo-liso-masculino'],
+  ondulado: ['Corte para cabelo ondulado', '/guias/corte-cabelo-ondulado-masculino'],
 } satisfies Record<string, [string, string]>
 
 /** Guias que tratam do assunto de cada serviço (só onde o guia fala dele). */
@@ -239,15 +243,15 @@ const GUIAS_DO_SERVICO: Record<string, [string, string][]> = {
 
 /** Guia de cada corte: o assunto por extenso, para quem quer ler mais. */
 const GUIAS_DO_CORTE: Record<string, [string, string][]> = {
-  degrade: [G.degrade],
+  degrade: [G.degrade, G.pente],
   'low-fade': [G.degrade, G.lowTaper, G.crespo],
-  'mid-fade': [G.degrade],
-  'skin-fade': [G.degrade, G.crespo, G.encravado],
+  'mid-fade': [G.degrade, G.pente],
+  'skin-fade': [G.degrade, G.crespo, G.encravado, G.pente],
   'degrade-v': [G.degrade],
-  mullet: [G.mullet, G.decada],
-  social: [G.sidePart, G.slicked, G.taper, G.classicos],
-  americano: [G.slicked, G.sidePart, G.taper, G.classicos, G.crew],
-  militar: [G.buzz, G.classicos, G.crew, G.entradas],
+  mullet: [G.mullet, G.decada, G.ondulado],
+  social: [G.sidePart, G.slicked, G.taper, G.classicos, G.liso],
+  americano: [G.slicked, G.sidePart, G.taper, G.classicos, G.crew, G.liso],
+  militar: [G.buzz, G.pente, G.classicos, G.crew, G.entradas],
 }
 
 /**

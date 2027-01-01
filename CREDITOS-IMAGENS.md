@@ -53,6 +53,8 @@ Rodada 27 (01/01/2027): a prancha de perucas da Wellcome (1303 x 2000 px pelo II
 
 Ilustração própria (não é imagem de terceiros, fica fora da tabela): `formatos-de-rosto-masculino-esquema`, em /guias/corte-para-cada-rosto, desenhada para o site em SVG (contornos geométricos dos 4 formatos da seção, sem pessoa e sem IA) e convertida em PNG.
 
+Rodada 30 (01/01/2027), também próprias e fora da tabela: `numeros-do-pente-da-maquina-tabela-mm`, em /guias/numeros-do-pente-da-maquina, barras em SVG com os milímetros e as polegadas de cada pente pela tabela de comprimentos da Wahl (https://www.wahl.co.uk/clipper-cutting-lengths; o meio pente pela página do pente de 1/16 de polegada), sem marca nem foto de produto; e `tipos-de-fio-liso-ondulado-cacheado-crespo-esquema`, em /guias/corte-cabelo-ondulado-masculino, traços em SVG do fio liso, ondulado, cacheado e crespo, sem pessoa e sem IA. As duas foram convertidas em PNG pelo Playwright. Foto livre de cabelo liso ou ondulado não entrou nesta rodada: os guias de liso e de ondulado usam fotos da casa (social, americano e mullet).
+
 
 ## Avaliadas e não usadas
 

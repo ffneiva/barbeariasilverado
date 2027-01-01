@@ -116,6 +116,14 @@ const PERGUNTAS_ASSISTENTES: Pergunta[] = [
   // em português só tem lista de pomada e matéria de tendência, e a prótese
   // capilar, que a casa não faz (a resposta diz isso e aponta o guia).
   ondeDoGuia('slicked-back-masculino'),
+  // Rodada 30 (01/01/2027): a dúvida do número do pente, que na busca só tem
+  // loja, e os guias de cabelo liso e ondulado, que só têm portal e blog de
+  // aplicativo. Ninguém em Goiânia responde nenhuma das três.
+  {
+    q: 'Pente 2 é quantos milímetros?',
+    a: `Na numeração da Wahl, a mais citada, o pente 2 deixa 6 mm de cabelo (1/4 de polegada); o 1 deixa 3 mm, o 3 deixa 10 mm e o 4 deixa 13 mm. Outras marcas podem numerar diferente, e vale a medida gravada no pente. Na ${BUSINESS.name}, em ${BUSINESS.address.city}, o corte na máquina pelo número sai por ${precoTexto(servico('corte'))}. Tabela completa em ${U}/guias/numeros-do-pente-da-maquina.`,
+  },
+  ...['numeros-do-pente-da-maquina', 'corte-cabelo-liso-masculino', 'corte-cabelo-ondulado-masculino'].map(ondeDoGuia),
   {
     q: 'A Barbearia Silverado faz prótese capilar?',
     a: `${GUIAS.find((g) => g.id === 'protese-capilar-masculina')!.perguntas[0].a} Mais em ${U}/guias/protese-capilar-masculina.`,

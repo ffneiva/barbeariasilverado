@@ -462,4 +462,16 @@ export const ILUSTRACOES = {
     'Esquema com os formatos de rosto masculino: redondo, quadrado, comprido e oval, em contornos claros sobre fundo escuro',
     'Os formatos de rosto citados neste guia, em esquema: redondo, quadrado, comprido e oval. Ilustração da Barbearia Silverado.',
   ),
+  // Rodada 30 (01/01/2027): a tabela dos pentes pela numeração da Wahl (tabela
+  // de comprimentos da marca) e os 4 tipos de fio, desenhados para o site.
+  pentesEmMm: daCasa(
+    'numeros-do-pente-da-maquina-tabela-mm',
+    'Tabela dos números do pente da máquina de cortar cabelo em milímetros: sem pente menos de 1 mm, pente meio 1,5 mm, pente 1 3 mm, 2 6 mm, 3 10 mm, 4 13 mm, 5 16 mm, 6 19 mm, 7 22 mm e 8 25 mm, em barras sobre fundo escuro',
+    'Numeração de pentes mais citada, a da Wahl, em milímetros e polegadas, com a lâmina sem pente em cima. Outras marcas podem variar. Ilustração da Barbearia Silverado.',
+  ),
+  tiposDeFio: daCasa(
+    'tipos-de-fio-liso-ondulado-cacheado-crespo-esquema',
+    'Esquema dos quatro tipos de fio de cabelo: liso em linhas retas, ondulado em ondas largas, cacheado em ondas fechadas em S e crespo em espirais miúdas, em traço claro sobre fundo escuro',
+    'Os quatro tipos de fio, em esquema: liso, ondulado, cacheado e crespo. A onda vai fechando de um para o outro. Ilustração da Barbearia Silverado.',
+  ),
 } satisfies Record<string, Figura>

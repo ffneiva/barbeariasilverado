@@ -142,7 +142,12 @@ const LIVRES = new Set([
  * Ilustrações feitas para o site (rodada 26): mesmo tamanho das imagens livres,
  * porque ocupam a mesma coluna de texto nos guias.
  */
-const ILUSTRACOES = new Set(['formatos-de-rosto-masculino-esquema'])
+const ILUSTRACOES = new Set([
+  'formatos-de-rosto-masculino-esquema',
+  // Rodada 30 (01/01/2027): tabela dos pentes da máquina em mm e os 4 tipos de fio.
+  'numeros-do-pente-da-maquina-tabela-mm',
+  'tipos-de-fio-liso-ondulado-cacheado-crespo-esquema',
+])
 
 /** Imagens livres que são gravura de hachura fina (perfil `gravura`). */
 const GRAVURAS = new Set(['perucas-prancha-perruquier-barbier-enciclopedia-1762'])

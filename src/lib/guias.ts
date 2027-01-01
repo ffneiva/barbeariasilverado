@@ -113,7 +113,7 @@ export const GUIAS: Guia[] = [
           ),
         ],
         paragrafos: [
-          'Para quem usa o cabelo médio ou comprido, para quem quer um corte social ou clássico sem degradê, e para quem tem cabelo ondulado ou cacheado e quer manter o movimento.',
+          'Para quem usa o cabelo médio ou comprido, para quem quer um corte social ou clássico sem degradê, e para quem tem cabelo ondulado ou cacheado e quer manter o movimento. No liso, que mostra qualquer degrau, é a tesoura que evita o corte chapado; o guia de corte para cabelo liso mostra os modelos.',
           'Também é o caminho para quem está deixando o cabelo crescer: a tesoura tira o peso e arruma o formato sem perder comprimento.',
         ],
       },
@@ -158,6 +158,7 @@ export const GUIAS: Guia[] = [
       ['Shag masculino', '/guias/shag-masculino'],
       ['Corte para cabelo cacheado', '/guias/corte-cabelo-cacheado-masculino'],
       ['Serviço de corte e preço', '/servicos/corte'],
+      ['Corte para cabelo liso', '/guias/corte-cabelo-liso-masculino'],
     ],
   }),
 
@@ -608,8 +609,8 @@ export const GUIAS: Guia[] = [
       {
         titulo: 'Pelo tipo de cabelo',
         paragrafos: [
-          'Liso e fino: cortes com camadas na tesoura dão volume. Comprimento demais deixa o fio escorrido.',
-          'Ondulado: é o mais versátil. Segura bem o médio penteado para trás e os cortes clássicos.',
+          'Liso e fino: cortes com camadas na tesoura dão volume. Comprimento demais deixa o fio escorrido. O guia de corte para cabelo liso mostra os cortes do fino e do grosso.',
+          'Ondulado: é o mais versátil. Segura bem o médio penteado para trás e os cortes clássicos. O guia de corte para cabelo ondulado mostra os cortes e como não deixar armar.',
           'Cacheado e crespo: laterais em degradê ou taper com o topo solto valorizam o cacho. O corte é feito pensando no cabelo seco, que encolhe. Os guias de corte para cabelo cacheado e para cabelo crespo mostram os cortes de cada um.',
           'Entradas e cabelo ralo: cortes mais curtos disfarçam melhor do que tentar cobrir com comprimento. O guia de corte para entradas mostra o que funciona, o que piora e quando raspar.',
         ],
@@ -647,6 +648,8 @@ export const GUIAS: Guia[] = [
       ['Tipos de corte masculino', '/cortes'],
       ['Cortes clássicos masculinos', '/guias/cortes-classicos-masculinos'],
       ['Corte para quem tem entradas', '/guias/corte-masculino-para-entradas'],
+      ['Corte para cabelo liso', '/guias/corte-cabelo-liso-masculino'],
+      ['Corte para cabelo ondulado', '/guias/corte-cabelo-ondulado-masculino'],
       ['Barba para cada rosto', '/guias/barba-desenhada'],
       ['Corte para cabelo crespo', '/guias/corte-cabelo-crespo-masculino'],
     ],
@@ -791,7 +794,7 @@ export const GUIAS: Guia[] = [
       {
         titulo: 'Para quem combina',
         paragrafos: [
-          'Liso com corpo e ondulado são os cabelos em que o flow fica mais bonito: com o peso tirado das pontas, o fio balança em vez de abrir. Em liso muito fino, o comprimento médio tende a deixar o fio escorrido, e um curto com textura costuma funcionar melhor.',
+          'Liso com corpo e ondulado são os cabelos em que o flow fica mais bonito: com o peso tirado das pontas, o fio balança em vez de abrir. Em liso muito fino, o comprimento médio tende a deixar o fio escorrido, e um curto com textura costuma funcionar melhor. Os guias de corte para cabelo ondulado e para cabelo liso tratam de cada um.',
           'Em cacheado o flow muda de desenho. O cacho encolhe quando seca e ganha volume, então o corte é pensado no cabelo seco, com camadas que deixam o cacho cair em vez de armar.',
         ],
       },
@@ -856,6 +859,8 @@ export const GUIAS: Guia[] = [
       ['Tendências de cortes para 2027', '/guias/tendencias-cortes-masculinos-2027'],
       ['Como deixar o cabelo crescer', '/guias/como-deixar-o-cabelo-crescer'],
       ['Qual pomada usar', '/guias/qual-pomada-usar'],
+      ['Corte para cabelo ondulado', '/guias/corte-cabelo-ondulado-masculino'],
+      ['Corte para cabelo liso', '/guias/corte-cabelo-liso-masculino'],
     ],
   }),
 
@@ -962,7 +967,7 @@ export const GUIAS: Guia[] = [
       {
         titulo: 'Para quem combina',
         paragrafos: [
-          'Cabelo liso e ondulado, que obedecem ao pente. Rosto redondo e quadrado ganham linha com a risca. É escolha comum de quem trabalha em ambiente formal e, cada vez mais, dos mais novos.',
+          'Cabelo liso e ondulado, que obedecem ao pente. Rosto redondo e quadrado ganham linha com a risca. É escolha comum de quem trabalha em ambiente formal e, cada vez mais, dos mais novos. Os guias de corte para cabelo liso e para cabelo ondulado mostram os outros cortes de cada um.',
           'A risca vai do lado em que o cabelo já se divide sozinho, o do redemoinho. Brigar com ele é pentear de novo a cada hora.',
         ],
       },
@@ -997,6 +1002,8 @@ export const GUIAS: Guia[] = [
       ['Social', '/cortes/social'],
       ['Cortes clássicos masculinos', '/guias/cortes-classicos-masculinos'],
       ['Taper clássico: nuca e costeleta', '/guias/taper-classico-nuca-e-costeleta'],
+      ['Corte para cabelo liso', '/guias/corte-cabelo-liso-masculino'],
+      ['Corte para cabelo ondulado', '/guias/corte-cabelo-ondulado-masculino'],
     ],
   }),
 
@@ -1201,7 +1208,7 @@ export const GUIAS: Guia[] = [
       {
         titulo: 'Para quem combina',
         paragrafos: [
-          'Para cabelo ondulado, que é onde o shag fica mais bonito, e para liso grosso. Pede pelo menos comprimento médio. Vai bem em rosto comprido e oval, porque o volume nas laterais equilibra.',
+          'Para cabelo ondulado, que é onde o shag fica mais bonito, e para liso grosso. Pede pelo menos comprimento médio. Vai bem em rosto comprido e oval, porque o volume nas laterais equilibra. O guia de corte para cabelo ondulado mostra os outros cortes que deixam a onda aparecer.',
         ],
       },
       {
@@ -1268,6 +1275,7 @@ export const GUIAS: Guia[] = [
       ['Wolf cut masculino', '/guias/wolf-cut-masculino'],
       ['Mod cut masculino', '/guias/mod-cut'],
       ['Como deixar o cabelo crescer', '/guias/como-deixar-o-cabelo-crescer'],
+      ['Corte para cabelo ondulado', '/guias/corte-cabelo-ondulado-masculino'],
     ],
   }),
 
@@ -1292,7 +1300,7 @@ export const GUIAS: Guia[] = [
           LIVRES.maquinaMetal,
         ],
         paragrafos: [
-          'É o cabelo inteiro na máquina, do pente 1 ao 4, com a mesma altura na cabeça toda ou com o topo um número acima. Sem franja, sem pomada, sem secador.',
+          'É o cabelo inteiro na máquina, do pente 1 ao 4 (de 3 mm a 13 mm na numeração mais citada, a da Wahl), com a mesma altura na cabeça toda ou com o topo um número acima. Sem franja, sem pomada, sem secador. A tabela de todos os pentes em milímetros está no guia dos números do pente.',
         ],
       },
       {
@@ -1337,6 +1345,7 @@ export const GUIAS: Guia[] = [
     ],
     links: [
       ['Militar', '/cortes/militar'],
+      ['Números do pente da máquina em mm', '/guias/numeros-do-pente-da-maquina'],
       ['Corte para quem tem entradas', '/guias/corte-masculino-para-entradas'],
       ['Crew cut, Ivy League e flat top', '/guias/crew-cut-ivy-league-flat-top'],
       ['Barba desenhada', '/guias/barba-desenhada'],
@@ -1440,7 +1449,7 @@ export const GUIAS: Guia[] = [
       {
         titulo: 'Como é feito',
         paragrafos: [
-          'A lateral sai na máquina, em passos curtos de pente para a transição não fazer degrau. A testa e as têmporas são fechadas na navalha, com o contorno reto, que é o detalhe que mais aparece no corte.',
+          'A lateral sai na máquina, em passos curtos de pente para a transição não fazer degrau; quanto cada número deixa de cabelo está no guia dos números do pente da máquina. A testa e as têmporas são fechadas na navalha, com o contorno reto, que é o detalhe que mais aparece no corte.',
           'O topo depende do cabelo: em cacheado e crespo, os cachos ficam soltos ou em twist; em liso, o topo é picotado na tesoura para ganhar textura e não deitar.',
         ],
       },
@@ -1513,6 +1522,7 @@ export const GUIAS: Guia[] = [
       ['Skin fade com foto', '/cortes/skin-fade'],
       ['Serviço de corte e preço', '/servicos/corte'],
       ['Tipos de degradê', '/guias/tipos-de-degrade'],
+      ['Números do pente da máquina em mm', '/guias/numeros-do-pente-da-maquina'],
       ['Corte para cabelo cacheado', '/guias/corte-cabelo-cacheado-masculino'],
       ['Tendências de cortes para 2027', '/guias/tendencias-cortes-masculinos-2027'],
       ['Low taper', '/guias/low-taper'],
@@ -1695,7 +1705,7 @@ export const GUIAS: Guia[] = [
         paragrafos: [
           'O cacho encolhe quando seca. Um centímetro cortado molhado pode virar três a menos depois de seco, e cada mecha encolhe diferente da outra. Por isso o barbeiro olha o cacho formado antes de decidir o comprimento.',
           'Desbastar demais com navalha ou tesoura de desbaste abre o cacho e deixa a ponta arrepiada. O volume se tira com camada, não arrancando fio por dentro.',
-          'No cabelo crespo, de espiral mais fechada, o encolhimento é ainda maior. O guia de corte para cabelo crespo trata dele e dos cortes que funcionam, do low fade ao corte César.',
+          'No cabelo crespo, de espiral mais fechada, o encolhimento é ainda maior. O guia de corte para cabelo crespo trata dele e dos cortes que funcionam, do low fade ao corte César. Na onda mais aberta, a do cabelo ondulado, a diferença entre molhado e seco é menor; o guia de corte para cabelo ondulado mostra os cortes dela.',
         ],
       },
       {
@@ -1760,6 +1770,7 @@ export const GUIAS: Guia[] = [
       ['Wolf cut masculino', '/guias/wolf-cut-masculino'],
       ['Permanente masculino (a casa não faz)', '/guias/permanente-masculino'],
       ['Corte para cabelo crespo', '/guias/corte-cabelo-crespo-masculino'],
+      ['Corte para cabelo ondulado', '/guias/corte-cabelo-ondulado-masculino'],
     ],
   }),
 
@@ -1810,6 +1821,7 @@ export const GUIAS: Guia[] = [
         ],
         paragrafos: [
           'Skin fade: a parte mais baixa chega na pele, com navalha ou lâmina. Pode ser low, mid ou high.',
+          'Quando a base para na máquina, fica o pente mais baixo ou a lâmina sem pente, que ainda deixa menos de 1 mm de cabelo. Os milímetros de cada número estão no guia dos números do pente da máquina.',
           'Taper: só a costeleta e a nuca ficam curtas, e o resto da lateral mantém cabelo. É o degradê que acompanha a volta do cabelo médio.',
           'Degradê com desenho: a nuca em V ou uma risca feita na lâmina. Detalhe que exige mão firme.',
         ],
@@ -1857,6 +1869,7 @@ export const GUIAS: Guia[] = [
       ['Degradê com V', '/cortes/degrade-v'],
       ['Low taper', '/guias/low-taper'],
       ['Jit fade', '/guias/jit-fade'],
+      ['Números do pente da máquina em mm', '/guias/numeros-do-pente-da-maquina'],
       ['De quanto em quanto tempo cortar', '/guias/de-quanto-em-quanto-tempo-cortar-o-cabelo'],
       ['Pelo encravado na barba e na nuca', '/guias/pelo-encravado-barba-e-nuca'],
     ],
@@ -2545,7 +2558,7 @@ export const GUIAS: Guia[] = [
       {
         titulo: 'Como pedir',
         paragrafos: [
-          'Diga o nome do corte e leve uma foto, porque os três são parecidos e cada barbeiro chama de um jeito. Diga também a altura do topo, em centímetros ou pelo número do pente, se a lateral vai por igual ou em degradê e, no Ivy League, de que lado fica a risca.',
+          'Diga o nome do corte e leve uma foto, porque os três são parecidos e cada barbeiro chama de um jeito. Diga também a altura do topo, em centímetros ou pelo número do pente, se a lateral vai por igual ou em degradê e, no Ivy League, de que lado fica a risca. O guia dos números do pente da máquina dá os milímetros de cada um.',
           'No flat top, o topo em pé depende de produto de fixação firme, pomada ou cera, aplicado com o cabelo seco e penteado para cima.',
         ],
       },
@@ -2588,6 +2601,7 @@ export const GUIAS: Guia[] = [
       ['Qual pomada usar', '/guias/qual-pomada-usar'],
       ['História da barbearia', '/guias/historia-da-barbearia'],
       ['Corte para cabelo crespo', '/guias/corte-cabelo-crespo-masculino'],
+      ['Números do pente da máquina em mm', '/guias/numeros-do-pente-da-maquina'],
     ],
   }),
 
@@ -4213,6 +4227,302 @@ export const GUIAS: Guia[] = [
     ],
   }),
 
+  // ── Rodada 30 (01/01/2027) ───────────────────────────────────────────────
+  // Três buscas com volume e sem barbearia na primeira página: "pente 2
+  // quantos mm" (só loja), "corte cabelo liso masculino" e "corte cabelo
+  // ondulado masculino" (só portais e blog de aplicativo). A tabela dos
+  // pentes é a da Wahl (wahl.co.uk/clipper-cutting-lengths e as páginas dos
+  // pentes nº 2 e nº 8 em nz.wahl.com); o guia não diz qual máquina, pente ou
+  // lâmina a casa usa, nem se fecha a pele no zero ou na navalha (pendência do
+  // Lucas). Liso e ondulado só juntam o que os guias e as páginas de corte já
+  // dizem, mais o verbete "Hair type" da Wikipedia em inglês no ondulado.
+
+  guia({
+    id: 'numeros-do-pente-da-maquina',
+    publicado: '2027-01-01',
+    titulo: 'Números do pente da máquina: quantos mm · Silverado',
+    h1: 'Números do pente da máquina em milímetros',
+    descricao:
+      'Quantos milímetros tem cada pente da máquina, do meio pente ao 8, o que muda no degradê e no militar e como pedir o corte pelo número em Goiânia.',
+    lead: `Na numeração da Wahl, a mais citada, o pente ½ deixa 1,5 mm de cabelo; o 1, 3 mm; o 2, 6 mm; o 3, 10 mm; o 4, 13 mm; e o 8, 25 mm. Cada número soma um oitavo de polegada, cerca de 3 mm, mas outras marcas numeram diferente: vale a medida gravada no pente. Na Silverado, o corte na máquina sai por ${precoTexto(corte)}.`,
+    secoes: [
+      {
+        titulo: 'A tabela',
+        figuras: [ILUSTRACOES.pentesEmMm],
+        paragrafos: [
+          'O número do pente de encaixe diz quanto cabelo fica, não quanto sai. Pela tabela de comprimentos da Wahl, o pente ½ deixa 1,5 mm (1/16 de polegada), o 1 deixa 3 mm (1/8), o 2 deixa 6 mm (1/4), o 3 deixa 10 mm (3/8), o 4 deixa 13 mm (1/2), o 5 deixa 16 mm, o 6 deixa 19 mm, o 7 deixa 22 mm e o 8 deixa 25 mm, uma polegada.',
+          'Os milímetros são arredondados da polegada. O 3 tem 3/8 de polegada, 9,5 mm, e a tabela da Wahl arredonda para 10 mm. Kits de outras marcas podem seguir outra numeração, e aí o mesmo número vale outra medida. Na dúvida, vale o que está gravado no pente.',
+        ],
+      },
+      {
+        titulo: 'Sem pente e na alavanca',
+        paragrafos: [
+          'Sem pente, a lâmina corta a menos de 1 mm: a Wahl dá de 0,5 a 0,8 mm para a lâmina padrão. É o que muita gente chama de máquina zero, e ainda fica uma sombra de cabelo. A pele lisa, sem sombra, só aparece com lâmina mais rente ou navalha.',
+          'Muitas máquinas têm uma alavanca na lateral que aproxima ou afasta a lâmina. Segundo a Wahl, para cima o corte fica mais rente e para baixo, mais longo. Com ela, o mesmo pente dá alturas entre um número e o seguinte.',
+        ],
+      },
+      {
+        titulo: 'Quanto maior o número, mais cabelo fica',
+        paragrafos: [
+          'É a confusão mais comum na cadeira. Quem pede "passa o 1 para tirar só um pouco" sai com 3 mm de cabelo, quase raspado; quem quer tirar pouco pede um número alto, como o 4 ou o 6, ou diz o comprimento em centímetros.',
+        ],
+      },
+      {
+        titulo: 'O pente em cada corte',
+        paragrafos: [
+          'Buzz cut: a cabeça toda do pente 1 ao 4, de 3 a 13 mm, igual em tudo ou com o topo um número acima. O guia do buzz cut explica como escolher a altura pelo formato da cabeça.',
+          'Militar: a lateral num número mais baixo que o topo, com a testa desenhada. Degradê: a lateral sobe em passos curtos de pente, do mais baixo perto da orelha ao mais alto, e a alavanca faz as alturas do meio para a transição não marcar degrau.',
+          'No skin fade, a parte de baixo do degradê chega à pele. Como ela é fechada, no zero ou na navalha, combine com o barbeiro. O topo de corte de tesoura não tem número: ele é pedido em centímetros ou em dedos.',
+        ],
+      },
+      {
+        titulo: 'Como pedir pelo número',
+        paragrafos: [
+          'Diga o número da lateral e o do topo, por exemplo 2 dos lados e 4 em cima, ou mostre a altura com os dedos. No degradê, diga também onde a transição termina: baixa, média ou alta, como no guia de tipos de degradê.',
+          'Se o último corte ficou bom, pergunte os números ao barbeiro e anote no celular. Com a foto de frente e de perfil, é o jeito mais fácil de repetir o corte em qualquer lugar.',
+        ],
+      },
+      {
+        titulo: 'Na Silverado',
+        paragrafos: [
+          `Corte na máquina, na tesoura ou nos dois sai pelo preço do corte, ${precoTexto(corte)}, com o contorno e a nuca fechados na navalha. Entre um corte e outro, o acabamento pezinho, ${precoTexto(pezinho)}, refaz só o contorno.`,
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        q: 'Pente 2 é quantos milímetros?',
+        a: 'Na numeração da Wahl, o pente 2 deixa 6 mm de cabelo, um quarto de polegada. Em kits de outras marcas o número pode valer outra medida, por isso vale conferir o que está gravado no pente.',
+      },
+      {
+        q: 'Máquina zero deixa careca?',
+        a: 'Não. Sem pente, a lâmina padrão corta a cerca de 0,5 a 0,8 mm, segundo a Wahl, e sobra uma sombra de cabelo. Para a pele aparecer, o acabamento é feito com lâmina mais rente ou com navalha.',
+      },
+      {
+        q: 'Qual a diferença entre pente e alavanca?',
+        a: 'O pente de encaixe muda a altura em saltos de cerca de 3 mm. A alavanca aproxima ou afasta a lâmina e faz as alturas entre um pente e o próximo: para cima fica mais rente, para baixo, mais longo.',
+      },
+      {
+        q: 'Qual número da máquina para o degradê?',
+        a: 'Não existe um número só: o degradê usa vários, subindo de pente em pente da base até o topo. A base depende do acabamento. Ela para na máquina, num pente baixo ou sem pente, ou desce até a pele, no skin fade.',
+      },
+      {
+        q: 'Onde cortar na máquina pelo número em Goiânia?',
+        a: onde(`Basta dizer os números da lateral e do topo, ou mostrar a altura com os dedos: buzz cut, militar e degradê saem por ${precoTexto(corte)}, com testa, orelha e nuca terminadas na navalha.`),
+      },
+    ],
+    links: [
+      ['Buzz cut', '/guias/buzz-cut'],
+      ['Corte militar com foto', '/cortes/militar'],
+      ['Degradê com foto', '/cortes/degrade'],
+      ['Skin fade com foto', '/cortes/skin-fade'],
+      ['Tipos de degradê', '/guias/tipos-de-degrade'],
+      ['Crew cut, Ivy League e flat top', '/guias/crew-cut-ivy-league-flat-top'],
+      ['Acabamento pezinho', '/servicos/pezinho'],
+      ['Serviço de corte e preço', '/servicos/corte'],
+    ],
+  }),
+
+  guia({
+    id: 'corte-cabelo-liso-masculino',
+    publicado: '2027-01-01',
+    titulo: 'Corte para cabelo liso masculino: o que funciona · Silverado',
+    h1: 'Corte para cabelo liso masculino',
+    descricao:
+      'Cortes para cabelo liso masculino que não ficam chapados: camadas na tesoura, risca, textura no topo, redemoinho e como pedir em Goiânia.',
+    lead: `No cabelo liso masculino o corte aparece inteiro, porque o fio reto não esconde degrau. Funcionam o side part, o social, o americano e o curto com textura; no médio, camadas na tesoura tiram o efeito escorrido. Os clássicos voltam à cadeira a cada 3 a 4 semanas, e na Silverado qualquer corte sai por ${precoTexto(corte)}.`,
+    foto: 'corte-social',
+    secoes: [
+      {
+        titulo: 'Por que o liso pede tesoura',
+        paragrafos: [
+          'O liso cai reto, e qualquer diferença de altura fica à vista: um degrau de máquina ou uma mecha mais curta aparecem mais do que no ondulado ou no cacheado, em que a onda disfarça.',
+          'Sem camadas, o liso comprido deita colado à cabeça e escorre. Cortando mecha por mecha, o barbeiro tira peso onde ele achata o topo e deixa comprimento onde falta corpo. O guia do corte na tesoura explica a diferença para a máquina.',
+        ],
+      },
+      {
+        titulo: 'Liso fino e liso grosso',
+        paragrafos: [
+          'Liso fino: poucas camadas e comprimento mais curto. Camada demais deixa o cabelo ralo, e o médio tende a escorrer; o curto com o topo picotado costuma dar mais volume. Quando o fio fino vem com entradas, o guia de corte para entradas mostra o que disfarça.',
+          'Liso grosso: segura quase tudo, dos clássicos aos cortes em camadas, como o shag e o wolf cut. Com muito volume na lateral, o undercut tira esse peso e deixa o topo comprido.',
+        ],
+      },
+      {
+        titulo: 'Os cortes que funcionam',
+        figuras: [
+          daCasa(
+            'corte-social',
+            'Corte social masculino de lado, com o topo penteado e as laterais curtas sem degradê marcado, feito na Barbearia Silverado, Goiânia',
+            'Corte social feito na Barbearia Silverado, em Goiânia: o topo penteado de lado e a lateral acompanhando o comprimento, sem degradê marcado.',
+          ),
+          daCasa(
+            'corte-americano',
+            'Corte americano com o topo comprido penteado para trás e a lateral curta na máquina, feito na Barbearia Silverado, Goiânia',
+            'Corte americano feito na Barbearia Silverado, em Goiânia: a lateral curta na máquina e o topo comprido, levado para trás com pomada.',
+          ),
+        ],
+        paragrafos: [
+          'Social e side part: o liso obedece ao pente, e a risca lateral fica no lugar o dia todo. O social tem página com foto; o side part, guia próprio.',
+          'Americano e slicked back: o topo comprido vai de lado ou para trás com pomada, e a lateral fica curta na máquina.',
+          'Curto com textura e french crop: a tesoura picota o topo para os fios se separarem em vez de deitarem iguais; no french crop a franja vai para a frente.',
+          'Degradê: funciona em qualquer tipo de cabelo. No liso, o topo picotado na tesoura evita que ele deite e apague o contraste com a lateral.',
+          'Mullet e shag: no liso grosso. No mullet, o barbeiro cria textura na tesoura para não ficar chapado.',
+        ],
+      },
+      {
+        titulo: 'Redemoinho e risca',
+        paragrafos: [
+          'No liso o redemoinho fica à vista, porque nada disfarça o sentido em que o fio nasce. A risca vai do lado em que o cabelo já se divide sozinho; contra ele, o cabelo volta ao lugar de antes.',
+          'A risca pode ser marcada só no pente ou desenhada na navalha. A da navalha fica mais marcada e pede retoque antes das 3 a 4 semanas do corte.',
+        ],
+      },
+      {
+        titulo: 'Finalização e manutenção',
+        paragrafos: [
+          'Pomada sem brilho ou pó no topo seguram a textura do curto; pomada de brilho deixa o social e o penteado para trás alinhados. O guia de pomadas mostra os tipos e quanto usar.',
+          'Os clássicos na tesoura aguentam de 3 a 4 semanas. Com degradê, a lateral pede retoque a cada 2 a 3 semanas. O shag dura de 6 a 8.',
+        ],
+      },
+      {
+        titulo: 'Na Silverado',
+        paragrafos: [
+          `Todos esses cortes saem pelo preço do corte, ${precoTexto(corte)}, com a nuca e o contorno fechados na navalha. Para o liso grosso que arma e não obedece ao pente, a casa faz selagem, ${precoTexto(selagem)}, com o valor combinado pelo comprimento antes de começar.`,
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        q: 'Qual o melhor corte para cabelo liso masculino?',
+        a: 'Depende da espessura. No liso grosso funcionam quase todos, do side part ao shag. No liso fino, os curtos com o topo picotado e os clássicos penteados, com poucas camadas, dão mais corpo do que o comprimento médio.',
+      },
+      {
+        q: 'Como deixar o cabelo liso com volume?',
+        a: 'Com o corte e o produto. Camadas na tesoura e o topo picotado fazem os fios se separarem em vez de deitarem; pomada sem brilho ou pó, no cabelo seco, seguram a textura ao longo do dia.',
+      },
+      {
+        q: 'Cabelo liso fica bom em degradê?',
+        a: 'Fica: o degradê funciona em liso, ondulado, cacheado e crespo. No liso, o topo picotado mantém o contraste com a lateral; em liso fino, o topo tende a deitar.',
+      },
+      {
+        q: 'Mullet funciona em cabelo liso?',
+        a: 'Funciona, desde que o barbeiro faça textura na tesoura, na nuca e no topo, para o liso não cair chapado. O baby mullet, com a nuca só alguns centímetros mais longa, é o jeito de experimentar.',
+      },
+      {
+        q: 'Onde cortar cabelo liso em Goiânia?',
+        a: onde(`O liso é cortado mecha por mecha, com camada só onde o fio precisa de corpo, por ${precoTexto(corte)}, e quem tem o liso armado encontra na casa a selagem, combinada pelo comprimento.`),
+      },
+    ],
+    links: [
+      ['Corte social com foto', '/cortes/social'],
+      ['Corte americano com foto', '/cortes/americano'],
+      ['Side part', '/guias/side-part'],
+      ['Corte curto com textura', '/guias/curto-com-textura'],
+      ['Corte masculino na tesoura', '/guias/corte-na-tesoura'],
+      ['Corte para cabelo ondulado', '/guias/corte-cabelo-ondulado-masculino'],
+      ['Corte para quem tem entradas', '/guias/corte-masculino-para-entradas'],
+      ['Qual pomada usar', '/guias/qual-pomada-usar'],
+      ['Selagem', '/servicos/selagem'],
+    ],
+  }),
+
+  guia({
+    id: 'corte-cabelo-ondulado-masculino',
+    publicado: '2027-01-01',
+    titulo: 'Corte para cabelo ondulado masculino · Silverado',
+    h1: 'Corte para cabelo ondulado masculino',
+    descricao:
+      'Cortes para cabelo ondulado masculino: como cortar sem armar, comprimentos que mostram a onda, finalização e onde fazer em Goiânia na tesoura.',
+    lead: `Cabelo ondulado masculino é o mais versátil: vai do social penteado para trás ao shag. A onda aparece a partir do comprimento médio, e camadas na tesoura tiram o peso que faz o cabelo armar. Shag e flow voltam à cadeira a cada 6 a 8 semanas, e na Silverado qualquer corte sai por ${precoTexto(corte)}.`,
+    foto: 'corte-mullet',
+    secoes: [
+      {
+        titulo: 'Onde está a onda',
+        figuras: [ILUSTRACOES.tiposDeFio],
+        paragrafos: [
+          'No cabelo muito curto a onda quase não aparece, porque precisa de comprimento para dobrar. Da altura da orelha para baixo, ela passa a mandar no corte.',
+          'Como no cacheado, o fio molhado e esticado cai diferente do seco. O comprimento se decide olhando o cabelo como ele fica no dia a dia, sem escova; na cadeira, avise como o seu cabelo fica quando seca sozinho.',
+        ],
+      },
+      {
+        titulo: 'Ondulado ou cacheado',
+        paragrafos: [
+          'Na classificação de Andre Walker, citada no verbete "Hair type" da Wikipedia em inglês, o ondulado é o tipo 2, entre o liso e o cacheado na textura e no brilho, e arrepia mais fácil que o liso. O cacheado, tipo 3, forma cachos em S.',
+          'Quem fica entre um e outro pode ler também o guia de corte para cabelo cacheado: a regra de cortar pensando no fio seco e tirar volume com camada vale para os dois.',
+        ],
+      },
+      {
+        titulo: 'Os cortes que funcionam',
+        figuras: [
+          daCasa(
+            'corte-mullet',
+            'Mullet de perfil com a nuca comprida e ondulada e a lateral curta, feito na Barbearia Silverado, Goiânia',
+            'Mullet feito na Barbearia Silverado, em Goiânia: a nuca comprida e ondulada cai com movimento, e a lateral fica curta.',
+          ),
+        ],
+        paragrafos: [
+          'Shag: o corte médio todo em camadas, que fica mais bonito justamente no ondulado. Wolf cut: o shag com a nuca mais longa, para quem tem onda ou cacho.',
+          'Cabelo flow e mod cut: o médio com caimento e o médio com franja cheia, em que a onda dá o movimento.',
+          'Mullet: a onda dá movimento à parte de trás. A versão de volume médio, com camadas em tudo e sem lateral raspada, combina bem com o ondulado.',
+          'Social, side part e slicked back: o ondulado obedece ao pente e segura bem o médio penteado para trás. O curto com textura também funciona, com a onda fazendo parte da textura.',
+        ],
+      },
+      {
+        titulo: 'Sem armar',
+        paragrafos: [
+          'O ondulado arma quando o peso fica todo nas pontas ou quando a lateral cresce para os lados. As camadas na tesoura tiram esse peso de dentro do comprimento, e a onda cai em vez de abrir.',
+          `Desbaste demais, na navalha ou na tesoura de desbaste, deixa a ponta arrepiada; o volume sai com camada. Para o fio opaco e áspero de quem quer manter a onda, a casa faz botox capilar, ${precoTexto(botox)}, que trata o fio sem mudar o formato. Quem prefere o cabelo mais baixo e alinhado, sem a onda, tem a selagem; o guia de selagem, botox e progressiva mostra a diferença.`,
+        ],
+      },
+      {
+        titulo: 'Finalização em casa',
+        paragrafos: [
+          'Secar amassando os fios com a mão, um creme leve e pouco pente: é o que o shag e o flow pedem. Pentear o ondulado seco desfaz a onda e arma o cabelo.',
+          'Para o social e o penteado para trás, pomada com o cabelo seco. O guia de pomadas explica os tipos e o acabamento de cada uma.',
+        ],
+      },
+      {
+        titulo: 'Na Silverado',
+        paragrafos: [
+          'Os cortes médios em camadas, como o shag e o flow, voltam à cadeira a cada 6 a 8 semanas; os clássicos, a cada 3 a 4; com degradê na lateral, a cada 2 a 3.',
+          `Todos saem pelo preço do corte, ${precoTexto(corte)}, feitos na tesoura, que é o forte da casa, com a nuca e o contorno fechados na navalha.`,
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        q: 'Qual o melhor corte para cabelo ondulado masculino?',
+        a: 'Os de tesoura com comprimento médio, que mostram a onda: shag, flow, mod cut e mullet. Para quem prefere curto, social, side part e curto com textura também funcionam, porque o ondulado obedece ao pente.',
+      },
+      {
+        q: 'Cabelo ondulado pode fazer degradê?',
+        a: 'Pode: o degradê funciona em liso, ondulado, cacheado e crespo. A lateral fica curta e a onda aparece no topo, que precisa de alguns centímetros para ela dobrar.',
+      },
+      {
+        q: 'Como cortar cabelo ondulado sem armar?',
+        a: 'Com camadas na tesoura, que tiram o peso de dentro do comprimento, em vez de desbaste, que arrepia a ponta. E decidindo o comprimento com o cabelo seco, do jeito que ele cai sem escova.',
+      },
+      {
+        q: 'Cabelo ondulado ou cacheado: qual a diferença no corte?',
+        a: 'O cacho encolhe bem mais ao secar, e o comprimento dele é decidido com o cacho formado. No ondulado a diferença entre molhado e seco é menor, mas a lógica é a mesma: pensar no fio seco e tirar volume com camada.',
+      },
+      {
+        q: 'Onde cortar cabelo ondulado em Goiânia?',
+        a: onde(`O ondulado sai na tesoura, com camadas para a onda cair sem armar, do social ao shag, por ${precoTexto(corte)}; quem está deixando crescer apara só a lateral, a nuca e as pontas.`),
+      },
+    ],
+    links: [
+      ['Mullet com foto', '/cortes/mullet'],
+      ['Shag masculino', '/guias/shag-masculino'],
+      ['Cabelo flow masculino', '/guias/cabelo-flow-masculino'],
+      ['Mod cut', '/guias/mod-cut'],
+      ['Wolf cut masculino', '/guias/wolf-cut-masculino'],
+      ['Corte para cabelo cacheado', '/guias/corte-cabelo-cacheado-masculino'],
+      ['Corte para cabelo liso', '/guias/corte-cabelo-liso-masculino'],
+      ['Botox capilar', '/servicos/botox'],
+      ['Qual pomada usar', '/guias/qual-pomada-usar'],
+    ],
+  }),
+
 ]
 
 /**
@@ -4230,20 +4540,20 @@ export const RELACIONADOS_GUIA: Record<string, string[]> = {
   'barbearia-classica': ['historia-da-barbearia', 'corte-na-tesoura', 'barba-desenhada', 'cortes-classicos-masculinos', 'tipos-de-barba'],
   'barba-desenhada': ['tipos-de-barba', 'barba-falhada', 'barbearia-classica', 'cabelo-branco-masculino', 'corte-para-cada-rosto'],
   'low-taper': ['tipos-de-degrade', 'curto-com-textura', 'taper-classico-nuca-e-costeleta', 'side-part', 'jit-fade'],
-  'corte-para-cada-rosto': ['corte-masculino-para-entradas', 'tendencias-cortes-masculinos-2027', 'cortes-classicos-masculinos', 'tipos-de-degrade', 'barba-desenhada'],
+  'corte-para-cada-rosto': ['corte-masculino-para-entradas', 'tendencias-cortes-masculinos-2027', 'cortes-classicos-masculinos', 'corte-cabelo-liso-masculino', 'barba-desenhada'],
   'tendencias-cortes-masculinos-2027': ['cabelo-flow-masculino', 'mullet-moderno', 'shag-masculino', 'mod-cut', 'low-taper'],
-  'cabelo-flow-masculino': ['como-deixar-o-cabelo-crescer', 'cabelo-longo-masculino', 'shag-masculino', 'mod-cut', 'qual-pomada-usar'],
+  'cabelo-flow-masculino': ['como-deixar-o-cabelo-crescer', 'cabelo-longo-masculino', 'shag-masculino', 'mod-cut', 'corte-cabelo-ondulado-masculino'],
   'mullet-moderno': ['wolf-cut-masculino', 'shag-masculino', 'tendencias-cortes-masculinos-2027', 'tipos-de-degrade', 'como-deixar-o-cabelo-crescer'],
-  'side-part': ['cortes-classicos-masculinos', 'pompadour-masculino', 'low-taper', 'qual-pomada-usar', 'taper-classico-nuca-e-costeleta'],
+  'side-part': ['cortes-classicos-masculinos', 'pompadour-masculino', 'corte-cabelo-liso-masculino', 'qual-pomada-usar', 'taper-classico-nuca-e-costeleta'],
   'french-crop': ['curto-com-textura', 'low-taper', 'tipos-de-degrade', 'corte-cabelo-crespo-masculino', 'corte-para-cada-rosto'],
   'undercut': ['slicked-back-masculino', 'pompadour-masculino', 'side-part', 'cortes-masculinos-por-decada', 'qual-pomada-usar'],
-  'shag-masculino': ['wolf-cut-masculino', 'mod-cut', 'cabelo-flow-masculino', 'mullet-moderno', 'corte-na-tesoura'],
-  'buzz-cut': ['crew-cut-ivy-league-flat-top', 'corte-masculino-para-entradas', 'tipos-de-degrade', 'micropigmentacao-capilar-masculina', 'cortes-classicos-masculinos'],
-  'jit-fade': ['tipos-de-degrade', 'corte-cabelo-cacheado-masculino', 'low-taper', 'buzz-cut', 'corte-cabelo-crespo-masculino'],
+  'shag-masculino': ['wolf-cut-masculino', 'mod-cut', 'cabelo-flow-masculino', 'mullet-moderno', 'corte-cabelo-ondulado-masculino'],
+  'buzz-cut': ['crew-cut-ivy-league-flat-top', 'corte-masculino-para-entradas', 'tipos-de-degrade', 'numeros-do-pente-da-maquina', 'cortes-classicos-masculinos'],
+  'jit-fade': ['tipos-de-degrade', 'corte-cabelo-cacheado-masculino', 'low-taper', 'buzz-cut', 'numeros-do-pente-da-maquina'],
   'mod-cut': ['shag-masculino', 'cabelo-flow-masculino', 'wolf-cut-masculino', 'como-deixar-o-cabelo-crescer', 'corte-na-tesoura'],
   'wolf-cut-masculino': ['shag-masculino', 'mullet-moderno', 'mod-cut', 'cabelo-flow-masculino', 'cabelo-longo-masculino'],
-  'corte-cabelo-cacheado-masculino': ['jit-fade', 'cabelo-longo-masculino', 'como-deixar-o-cabelo-crescer', 'selagem-botox-progressiva-masculina', 'corte-cabelo-crespo-masculino'],
-  'tipos-de-degrade': ['low-taper', 'jit-fade', 'undercut', 'corte-infantil-masculino', 'de-quanto-em-quanto-tempo-cortar-o-cabelo'],
+  'corte-cabelo-cacheado-masculino': ['jit-fade', 'cabelo-longo-masculino', 'como-deixar-o-cabelo-crescer', 'corte-cabelo-ondulado-masculino', 'corte-cabelo-crespo-masculino'],
+  'tipos-de-degrade': ['low-taper', 'jit-fade', 'numeros-do-pente-da-maquina', 'corte-infantil-masculino', 'de-quanto-em-quanto-tempo-cortar-o-cabelo'],
   'como-deixar-o-cabelo-crescer': ['cabelo-longo-masculino', 'cabelo-flow-masculino', 'mod-cut', 'corte-cabelo-cacheado-masculino', 'de-quanto-em-quanto-tempo-cortar-o-cabelo'],
   'qual-pomada-usar': ['slicked-back-masculino', 'curto-com-textura', 'side-part', 'pompadour-masculino', 'cabelo-flow-masculino'],
   'selagem-botox-progressiva-masculina': ['cabelo-longo-masculino', 'cabelo-branco-masculino', 'corte-cabelo-cacheado-masculino', 'nevou-platinado-masculino', 'permanente-masculino'],
@@ -4268,6 +4578,9 @@ export const RELACIONADOS_GUIA: Record<string, string[]> = {
   'corte-cabelo-crespo-masculino': ['corte-cabelo-cacheado-masculino', 'french-crop', 'crew-cut-ivy-league-flat-top', 'jit-fade', 'pelo-encravado-barba-e-nuca'],
   'protese-capilar-masculina': ['micropigmentacao-capilar-masculina', 'transplante-capilar-e-corte', 'corte-masculino-para-entradas', 'buzz-cut', 'cabelo-branco-masculino'],
   'slicked-back-masculino': ['pompadour-masculino', 'undercut', 'cortes-classicos-masculinos', 'qual-pomada-usar', 'taper-classico-nuca-e-costeleta'],
+  'numeros-do-pente-da-maquina': ['buzz-cut', 'tipos-de-degrade', 'crew-cut-ivy-league-flat-top', 'jit-fade', 'de-quanto-em-quanto-tempo-cortar-o-cabelo'],
+  'corte-cabelo-liso-masculino': ['corte-cabelo-ondulado-masculino', 'side-part', 'curto-com-textura', 'corte-na-tesoura', 'corte-masculino-para-entradas'],
+  'corte-cabelo-ondulado-masculino': ['corte-cabelo-liso-masculino', 'corte-cabelo-cacheado-masculino', 'shag-masculino', 'cabelo-flow-masculino', 'mod-cut'],
 }
 
 /**

@@ -364,7 +364,7 @@ export async function telaLancar(tela: HTMLElement, opc: { clienteId?: string; a
   $<HTMLTextAreaElement>('[data-obs]').addEventListener('input', (e) => { st.observacao = (e.target as HTMLTextAreaElement).value; guardar() })
 
   $('[data-cancelar]').addEventListener('click', (e) => {
-    if (editar) { e.preventDefault(); history.length > 1 ? history.back() : E.ctx.navegar(''); return }
+    if (editar) { e.preventDefault(); if (history.length > 1) history.back(); else E.ctx.navegar(''); return }
     if (st.itens.length && !confirm('Descartar este lançamento? O que foi marcado se perde.')) { e.preventDefault(); return }
     esquecerAndamento()
   })

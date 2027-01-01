@@ -19,7 +19,7 @@ type Dia = { dia: string; visitantes: number; visitas: number; contatos: number;
 type Grupo = { nome: string; visitantes: number; chamaram: number; taxa: number; segundos: number; paginas: number }
 type Pagina = { nome: string; total: number; visitantes: number; entradas: number; saidas?: number; rejeicao?: number; whatsapp: number; contatos?: number; chamaram?: number; taxa?: number; segundos: number; rolagem: number; leramTudo?: number }
 type Resumo = {
-  dias: number; geradoEm: string; totais: Totais; anterior: Totais; contatosTipos?: string[]
+  dias: number; de?: string; ate?: string; anteriorDe?: string; anteriorAte?: string; geradoEm: string; totais: Totais; anterior: Totais; contatosTipos?: string[]
   serie: Dia[]; serieAnterior: { dia: string; visitantes: number; contatos: number; visitas?: number }[]
   origensDetalhe: Grupo[]; canais?: Grupo[]; canaisAnterior?: { nome: string; visitantes: number; chamaram: number }[]
   buscasIA?: Grupo[]; porAparelho?: Grupo[]; porRetorno?: Grupo[]; porCampanha?: Grupo[]; porFonte?: Grupo[]; porCidade?: Grupo[]
@@ -67,7 +67,8 @@ type Aba = string
 // ── Configuração do site ───────────────────────────────────────────────────
 const P = CONFIG.prefixo
 const CHAVE_TOKEN = `${P}.painel.token`
-const CHAVE_DIAS = `${P}.painel.dias`
+const CHAVE_DIAS = `${P}.painel.dias` // versão antiga (só "últimos N dias")
+const CHAVE_PERIODO = `${P}.painel.periodo`
 const CHAVE_NAO_CONTAR = CONFIG.chaveNaoContar ?? `${P}.nao-contar`
 const FOCO = CONFIG.regiaoFoco ?? { uf: 'GO', nome: 'Goiás' }
 const PRINCIPAL = CONFIG.principal ?? 'whatsapp'
@@ -204,7 +205,6 @@ const taxaIdas = (g: GrupoC, media: number) =>
 const guardado = (k: string) => { try { return localStorage.getItem(k) } catch { return null } }
 let token = guardado(CHAVE_TOKEN) ?? ''
 let eu: Eu | null = null
-let dias = Number(guardado(CHAVE_DIAS)) || 7
 // Endereço #aba ou #aba/subcaminho (as abas extras usam o subcaminho: #gestao/clientes).
 function lerHash() {
   let h = location.hash.slice(1)
@@ -332,11 +332,141 @@ function telaLogin(msg = '') {
 }
 
 // ── Estrutura ──────────────────────────────────────────────────────────────
-const PERIODOS: [number, string][] = [[1, 'Hoje'], [7, '7 dias'], [14, '14 dias'], [30, '30 dias'], [90, '90 dias']]
-function intervalo() {
-  if (dias === 1) return 'hoje'
-  const f = (d: Date) => d.toLocaleDateString('pt-BR', { timeZone: TZ, day: '2-digit', month: '2-digit' })
-  return `${f(new Date(Date.now() - (dias - 1) * 86400000))} a ${f(new Date())}`
+// ── Período ────────────────────────────────────────────────────────────────
+// Dias de Brasília (AAAA-MM-DD). A API aceita ?de=&ate= até MAX_DIAS dias; os
+// eventos ficam guardados 13 meses (GUARDADOS).
+const MAX_DIAS = 366
+const GUARDADOS = 395
+type Atalho = 'hoje' | 'ontem' | '7' | '30' | 'mes' | 'mespassado' | 'ano' | 'personalizado'
+const ATALHOS: [Atalho, string][] = [['hoje', 'Hoje'], ['ontem', 'Ontem'], ['7', '7 dias'], ['30', '30 dias'], ['mes', 'Este mês'], ['mespassado', 'Mês passado'], ['ano', 'Este ano'], ['personalizado', 'Personalizado']]
+/** O período escolhido: um atalho, andado `passo` vezes para trás (as setas), ou as datas do personalizado. */
+type Escolha = { atalho: Atalho; passo: number; de: string; ate: string }
+type Faixa = { de: string; ate: string }
+const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro']
+const hojeBr = () => diaBr(new Date())
+const somaDias = (d: string, n: number) => new Date(Date.parse(`${d}T12:00:00Z`) + n * 86400000).toISOString().slice(0, 10)
+const diasEntre = (de: string, ate: string) => Math.round((Date.parse(`${ate}T12:00:00Z`) - Date.parse(`${de}T12:00:00Z`)) / 86400000) + 1
+const diaOk = (d: unknown): d is string => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(`${d}T12:00:00Z`))
+/** Mês inteiro (mes de 0 a 11; aceita fora da faixa: -1 é dezembro do ano anterior). */
+const mesInteiro = (ano: number, mes: number): Faixa => ({ de: new Date(Date.UTC(ano, mes, 1)).toISOString().slice(0, 10), ate: new Date(Date.UTC(ano, mes + 1, 0)).toISOString().slice(0, 10) })
+function faixa(e: Escolha, hoje = hojeBr()): Faixa {
+  const ano = Number(hoje.slice(0, 4)), mes = Number(hoje.slice(5, 7)) - 1, k = e.passo
+  let f: Faixa
+  if (e.atalho === 'hoje' || e.atalho === 'ontem') { const d = somaDias(hoje, -k - (e.atalho === 'ontem' ? 1 : 0)); f = { de: d, ate: d } }
+  else if (e.atalho === '7' || e.atalho === '30') { const n = Number(e.atalho), ate = somaDias(hoje, -n * k); f = { de: somaDias(ate, 1 - n), ate } }
+  else if (e.atalho === 'mes') f = mesInteiro(ano, mes - k)
+  else if (e.atalho === 'mespassado') f = mesInteiro(ano, mes - 1 - k)
+  else if (e.atalho === 'ano') f = { de: `${ano - k}-01-01`, ate: `${ano - k}-12-31` }
+  else { const n = diasEntre(e.de, e.ate); f = { de: somaDias(e.de, -n * k), ate: somaDias(e.ate, -n * k) } }
+  return { de: f.de, ate: f.ate > hoje ? hoje : f.ate }
+}
+function lerEscolha(): Escolha {
+  try {
+    const e = JSON.parse(guardado(CHAVE_PERIODO) ?? 'null') as Escolha | null
+    if (e && ATALHOS.some(([a]) => a === e.atalho) && Number.isInteger(e.passo) && (e.atalho !== 'personalizado' || (diaOk(e.de) && diaOk(e.ate) && e.de <= e.ate))) return e
+  } catch { /* segue */ }
+  // Versão antiga: só "últimos N dias".
+  const n = Number(guardado(CHAVE_DIAS)) || 7
+  return { atalho: n <= 1 ? 'hoje' : n <= 7 ? '7' : '30', passo: 0, de: '', ate: '' }
+}
+let escolha = lerEscolha()
+function escolher(e: Escolha) {
+  // Andando com as setas, o período que é um atalho vira o atalho (Hoje ‹ = Ontem).
+  if (e.passo !== 0) {
+    const f = faixa(e)
+    const igual = ATALHOS.find(([a]) => a !== 'personalizado' && JSON.stringify(faixa({ atalho: a, passo: 0, de: '', ate: '' })) === JSON.stringify(f))
+    if (igual) e = { atalho: igual[0], passo: 0, de: '', ate: '' }
+  }
+  escolha = e
+  try { localStorage.setItem(CHAVE_PERIODO, JSON.stringify(e)) } catch { /* segue */ }
+}
+/** A faixa do período mostrado. */
+const periodo = () => faixa(escolha)
+const consulta = () => { const f = periodo(); return `de=${f.de}&ate=${f.ate}` }
+const MESES_CURTOS = ['jan.', 'fev.', 'mar.', 'abr.', 'maio', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.']
+/**
+ * "1 de janeiro de 2027", "1 a 31 de dezembro de 2026", "15 de novembro a 14
+ * de dezembro de 2026". Curto (celular): "15 nov. a 14 dez. 2026".
+ */
+function porExtenso(de: string, ate: string, curto = false) {
+  const [a1, m1, d1] = de.split('-').map(Number), [a2, m2, d2] = ate.split('-').map(Number)
+  const mes = (m: number) => (curto ? MESES_CURTOS[m - 1] : `de ${MESES[m - 1]}`)
+  const ano = (a: number) => (curto ? ` ${a}` : ` de ${a}`)
+  const dia = (d: number, m: number, a?: number) => `${d} ${mes(m)}${a ? ano(a) : ''}`
+  if (de === ate) return dia(d1, m1, a1)
+  if (a1 === a2 && m1 === m2) return `${d1} a ${d2} ${mes(m2)}${ano(a2)}`
+  if (a1 === a2) return `${dia(d1, m1)} a ${dia(d2, m2, a2)}`
+  return `${dia(d1, m1, a1)} a ${dia(d2, m2, a2)}`
+}
+/** O período por extenso (abreviado no celular, para caber numa linha). */
+function intervalo(curto = innerWidth <= 760) {
+  const { de, ate } = periodo(), hoje = hojeBr()
+  if (de === ate && (de === hoje || de === somaDias(hoje, -1))) return `${de === hoje ? 'Hoje' : 'Ontem'}, ${porExtenso(de, ate, curto)}`
+  return porExtenso(de, ate, curto)
+}
+/** "vs ontem", "vs o dia anterior", "vs 30 dias anteriores". */
+function textoAnterior(r: Resumo) {
+  if (r.dias === 1) return (r.ate ?? hojeBr()) === hojeBr() ? 'vs ontem' : 'vs o dia anterior'
+  return `vs ${r.dias} dias anteriores`
+}
+/** Nome do CSV com as datas: contatos-2026-12-01-a-2026-12-31.csv */
+function nomeCsv(base: string) {
+  const { de, ate } = periodo()
+  return `${base}-${de}${de === ate ? '' : `-a-${ate}`}.csv`
+}
+const podeVoltar = () => faixa({ ...escolha, passo: escolha.passo + 1 }).ate >= somaDias(hojeBr(), -GUARDADOS)
+const podeAvancar = () => faixa({ ...escolha, passo: escolha.passo - 1 }).de <= hojeBr() && periodo().ate < hojeBr()
+const SETA = (d: string) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+
+/** Atualiza a barra do período (sem remontar a página). */
+function mostrarPeriodo() {
+  const barra = app.querySelector<HTMLElement>('.filtros')
+  if (!barra) return
+  const f = periodo()
+  barra.querySelectorAll<HTMLButtonElement>('[data-atalho]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.atalho === escolha.atalho && (escolha.passo === 0 || escolha.atalho === 'personalizado'))))
+  barra.querySelector('.intervalo')!.textContent = intervalo()
+  barra.querySelector<HTMLButtonElement>('[data-passo="1"]')!.disabled = !podeVoltar()
+  barra.querySelector<HTMLButtonElement>('[data-passo="-1"]')!.disabled = !podeAvancar()
+  const datas = barra.querySelector<HTMLElement>('.datas')!
+  datas.hidden = escolha.atalho !== 'personalizado'
+  const [de, ate] = [datas.querySelector<HTMLInputElement>('[data-de]')!, datas.querySelector<HTMLInputElement>('[data-ate]')!]
+  const hoje = hojeBr(), min = somaDias(hoje, -GUARDADOS)
+  for (const i of [de, ate]) { i.min = min; i.max = hoje }
+  de.value = f.de; ate.value = f.ate
+  datas.querySelector('[data-aviso-datas]')!.textContent = ''
+}
+function ligarPeriodo() {
+  const barra = app.querySelector<HTMLElement>('.filtros')
+  if (!barra) return
+  const mudar = (e: Escolha) => { escolher(e); mostrarPeriodo(); filtrosV.limite = 50; carregar() }
+  barra.querySelectorAll<HTMLButtonElement>('[data-atalho]').forEach((b) => b.addEventListener('click', () => {
+    const a = b.dataset.atalho as Atalho
+    if (a === 'personalizado') {
+      // Abre as datas a partir do período que está na tela.
+      const f = periodo()
+      escolher({ atalho: 'personalizado', passo: 0, de: f.de, ate: f.ate }); mostrarPeriodo()
+      if (!matchMedia('(pointer: coarse)').matches) barra.querySelector<HTMLInputElement>('[data-de]')?.focus()
+      return
+    }
+    mudar({ atalho: a, passo: 0, de: '', ate: '' })
+  }))
+  barra.querySelectorAll<HTMLButtonElement>('[data-passo]').forEach((b) => b.addEventListener('click', () => mudar({ ...escolha, passo: escolha.passo + Number(b.dataset.passo) })))
+  const datas = barra.querySelector<HTMLElement>('.datas')!
+  const aviso = datas.querySelector<HTMLElement>('[data-aviso-datas]')!
+  datas.querySelectorAll<HTMLInputElement>('input').forEach((i) => i.addEventListener('change', () => {
+    const de = datas.querySelector<HTMLInputElement>('[data-de]')!.value, ate = datas.querySelector<HTMLInputElement>('[data-ate]')!.value
+    const hoje = hojeBr()
+    if (!diaOk(de) || !diaOk(ate)) { aviso.textContent = 'Escolha as duas datas.'; return }
+    if (de > ate) { aviso.textContent = 'A data inicial é depois da final.'; return }
+    if (de > hoje) { aviso.textContent = 'A data inicial está no futuro.'; return }
+    if (diasEntre(de, ate > hoje ? hoje : ate) > MAX_DIAS) { aviso.textContent = `Escolha até ${MAX_DIAS} dias.`; return }
+    if (de < somaDias(hoje, -GUARDADOS)) { aviso.textContent = 'Os dados ficam guardados por 13 meses.'; return }
+    mudar({ atalho: 'personalizado', passo: 0, de, ate: ate > hoje ? hoje : ate })
+  }))
+  // No celular os atalhos rolam de lado: o marcado fica à vista.
+  const seg = barra.querySelector<HTMLElement>('.segmentos')
+  const marcado = seg?.querySelector<HTMLElement>('[aria-checked="true"]')
+  if (seg && marcado && seg.scrollWidth > seg.clientWidth) seg.scrollLeft = marcado.offsetLeft - (seg.clientWidth - marcado.offsetWidth) / 2
 }
 
 function montar() {
@@ -354,10 +484,19 @@ function montar() {
       <nav class="abas" aria-label="Seções do painel">${abas.map(([a, t]) => `<button type="button" data-aba="${a}"${a === aba ? ' aria-current="page"' : ''}>${t}</button>`).join('')}</nav>
     </div>
     ${comPeriodo ? `<div class="filtros">
-      <div class="segmentos" role="radiogroup" aria-label="Período">${PERIODOS.map(([d, t]) => `<button type="button" role="radio" aria-checked="${d === dias}" data-dias="${d}">${t}</button>`).join('')}</div>
-      <span class="intervalo">${intervalo()}</span>
-      <span class="atualizado" data-atualizado></span>
-      <button type="button" class="botao-icone" data-atualizar aria-label="Atualizar agora" data-tip-l="Atualizar agora"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="segmentos" role="radiogroup" aria-label="Período">${ATALHOS.map(([a, t]) => `<button type="button" role="radio" aria-checked="false" data-atalho="${a}">${t}</button>`).join('')}</div>
+      <div class="periodo">
+        <button type="button" class="botao-icone" data-passo="1" aria-label="Período anterior" data-tip-l="Período anterior">${SETA('M15 5l-7 7 7 7')}</button>
+        <span class="intervalo" aria-live="polite"></span>
+        <button type="button" class="botao-icone" data-passo="-1" aria-label="Próximo período" data-tip-l="Próximo período">${SETA('M9 5l7 7-7 7')}</button>
+        <span class="atualizado" data-atualizado></span>
+        <button type="button" class="botao-icone" data-atualizar aria-label="Atualizar agora" data-tip-l="Atualizar agora"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="datas" hidden>
+        <label class="campo">De<input type="date" data-de></label>
+        <label class="campo">Até<input type="date" data-ate></label>
+        <span class="aviso-datas" data-aviso-datas role="status"></span>
+      </div>
     </div>` : ''}
   </header>
   <main class="conteudo" data-conteudo><p class="carregando">Carregando…</p></main>`
@@ -366,16 +505,12 @@ function montar() {
   const atual = nav?.querySelector<HTMLElement>('[aria-current]')
   if (nav && atual) nav.scrollLeft += atual.getBoundingClientRect().left - nav.getBoundingClientRect().left - (nav.clientWidth - atual.offsetWidth) / 2
   app.querySelectorAll<HTMLButtonElement>('[data-aba]').forEach((b) => b.addEventListener('click', () => { aba = b.dataset.aba as Aba; sub = ''; history.replaceState(null, '', `#${aba}`); montar() }))
-  app.querySelectorAll<HTMLButtonElement>('[data-dias]').forEach((b) => b.addEventListener('click', () => {
-    dias = Number(b.dataset.dias); try { localStorage.setItem(CHAVE_DIAS, String(dias)) } catch { /* segue */ }
-    app.querySelectorAll<HTMLButtonElement>('[data-dias]').forEach((x) => x.setAttribute('aria-checked', String(x === b)))
-    app.querySelector('.intervalo')!.textContent = intervalo()
-    filtrosV.limite = 50
-    carregar()
-  }))
+  mostrarPeriodo()
+  ligarPeriodo()
   app.querySelector('[data-atualizar]')?.addEventListener('click', () => carregar())
   clearInterval(atualizador)
-  atualizador = window.setInterval(() => { if (document.visibilityState === 'visible' && aba === 'resumo') carregar(true) }, 120000)
+  // Só o período que chega até hoje muda sozinho.
+  atualizador = window.setInterval(() => { if (document.visibilityState === 'visible' && aba === 'resumo' && periodo().ate === hojeBr()) carregar(true) }, 120000)
   carregar()
 }
 
@@ -409,14 +544,16 @@ async function carregar(silencioso = false) {
   if (alvo.children.length && !alvo.querySelector('.carregando')) alvo.classList.add('recarregando')
   else if (!silencioso) alvo.innerHTML = '<p class="carregando">Carregando…</p>'
   try {
-    if (aba === 'resumo') { ultimo = await api<Resumo>(`/resumo?dias=${dias}`); alvo.innerHTML = resumo(ultimo); ligarResumo(alvo) }
-    else if (aba === 'visitantes') { visitantesCache = (await api<{ visitantes: Visitante[] }>(`/visitantes?dias=${dias}`)).visitantes; telaVisitantes(alvo) }
-    else if (aba === 'contatos') { respContatos = await api<RespostaContatos>(`/contatos?dias=${dias}`); contatosCache = respContatos.contatos; telaContatos(alvo) }
+    if (aba === 'resumo') { ultimo = await api<Resumo>(`/resumo?${consulta()}`); alvo.innerHTML = resumo(ultimo); ligarResumo(alvo) }
+    else if (aba === 'visitantes') { visitantesCache = (await api<{ visitantes: Visitante[] }>(`/visitantes?${consulta()}`)).visitantes; telaVisitantes(alvo) }
+    else if (aba === 'contatos') { respContatos = await api<RespostaContatos>(`/contatos?${consulta()}`); contatosCache = respContatos.contatos; telaContatos(alvo) }
     else if (abaExtra(aba)) await (await abaExtra(aba)!.carregar()).default(alvo, contextoAba())
     else if (aba === 'usuarios') await usuarios(alvo)
     else conta(alvo)
     const at = app.querySelector('[data-atualizado]')
     if (at) at.textContent = `atualizado às ${hora(new Date().toISOString())}`
+    // No celular o "atualizado às" some (cabeçalho mais baixo) e fica na dica do botão.
+    app.querySelector('[data-atualizar]')?.setAttribute('data-tip-l', `Atualizar agora${at ? ` (${at.textContent})` : ''}`)
   } catch (err) {
     if ((err as Error).message !== 'sessao') alvo.innerHTML = '<p class="erro">Não foi possível carregar. Confira a internet e toque em atualizar.</p>'
   } finally {
@@ -457,7 +594,10 @@ function delta(atual: number, anterior: number, bomSobe = true, fmt: (n: number)
   return `<span class="delta ${bom ? 'bom' : 'ruim'}" tabindex="0" data-tip-l="No período anterior: ${esc(fmt(anterior))}&#10;Agora: ${esc(fmt(atual))}"><span aria-hidden="true">${d > 0 ? '▲' : '▼'}</span> ${dec(Math.abs(d) * 100, 0)}%</span>`
 }
 
-function faisca(valores: number[], cor = COR.v) {
+function faisca(todos: number[], cor = COR.v) {
+  // Período longo: a média de cada trecho (uns 50 pontos), para a faísca não virar ruído.
+  const k = todos.length > 92 ? Math.ceil(todos.length / 52) : 1
+  const valores = k > 1 ? Array.from({ length: Math.ceil(todos.length / k) }, (_, i) => { const t = todos.slice(i * k, i * k + k); return t.reduce((a, b) => a + b, 0) / t.length }) : todos
   if (valores.length < 2) return ''
   const W = 120, H = 30, max = Math.max(1e-9, ...valores)
   const x = (i: number) => (i * W) / (valores.length - 1)
@@ -473,8 +613,47 @@ function largura() {
 }
 const metade = () => (innerWidth <= 760 ? largura() : Math.round((largura() - 48) / 2))
 const GL = { W: 760, H: 240, L: 34, R: 10, T: 12, B: 26 }
-function escalaLinha(r: Resumo) {
-  const s = r.serie, ant = r.serieAnterior
+/** Um ponto dos gráficos: um dia, ou uma semana ou um mês nos períodos longos. */
+type Ponto = Dia & { rotulo: string; titulo: string; curto: string; n: number }
+type Vista = { s: Ponto[]; ant: Ponto[]; modo: 'dia' | 'semana' | 'mes' }
+const inicioSemana = (d: string) => somaDias(d, -((new Date(`${d}T12:00:00Z`).getUTCDay() + 6) % 7))
+/**
+ * A série dos gráficos. Até 92 dias, um ponto por dia; até 180, por semana
+ * (de segunda a domingo); acima, por mês. Agrupado, "visitantes" é a média
+ * por dia (a mesma pessoa em dois dias contaria duas vezes na soma); cliques
+ * e páginas são somados. O período anterior usa os mesmos grupos, pela posição.
+ */
+function vista(r: Resumo): Vista {
+  const s = r.serie, n = s.length
+  const modo: Vista['modo'] = n > 180 ? 'mes' : n > 92 ? 'semana' : 'dia'
+  const ant0 = r.serieAnterior as Dia[]
+  if (modo === 'dia') {
+    const ponto = (d: Dia): Ponto => ({ ...d, rotulo: diaCurto(d.dia), titulo: diaLongo(d.dia), curto: diaCurto(d.dia), n: 1 })
+    return { s: s.map(ponto), ant: ant0.map(ponto), modo }
+  }
+  const grupos: number[][] = []
+  let chave = ''
+  s.forEach((d, i) => {
+    const k = modo === 'mes' ? d.dia.slice(0, 7) : inicioSemana(d.dia)
+    if (k !== chave) { grupos.push([]); chave = k }
+    grupos.at(-1)!.push(i)
+  })
+  const junta = (serie: Dia[], g: number[]): Ponto => {
+    const ds = g.map((i) => serie[i]).filter(Boolean)
+    const de = ds[0]?.dia ?? '', ate = ds.at(-1)?.dia ?? ''
+    const p: Record<string, number | string> = {}
+    for (const d of ds) for (const [k, v] of Object.entries(d)) if (typeof v === 'number') p[k] = (Number(p[k]) || 0) + v
+    const inteiro = modo === 'mes' && de.endsWith('-01') && somaDias(ate, 1).endsWith('-01')
+    const titulo = !de ? '' : modo === 'mes' ? (inteiro ? `${MESES[Number(de.slice(5, 7)) - 1]} de ${de.slice(0, 4)}` : `${porExtenso(de, ate)} (${plural(ds.length, ['dia', 'dias'])})`) : `semana de ${diaCurto(de)} a ${diaCurto(ate)}${ds.length < 7 ? ` (${plural(ds.length, ['dia', 'dias'])})` : ''}`
+    const rotulo = !de ? '' : modo === 'mes' ? `${MESES[Number(de.slice(5, 7)) - 1].slice(0, 3)}${de.slice(5, 7) === '01' || g === grupos[0] ? `/${de.slice(2, 4)}` : ''}` : diaCurto(de)
+    const visitantesSoma = Number(p.visitantes) || 0
+    return { ...p, dia: de, visitantes: ds.length ? visitantesSoma / ds.length : 0, visitas: Number(p.visitas) || 0, contatos: Number(p.contatos) || 0, pessoasContato: Number(p.pessoasContato) || 0, visitantesSoma, rotulo, titulo, curto: de === ate ? diaCurto(de) : `${diaCurto(de)} a ${diaCurto(ate)}`, n: ds.length } as Ponto
+  }
+  return { s: grupos.map((g) => junta(s, g)), ant: grupos.map((g) => junta(ant0, g)), modo }
+}
+const porQuando = (v: Vista) => (v.modo === 'mes' ? 'por mês' : v.modo === 'semana' ? 'por semana' : 'por dia')
+function escalaLinha(v: Vista) {
+  const { s, ant } = v
   const max = Math.max(1, ...s.map((d) => d.visitantes), ...ant.map((d) => d.visitantes))
   const tk = ticks(max), top = tk.at(-1)!
   const x = (i: number) => GL.L + (i * (GL.W - GL.L - GL.R)) / Math.max(1, s.length - 1)
@@ -484,29 +663,29 @@ function escalaLinha(r: Resumo) {
 
 /** Linha (visitantes) com área, período anterior e cruz que acompanha o ponteiro. */
 function graficoLinha(r: Resumo) {
-  const s = r.serie, ant = r.serieAnterior
+  const v = vista(r), { s, ant } = v
   GL.W = largura(); GL.H = innerWidth <= 760 ? 200 : 260
   const { W, H, L, R, T, B } = GL
-  const { tk, x, y } = escalaLinha(r)
+  const { tk, x, y } = escalaLinha(v)
   const linha = (vs: number[]) => vs.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('')
   const lv = linha(s.map((d) => d.visitantes))
   const area = `${lv}L${x(s.length - 1).toFixed(1)},${y(0)}L${x(0).toFixed(1)},${y(0)}Z`
   const passo = Math.max(1, Math.ceil(s.length / Math.max(3, Math.floor(W / 90))))
   const grade = tk.map((t) => `<line x1="${L}" x2="${W - R}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}"/><text x="${L - 8}" y="${(y(t) + 4).toFixed(1)}" text-anchor="end">${num(t)}</text>`).join('')
-  const rot = s.map((d, i) => ((i % passo === 0 && s.length - 1 - i >= passo * 0.6) || i === s.length - 1 ? `<text x="${x(i).toFixed(1)}" y="${H - 6}" text-anchor="middle">${diaCurto(d.dia)}</text>` : '')).join('')
+  const rot = s.map((d, i) => ((i % passo === 0 && s.length - 1 - i >= passo * 0.6) || i === s.length - 1 ? `<text x="${x(i).toFixed(1)}" y="${H - 6}" text-anchor="${i === s.length - 1 && i > 0 ? 'end' : i === 0 && v.modo !== 'dia' ? 'start' : 'middle'}">${esc(d.rotulo)}</text>` : '')).join('')
   const fim = s.at(-1)!
   return `<div class="grafico-caixa">
-    <svg class="grafico" viewBox="0 0 ${W} ${H}" role="img" aria-label="Visitantes por dia no período. Use as setas para percorrer os dias." data-cruz="linha">
+    <svg class="grafico" viewBox="0 0 ${W} ${H}" role="img" aria-label="Visitantes ${porQuando(v)} no período. Use as setas para percorrer ${v.modo === 'dia' ? 'os dias' : v.modo === 'semana' ? 'as semanas' : 'os meses'}." data-cruz="linha">
       <g class="g-grade">${grade}</g><g class="g-eixo">${rot}</g>
       <path class="g-ant" d="${linha(ant.map((d) => d.visitantes))}"/>
       <path class="g-area" d="${area}"/><path class="g-linha" d="${lv}"/>
       <circle class="g-fim" cx="${x(s.length - 1).toFixed(1)}" cy="${y(fim.visitantes).toFixed(1)}" r="4.5"/>
-      <text class="g-rotulo-fim" x="${(x(s.length - 1) - 8).toFixed(1)}" y="${(y(fim.visitantes) - 10).toFixed(1)}" text-anchor="end">${num(fim.visitantes)}</text>
+      <text class="g-rotulo-fim" x="${(x(s.length - 1) - 8).toFixed(1)}" y="${(y(fim.visitantes) - 10).toFixed(1)}" text-anchor="end">${v.modo === 'dia' ? num(fim.visitantes) : dec(fim.visitantes)}</text>
       <line class="g-cruz" x1="0" x2="0" y1="${T}" y2="${H - B}" visibility="hidden"/>
       <circle class="g-cruz-ponto" r="5" visibility="hidden"/>
       <rect class="g-alvo" x="${L}" y="0" width="${W - L - R}" height="${H}"/>
     </svg></div>
-    <p class="legenda"><span><i class="k-linha"></i>visitantes por dia</span><span><i class="k-linha k-ant"></i>período anterior (${r.dias} dias antes)</span></p>`
+    <p class="legenda"><span><i class="k-linha"></i>${v.modo === 'dia' ? 'visitantes por dia' : `visitantes por dia, média de cada ${v.modo === 'mes' ? 'mês' : 'semana'}`}</span><span><i class="k-linha k-ant"></i>período anterior (${r.anteriorDe && r.anteriorAte ? esc(porExtenso(r.anteriorDe, r.anteriorAte)) : `${r.dias} dias antes`})</span></p>`
 }
 
 /** Caminho de uma coluna com cantos de 4px só no topo (base reta). */
@@ -523,7 +702,7 @@ function tiposComDados(r: Resumo) {
 
 /** Colunas empilhadas de contatos por dia (um segmento por canal, 2px de folga). */
 function graficoContatos(r: Resumo) {
-  const s = r.serie
+  const v = vista(r), s = v.s
   const tipos = tiposComDados(r)
   const W = largura(), H = 170, L = 34, R = 10, T = 10, B = 26
   const soma = (d: Dia) => tipos.reduce((a, t) => a + (Number(d[t]) || 0), 0)
@@ -546,11 +725,12 @@ function graficoContatos(r: Resumo) {
       acum += v
     })
     const detalhe = tipos.map((t) => `${nomeTipo(t)}: ${num(Number(d[t]) || 0)}`).join(' · ')
-    const taxa = d.visitantes ? ` · ${pct((d.pessoasContato ?? 0) / d.visitantes, 0)} dos visitantes` : ''
-    return `<g>${partes.join('')}<rect class="alvo-col" x="${(L + banda * i).toFixed(1)}" y="${T}" width="${banda.toFixed(1)}" height="${H - T - B}" data-tip="${plural(soma(d), UN.clique)}" data-tip-l="${esc(diaLongo(d.dia))}&#10;${esc(detalhe)}${esc(taxa)}"/></g>`
+    const base = Number(d.visitantesSoma ?? d.visitantes) || 0
+    const taxa = base ? ` · ${pct((d.pessoasContato ?? 0) / base, 0)} dos visitantes${v.modo === 'dia' ? '' : ' de cada dia'}` : ''
+    return `<g>${partes.join('')}<rect class="alvo-col" x="${(L + banda * i).toFixed(1)}" y="${T}" width="${banda.toFixed(1)}" height="${H - T - B}" data-tip="${plural(soma(d), UN.clique)}" data-tip-l="${esc(d.titulo)}&#10;${esc(detalhe)}${esc(taxa)}"/></g>`
   }).join('')
-  const rot = s.map((d, i) => ((i % passo === 0 && s.length - 1 - i >= passo * 0.6) || i === s.length - 1 ? `<text x="${(L + banda * i + banda / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle">${diaCurto(d.dia)}</text>` : '')).join('')
-  return `<div class="grafico-caixa"><svg class="grafico" viewBox="0 0 ${W} ${H}" role="img" aria-label="Contatos por dia"><g class="g-grade">${grade}</g><g class="g-eixo">${rot}</g>${cols}</svg></div>
+  const rot = s.map((d, i) => ((i % passo === 0 && s.length - 1 - i >= passo * 0.6) || i === s.length - 1 ? `<text x="${(L + banda * i + banda / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle">${esc(d.rotulo)}</text>` : '')).join('')
+  return `<div class="grafico-caixa"><svg class="grafico" viewBox="0 0 ${W} ${H}" role="img" aria-label="Contatos ${porQuando(v)}"><g class="g-grade">${grade}</g><g class="g-eixo">${rot}</g>${cols}</svg></div>
   <p class="legenda">${tipos.map((t) => `<span><i class="k-caixa k-t-${t}"></i>${esc(nomeTipo(t))} <b>${num(r.totais[t] ?? 0)}</b></span>`).join('')}</p>`
 }
 
@@ -754,7 +934,7 @@ function blocoUltimos(r: Resumo) {
 // ── Resumo ─────────────────────────────────────────────────────────────────
 function resumo(r: Resumo) {
   const t = r.totais, a = r.anterior
-  const ant = `vs ${r.dias === 1 ? 'ontem' : `${r.dias} dias anteriores`}`
+  const ant = textoAnterior(r)
   const s = r.serie
   const semLugar = !t.comLugar
   const temLeitura = r.leitura.some((l) => l.segundos)
@@ -833,15 +1013,17 @@ function resumo(r: Resumo) {
   )
   const paginas = tabela('paginas', r.leitura, colsPag)
 
+  const umDia = r.ate && r.ate !== hojeBr() ? diaLongo(r.ate) : 'hoje'
+  const vs = vista(r)
   const principal = r.dias === 1
-    ? bloco('Páginas vistas por hora, hoje', colunas(r.porHora, r.porHora.map((_, h) => `${h}h`), (h) => `das ${h}h às ${h + 1}h`, 'Páginas vistas por hora hoje', (h) => h % 3 === 0, UN.vista, r.contatosPorHora), { largo: true })
-    : bloco('Visitantes por dia', graficoLinha(r), { largo: true, info: 'Passe o dedo ou o mouse sobre o gráfico para ver cada dia. A linha cinza é o período anterior, para comparar.' })
+    ? bloco(`Páginas vistas por hora, ${umDia}`, colunas(r.porHora, r.porHora.map((_, h) => `${h}h`), (h) => `das ${h}h às ${h + 1}h`, `Páginas vistas por hora, ${umDia}`, (h) => h % 3 === 0, UN.vista, r.contatosPorHora), { largo: true })
+    : bloco(vs.modo === 'dia' ? 'Visitantes por dia' : `Visitantes por dia, média de cada ${vs.modo === 'mes' ? 'mês' : 'semana'}`, graficoLinha(r), { largo: true, info: `Passe o dedo ou o mouse sobre o gráfico para ver cada ${vs.modo === 'dia' ? 'dia' : vs.modo === 'mes' ? 'mês' : 'semana'}. A linha cinza é o período anterior, para comparar.${vs.modo === 'dia' ? '' : ' Em períodos longos, cada ponto é a média de visitantes por dia naquele trecho.'}` })
 
   const calorAtual = calorModo === 'visitas' ? r.calor : r.calorContatos
   const buscasIA = r.buscasIA ?? []
   const temCampanha = (r.porCampanha?.length ?? 0) || (r.porFonte?.length ?? 0)
   return `
-  ${agora}
+  ${(r.ate ?? hojeBr()) === hojeBr() ? agora : ''}
   <section class="herois" aria-label="Principais números">${herois.map((h) => `
     <div class="heroi"><p class="h-rot">${esc(h.k)}${info(h.i)}</p><p class="h-val">${h.v}</p>${h.sub ? `<p class="h-sub">${esc(h.sub)}</p>` : ''}<p class="h-rodape">${h.d}<span class="h-ant">${ant}</span></p>${h.f}</div>`).join('')}
   </section>
@@ -849,7 +1031,7 @@ function resumo(r: Resumo) {
   ${blocoUltimos(r)}
   ${blocoContatosOrigem(r)}
   ${principal}
-  ${r.dias > 1 ? bloco('Cliques para falar, por dia', graficoContatos(r), { largo: true, info: 'Cliques nos botões de contato, dia a dia, separados por canal.' }) : ''}
+  ${r.dias > 1 ? bloco(`Cliques para falar, ${porQuando(vs)}`, graficoContatos(r), { largo: true, info: `Cliques nos botões de contato, ${vs.modo === 'dia' ? 'dia a dia' : vs.modo === 'mes' ? 'somados por mês' : 'somados por semana'}, separados por canal.` }) : ''}
   <div class="grade-2">
     ${bloco('Do visitante ao contato', funil, { info: 'Quantos visitantes passaram por cada etapa. A porcentagem pequena é sobre o total de visitantes.' })}
     ${bloco('Primeira vez ou voltando', segmentada(r.retorno, 'Visitantes novos e recorrentes') + (r.porRetorno?.length ? `<div class="nota">${r.porRetorno.map((g) => `${esc(g.nome)}: ${taxaHtml(g, media)} clicaram para falar`).join(' · ')}</div>` : ''), { info: 'Visitantes que entraram pela primeira vez neste aparelho e os que já tinham vindo, e quanto cada grupo clica para falar.' })}
@@ -907,7 +1089,7 @@ function calor(c: number[][], modo: string) {
 }
 
 function csvResumo(r: Resumo) {
-  const L: string[][] = [[`Resumo de ${CONFIG.nome}`, intervalo()], []]
+  const L: string[][] = [[`Resumo de ${CONFIG.nome}`, intervalo(false)], []]
   const tot = r.totais
   L.push(['Indicador', 'Período', 'Período anterior'])
   for (const [k, n] of [['visitantes', 'Visitantes'], ['visitas', 'Páginas vistas'], ['novos', 'Primeira vez'], ['contatos', 'Cliques para falar'], ['pessoasQueContataram', 'Pessoas que clicaram'], ['sessoes', 'Visitas ao site'], ['tempoMedio', 'Tempo médio por página (s)'], ['rolagemMedia', 'Rolagem média (%)']] as const)
@@ -937,7 +1119,7 @@ function csvResumo(r: Resumo) {
   for (const p of r.leitura) L.push([pagina(p.nome), String(p.total), String(p.visitantes), String(p.entradas), String(p.saidas ?? ''), String(p.segundos), String(p.rolagem), String(p.contatos ?? p.whatsapp), dec((p.taxa ?? 0) * 100)])
   L.push([], ['Dia', 'Visitantes', 'Páginas vistas', 'Cliques para falar'])
   for (const d of r.serie) L.push([d.dia, String(d.visitantes), String(d.visitas), String(d.contatos)])
-  baixarCsv(`resumo-${dias}-dias.csv`, L)
+  baixarCsv(nomeCsv('resumo'), L)
 }
 
 function ligarResumo(alvo: HTMLElement) {
@@ -948,9 +1130,10 @@ function ligarResumo(alvo: HTMLElement) {
   alvo.querySelector('[data-csv-resumo]')?.addEventListener('click', () => ultimo && csvResumo(ultimo))
   const svg = alvo.querySelector<SVGSVGElement>('[data-cruz="linha"]')
   if (!svg || !ultimo) return
-  const r = ultimo
-  const s = r.serie, ant = r.serieAnterior
-  const { x, y } = escalaLinha(r)
+  const v = vista(ultimo)
+  const s = v.s, ant = v.ant
+  const { x, y } = escalaLinha(v)
+  const vis = (n: number) => (v.modo === 'dia' ? num(n) : dec(n))
   const cruz = svg.querySelector<SVGLineElement>('.g-cruz')!
   const ponto = svg.querySelector<SVGCircleElement>('.g-cruz-ponto')!
   const mover = (cx: number, cy: number) => {
@@ -962,11 +1145,12 @@ function ligarResumo(alvo: HTMLElement) {
     cruz.setAttribute('x1', String(x(i))); cruz.setAttribute('x2', String(x(i))); cruz.setAttribute('visibility', 'visible')
     ponto.setAttribute('cx', String(x(i))); ponto.setAttribute('cy', String(y(d.visitantes))); ponto.setAttribute('visibility', 'visible')
     const variacao = da?.visitantes ? ` (${d.visitantes >= da.visitantes ? '+' : ''}${dec(((d.visitantes - da.visitantes) / da.visitantes) * 100, 0)}%)` : ''
-    mostrarTipLinhas(diaLongo(d.dia), [
-      { cor: COR.v, v: num(d.visitantes), l: `visitantes${variacao}` },
-      { cor: COR.ant, v: da ? num(da.visitantes) : '0', l: `período anterior${da ? ` (${diaCurto(da.dia)})` : ''}` },
+    const base = Number(d.visitantesSoma ?? d.visitantes) || 0
+    mostrarTipLinhas(d.titulo, [
+      { cor: COR.v, v: vis(d.visitantes), l: `${v.modo === 'dia' ? 'visitantes' : 'visitantes por dia, em média'}${variacao}` },
+      { cor: COR.ant, v: da ? vis(da.visitantes) : '0', l: `período anterior${da?.dia ? ` (${da.curto})` : ''}` },
       { v: num(d.visitas), l: 'páginas vistas' },
-      { cor: COR.c, v: num(d.contatos), l: `cliques para falar${d.visitantes ? ` (${pct((d.pessoasContato ?? 0) / d.visitantes, 0)} dos visitantes)` : ''}` },
+      { cor: COR.c, v: num(d.contatos), l: `cliques para falar${base ? ` (${pct((d.pessoasContato ?? 0) / base, 0)} dos visitantes)` : ''}` },
     ], caixa.left + (x(i) / GL.W) * caixa.width, cy)
   }
   const largar = () => { cruz.setAttribute('visibility', 'hidden'); ponto.setAttribute('visibility', 'hidden'); esconderTip() }
@@ -1025,7 +1209,7 @@ function telaVisitantes(alvo: HTMLElement) {
   alvo.querySelector<HTMLInputElement>('[data-f="busca"]')!.addEventListener('input', (e) => { filtrosV.busca = (e.target as HTMLInputElement).value; filtrosV.limite = 50; desenhar() })
   alvo.querySelector<HTMLSelectElement>('[data-f="origem"]')!.addEventListener('change', (e) => { filtrosV.origem = (e.target as HTMLSelectElement).value; desenhar() })
   alvo.querySelectorAll<HTMLInputElement>('input[type=checkbox][data-f]').forEach((c) => c.addEventListener('change', () => { (filtrosV as unknown as Record<string, unknown>)[c.dataset.f!] = c.checked; desenhar() }))
-  alvo.querySelector('[data-csv]')!.addEventListener('click', () => baixarCsv(`visitantes-${dias}-dias.csv`, [
+  alvo.querySelector('[data-csv]')!.addEventListener('click', () => baixarCsv(nomeCsv('visitantes'), [
     ['Última visita', 'Primeira visita', 'Origem', 'Campanha', 'Cidade', 'Aparelho', 'Sistema', 'Navegador', 'Páginas', 'Tempo (s)', 'Clicou para falar', 'Cliques', 'Primeira vez', 'Dias diferentes', 'Caminho'],
     ...filtrarVisitantes().map((v) => [quando(v.ultima), quando(v.primeira), v.origem, v.campanha ?? '', v.lugar, v.aparelho, v.sistema, v.navegador ?? '', String(v.caminho.length), String(v.segundos),
       falou(v) ? 'sim' : 'não', v.contatos.map((c) => nomeTipo(c.tipo)).join(', '), v.novo ? 'sim' : 'não', String(v.dias), v.caminho.map((c) => pagina(c.pagina)).join(' > ')]),
@@ -1157,7 +1341,7 @@ function linhaContato(j: Jornada) {
 }
 
 function csvContatos(fs: Jornada[]) {
-  baixarCsv(`contatos-${dias}-dias.csv`, [
+  baixarCsv(nomeCsv('contatos'), [
     ['Quando', 'Ação', 'Todos os cliques', 'Veio de', 'Canal', 'Detalhe', 'Crédito', 'Origem desta visita', 'Primeira origem', 'Campanha', 'Fonte / meio', 'Entrou por', 'Página do clique', 'Botão', 'Páginas antes do clique', 'Tempo lendo antes do clique (s)', 'Tempo até o contato (s)', 'Desde a primeira visita (s)', 'Visita nº', 'Primeira vez', 'Vem desde', 'Cidade', 'Aparelho', 'Sistema', 'Navegador', 'Jornada', 'Visitas anteriores'],
     ...fs.map((j) => [
       quando(j.em), acaoTexto(j), j.cliques.map((c) => botaoTexto(c.tipo, c.contexto)).join(', '), j.origem, j.canal, j.detalhe, j.atribuicao === 'anterior' ? 'visita anterior' : 'esta visita',
@@ -1171,7 +1355,7 @@ function csvContatos(fs: Jornada[]) {
 }
 
 function csvCliques(cs: Contato[]) {
-  baixarCsv(`cliques-${dias}-dias.csv`, [
+  baixarCsv(nomeCsv('cliques'), [
     ['Quando', 'Canal', 'Serviço', 'Dia pedido', 'Hora pedida', 'Página', 'Botão', 'Veio de', 'Cidade', 'Aparelho'],
     ...cs.map((c) => [quando(c.em), nomeTipo(c.tipo), c.servico ?? '', c.diaPedido ?? '', c.horaPedido ?? '', pagina(c.pagina), contexto(c.contexto), c.origem, c.lugar, c.aparelho]),
   ])

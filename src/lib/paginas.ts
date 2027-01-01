@@ -719,9 +719,17 @@ export const PAGINAS_CORTE: PaginaCorte[] = CUTS.map((c) => ({
   ],
 }))
 
-/** Página de perguntas: o FAQ da casa + as respostas de preço e horário. */
-export const PERGUNTAS_GERAIS: Pergunta[] = [
-  ...FAQ.map((f) => ({ q: f.q, a: f.a })),
+/**
+ * Página de perguntas: o FAQ da casa. Rodada 25 (01/01/2027): até aqui ela
+ * levava também as 3 de /servicos (abaixo), e o FAQPage de
+ * /perguntas-frequentes ficava com preço, horário e endereço duas vezes cada,
+ * com respostas quase iguais. scripts/validar-seo.mjs falha com duas
+ * respostas parecidas no mesmo FAQPage.
+ */
+export const PERGUNTAS_GERAIS: Pergunta[] = FAQ.map((f) => ({ q: f.q, a: f.a }))
+
+/** "Antes de vir" de /servicos: preço, sábado e endereço, com o nome da casa. */
+export const PERGUNTAS_SERVICOS: Pergunta[] = [
   {
     q: 'Quanto custa um corte masculino na Barbearia Silverado?',
     a: `Na ${BUSINESS.name}, o corte custa ${precoTexto(corte)} e corte e barba juntos, ${precoTexto(servico('corte-barba'))}. A tabela completa está em barbeariasilverado.com.br/servicos.`,

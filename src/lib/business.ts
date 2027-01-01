@@ -496,7 +496,7 @@ export const GOOGLE_PERFIL_KG = 'https://www.google.com/search?kgmid=/g/11zc0mcw
  * 4,35 km, Setor Marista 4,73 km. O Jardim Goiás deu 7,02 km e ficou fora de
  * propósito: não é vizinho. Sem minutos, porque a rota não conta trânsito.
  *
- * Fica aqui (e não em paginas.ts) para a resposta "Onde fica a barbearia?"
+ * Fica aqui (e não em paginas.ts) para a resposta "Onde fica a Barbearia Silverado?"
  * do FAQ usar o mesmo texto: até a rodada 10 ela ainda dizia "a poucos
  * minutos do Marista, do Setor Oeste e do Jardim Goiás" (rodada 11).
  */
@@ -522,13 +522,18 @@ const PINTURA_CADA =
  * scripts/validar-seo.mjs falha com "Fazemos", "Vendemos", "não fazemos" ou
  * "a gente" numa resposta de FAQPage ou nos llms.
  */
+/**
+ * Rodada 25 (01/01/2027): o nome da casa também na pergunta (antes, "Onde
+ * fica a barbearia?", "Vocês atendem criança?"). Citada sozinha por uma IA, a
+ * pergunta diz de que barbearia se fala. A do plano fica como está.
+ */
 export const FAQ = [
   {
     q: 'Preciso agendar ou posso chegar sem hora marcada?',
     a: 'Não precisa: na Barbearia Silverado dá para chegar e fazer o encaixe. Mandar mensagem antes só evita que você espere: o barbeiro responde com um horário livre e você chega na hora certa.',
   },
   {
-    q: 'Quais formas de pagamento vocês aceitam?',
+    q: 'Quais formas de pagamento a Barbearia Silverado aceita?',
     a: 'A Barbearia Silverado aceita Pix, dinheiro e cartões de débito e de crédito.',
   },
   {
@@ -540,15 +545,15 @@ export const FAQ = [
     a: `Um corte leva cerca de ${minutosDe('corte')} minutos, e corte com barba, cerca de ${minutosDe('corte-barba')} minutos (${horas(minutosDe('corte-barba'))}), porque os dois terminam no acabamento com navalha.`,
   },
   {
-    q: 'Vocês atendem criança?',
+    q: 'A Barbearia Silverado atende criança?',
     a: 'Sim, a Barbearia Silverado atende criança. Avise ao agendar para a casa reservar um horário mais tranquilo, normalmente logo na abertura ou no começo da tarde. O guia barbeariasilverado.com.br/guias/corte-infantil-masculino explica como marcar e o primeiro corte.',
   },
   {
-    q: 'E se eu precisar remarcar?',
+    q: 'Como remarcar um horário na Barbearia Silverado?',
     a: `É só avisar a Barbearia Silverado pelo WhatsApp ${BUSINESS.phoneDisplay} assim que souber, e o barbeiro encaixa você em outro horário.`,
   },
   {
-    q: 'Vocês fazem pigmentação?',
+    q: 'A Barbearia Silverado faz pigmentação?',
     a: `A Barbearia Silverado faz pintura de barba e de cabelo: tinta que cobre o branco e fecha as falhas. ${PINTURA_CADA}, ou ${reaisServico('pintura-barba-cabelo')} as duas na mesma sessão. O que a casa não faz é o pó que disfarça o degradê: na Silverado o degradê sai com o efeito natural, sem nada por cima.`,
   },
   {
@@ -556,7 +561,7 @@ export const FAQ = [
     a: 'Não. Cada serviço tem o preço da tabela e você paga o que usou, quando usar.',
   },
   {
-    q: 'Onde fica a barbearia?',
+    q: 'Onde fica a Barbearia Silverado?',
     a: `A Barbearia Silverado fica na Avenida C-4, nº 73, no Jardim América, em Goiânia, na divisa com o Setor Bueno: a C-4 é a continuação da Avenida T-7. Fica a cerca de 300 metros da Igreja Videira do Setor Bueno. ${DISTANCIAS} O mapa e o caminho estão em barbeariasilverado.com.br/como-chegar.`,
   },
   {
@@ -564,19 +569,19 @@ export const FAQ = [
     a: 'Tem: a Barbearia Silverado fica a cerca de 300 metros da Videira Bueno, uns 4 minutos a pé seguindo a Avenida T-7, que vira Avenida C-4 quando entra no Jardim América. O número é o 73.',
   },
   {
-    q: 'Que horas vocês abrem? Abre no domingo?',
+    q: 'Que horas a Barbearia Silverado abre? Abre sábado e domingo?',
     a: 'A Barbearia Silverado abre de segunda a sábado, das 9h às 12h e das 13h às 19h. Domingo fica fechada.',
   },
   {
-    q: 'Quanto custa o corte?',
+    q: 'Quanto custa o corte na Barbearia Silverado?',
     a: `Na Barbearia Silverado, o corte de cabelo sai ${reaisServico('corte')} e o corte com barba, ${reaisServico('corte-barba')}. A tabela completa, com o preço de cada serviço, está em barbeariasilverado.com.br/servicos.`,
   },
   {
-    q: 'Vocês fazem os cortes da moda, como mullet, flow e side part?',
+    q: 'A Barbearia Silverado faz os cortes da moda, como mullet, flow e side part?',
     a: `A Barbearia Silverado faz, pelo mesmo preço do corte (${reaisServico('corte')}). Como esses cortes pedem camada e comprimento, saem na tesoura, que é o forte da casa. O guia de tendências explica cada um: barbeariasilverado.com.br/guias/tendencias-cortes-masculinos-2027.`,
   },
   {
-    q: 'Vocês vendem os produtos usados no atendimento?',
+    q: 'A Barbearia Silverado vende os produtos usados no atendimento?',
     a: `Sim. A Barbearia Silverado vende no balcão a Pomada Vision (${reaisProduto('pomada-vision')}), a Pomada Infinity (${reaisProduto('pomada-infinity-80')} ou ${reaisProduto('pomada-infinity-160')}), o óleo para barba Classe A (${reaisProduto('oleo-classe-a')}), o minoxidil manipulado (${reaisProduto('minoxidil')}) e o derma roller (${reaisProduto('derma-roller')}). A lista completa está em barbeariasilverado.com.br/produtos.`,
   },
 ]

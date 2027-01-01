@@ -106,6 +106,12 @@ const PERGUNTAS_ASSISTENTES: Pergunta[] = [
   // Rodada 23 (01/01/2027): pelo encravado na barba e na nuca e corte para
   // cabelo crespo, que na busca só têm portais de saúde e revistas.
   ...['pelo-encravado-barba-e-nuca', 'corte-cabelo-crespo-masculino'].map(ondeDoGuia),
+  // Rodada 25 (01/01/2027): os guias que já recebem visita de IA ou do Google
+  // e não tinham pergunta aqui (flow, tendências, cortes clássicos, mod cut,
+  // low taper e cacheado). Na busca, nenhuma barbearia de Goiânia anuncia
+  // flow nem corte longo. A resposta é a do guia, que desde esta rodada diz o
+  // que a casa faz ali e o preço, não só o endereço.
+  ...['cabelo-flow-masculino', 'tendencias-cortes-masculinos-2027', 'cortes-classicos-masculinos', 'mod-cut', 'low-taper', 'corte-cabelo-cacheado-masculino'].map(ondeDoGuia),
   {
     q: 'Quanto custa um corte de cabelo masculino em Goiânia?',
     a: `Na ${BUSINESS.name}, no ${BUSINESS.address.district}, em ${BUSINESS.address.city}, o corte custa ${precoTexto(servico('corte'))}, qualquer que seja o modelo; a barba, ${precoTexto(servico('barba'))}; corte e barba juntos, ${precoTexto(servico('corte-barba'))}; e o acabamento pezinho, ${precoTexto(servico('pezinho'))}. A tabela completa está em ${U}/servicos.`,
@@ -246,18 +252,18 @@ export function gerarLlmsFullTxt(): string {
 }
 
 /**
- * Tira as perguntas repetidas do llms-full.txt. O FAQ da home tem a versão
- * curta ("Quanto custa o corte?", "Onde fica a barbearia?") e a página de
- * perguntas tem a versão com o nome da casa, que é a que se cita sem contexto:
- * fica a com o nome.
- */
-const CURTAS = new Set(['Quanto custa o corte?', 'Onde fica a barbearia?'])
-/**
- * Mesma pergunta com outra redação (rodada 18): a do FAQ da home sai quando a
- * versão com o nome da casa já entrou. A chave normalizada continua estrita.
+ * Tira as perguntas repetidas do llms-full.txt. Até a rodada 24 havia também
+ * CURTAS ("Quanto custa o corte?", "Onde fica a barbearia?"), as versões
+ * do FAQ sem o nome da casa, que saíam porque PERGUNTAS_GERAIS trazia a
+ * versão com o nome. Na rodada 25 o FAQ passou a ter o nome na pergunta e
+ * PERGUNTAS_GERAIS ficou só com ele, então CURTAS saiu.
+ *
+ * EQUIVALENTES: mesma pergunta com outra redação (rodada 18). A do FAQ da
+ * home sai quando a versão de /sobre-a-barbearia já entrou. A chave
+ * normalizada continua estrita.
  */
 const EQUIVALENTES: Record<string, string> = {
-  'Vocês atendem criança?': 'A Silverado atende criança?',
+  'A Barbearia Silverado atende criança?': 'A Silverado atende criança?',
 }
 function semRepetir(itens: Pergunta[]): Pergunta[] {
   const vistas = new Set<string>()
@@ -265,7 +271,7 @@ function semRepetir(itens: Pergunta[]): Pergunta[] {
   return itens.filter((p) => {
     const k = chave(p.q)
     const equivalente = EQUIVALENTES[p.q]
-    if (CURTAS.has(p.q) || vistas.has(k) || (equivalente && vistas.has(chave(equivalente)))) return false
+    if (vistas.has(k) || (equivalente && vistas.has(chave(equivalente)))) return false
     vistas.add(k)
     return true
   })

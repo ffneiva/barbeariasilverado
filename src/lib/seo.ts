@@ -1,7 +1,7 @@
 import { BUSINESS, CUTS, FAQ, GOOGLE_PERFIL_KG, PRODUCTS, SCHEDULE, SERVICES, type Product } from './business.ts'
 import { AUTORIA_CASA, caminhoImagem, imageObject, medidas } from './figuras.ts'
 import { figurasDoGuia, GUIAS } from './guias.ts'
-import { PAGINAS_CORTE, PAGINAS_SERVICO, PERGUNTAS_CHEGAR, PERGUNTAS_CORTES, PERGUNTAS_GERAIS, PERGUNTAS_GOIANIA, PERGUNTAS_SOBRE, type Pergunta } from './paginas.ts'
+import { PAGINAS_CORTE, PAGINAS_SERVICO, PERGUNTAS_CHEGAR, PERGUNTAS_CORTES, PERGUNTAS_GERAIS, PERGUNTAS_GOIANIA, PERGUNTAS_SERVICOS, PERGUNTAS_SOBRE, type Pergunta } from './paginas.ts'
 import { canonicalFor, routeFor } from './routes.ts'
 
 /**
@@ -295,7 +295,7 @@ function nosDaRota(caminho: string) {
           name: p.servico.name,
         })),
       },
-      faq(PERGUNTAS_GERAIS.slice(-3)),
+      faq(PERGUNTAS_SERVICOS),
     ]
   }
 

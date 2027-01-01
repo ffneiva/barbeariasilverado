@@ -67,7 +67,19 @@ const grupoBarba = PRODUCT_GROUPS.find((g) => g.items.some((p) => p.id === 'mino
 const POMADAS = PRODUCTS.filter((p) => p.id.startsWith('pomada-'))
 const ENDERECO = `${BUSINESS.address.street}, ${BUSINESS.address.district}, ${BUSINESS.address.city}/${BUSINESS.address.state}`
 const HORARIO = 'de segunda a sábado, das 9h às 12h e das 13h às 19h'
-const ONDE = `Na Barbearia Silverado: ${ENDERECO}, na divisa com o Setor Bueno. A casa abre ${HORARIO}.`
+const ONDE_ENDERECO = `Na ${BUSINESS.name}: ${ENDERECO}, na divisa com o Setor Bueno.`
+/** Endereço e horário, para as respostas que já seguem com o que a casa faz ali. */
+const ONDE = `${ONDE_ENDERECO} A casa abre ${HORARIO}.`
+/**
+ * Rodada 25 (01/01/2027): a resposta de "Onde ... em Goiânia?" de um guia.
+ * Antes, 27 guias fechavam o FAQ com ONDE puro: o mesmo endereço e horário em
+ * 27 FAQPage, e a IA que recortava a resposta não sabia se a casa fazia aquele
+ * corte, como nem por quanto. O trecho diz isso em uma frase, só com fatos
+ * das seções do próprio guia ou de SERVICES, preço por precoTexto e sem
+ * repetir o lead nem um parágrafo da página. scripts/validar-seo.mjs falha
+ * com a mesma resposta dessa pergunta em dois guias.
+ */
+const onde = (trecho: string) => `${ONDE_ENDERECO} ${trecho} A casa abre ${HORARIO}.`
 
 const guia = (g: Omit<Guia, 'path'>): Guia => ({ ...g, path: `/guias/${g.id}` })
 
@@ -132,7 +144,10 @@ export const GUIAS: Guia[] = [
         q: 'De quanto em quanto tempo cortar na tesoura?',
         a: 'De 4 a 6 semanas para cabelo médio. Cabelo comprido aguenta de 2 a 3 meses entre um corte e outro.',
       },
-      { q: 'Onde fazer corte masculino na tesoura em Goiânia?', a: ONDE },
+      {
+        q: 'Onde fazer corte masculino na tesoura em Goiânia?',
+        a: onde(`Cada mecha é cortada na tesoura pelo Lucas, barbeiro e dono, do social sem degradê ao cabelo comprido e cacheado, e o corte custa ${precoTexto(corte)}, qualquer que seja o modelo.`),
+      },
     ],
     links: [
       ['Corte social', '/cortes/social'],
@@ -202,7 +217,10 @@ export const GUIAS: Guia[] = [
         q: 'Que produto usar em cabelo médio ou comprido?',
         a: 'Pomada para dar forma e segurar o penteado, em pouca quantidade. Para cabelo ressecado, hidratação a cada 15 dias.',
       },
-      { q: 'Onde cortar cabelo longo masculino em Goiânia?', a: ONDE },
+      {
+        q: 'Onde cortar cabelo longo masculino em Goiânia?',
+        a: onde(`Cabelo médio e comprido é corte de tesoura na casa, com uma mecha ligada na outra, por ${precoTexto(corte)}, e quem já chegou ao comprimento volta à cadeira a cada 2 ou 3 meses.`),
+      },
     ],
     links: [
       ['Corte na tesoura', '/guias/corte-na-tesoura'],
@@ -309,7 +327,10 @@ export const GUIAS: Guia[] = [
         q: 'O que é o corte slicked back?',
         a: `É o nome em inglês do penteado para trás: topo médio levado para trás com pomada, normalmente de brilho, e laterais mais baixas, na tesoura, em taper ou em undercut. Na Barbearia Silverado sai pelo preço do corte, ${precoTexto(corte)}.`,
       },
-      { q: 'Onde fazer corte clássico masculino em Goiânia?', a: ONDE },
+      {
+        q: 'Onde fazer corte clássico masculino em Goiânia?',
+        a: onde(`Do social ao pompadour, todo corte clássico sai por ${precoTexto(corte)}, feito principalmente na tesoura, com a nuca e o contorno fechados na navalha, e o retoque fica a cada 3 a 4 semanas.`),
+      },
     ],
     links: [
       ['Corte social', '/cortes/social'],
@@ -384,7 +405,10 @@ export const GUIAS: Guia[] = [
         q: 'A Silverado tem plano ou mensalidade?',
         a: 'Não. Cada serviço tem o preço da tabela e você paga o que usou.',
       },
-      { q: 'Onde tem barbearia clássica em Goiânia?', a: ONDE },
+      {
+        q: 'Onde tem barbearia clássica em Goiânia?',
+        a: onde(`Quem atende é o Lucas, barbeiro e dono, com tesoura e navalha e a máquina só de apoio, e nuca, contorno e barba terminam na lâmina; o corte sai por ${precoTexto(corte)} e, com a barba, ${precoTexto(corteBarba)}.`),
+      },
     ],
     links: [
       ['História da barbearia', '/guias/historia-da-barbearia'],
@@ -461,7 +485,10 @@ export const GUIAS: Guia[] = [
         q: 'Como disfarçar falha na barba?',
         a: 'Barba mais curta e bem desenhada disfarça na hora. A pintura de barba cobre as falhas por alguns dias, e o minoxidil trata no longo prazo.',
       },
-      { q: 'Onde fazer barba na navalha em Goiânia?', a: ONDE },
+      {
+        q: 'Onde fazer barba na navalha em Goiânia?',
+        a: onde(`A barba é aparada, desenhada no formato do rosto e fechada na navalha aberta por ${precoTexto(barba)}, ou ${precoTexto(corteBarba)} junto com o corte, e o desenho aguenta de 10 a 15 dias.`),
+      },
     ],
     links: [
       ['Serviço de barba e preço', '/servicos/barba'],
@@ -533,7 +560,10 @@ export const GUIAS: Guia[] = [
         q: 'Quanto tempo dura um low taper?',
         a: 'De 2 a 3 semanas com a transição nítida. Como a área raspada é pequena, ele cresce de forma discreta, e quem aceita que a transição cresça estica até 4 ou 5 semanas.',
       },
-      { q: 'Onde fazer low taper em Goiânia?', a: ONDE },
+      {
+        q: 'Onde fazer low taper em Goiânia?',
+        a: onde(`O low taper sai por ${precoTexto(corte)}, com a máquina nas pontas e a tesoura no resto, e fica nítido por 2 a 3 semanas; para o contorno entre um corte e outro, o acabamento pezinho custa ${precoTexto(pezinho)}.`),
+      },
     ],
     links: [
       ['Low fade', '/cortes/low-fade'],
@@ -594,7 +624,10 @@ export const GUIAS: Guia[] = [
         q: 'Não sei que corte pedir. O barbeiro ajuda?',
         a: 'Ajuda. Leve fotos do que você gosta e conte como é a sua rotina. O barbeiro olha o rosto e o tipo de cabelo e diz o que funciona.',
       },
-      { q: 'Onde ter essa conversa em Goiânia?', a: ONDE },
+      {
+        q: 'Onde escolher o corte pelo formato do rosto em Goiânia?',
+        a: onde(`A conversa vem antes da máquina: o barbeiro olha o rosto, o tipo de cabelo e a sua rotina, sugere um corte e a escolha final é sua. Qualquer modelo sai por ${precoTexto(corte)}.`),
+      },
     ],
     links: [
       ['Corte social com foto', '/cortes/social'],
@@ -696,7 +729,10 @@ export const GUIAS: Guia[] = [
         q: 'Esses cortes custam mais caro?',
         a: `Não na Silverado: todos saem pelo preço do corte, ${precoTexto(corte)}.`,
       },
-      { q: 'Onde fazer os cortes da moda em Goiânia?', a: ONDE },
+      {
+        q: 'Onde fazer os cortes da moda em Goiânia?',
+        a: onde(`Flow, shag, mod cut, mullet moderno, curto com textura e jit fade saem pelo preço do corte, ${precoTexto(corte)}, e os de camada e comprimento são feitos na tesoura, mecha por mecha.`),
+      },
     ],
     links: [
       ['Corte mullet com foto', '/cortes/mullet'],
@@ -794,7 +830,10 @@ export const GUIAS: Guia[] = [
         q: 'Qual a diferença entre flow e mullet?',
         a: 'No flow o comprimento é parecido em volta da cabeça e o cabelo cai com movimento. No mullet a nuca fica bem mais comprida que o resto.',
       },
-      { q: 'Onde cortar cabelo flow em Goiânia?', a: ONDE },
+      {
+        q: 'Onde cortar cabelo flow em Goiânia?',
+        a: onde(`O flow é cortado em camadas na tesoura por ${precoTexto(corte)} e, depois de pronto, volta à cadeira a cada 6 a 8 semanas; quem ainda está deixando crescer apara só a lateral, a nuca e as pontas.`),
+      },
     ],
     links: [
       ['Serviço de corte e preço', '/servicos/corte'],
@@ -865,7 +904,10 @@ export const GUIAS: Guia[] = [
         q: 'Quanto tempo leva para crescer um mullet?',
         a: 'Do curto, de 2 a 4 meses para um baby mullet aparecer. No meio do caminho, aparar a lateral e o topo mantém a forma.',
       },
-      { q: 'Onde fazer mullet em Goiânia?', a: ONDE },
+      {
+        q: 'Onde fazer mullet em Goiânia?',
+        a: onde(`Mullet moderno, baby mullet e volume médio com mullet saem por ${precoTexto(corte)}, com a nuca ligada à lateral na tesoura, sem degrau, e a lateral retocada a cada 3 ou 4 semanas.`),
+      },
     ],
     links: [
       ['Mullet', '/cortes/mullet'],
@@ -932,7 +974,10 @@ export const GUIAS: Guia[] = [
         q: 'De que lado fica a risca?',
         a: 'Do lado em que o cabelo já se divide sozinho, o do redemoinho. O barbeiro mostra na cadeira.',
       },
-      { q: 'Onde fazer side part em Goiânia?', a: ONDE },
+      {
+        q: 'Onde fazer side part em Goiânia?',
+        a: onde(`O side part sai por ${precoTexto(corte)}, no clássico com a lateral na tesoura ou no moderno com taper baixo, e a risca pode ser desenhada na navalha para ficar marcada.`),
+      },
     ],
     links: [
       ['Americano', '/cortes/americano'],
@@ -1003,7 +1048,10 @@ export const GUIAS: Guia[] = [
         q: 'Qual a diferença entre french crop e corte César?',
         a: 'Os dois têm a franja curta para a frente. No César, o cabelo fica em camadas curtas e parecidas na cabeça toda, com a franja reta; no french crop, o topo é mais comprido e picotado, e a lateral desce em taper ou degradê.',
       },
-      { q: 'Onde fazer french crop em Goiânia?', a: ONDE },
+      {
+        q: 'Onde fazer french crop em Goiânia?',
+        a: onde(`O french crop sai por ${precoTexto(corte)}, com o topo picotado na tesoura e a lateral em taper ou degradê baixo, e segura a franja no lugar por 3 a 4 semanas.`),
+      },
     ],
     links: [
       ['Low fade com foto', '/cortes/low-fade'],
@@ -1191,7 +1239,10 @@ export const GUIAS: Guia[] = [
         q: 'Shag masculino precisa de produto?',
         a: 'Pouco. Secar amassando os fios com a mão faz boa parte do trabalho, e um creme leve ajuda a separar as camadas.',
       },
-      { q: 'Onde fazer shag masculino em Goiânia?', a: ONDE },
+      {
+        q: 'Onde fazer shag masculino em Goiânia?',
+        a: onde(`O shag é feito todo na tesoura, camada por camada, por ${precoTexto(corte)}; funciona melhor no ondulado e no liso grosso e volta à cadeira a cada 6 a 8 semanas.`),
+      },
     ],
     links: [
       ['Corte mullet com foto', '/cortes/mullet'],
@@ -1264,7 +1315,10 @@ export const GUIAS: Guia[] = [
         q: 'Raspado disfarça entradas?',
         a: 'Disfarça: com o cabelo todo curto, a diferença entre a entrada e o resto quase não aparece.',
       },
-      { q: 'Onde fazer buzz cut em Goiânia?', a: ONDE },
+      {
+        q: 'Onde fazer buzz cut em Goiânia?',
+        a: onde(`O buzz cut sai por ${precoTexto(corte)}, do pente 1 ao 4 na altura escolhida para a sua cabeça, com testa, orelha e nuca fechadas na navalha, e pede retoque a cada 2 a 3 semanas.`),
+      },
     ],
     links: [
       ['Militar', '/cortes/militar'],
@@ -1331,7 +1385,10 @@ export const GUIAS: Guia[] = [
         q: 'Corte texturizado funciona em cabelo fino?',
         a: 'Funciona com o topo mais curto: a textura dá volume. Comprido demais, o fio fino deita.',
       },
-      { q: 'Onde fazer corte texturizado em Goiânia?', a: ONDE },
+      {
+        q: 'Onde fazer corte texturizado em Goiânia?',
+        a: onde(`O topo é picotado na tesoura, com a navalha tirando volume por dentro no cabelo grosso, e o corte sai por ${precoTexto(corte)}, com retoque a cada 3 a 4 semanas.`),
+      },
     ],
     links: [
       ['Low fade com foto', '/cortes/low-fade'],
@@ -1429,7 +1486,10 @@ export const GUIAS: Guia[] = [
         q: 'Jit fade funciona em cabelo liso?',
         a: 'Funciona com o topo picotado na tesoura para ganhar textura. Em liso fino o topo tende a deitar e o contraste com a lateral diminui.',
       },
-      { q: 'Onde fazer jit fade em Goiânia?', a: ONDE },
+      {
+        q: 'Onde fazer jit fade em Goiânia?',
+        a: onde(`O jit fade custa ${precoTexto(corte)}, como qualquer corte, com a lateral subindo em passos curtos de pente e a testa fechada reta na navalha; mandar a foto antes pelo WhatsApp ${BUSINESS.phoneDisplay} ajuda a combinar a altura.`),
+      },
     ],
     links: [
       ['Mid fade com foto', '/cortes/mid-fade'],
@@ -1522,7 +1582,10 @@ export const GUIAS: Guia[] = [
         q: 'De quanto em quanto tempo aparar o mod cut?',
         a: 'O corte inteiro, de 4 a 6 semanas, como todo cabelo médio na tesoura. A franja pode pedir um acerto antes.',
       },
-      { q: 'Onde fazer mod cut em Goiânia?', a: ONDE },
+      {
+        q: 'Onde fazer mod cut em Goiânia?',
+        a: onde(`O mod cut é cortado quase todo na tesoura por ${precoTexto(corte)}, pede de 8 a 12 centímetros no topo e volta à cadeira a cada 4 a 6 semanas, com a franja acertada antes se começar a cair nos olhos.`),
+      },
     ],
     links: [
       ['Serviço de corte e preço', '/servicos/corte'],
@@ -1586,7 +1649,10 @@ export const GUIAS: Guia[] = [
         q: 'Wolf cut funciona em cabelo liso?',
         a: 'Em liso grosso, sim, com um produto de textura. Em liso fino o volume cai e o corte perde a forma.',
       },
-      { q: 'Onde fazer wolf cut em Goiânia?', a: ONDE },
+      {
+        q: 'Onde fazer wolf cut em Goiânia?',
+        a: onde(`O wolf cut é feito na tesoura, com a navalha desfiando as pontas, por ${precoTexto(corte)}, e pede pelo menos 10 centímetros no topo; a manutenção é a cada 6 a 8 semanas.`),
+      },
     ],
     links: [
       ['Corte mullet com foto', '/cortes/mullet'],
@@ -1662,7 +1728,10 @@ export const GUIAS: Guia[] = [
         q: 'Qual degradê combina com cabelo cacheado?',
         a: 'O taper baixo é o mais versátil. Para mais contraste, mid fade ou jit fade, com o topo cheio.',
       },
-      { q: 'Onde cortar cabelo cacheado masculino em Goiânia?', a: ONDE },
+      {
+        q: 'Onde cortar cabelo cacheado masculino em Goiânia?',
+        a: onde(`O cacho é cortado na tesoura, com o comprimento decidido no cabelo seco e o volume tirado com camadas, por ${precoTexto(corte)}, e a casa também faz hidratação capilar, ${precoTexto(hidratacao)}.`),
+      },
     ],
     links: [
       ['Hidratação capilar', '/servicos/hidratacao'],
@@ -1758,7 +1827,10 @@ export const GUIAS: Guia[] = [
         q: 'Qual degradê dura mais?',
         a: 'O taper e o low fade: ficam nítidos por 2 a 3 semanas, e quem aceita que a transição cresça estica até 4 ou 5. O skin fade alto precisa de retoque a cada 2 semanas.',
       },
-      { q: 'Onde fazer degradê em Goiânia?', a: ONDE },
+      {
+        q: 'Onde fazer degradê em Goiânia?',
+        a: onde(`Low fade, mid fade, high fade, skin fade e taper saem todos por ${precoTexto(corte)}, com a transição pensada junto com o topo na tesoura; o skin fade alto pede retoque a cada 2 semanas.`),
+      },
     ],
     links: [
       ['Degradê', '/cortes/degrade'],
@@ -1826,7 +1898,10 @@ export const GUIAS: Guia[] = [
         q: 'Como passar pela fase estranha do cabelo crescendo?',
         a: 'Aparando a lateral e a nuca a cada 6 a 8 semanas e deixando o topo crescer. Assim o cabelo não arma em cima da orelha.',
       },
-      { q: 'Onde aparar cabelo comprido masculino em Goiânia?', a: ONDE },
+      {
+        q: 'Onde aparar cabelo comprido masculino em Goiânia?',
+        a: onde(`Quem está deixando crescer apara a lateral, a nuca e as pontas na tesoura, sem perder o topo, por ${precoTexto(corte)}, a cada 6 a 8 semanas até chegar ao comprimento que quer.`),
+      },
     ],
     links: [
       ['Cabelo longo masculino', '/guias/cabelo-longo-masculino'],
@@ -1989,7 +2064,10 @@ export const GUIAS: Guia[] = [
         q: 'Pode usar formol na progressiva?',
         a: 'Não como alisante. A Anvisa só permite formol em cosmético como conservante, em até 0,2%, e proíbe o uso para alisar em qualquer concentração.',
       },
-      { q: 'Onde fazer selagem ou botox masculino em Goiânia?', a: ONDE },
+      {
+        q: 'Onde fazer selagem ou botox masculino em Goiânia?',
+        a: onde(`A selagem leva cerca de ${selagem.minutes} minutos e sai ${precoTexto(selagem)}, e o botox capilar, cerca de ${botox.minutes} minutos, ${precoTexto(botox)}; na dúvida entre os dois, o barbeiro olha o fio na cadeira e diz qual faz sentido.`),
+      },
     ],
     links: [
       ['Selagem / Progressiva', '/servicos/selagem'],
@@ -2064,7 +2142,10 @@ export const GUIAS: Guia[] = [
         q: 'Quanto custa pintar a barba na Silverado?',
         a: `A pintura de barba custa ${precoTexto(pinturaBarba)}, a de cabelo ${precoTexto(pinturaCabelo)} e as duas juntas ${precoTexto(pinturaAmbas)}.`,
       },
-      { q: 'Onde pintar a barba em Goiânia?', a: ONDE },
+      {
+        q: 'Onde pintar a barba em Goiânia?',
+        a: onde(`A pintura de barba custa ${precoTexto(pinturaBarba)} e leva cerca de ${pinturaBarba.minutes} minutos, e barba e cabelo na mesma sessão saem ${precoTexto(pinturaAmbas)}; a tinta escurece ou iguala a cor, não clareia.`),
+      },
     ],
     links: [
       ['Pintura de barba', '/servicos/pintura-barba'],
@@ -2147,7 +2228,10 @@ export const GUIAS: Guia[] = [
         q: 'O que é cabelo nevou?',
         a: 'É o cabelo todo descolorido até o branco, como neve, quase sempre com o corte curto ou raspado.',
       },
-      { q: 'Onde cortar em Goiânia?', a: ONDE },
+      {
+        q: 'Onde cortar o cabelo curto ou raspado em Goiânia?',
+        a: `A ${BUSINESS.name} não faz nevou, platinado, luzes nem descoloração. ${onde(`O buzz cut e o curto com textura, os cortes que costumam ir com o nevou, saem por ${precoTexto(corte)}, e o cabelo descolorido em outro lugar também é cortado, pelo mesmo preço.`)}`,
+      },
     ],
     links: [
       ['Buzz cut', '/guias/buzz-cut'],
@@ -2241,7 +2325,10 @@ export const GUIAS: Guia[] = [
         q: 'Quanto custa um pompadour na Silverado?',
         a: `Sai pelo preço do corte, ${precoTexto(corte)}, como qualquer modelo.`,
       },
-      { q: 'Onde fazer pompadour em Goiânia?', a: ONDE },
+      {
+        q: 'Onde fazer pompadour em Goiânia?',
+        a: onde(`O pompadour sai por ${precoTexto(corte)}, com o topo comprido cortado na tesoura, mais longo na frente, e o contorno fechado na navalha; a lateral volta à cadeira a cada 3 a 4 semanas.`),
+      },
     ],
     links: [
       ['Cortes clássicos masculinos', '/guias/cortes-classicos-masculinos'],
@@ -2335,7 +2422,10 @@ export const GUIAS: Guia[] = [
         q: 'Onde surgiu a navalha de aço?',
         a: 'Em Sheffield, na Inglaterra, onde as primeiras navalhas com fio de aço foram feitas em 1680.',
       },
-      { q: 'Onde tem barbearia tradicional em Goiânia?', a: ONDE },
+      {
+        q: 'Onde tem barbearia tradicional em Goiânia?',
+        a: onde(`O ofício segue como nas cadeiras antigas, com o Lucas, barbeiro e dono: conversa antes de começar, tesoura e pente no cabelo e a barba desenhada na navalha aberta. O corte custa ${precoTexto(corte)}.`),
+      },
     ],
     links: [
       ['Barbearia clássica', '/guias/barbearia-classica'],
@@ -2535,7 +2625,10 @@ export const GUIAS: Guia[] = [
         q: 'O que a barbearia faz para quem tem entrada ou calvície?',
         a: `O corte. O raspado e o militar, com a altura certa e o contorno na navalha, deixam a entrada menos aparente. Sai pelo preço do corte, ${precoTexto(corte)}.`,
       },
-      { q: 'Onde fazer raspado sob medida em Goiânia?', a: ONDE },
+      {
+        q: 'Onde fazer raspado sob medida em Goiânia?',
+        a: `A ${BUSINESS.name} não faz micropigmentação capilar. ${onde(`No lugar da micropigmentação, a casa faz o corte rente: buzz cut ou militar, com o número do pente pensado para a sua cabeça e testa, orelha e nuca terminadas na navalha, por ${precoTexto(corte)}.`)}`,
+      },
     ],
     links: [
       ['Buzz cut', '/guias/buzz-cut'],

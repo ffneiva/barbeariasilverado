@@ -36,6 +36,10 @@
  * Rodada 22: toda oferta do catálogo da casa com url (no sitemap) e Service
  * com @id; na página do serviço, o item do catálogo é o nó #servico dela; nas
  * /cortes/<id>, WebPage.mainEntity num Service com o preço do corte da tabela.
+ *
+ * Rodada 25: nenhum FAQPage com duas respostas parecidas (semelhança de 0,6 ou
+ * mais), nenhuma resposta de "Onde ... em Goiânia?" igual em dois guias, e
+ * aviso quando a mesma resposta de FAQPage aparece em 3 páginas ou mais.
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import path from 'node:path'
@@ -68,6 +72,28 @@ const ofertasDoCatalogo = new Map()
 const recebe = new Map()
 /** guia → guias que o listam em "Guias relacionados" (src/lib/guias.ts, RELACIONADOS_GUIA) */
 const relacionadoPor = new Map()
+/** Rodada 25: resposta do FAQPage (normalizada) → páginas onde aparece. */
+const respostaEmPaginas = new Map()
+/** Rodada 25: resposta de "Onde ... em Goiânia?" de guia (normalizada) → [guia, pergunta]. */
+const ondeDosGuias = new Map()
+
+/**
+ * Semelhança por palavras: 2 × maior subsequência comum ÷ total de palavras
+ * (o cálculo do aviso da rodada 14, lead x primeiro parágrafo).
+ */
+function semelhanca(x, y) {
+  const palavrasDe = (t) => t.replace(/<[^>]+>/g, ' ').replace(/&nbsp;|\u00a0/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []
+  const a = palavrasDe(x)
+  const b = palavrasDe(y)
+  if (!a.length || !b.length) return 0
+  let linha = new Array(b.length + 1).fill(0)
+  for (const pa of a) {
+    const nova = [0]
+    for (let j = 0; j < b.length; j++) nova.push(pa === b[j] ? linha[j] + 1 : Math.max(linha[j + 1], nova[j]))
+    linha = nova
+  }
+  return (2 * linha[b.length]) / (a.length + b.length)
+}
 
 function htmls(dir) {
   return readdirSync(dir).flatMap((nome) => {
@@ -430,6 +456,28 @@ for (const arquivo of htmls(DIST)) {
   const DA_CASA = /\b(agendar|marcar|custa|preço|horário|abre|pagamento|aceita|demora|encaixe)\b|\b(onde fica|fica longe)\b/i
   for (const [q, a] of respostasMarcadas)
     if (DA_CASA.test(q) && !/Silverado/.test(q) && !/Silverado/.test(a)) avisos.push(`${rel}: a resposta de "${q}" não diz o nome da casa`)
+
+  // Rodada 25: o mesmo assunto duas vezes no mesmo FAQPage. Em
+  // /perguntas-frequentes, preço, horário e endereço apareciam duas vezes,
+  // com respostas quase iguais (o FAQ da home somado às 3 de /servicos).
+  for (let i = 0; i < respostasMarcadas.length; i++)
+    for (let j = i + 1; j < respostasMarcadas.length; j++) {
+      const s = semelhanca(respostasMarcadas[i][1], respostasMarcadas[j][1])
+      if (s >= 0.6) falha(`FAQPage com duas respostas parecidas (semelhança ${s.toFixed(2)}): "${respostasMarcadas[i][0]}" e "${respostasMarcadas[j][0]}"`)
+    }
+  // Rodada 25: a resposta de "Onde ... em Goiânia?" de um guia é a que as IAs
+  // recortam para "onde fazer X em Goiânia". Até a rodada 24, 27 guias davam
+  // a mesma (só endereço e horário); cada uma diz o que a casa faz ali.
+  for (const [q, a] of respostasMarcadas) {
+    const chave = normal(a)
+    if (!respostaEmPaginas.has(chave)) respostaEmPaginas.set(chave, { q, paginas: new Set() })
+    respostaEmPaginas.get(chave).paginas.add(origem)
+    if (/^\/guias\/[^/]+$/.test(origem) && /^Onde\b.*\bem Goiânia\?$/.test(q)) {
+      const outro = ondeDosGuias.get(chave)
+      if (outro && outro[0] !== origem) falha(`a resposta de "${q}" é igual à de "${outro[1]}" em ${outro[0]} (diga o que a casa faz neste guia)`)
+      else ondeDosGuias.set(chave, [origem, q])
+    }
+  }
   // Estado da hora do build congelado no HTML (ver src/lib/prerender.ts): um
   // robô de IA leria "Fechado · Abre amanhã" como fato.
   const congelado = visivelTexto.match(/Aberto agora|Aberto até|Abre amanhã|Abre às|Volta do almoço|Fecha às/)
@@ -472,6 +520,13 @@ for (const bloco of assistentes.split('\n### ').slice(1)) {
   const resposta = resto.join(' ')
   if (!resposta.includes('Silverado') || !resposta.includes('Goiânia'))
     erros.push(`llms.txt: a resposta de "${pergunta}" não diz "Silverado" e "Goiânia" (precisa ser citável sem contexto)`)
+}
+
+// Rodada 25: a mesma resposta de FAQPage em 3 páginas ou mais. A home e
+// /perguntas-frequentes mostram o mesmo FAQ e contam como uma só. Aviso.
+for (const [, { q, paginas }] of respostaEmPaginas) {
+  const lista = [...paginas].filter((p) => p !== '/perguntas-frequentes' || !paginas.has('/'))
+  if (lista.length >= 3) avisos.push(`a resposta de "${q}" se repete em ${lista.length} páginas: ${lista.slice(0, 5).join(', ')}${lista.length > 5 ? ', ...' : ''}`)
 }
 
 // Página órfã: está no sitemap, mas nenhuma outra página tem <a href> para ela.

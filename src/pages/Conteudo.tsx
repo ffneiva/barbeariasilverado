@@ -18,6 +18,7 @@ import {
   PERGUNTAS_CORTES,
   PERGUNTAS_GERAIS,
   PERGUNTAS_GOIANIA,
+  PERGUNTAS_SERVICOS,
   PERGUNTAS_SOBRE,
   type Pergunta,
   precoTexto,
@@ -213,7 +214,7 @@ export function Servicos() {
           ))}
         </ul>
       </section>
-      <Respostas itens={PERGUNTAS_GERAIS.slice(-3)} titulo="Antes de vir" />
+      <Respostas itens={PERGUNTAS_SERVICOS} titulo="Antes de vir" />
     </main>
   )
 }

@@ -481,7 +481,8 @@ export const GUIAS: Guia[] = [
     perguntas: [
       {
         q: 'De quanto em quanto tempo fazer a barba na barbearia?',
-        a: 'A cada 10 a 15 dias para manter o contorno. Quem usa a barba mais cheia pode esticar para 3 semanas.',
+        // Rodada 28: era a resposta de /servicos/barba palavra por palavra.
+        a: 'Entre 10 e 15 dias, que é quanto dura o desenho das linhas da bochecha e do pescoço feito na navalha. Com a barba mais cheia, dá para esperar até 3 semanas.',
       },
       {
         q: 'Navalha machuca ou irrita a pele?',
@@ -572,6 +573,8 @@ export const GUIAS: Guia[] = [
       },
     ],
     links: [
+      // Rodada 28: a página do corte, com foto e preço (o texto fala do degradê como corte).
+      ['Corte degradê com foto', '/cortes/degrade'],
       ['Low fade', '/cortes/low-fade'],
       ['Mid fade', '/cortes/mid-fade'],
       ['Tipos de degradê', '/guias/tipos-de-degrade'],
@@ -743,6 +746,8 @@ export const GUIAS: Guia[] = [
       },
     ],
     links: [
+      // Rodada 28: a página do corte, com foto e preço (o texto fala do degradê como corte).
+      ['Corte degradê com foto', '/cortes/degrade'],
       ['Corte mullet com foto', '/cortes/mullet'],
       ['Skin fade com foto', '/cortes/skin-fade'],
       ['Corte social com foto', '/cortes/social'],
@@ -1502,6 +1507,8 @@ export const GUIAS: Guia[] = [
       },
     ],
     links: [
+      // Rodada 28: a página do corte, com foto e preço (o texto fala do degradê como corte).
+      ['Corte degradê com foto', '/cortes/degrade'],
       ['Mid fade com foto', '/cortes/mid-fade'],
       ['Skin fade com foto', '/cortes/skin-fade'],
       ['Serviço de corte e preço', '/servicos/corte'],
@@ -2169,7 +2176,8 @@ export const GUIAS: Guia[] = [
       },
       {
         q: 'A pintura de barba disfarça falha?',
-        a: 'Disfarça, porque escurece os fios em volta e o contorno fica mais cheio. Ela não faz nascer pelo novo: isso é tratamento de longo prazo, com minoxidil.',
+        // Rodada 28: era a resposta de /servicos/pintura-barba palavra por palavra.
+        a: 'Disfarça: a tinta escurece os fios que estão em volta da falha, e a barba parece mais fechada. Pelo novo ela não faz nascer; para isso existe o minoxidil, um tratamento de longo prazo.',
       },
       {
         q: 'Vocês fazem o pó no degradê?',
@@ -2885,6 +2893,8 @@ export const GUIAS: Guia[] = [
       },
     ],
     links: [
+      // Rodada 28: a página do corte, com foto e preço (o texto fala do degradê como corte).
+      ['Corte degradê com foto', '/cortes/degrade'],
       ['Tipos de corte masculino', '/cortes'],
       ['Serviço de corte e preço', '/servicos/corte'],
       ['Acabamento pezinho', '/servicos/pezinho'],
@@ -3865,6 +3875,8 @@ export const GUIAS: Guia[] = [
       },
     ],
     links: [
+      // Rodada 28: a página do corte, com foto e preço (o texto fala do degradê como corte).
+      ['Corte degradê com foto', '/cortes/degrade'],
       ['Serviço de barba e preço', '/servicos/barba'],
       ['Corte + barba', '/servicos/corte-barba'],
       ['Acabamento pezinho', '/servicos/pezinho'],

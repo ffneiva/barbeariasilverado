@@ -40,6 +40,13 @@
  * Rodada 25: nenhum FAQPage com duas respostas parecidas (semelhança de 0,6 ou
  * mais), nenhuma resposta de "Onde ... em Goiânia?" igual em dois guias, e
  * aviso quando a mesma resposta de FAQPage aparece em 3 páginas ou mais.
+ *
+ * Rodada 28: nenhum endereço por extenso ("barbeariasilverado.com.br/...")
+ * no texto visível fora de um <a>, e o <a> dele aponta para o mesmo caminho,
+ * que está no sitemap; nenhum par de respostas "Onde fazer ... em Goiânia?"
+ * de /servicos/* e /cortes/* com o miolo (sem o endereço e o horário, que
+ * são de propósito iguais) de semelhança 0,6 ou mais; e o aviso de resposta
+ * repetida passa a valer a partir de 2 páginas.
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import path from 'node:path'
@@ -76,6 +83,10 @@ const relacionadoPor = new Map()
 const respostaEmPaginas = new Map()
 /** Rodada 25: resposta de "Onde ... em Goiânia?" de guia (normalizada) → [guia, pergunta]. */
 const ondeDosGuias = new Map()
+/** Rodada 28: [página, miolo] da resposta "Onde fazer ... em Goiânia?" de /servicos/* e /cortes/*. */
+const ondeServicosCortes = []
+/** Rodada 28: [página, caminho] dos links com o endereço por extenso, conferidos contra o sitemap no fim. */
+const enderecosComLink = []
 
 /**
  * Semelhança por palavras: 2 × maior subsequência comum ÷ total de palavras
@@ -478,6 +489,29 @@ for (const arquivo of htmls(DIST)) {
       else ondeDosGuias.set(chave, [origem, q])
     }
   }
+  // Rodada 28: miolo da resposta "Onde fazer ... em Goiânia?" dos serviços e
+  // dos cortes. Até a rodada 27 as 21 saíam do mesmo molde (endereço,
+  // horário e preço), com semelhança de 0,74 a 0,98 entre si; o endereço e o
+  // horário ficam (a entidade escrita igual), o que muda é o meio.
+  if (/^\/(servicos|cortes)\/[^/]+$/.test(origem))
+    for (const [q, a] of respostasMarcadas)
+      if (/^Onde fazer\b.*\bem Goiânia\?$/.test(q))
+        ondeServicosCortes.push([origem, a.replace(/^Na Barbearia Silverado: .*?, na divisa com o Setor Bueno\.\s*/, '').replace(/\s*A casa abre [^.]*\.$/, '')])
+  // Rodada 28: endereço por extenso no texto visível fora de um link. As
+  // respostas escrevem o caminho para a IA citar (rodada 15); na página ele
+  // tem de ser clicável (src/lib/resposta.tsx).
+  {
+    const semLinks = corpo.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->/g, ' ')
+    for (const [, atributos, texto] of semLinks.matchAll(/<a\s([^>]*)>([\s\S]*?)<\/a>/g)) {
+      const escrito = texto.replace(/<[^>]+>/g, '').trim().match(/^barbeariasilverado\.com\.br((?:\/[a-z0-9-]+)*)$/)
+      if (!escrito) continue
+      const href = atributos.match(/href="([^"]*)"/)?.[1]
+      if (href !== (escrito[1] || '/')) falha(`link "${escrito[0]}" com href "${href}" (o caminho escrito e o do link têm de ser o mesmo)`)
+      else enderecosComLink.push([origem, href])
+    }
+    const solto = semLinks.replace(/<a\s[^>]*>[\s\S]*?<\/a>/g, ' ').replace(/<[^>]+>/g, ' ').match(/barbeariasilverado\.com\.br\/[a-z0-9\/-]*/g)
+    if (solto) falha(`endereço por extenso sem link no texto visível: ${[...new Set(solto)].join(', ')} (usar respostaComLinks de src/lib/resposta.tsx)`)
+  }
   // Estado da hora do build congelado no HTML (ver src/lib/prerender.ts): um
   // robô de IA leria "Fechado · Abre amanhã" como fato.
   const congelado = visivelTexto.match(/Aberto agora|Aberto até|Abre amanhã|Abre às|Volta do almoço|Fecha às/)
@@ -524,13 +558,26 @@ for (const bloco of assistentes.split('\n### ').slice(1)) {
 
 // Rodada 25: a mesma resposta de FAQPage em 3 páginas ou mais. A home e
 // /perguntas-frequentes mostram o mesmo FAQ e contam como uma só. Aviso.
+// Rodada 28: a partir de 2 páginas (duas respostas de guia eram a do serviço
+// palavra por palavra, e o aviso não pegava).
 for (const [, { q, paginas }] of respostaEmPaginas) {
   const lista = [...paginas].filter((p) => p !== '/perguntas-frequentes' || !paginas.has('/'))
-  if (lista.length >= 3) avisos.push(`a resposta de "${q}" se repete em ${lista.length} páginas: ${lista.slice(0, 5).join(', ')}${lista.length > 5 ? ', ...' : ''}`)
+  if (lista.length >= 2) avisos.push(`a resposta de "${q}" se repete em ${lista.length} páginas: ${lista.slice(0, 5).join(', ')}${lista.length > 5 ? ', ...' : ''}`)
 }
 
 // Página órfã: está no sitemap, mas nenhuma outra página tem <a href> para ela.
 const sitemap = readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8')
+// Rodada 28: o endereço por extenso clicável aponta para página do sitemap.
+for (const [pagina, href] of enderecosComLink)
+  if (!sitemap.includes(`<loc>https://barbeariasilverado.com.br${href}</loc>`))
+    erros.push(`${pagina}: link do endereço por extenso para ${href}, que não está no sitemap`)
+// Rodada 28: miolos das respostas "Onde fazer ... em Goiânia?" dos serviços e cortes.
+for (let i = 0; i < ondeServicosCortes.length; i++)
+  for (let j = i + 1; j < ondeServicosCortes.length; j++) {
+    const s = semelhanca(ondeServicosCortes[i][1], ondeServicosCortes[j][1])
+    if (s >= 0.6)
+      erros.push(`"Onde fazer ... em Goiânia?" de ${ondeServicosCortes[i][0]} e de ${ondeServicosCortes[j][0]} com o miolo parecido (semelhança ${s.toFixed(2)}; diga como aquele corte ou serviço sai na casa)`)
+  }
 for (const [, loc] of sitemap.matchAll(/<loc>https:\/\/barbeariasilverado\.com\.br([^<]*)<\/loc>/g)) {
   const caminho = loc || '/'
   if (!recebe.get(caminho)?.size) erros.push(`${caminho}: no sitemap, mas nenhuma página linka para ela`)

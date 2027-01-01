@@ -421,10 +421,46 @@ const TEMPO_MUDA: Record<string, string> = {
   botox: ' O comprimento do cabelo muda esse tempo.',
 }
 
+/**
+ * O miolo da resposta "Onde fazer <serviço> em Goiânia?" (rodada 28 de SEO,
+ * 01/01/2027): o que o serviço é na casa, como e por quanto, no lugar do
+ * molde igual nas 12 ("A casa abre..., e X sai por R$ Y. Dá para marcar pelo
+ * WhatsApp..."), que dava semelhança de 0,74 a 0,98 entre as páginas. A
+ * abertura com o endereço fica, como nos guias (rodada 25). Só fatos que a
+ * própria página já diz (DETALHE, lead e perguntas próprias); preço por
+ * precoTexto e minutos de SERVICES. Nada de produto, formol nem duração do
+ * efeito. scripts/validar-seo.mjs falha com dois miolos de 0,6 ou mais.
+ */
+const ONDE_SERVICO: Record<string, (s: Service) => string> = {
+  corte: (s) =>
+    `Antes da máquina vem a conversa sobre a foto de referência, o rosto e o tipo de cabelo; depois são cerca de ${s.minutes} minutos de cadeira, e o preço é o mesmo para o degradê, o social ou o cabelo comprido na tesoura: ${precoTexto(s)}.`,
+  barba: (s) =>
+    `O barbeiro apara o volume, marca a linha da bochecha e a do pescoço e termina com a lâmina aberta, em cerca de ${s.minutes} minutos, por ${precoTexto(s)}; com o corte junto, ${precoTexto(servico('corte-barba'))}.`,
+  'corte-barba': (s) =>
+    `É o atendimento completo numa sessão de cerca de ${s.minutes} minutos: o corte, com nuca e contorno na navalha, e a barba desenhada no formato do rosto, por ${precoTexto(s)}.`,
+  pezinho: (s) =>
+    `Quem usa degradê ou militar volta só para refazer o contorno da nuca, da lateral e da costeleta entre um corte e outro, em cerca de ${s.minutes} minutos, por ${precoTexto(s)}.`,
+  sobrancelha: (s) =>
+    `São cerca de ${s.minutes} minutos e ${precoTexto(s)} para limpar os fios que fogem do traço, e o formato continua o da sua sobrancelha.`,
+  'pintura-barba': (s) =>
+    `A tinta profissional escurece os fios brancos da barba e deixa mais cheio o contorno onde há falha, em cerca de ${s.minutes} minutos, por ${precoTexto(s)}; pintar o cabelo junto sai ${precoTexto(servico('pintura-barba-cabelo'))}.`,
+  'pintura-cabelo': (s) =>
+    `A tinta vai só no fio, por cima do branco, para escurecer ou igualar a cor sem clarear, numa sessão de cerca de ${s.minutes} minutos, por ${precoTexto(s)}; barba e cabelo juntos saem ${precoTexto(servico('pintura-barba-cabelo'))}.`,
+  'pintura-barba-cabelo': (s) =>
+    `Como o branco da barba volta antes do que o do cabelo, quem pinta os dois faz numa sessão só, de cerca de ${s.minutes} minutos, com o mesmo tom nos dois, por ${precoTexto(s)}.`,
+  hidratacao: (s) =>
+    `Dos tratamentos do fio, é o mais leve: cerca de ${s.minutes} minutos e ${precoTexto(s)} para o cabelo ressecado, e em cabelo médio ou longo repetir a cada 15 dias mantém o brilho.`,
+  selagem: (s) =>
+    `A selagem é para o cabelo armado, que não obedece ao pente, de quem quer o fio mais baixo: ocupa cerca de ${s.minutes} minutos e custa ${precoTexto(s)}, conforme o comprimento, combinado antes de começar.`,
+  botox: (s) =>
+    `O botox capilar trata o fio opaco e áspero sem alisar e sem mudar o formato, em cerca de ${s.minutes} minutos, por ${precoTexto(s)}.`,
+  depilacao: (s) =>
+    `Os pelos do nariz e da orelha saem na cera quente, no fim do corte ou da barba, sem outra visita, em cerca de ${s.minutes} minutos, por ${precoTexto(s)}.`,
+}
+
 function perguntasDoServico(s: Service): Pergunta[] {
   const nome = s.name.toLowerCase()
   const { onde, artigo } = SERVICO_NA_PERGUNTA[s.id] ?? { onde: nome, artigo: nome }
-  const preco = s.fromPrice ? `sai ${precoTexto(s)}` : `sai por ${precoTexto(s)}`
   const proprias = perguntasProprias(s.id)
   const agendar = `Precisa agendar ${artigo}?`
   const p: Pergunta[] = [
@@ -448,7 +484,8 @@ function perguntasDoServico(s: Service): Pergunta[] {
     },
     {
       q: `Onde fazer ${onde} em Goiânia?`,
-      a: `Na ${BUSINESS.name}: ${ENDERECO}, na divisa com o Setor Bueno. A casa abre ${HORARIO}, e ${artigo} ${preco}. Dá para marcar pelo WhatsApp ${BUSINESS.phoneDisplay} ou chegar e fazer o encaixe.`,
+      // Rodada 28: miolo próprio (ONDE_SERVICO) no lugar do molde igual nas 12.
+      a: `Na ${BUSINESS.name}: ${ENDERECO}, na divisa com o Setor Bueno. ${ONDE_SERVICO[s.id](s)} A casa abre ${HORARIO}.`,
     },
   ]
   // Com 3 perguntas próprias ou mais, a de agendar sai (a lista fica em 6, ou
@@ -539,6 +576,14 @@ export type GuiaCorte = {
    * páginas. Não pode repetir oque, combina, manutencao nem pedir.
    */
   pergunta: Pergunta
+  /**
+   * Miolo da resposta "Onde fazer o corte X em Goiânia?" (rodada 28 de SEO,
+   * 01/01/2027): como o corte sai na casa e por quanto, entre o endereço e o
+   * horário. Antes as 9 davam só endereço, horário e preço, com semelhança de
+   * 0,74 a 0,98 entre si. Só fatos de oque, combina, manutencao e pedir, com
+   * outras palavras; scripts/validar-seo.mjs falha com dois miolos de 0,6 ou mais.
+   */
+  onde: string
 }
 
 /**
@@ -563,6 +608,7 @@ export const GUIA_CORTE: Record<string, GuiaCorte> = {
       q: 'Degradê e fade são a mesma coisa?',
       a: 'São o mesmo corte: fade é o nome em inglês, e degradê, o nome usado no Brasil. Por isso os tipos aparecem com nome em inglês, como low fade, mid fade e skin fade. Cada um está explicado em barbeariasilverado.com.br/guias/tipos-de-degrade.',
     },
+    onde: `Degradê é o corte mais pedido da casa e sai em qualquer altura, baixa, média ou alta, parando na máquina ou descendo até a pele, por ${precoTexto(servico('corte'))}; para ele ficar sempre marcado, a volta é a cada 2 ou 3 semanas.`,
   },
   americano: {
     oque: 'A base é a lateral e a nuca na máquina, bem curtas embaixo e subindo numa transição suave até o topo, que fica com comprimento para pentear de lado ou para cima. Na Silverado ele sai com a risca marcada.',
@@ -573,6 +619,7 @@ export const GUIA_CORTE: Record<string, GuiaCorte> = {
       q: 'Qual a diferença entre o corte americano e o social?',
       a: 'A lateral. No americano, a lateral e a nuca vão curtas na máquina, com uma transição até o topo, e a risca sai marcada. No social, a lateral fica na tesoura ou na máquina alta, sem degradê marcado, e acompanha o comprimento do topo.',
     },
+    onde: `A risca do americano pode sair feita na navalha ou só no pente, e a nuca, afinada ou fechada em linha; o corte custa ${precoTexto(servico('corte'))} e segura a forma por 3 a 4 semanas.`,
   },
   'low-fade': {
     oque: 'No fade a transição dá a volta na cabeça inteira, da costeleta até a nuca, passando por cima da orelha; no low fade ela fica baixa nessa volta toda. É o que o separa do low taper, em que o degradê aparece só na costeleta e na nuca. A base pode ir na pele ou parar na máquina.',
@@ -583,6 +630,7 @@ export const GUIA_CORTE: Record<string, GuiaCorte> = {
       q: 'Qual a diferença entre low fade e low taper?',
       a: 'O low fade encurta a lateral inteira, numa volta baixa por cima da orelha. O low taper limpa só a costeleta e a nuca, e o cabelo em volta da orelha fica. Para o taper, o pedido na cadeira é "taper baixo na costeleta e na nuca"; a comparação está em barbeariasilverado.com.br/guias/low-taper.',
     },
+    onde: `O low fade sai com a transição baixa na volta toda da cabeça e a base na pele ou na máquina, pelo preço de qualquer corte, ${precoTexto(servico('corte'))}; o retoque é a cada 2 a 3 semanas, e ele cresce mais disfarçado que os fades altos.`,
   },
   militar: {
     oque: 'É da família do buzz cut, o raspado na máquina. O que deixa o militar sob medida é a altura escolhida para o formato da cabeça e o contorno da testa, da orelha e da nuca, fechado na navalha. A nuca pode sair quadrada, arredondada ou com um taper baixo.',
@@ -593,6 +641,7 @@ export const GUIA_CORTE: Record<string, GuiaCorte> = {
       q: 'Qual a diferença entre o corte militar e o buzz cut?',
       a: 'Os dois saem na máquina. No militar a lateral costuma ficar mais curta que o topo, e a testa sai desenhada; o buzz cut tende a ter a mesma altura na cabeça toda, do pente 1 ao 4, ou o topo só um número acima. Os números de pente estão em barbeariasilverado.com.br/guias/buzz-cut.',
     },
+    onde: `O militar sai na máquina, no número de pente pensado para o formato da sua cabeça, com testa, orelha e nuca fechadas na navalha, por ${precoTexto(servico('corte'))}; o contorno pede retoque em cerca de 15 dias.`,
   },
   'degrade-v': {
     oque: 'É o degradê com a nuca terminada em V, desenhado na navalha. O corte é o mesmo; o que muda é o acabamento de trás.',
@@ -603,6 +652,7 @@ export const GUIA_CORTE: Record<string, GuiaCorte> = {
       q: 'Dá para fazer o V com qualquer altura de degradê?',
       a: 'Dá. O V fica só no contorno da nuca, e as laterais seguem a altura que você pedir: baixa, média ou alta. A diferença entre as alturas está em barbeariasilverado.com.br/guias/tipos-de-degrade.',
     },
+    onde: `O V é desenhado na navalha sobre o degradê na altura que você escolher, pelo preço do corte, ${precoTexto(servico('corte'))}, e entre um corte e outro o acabamento pezinho, ${precoTexto(servico('pezinho'))}, segura o desenho.`,
   },
   'skin-fade': {
     oque: 'A pele pode aparecer em qualquer altura da lateral: no low skin fade, logo acima da orelha e na nuca; no mid skin fade, no meio da lateral; no high skin fade, perto da curva da cabeça.',
@@ -613,6 +663,7 @@ export const GUIA_CORTE: Record<string, GuiaCorte> = {
       q: 'Qual a diferença entre skin fade e degradê comum?',
       a: 'No skin fade a parte mais baixa do degradê chega na pele, raspada com navalha ou lâmina. No degradê comum ela para na máquina, e fica um pouco de cabelo. Os dois acabamentos estão em barbeariasilverado.com.br/guias/tipos-de-degrade.',
     },
+    onde: `No skin fade a pele aparece na altura pedida, raspada no zero ou na navalha, por ${precoTexto(servico('corte'))}; é o fade de maior contraste e o que pede retoque mais cedo, de 10 a 15 dias.`,
   },
   'mid-fade': {
     oque: 'É o degradê mais pedido. A parte mais baixa pode chegar na pele, e aí ele vira o mid skin fade, ou parar na máquina; o topo fica no comprimento que você escolher.',
@@ -623,6 +674,7 @@ export const GUIA_CORTE: Record<string, GuiaCorte> = {
       q: 'Qual a diferença entre mid fade e low fade?',
       a: 'A altura em que a transição termina. No low fade ela fica baixa, logo acima da orelha; no mid fade, no meio da lateral, na altura das têmporas. O low é o mais discreto e o que cresce melhor; o high fade sobe até perto da curva da cabeça. Os três estão em barbeariasilverado.com.br/guias/tipos-de-degrade.',
     },
+    onde: `O mid fade, o degradê mais pedido, tem a transição na altura da têmpora e pode ir até a pele; custa ${precoTexto(servico('corte'))}, como todo corte, e a transição se mantém limpa com retoque a cada 2 a 3 semanas.`,
   },
   mullet: {
     oque: 'Hoje ele aparece em três versões: o mullet moderno, com a nuca ligada à lateral numa passagem gradual, sem degrau, e o topo com textura; o baby mullet, em que a nuca passa só alguns centímetros do resto; e o de volume médio, com camadas em tudo e sem lateral raspada. O degrau marcado entre a nuca e a lateral é o do mullet dos anos 80, quando o corte estava em toda parte; o nome só se popularizou nos anos 1990.',
@@ -633,6 +685,7 @@ export const GUIA_CORTE: Record<string, GuiaCorte> = {
       q: 'Quanto tempo o cabelo leva para virar mullet?',
       a: 'Partindo do cabelo curto, de 2 a 4 meses até a nuca crescer o bastante para um baby mullet. Nesse meio tempo, a lateral e o topo são aparados, e a nuca ganha a diferença de comprimento. O passo a passo está em barbeariasilverado.com.br/guias/mullet-moderno.',
     },
+    onde: `O mullet sai moderno, com a nuca ligada à lateral sem degrau, ou em baby mullet, e as laterais na tesoura ou em degradê, pelo preço do corte, ${precoTexto(servico('corte'))}; levar foto ajuda muito neste.`,
   },
   social: {
     oque: 'Feito na tesoura ou na máquina alta, é o mais discreto dos cortes clássicos e o que cresce melhor: as laterais acompanham o topo sem virar o assunto do corte. Com a divisão marcada no pente ou na navalha, vira a risca lateral, o side part; com o topo médio levado para trás com pomada e as laterais mais baixas, vira o penteado para trás.',
@@ -643,6 +696,7 @@ export const GUIA_CORTE: Record<string, GuiaCorte> = {
       q: 'O corte social tem degradê?',
       a: 'Não um degradê marcado. A lateral e a nuca vão ficando mais curtas de cima para baixo, acompanhando a cabeça, até o contorno: é o taper clássico, na tesoura ou na máquina. As alturas do taper e da costeleta estão em barbeariasilverado.com.br/guias/taper-classico-nuca-e-costeleta.',
     },
+    onde: `O social sai na tesoura ou na máquina alta, com a lateral em taper clássico e a nuca afinada ou fechada em linha, por ${precoTexto(servico('corte'))}, e o retoque fica para cada 3 a 4 semanas, porque ele não perde a forma de uma vez.`,
   },
 }
 
@@ -712,7 +766,7 @@ export const PAGINAS_CORTE: PaginaCorte[] = CUTS.map((c) => ({
   perguntas: [
     {
       q: `Onde fazer o corte ${c.name} em Goiânia?`,
-      a: `Na Barbearia Silverado: ${ENDERECO}, na divisa com o Setor Bueno. A casa abre ${HORARIO}, e o ${c.name} sai pelo preço do corte, ${precoTexto(corte)}.`,
+      a: `Na Barbearia Silverado: ${ENDERECO}, na divisa com o Setor Bueno. ${GUIA_CORTE[c.id].onde} A casa abre ${HORARIO}.`,
     },
     // Rodada 21: sem "De quanto em quanto tempo retocar" (era o parágrafo da
     // seção de retoque) e sem "Como pedir do jeito que eu quero" (igual nas

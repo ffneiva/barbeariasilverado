@@ -23,6 +23,7 @@ import {
   type Pergunta,
   precoTexto,
 } from '@/lib/paginas'
+import { CLASSE_LINK, respostaComLinks } from '@/lib/resposta'
 import { cn, precoSemQuebra } from '@/lib/utils'
 
 /**
@@ -46,7 +47,7 @@ import { cn, precoSemQuebra } from '@/lib/utils'
 
 const cls = {
   secao: 'pb-16 sm:pb-24',
-  link: 'text-steel-200 underline decoration-steel-700 underline-offset-4 transition-colors hover:text-steel-50 hover:decoration-steel-300',
+  link: CLASSE_LINK,
 }
 
 /** Perguntas abertas (sem sanfona): o texto visível é o que as IAs citam. */
@@ -61,7 +62,7 @@ function Respostas({ itens, titulo = 'Perguntas frequentes' }: { itens: Pergunta
           {itens.map((p) => (
             <div key={p.q} className="grid gap-2 py-6 sm:grid-cols-[0.9fr_1.1fr] sm:gap-10">
               <dt className="text-base font-medium text-steel-100 sm:text-lg">{p.q}</dt>
-              <dd className="text-sm leading-relaxed text-steel-400 sm:text-base">{precoSemQuebra(p.a)}</dd>
+              <dd className="text-sm leading-relaxed text-steel-400 sm:text-base">{respostaComLinks(p.a)}</dd>
             </div>
           ))}
         </dl>

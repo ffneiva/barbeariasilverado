@@ -77,6 +77,15 @@ jobs:
         continue-on-error: true
         run: python3 scripts/indexnow-mudadas.py dist https://barbeariasilverado.com.br /tmp/indexnow-urls.json
 
+      # lastmod do sitemap (rodada 29 de SEO): a página que não mudou contra o
+      # ar (lista do passo de cima) volta a ter a data que já tinha no ar, em
+      # vez da data do último commit de business.ts ou paginas.ts, que muda
+      # quase todo dia. Sem a lista, sem rede ou com data estranha, não mexe
+      # em nada e sai com 0.
+      - name: 🗓️ lastmod do ar nas páginas que não mudaram
+        continue-on-error: true
+        run: python3 scripts/lastmod-do-ar.py dist https://barbeariasilverado.com.br /tmp/indexnow-urls.json
+
       # As credenciais são temporárias (1h) e emitidas na hora pelo STS a partir
       # do token OIDC do GitHub. Não existe access key guardada em lugar nenhum.
       - name: 🔐 Assumir a role na AWS (OIDC)
@@ -126,8 +135,17 @@ jobs:
             --no-progress --content-type "image/x-icon" \
             --cache-control "public,max-age=31536000,immutable"
 
-      # 3) Os index.html referenciam os assets com hash: se ficarem em cache,
-      #    o visitante continua vendo a versão antiga do site.
+      # 3) Os index.html referenciam os assets com hash: se ficarem em cache
+      #    no NAVEGADOR, o visitante continua vendo a versão antiga do site.
+      #    Por isso max-age=0 e must-revalidate: o navegador confere a cada
+      #    visita. Quem responde essa conferência é a borda da CloudFront, que
+      #    guarda o HTML até o próximo deploy (s-maxage de 1 ano): o passo
+      #    "Invalidar o CloudFront" limpa /* e espera terminar.
+      #    Rodada 29 de SEO (01/01/2027): com no-cache, todo pedido virava
+      #    RefreshHit (a borda de São Paulo reconferia com o S3 em us-east-2)
+      #    e o HTML chegava em 0,42 a 0,49 s, contra 0,07 s em Hit.
+      #    Consequência: só este workflow publica HTML. HTML subido à mão sem
+      #    invalidar /* fica velho na borda.
       #
       #    São vários agora — o build gera um por rota (dist/agendar/index.html
       #    e afins) mais o dist/404.html, cada um com título, description e
@@ -135,14 +153,14 @@ jobs:
       #
       #    Os arquivos de verificação de propriedade também são .html, mas têm
       #    passo próprio (cache diferente) e ficam de fora daqui.
-      - name: 📤 HTML de todas as rotas (sem cache)
+      - name: 📤 HTML de todas as rotas (cache só na CloudFront)
         run: |
           while IFS= read -r f; do
             KEY="${f#dist/}"
             aws s3 cp "$f" "s3://${{ vars.S3_BUCKET_NAME }}/$KEY" \
               --no-progress \
               --content-type "text/html; charset=utf-8" \
-              --cache-control "no-cache,must-revalidate"
+              --cache-control "public,max-age=0,s-maxage=31536000,must-revalidate"
             echo "publicado: /$KEY"
           done < <(find dist -name '*.html' -not -name 'google*')
 
@@ -252,6 +270,20 @@ jobs:
                 echo "::error::/$rota não está servindo o HTML próprio da rota (esperado $ESPERADO)"
                 exit 1
               fi
+            done
+
+            # HTML guardado na borda (rodada 29 de SEO): o segundo pedido da
+            # mesma página precisa vir em Hit, com s-maxage. Se não vier, só
+            # avisa: o site está no ar, só mais lento.
+            for rota in "" servicos/botox; do
+              curl -s -o /dev/null --max-time 20 "https://barbeariasilverado.com.br/$rota"
+              sleep 2
+              CAB=$(curl -s -o /dev/null -D - --max-time 20 "https://barbeariasilverado.com.br/$rota" | tr -d '\r')
+              XC=$(echo "$CAB" | grep -i '^x-cache:' | cut -d' ' -f2-)
+              CC=$(echo "$CAB" | grep -i '^cache-control:' | cut -d' ' -f2-)
+              echo "  /$rota → $XC | $CC"
+              case "$XC" in "Hit from cloudfront") ;; *) echo "::warning::/$rota não veio em Hit da CloudFront no segundo pedido ($XC)" ;; esac
+              case "$CC" in *s-maxage*) ;; *) echo "::warning::/$rota sem s-maxage no Cache-Control ($CC)" ;; esac
             done
 
             # Ícones pedidos direto pelo caminho (Bing, leitores de link): o

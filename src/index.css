@@ -77,6 +77,124 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Fontes reserva com as medidas das fontes do site (rodada 29 de SEO,
+   01/01/2027). Enquanto a Bebas Neue e a Inter não chegam (font-display swap),
+   o texto sai numa fonte do aparelho. Sem ajuste, o h1 em 'Arial Narrow' ou
+   system-ui saía até 70% mais largo, quebrava em mais linhas e o cabeçalho
+   mudava de altura quando a fonte chegava (tendências 2027: 668 para 610 px),
+   o que dava um segundo LCP na remontagem. Aqui a fonte do aparelho é
+   encolhida (size-adjust) até ocupar a mesma largura, e a linha fica com a
+   mesma altura. O visual com as fontes carregadas não muda.
+   Os valores saíram da largura medida no Edge dos 77 h1 (Bebas) e 75 leads
+   (Inter) do site contra cada reserva, com a linha de base pelas tabelas hhea.
+   Uma face por fonte do aparelho, porque cada uma tem largura própria:
+   Arial Narrow (Windows, Mac com Office), Arial ou Helvetica (Windows, Mac,
+   iPhone) e Roboto (Android); na mono, a Consolas. Conferir com
+   scripts/medir-fonte.mjs. */
+/* Bebas Neue: as letras minúsculas e os números dela têm a largura das
+   maiúsculas (0,40 em), e nas fontes do aparelho são bem mais estreitos que
+   as maiúsculas. O h1 sai sempre em caixa alta (text-transform), mas preço e
+   duração ("a partir de R$ 105", "120 min") saem em caixa baixa. Por isso
+   cada reserva tem duas faces, separadas por unicode-range: caixa alta e
+   sinais numa medida, caixa baixa e números noutra. */
+@font-face {
+  font-family: 'Bebas Neue Reserva';
+  src: local('Arial Narrow'), local('ArialNarrow');
+  size-adjust: 70%;
+  ascent-override: 128.6%;
+  descent-override: 42.9%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-002F, U+003A-0060, U+007B-00DE, U+00F7, U+0100-10FFFF;
+}
+
+@font-face {
+  font-family: 'Bebas Neue Reserva';
+  src: local('Arial Narrow'), local('ArialNarrow');
+  size-adjust: 93%;
+  ascent-override: 96.8%;
+  descent-override: 32.3%;
+  line-gap-override: 0%;
+  unicode-range: U+0030-0039, U+0061-007A, U+00DF-00F6, U+00F8-00FF;
+}
+
+@font-face {
+  font-family: 'Bebas Neue Reserva Larga';
+  src: local('Arial'), local('ArialMT'), local('Helvetica');
+  size-adjust: 57.4%;
+  ascent-override: 156.8%;
+  descent-override: 52.3%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-002F, U+003A-0060, U+007B-00DE, U+00F7, U+0100-10FFFF;
+}
+
+@font-face {
+  font-family: 'Bebas Neue Reserva Larga';
+  src: local('Arial'), local('ArialMT'), local('Helvetica');
+  size-adjust: 76%;
+  ascent-override: 118.4%;
+  descent-override: 39.5%;
+  line-gap-override: 0%;
+  unicode-range: U+0030-0039, U+0061-007A, U+00DF-00F6, U+00F8-00FF;
+}
+
+@font-face {
+  font-family: 'Bebas Neue Reserva Roboto';
+  src: local('Roboto'), local('Roboto-Regular'), local('Roboto Regular');
+  size-adjust: 62%;
+  ascent-override: 145.2%;
+  descent-override: 48.4%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-002F, U+003A-0060, U+007B-00DE, U+00F7, U+0100-10FFFF;
+}
+
+@font-face {
+  font-family: 'Bebas Neue Reserva Roboto';
+  src: local('Roboto'), local('Roboto-Regular'), local('Roboto Regular');
+  size-adjust: 75%;
+  ascent-override: 120%;
+  descent-override: 40%;
+  line-gap-override: 0%;
+  unicode-range: U+0030-0039, U+0061-007A, U+00DF-00F6, U+00F8-00FF;
+}
+
+/* Inter: subida e descida de 1,00 em e 0,25 em, e não os 0,969 e 0,241 da
+   tabela, porque o Chrome arredonda as da Inter para pixel inteiro (16 e 4 px
+   no texto de 16 px) e não arredonda as da reserva. Com os valores da tabela
+   a linha do selo de horário ficava 0,2 px mais baixa e o cabeçalho crescia
+   0,2 px quando a Inter chegava: o bastante para o Chrome contar um segundo
+   LCP da textura. */
+@font-face {
+  font-family: 'Inter Reserva';
+  src: local('Arial'), local('ArialMT'), local('Helvetica');
+  size-adjust: 106%;
+  ascent-override: 94.3%;
+  descent-override: 23.6%;
+  line-gap-override: 0%;
+}
+
+/* A Consolas (monoespaçada do Windows) tem 0,55 em por letra, e a JetBrains
+   Mono 0,60: o rótulo "Silverado · Jardim América, Goiânia" cabia numa linha
+   na reserva e quebrava em duas com a fonte (17 px a mais no cabeçalho,
+   anotado desde a rodada 8). As monoespaçadas do Mac, do iPhone e do Android
+   já têm 0,60 em e ficam como estão. */
+@font-face {
+  font-family: 'JetBrains Mono Reserva';
+  src: local('Consolas');
+  size-adjust: 109.1%;
+  ascent-override: 93.5%;
+  descent-override: 27.5%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Inter Reserva Roboto';
+  src: local('Roboto'), local('Roboto-Regular'), local('Roboto Regular');
+  size-adjust: 107.2%;
+  ascent-override: 93.3%;
+  descent-override: 23.3%;
+  line-gap-override: 0%;
+}
+
 /* ───────────────────────────────────────────────────────────────────────────
    Design tokens — "aço sobre couro"
    A marca é monocromática: preto profundo, couro texturizado e prata cromada.
@@ -100,9 +218,10 @@
   --color-steel-800: #212227;
   --color-steel-900: #131418;
 
-  --font-display: 'Bebas Neue', 'Arial Narrow', system-ui, sans-serif;
-  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+  /* Reservas com métricas (rodada 29): não voltar a 'Arial Narrow' pura. */
+  --font-display: 'Bebas Neue', 'Bebas Neue Reserva', 'Bebas Neue Reserva Larga', 'Bebas Neue Reserva Roboto', system-ui, sans-serif;
+  --font-sans: 'Inter', 'Inter Reserva', 'Inter Reserva Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'JetBrains Mono Reserva', ui-monospace, 'SF Mono', monospace;
 
   --ease-blade: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-swipe: cubic-bezier(0.65, 0, 0.35, 1);

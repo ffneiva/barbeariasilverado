@@ -272,6 +272,15 @@ function modulePreloads(bundle: Record<string, { type: string }>, html: string) 
  * diz isso toda semana é um sitemap que o Google aprende a desconsiderar.
  * O deploy.yml faz checkout com o histórico inteiro (fetch-depth: 0) para
  * isto funcionar no CI.
+ *
+ * Segunda etapa, no deploy (rodada 29 de SEO): serviços, cortes, home e
+ * páginas fixas dividem business.ts, paginas.ts e Conteudo.tsx, então um
+ * commit em um serviço dá a data do dia a todas. O scripts/lastmod-do-ar.py
+ * roda no deploy.yml depois do indexnow-mudadas.py e devolve a data do ar a
+ * toda página cujo HTML não mudou; a que mudou fica com a data do build (ou a
+ * do deploy, se a do build for mais antiga). Os guias ficam com a data deles.
+ * O `npm run build` local não faz essa etapa: o sitemap do dist local sai só
+ * com as datas do git.
  */
 const hoje = () => new Date().toISOString().slice(0, 10)
 

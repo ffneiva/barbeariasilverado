@@ -149,9 +149,18 @@ Se preferir manter o proxy do Cloudflare ligado, é obrigatório:
 |---------|-----------------|--------|
 | `/assets/*` | `max-age=31536000, immutable` | nome contém hash do conteúdo |
 | `/fonts/*`, `/images/*` | `max-age=31536000, immutable` | trocados junto com uma invalidação |
-| `/index.html` | `no-cache, must-revalidate` | referencia os assets com hash |
+| HTML (`index.html` de cada rota, `404.html`, `painel/index.html`) | `public, max-age=0, s-maxage=31536000, must-revalidate` | o navegador confere a cada visita (referencia os assets com hash); a borda da CloudFront guarda até o próximo deploy, que invalida `/*` e espera terminar |
 | `robots.txt`, `sitemap.xml` | `max-age=3600` | mudam raramente, mas precisam propagar |
 | `site.webmanifest` | `max-age=86400` | idem |
+
+**HTML e a borda (rodada 29 de SEO, 01/01/2027).** O bucket fica em
+us-east-2 (Ohio). Com `no-cache`, cada pedido de página virava `RefreshHit`: a
+borda de São Paulo reconferia com o S3 e o HTML chegava em 0,42 a 0,49 s, contra
+0,07 s em `Hit`. Com `s-maxage`, a política da distribuição
+(Managed-CachingOptimized, que respeita o `s-maxage`) guarda o HTML na borda e a
+invalidação de `/*` do fim do workflow troca tudo no deploy seguinte.
+**Só o workflow publica HTML.** HTML subido à mão, sem invalidar `/*`, fica
+velho na borda até o próximo deploy.
 
 O workflow faz uma segunda passada corrigindo o `Content-Type` de `.webp` e
 `.woff2` — o AWS CLI adivinha o tipo pelo `mimetypes` do Python, que não conhece

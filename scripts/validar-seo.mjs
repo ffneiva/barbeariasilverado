@@ -47,6 +47,9 @@
  * de /servicos/* e /cortes/* com o miolo (sem o endereço e o horário, que
  * são de propósito iguais) de semelhança 0,6 ou mais; e o aviso de resposta
  * repetida passa a valer a partir de 2 páginas.
+ *
+ * Rodada 29: nenhum "Jardim Goiás" no JSON-LD, e todo bairro (Place) do
+ * areaServed do HairSalon aparece no llms.txt.
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import path from 'node:path'
@@ -58,6 +61,8 @@ const CREDITOS = existsSync(path.resolve('CREDITOS-IMAGENS.md')) ? readFileSync(
 const imagensMarcadas = new Map()
 const erros = []
 const avisos = []
+/** Rodada 29: bairros (Place) do areaServed do HairSalon, conferidos contra o llms.txt no fim. */
+const bairrosDoGrafo = new Map()
 /** Rodada 12: guias e serviços sem nenhuma figura com imagem (aviso, não falha). */
 const semFigura = []
 /**
@@ -411,6 +416,12 @@ for (const arquivo of htmls(DIST)) {
     // Nas /cortes/<id>, a página aponta (mainEntity) para um Service com o
     // preço do corte da tabela.
     const negocioNo = grafo.find((n) => n['@type'] === 'HairSalon')
+    // Rodada 29: o areaServed só leva bairro que o site mostra (BAIRROS_PERTO,
+    // em business.ts, com a distância em DISTANCIAS). O Jardim Goiás (7 km)
+    // ficou só no JSON-LD da rodada 7 à 28, sem aparecer em texto nenhum.
+    if (/Jardim Goi[aá]s/.test(JSON.stringify(grafo))) falha('"Jardim Goiás" no JSON-LD (fica a 7 km e não aparece no texto do site)')
+    for (const area of [negocioNo?.areaServed ?? []].flat())
+      if (area?.['@type'] === 'Place' && typeof area.name === 'string') bairrosDoGrafo.set(area.name.replace(/, Goiânia$/, ''), rel)
     const ofertas = negocioNo?.hasOfferCatalog?.itemListElement ?? []
     if (negocioNo && !ofertas.length) falha('HairSalon sem hasOfferCatalog')
     for (const oferta of ofertas) {
@@ -527,6 +538,12 @@ if (!llms) erros.push('llms.txt não foi gerado')
 for (const f of ['llms.txt', 'llms-full.txt'])
   if (existsSync(path.join(DIST, f)) && /poucos minutos d/i.test(readFileSync(path.join(DIST, f), 'utf8')))
     erros.push(`${f}: "a poucos minutos de..." (use as distâncias de DISTANCIAS)`)
+// Rodada 29: todo bairro do areaServed aparece no llms.txt (o da casa pelo
+// endereço, os outros pelas distâncias medidas), para o grafo não afirmar
+// uma área que o texto não sustenta.
+if (llms)
+  for (const [bairro, pagina] of bairrosDoGrafo)
+    if (!llms.includes(bairro)) erros.push(`${pagina}: areaServed com "${bairro}", que não aparece no llms.txt (bairro só com distância medida em DISTANCIAS)`)
 // Rodada 18: nada de primeira pessoa nos llms; no llms-full, a casa primeiro
 // e os guias no fim (quem corta o arquivo não perde as perguntas da casa),
 // sem título de pergunta repetido nem a pergunta de criança duas vezes.

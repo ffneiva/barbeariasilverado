@@ -1,4 +1,4 @@
-import { BUSINESS, CUTS, FAQ, GOOGLE_PERFIL_KG, PRODUCTS, SCHEDULE, SERVICES, type Product } from './business.ts'
+import { BAIRROS_PERTO, BUSINESS, CUTS, FAQ, GOOGLE_PERFIL_KG, PRODUCTS, SCHEDULE, SERVICES, type Product } from './business.ts'
 import { AUTORIA_CASA, caminhoImagem, imageObject, medidas } from './figuras.ts'
 import { figurasDoGuia, GUIAS } from './guias.ts'
 import { PAGINAS_CORTE, PAGINAS_SERVICO, PERGUNTAS_CHEGAR, PERGUNTAS_CORTES, PERGUNTAS_GERAIS, PERGUNTAS_GOIANIA, PERGUNTAS_SERVICOS, PERGUNTAS_SOBRE, type Pergunta } from './paginas.ts'
@@ -505,15 +505,13 @@ export function buildJsonLd(caminho = '/') {
         sameAs: [BUSINESS.instagram, BUSINESS.threads, GOOGLE_PERFIL_KG],
         // O bairro entra junto com a cidade: quase toda busca que importa aqui
         // é "barbearia + bairro", e "Goiânia" sozinho é largo demais para dizer
-        // alguma coisa sobre uma barbearia de rua.
+        // alguma coisa sobre uma barbearia de rua. Os bairros saem de
+        // BAIRROS_PERTO (business.ts), os mesmos das distâncias que o site
+        // mostra. Rodada 29: saiu o Jardim Goiás (7 km, citado só aqui) e
+        // entrou o Parque Amazônia (4 km, visível na home e no FAQ).
         areaServed: [
           { '@type': 'City', name: 'Goiânia' },
-          { '@type': 'Place', name: 'Jardim América, Goiânia' },
-          { '@type': 'Place', name: 'Setor Bueno, Goiânia' },
-          { '@type': 'Place', name: 'Nova Suíça, Goiânia' },
-          { '@type': 'Place', name: 'Setor Marista, Goiânia' },
-          { '@type': 'Place', name: 'Setor Oeste, Goiânia' },
-          { '@type': 'Place', name: 'Jardim Goiás, Goiânia' },
+          ...BAIRROS_PERTO.map((bairro) => ({ '@type': 'Place', name: `${bairro}, Goiânia` })),
         ],
         // Os termos que o cliente digita e que a página de fato cobre. Sai da
         // lista de serviços para não virar uma segunda fonte de verdade que

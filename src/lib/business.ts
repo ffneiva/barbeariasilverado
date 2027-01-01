@@ -503,6 +503,16 @@ export const GOOGLE_PERFIL_KG = 'https://www.google.com/search?kgmid=/g/11zc0mcw
 export const DISTANCIAS =
   'Pela rota de carro no mapa (OpenStreetMap), a barbearia fica a cerca de 1 km do centro do Setor Bueno, 3 km da Nova Suíça, 4 km do Setor Oeste e do Parque Amazônia e 5 km do Setor Marista.'
 
+/**
+ * Bairros do areaServed do JSON-LD: o da casa mais os 5 medidos acima, e só
+ * eles (rodada 29 de SEO, 01/01/2027). Até ali o grafo dizia que a casa atende
+ * o Jardim Goiás, a 7 km, que nenhum texto do site cita desde a rodada 11, e
+ * deixava de fora o Parque Amazônia, que está nas distâncias. Bairro novo aqui
+ * só com distância medida e visível em DISTANCIAS: scripts/validar-seo.mjs
+ * falha com um bairro do areaServed que não aparece no llms.txt.
+ */
+export const BAIRROS_PERTO = ['Jardim América', 'Setor Bueno', 'Nova Suíça', 'Setor Oeste', 'Parque Amazônia', 'Setor Marista']
+
 /** Preço de tabela em texto ("R$ 47"), para o FAQ não ter um segundo preço. */
 const reaisServico = (id: string) => `R$ ${SERVICES.find((s) => s.id === id)!.price}`
 const reaisProduto = (id: string) => `R$ ${PRODUCTS.find((p) => p.id === id)!.price}`

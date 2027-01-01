@@ -1,5 +1,5 @@
 import { BUSINESS, CUTS, FAQ, GOOGLE_PERFIL_KG, PRODUCTS, SCHEDULE, SERVICES, type Product } from './business.ts'
-import { caminhoImagem, imageObject, medidas } from './figuras.ts'
+import { AUTORIA_CASA, caminhoImagem, imageObject, medidas } from './figuras.ts'
 import { figurasDoGuia, GUIAS } from './guias.ts'
 import { PAGINAS_CORTE, PAGINAS_SERVICO, PERGUNTAS_CHEGAR, PERGUNTAS_CORTES, PERGUNTAS_GERAIS, PERGUNTAS_GOIANIA, PERGUNTAS_SOBRE, type Pergunta } from './paginas.ts'
 import { canonicalFor, routeFor } from './routes.ts'
@@ -146,7 +146,7 @@ function nosDaRota(caminho: string) {
         width: medidas(foto).largura,
         height: medidas(foto).altura,
         caption: 'Cliente na cadeira da Barbearia Silverado, com degradê e barba recém-feitos',
-        creditText: BUSINESS.name,
+        ...AUTORIA_CASA,
       },
       ...produtos,
     ]
@@ -237,11 +237,12 @@ function nosDaRota(caminho: string) {
       {
         '@type': 'ImageObject',
         '@id': `${url}#foto`,
-        contentUrl: `${BUSINESS.url}/images/${pc.corte.image}-1280.webp`,
+        contentUrl: `${BUSINESS.url}${caminhoImagem(pc.corte.image)}`,
         width: medidas(pc.corte.image).largura,
         height: medidas(pc.corte.image).altura,
-        caption: `Corte ${pc.corte.name} feito na ${BUSINESS.name}`,
-        creditText: BUSINESS.name,
+        // Rodada 19: a legenda descreve o que a foto mostra (o mesmo alt da página).
+        caption: pc.corte.alt,
+        ...AUTORIA_CASA,
       },
       faq(pc.perguntas),
     ]
@@ -267,9 +268,21 @@ function nosDaRota(caminho: string) {
   }
 
   if (rota.path === '/cortes') {
+    // Rodada 19: as 9 fotos da grade no JSON-LD (ImageObject da casa), a
+    // primeira como imagem principal da página, e cada item da lista com a foto.
+    const fotos = PAGINAS_CORTE.map((p) => ({
+      '@type': 'ImageObject',
+      '@id': `${url}#foto-${p.corte.id}`,
+      contentUrl: `${BUSINESS.url}${caminhoImagem(p.corte.image)}`,
+      width: medidas(p.corte.image).largura,
+      height: medidas(p.corte.image).altura,
+      caption: p.corte.alt,
+      ...AUTORIA_CASA,
+    }))
     return [
       trilha,
-      pagina(),
+      pagina({ primaryImageOfPage: { '@id': `${url}#foto-${PAGINAS_CORTE[0].corte.id}` } }),
+      ...fotos,
       {
         '@type': 'ItemList',
         '@id': `${url}#lista`,
@@ -279,6 +292,7 @@ function nosDaRota(caminho: string) {
           position: i + 1,
           url: `${BUSINESS.url}${p.path}`,
           name: p.corte.name,
+          image: { '@id': `${url}#foto-${p.corte.id}` },
         })),
       },
       faq(PERGUNTAS_CORTES),
@@ -549,6 +563,7 @@ export function buildJsonLd(caminho = '/') {
                 // Só existem as versões otimizadas (o .jpg nunca foi publicado).
                 contentUrl: `${BUSINESS.url}/images/${cut.image}-1280.webp`,
                 url: `${BUSINESS.url}/cortes/${cut.id}`,
+                ...AUTORIA_CASA,
               })),
             },
           ]

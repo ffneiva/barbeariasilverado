@@ -44,6 +44,19 @@ const erros = []
 const avisos = []
 /** Rodada 12: guias e serviços sem nenhuma figura com imagem (aviso, não falha). */
 const semFigura = []
+/**
+ * Rodada 19: licenças aceitas para imagem de terceiros (lista do PLANO, mais a
+ * "sem restrição de direitos conhecida" do Flickr Commons, usada desde a
+ * rodada 5 numa ilustração de 1895, obra em domínio público).
+ */
+const LICENCAS_ACEITAS = [
+  /^https:\/\/creativecommons\.org\/publicdomain\/(mark|zero)\/1\.0\/?$/,
+  /^https:\/\/creativecommons\.org\/licenses\/by(-sa)?\/\d\.\d\/?$/,
+  /^https:\/\/pixabay\.com\/service\/license-summary\/?$/,
+  /^https:\/\/www\.pexels\.com\/license\/?$/,
+  /^https:\/\/unsplash\.com\/license\/?$/,
+  /^https:\/\/www\.flickr\.com\/commons\/usage\/?$/,
+]
 /** caminho → páginas que linkam para ele */
 const recebe = new Map()
 /** guia → guias que o listam em "Guias relacionados" (src/lib/guias.ts, RELACIONADOS_GUIA) */
@@ -288,6 +301,14 @@ for (const arquivo of htmls(DIST)) {
         if (local.startsWith('/') && !existsSync(path.join(DIST, local.replace(/^\//, ''))))
           falha(`ImageObject ${local} não existe no dist`)
         if (!noindex && local.startsWith('/images/')) imagensMarcadas.set(no.contentUrl, rel)
+        // Rodada 19: imagem livre (crédito que não é o da casa) só com licença
+        // da lista do PLANO e com a página da fonte (acquireLicensePage).
+        if (typeof no.creditText === 'string' && no.creditText !== 'Barbearia Silverado') {
+          if (!LICENCAS_ACEITAS.some((re) => re.test(no.license ?? '')))
+            falha(`imagem livre ${local}: licença "${no.license ?? 'nenhuma'}" fora da lista (domínio público, CC0, CC BY, CC BY-SA, Pixabay, Pexels, Unsplash)`)
+          if (typeof no.acquireLicensePage !== 'string' || !/^https:\/\//.test(no.acquireLicensePage))
+            falha(`imagem livre ${local} sem a página da fonte (acquireLicensePage)`)
+        }
       }
       Object.values(no).forEach(visitar)
     }
@@ -405,6 +426,22 @@ for (const [, loc] of sitemap.matchAll(/<loc>https:\/\/barbeariasilverado\.com\.
 for (const [url, pagina] of imagensMarcadas)
   if (!sitemap.includes(`<image:loc>${url}</image:loc>`)) erros.push(`${pagina}: ImageObject ${url} fora do sitemap de imagens`)
 if (/<lastmod>(?!\d{4}-\d{2}-\d{2}<)/.test(sitemap)) erros.push('sitemap com lastmod fora do formato AAAA-MM-DD')
+
+// Rodada 19: o Google Imagens costuma mostrar cada arquivo com uma página só,
+// então repetir a mesma foto da casa quase não abre entrada nova. O aviso dá a
+// conta de arquivos distintos contra o total de image:loc e lista os arquivos
+// usados em 4 páginas ou mais, para a próxima rodada de imagens mirar em
+// arquivo novo. Só aviso.
+{
+  const usos = new Map()
+  for (const [, url] of sitemap.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)) usos.set(url, (usos.get(url) ?? 0) + 1)
+  const total = [...usos.values()].reduce((a, b) => a + b, 0)
+  const repetidas = [...usos]
+    .filter(([, n]) => n >= 4)
+    .sort((a, b) => b[1] - a[1])
+    .map(([url, n]) => `${url.replace(/^.*\/images\//, '').replace(/-\d+\.webp$/, '')} ${n}`)
+  avisos.push(`sitemap de imagens: ${usos.size} arquivos distintos em ${total} image:loc${repetidas.length ? `; em 4 páginas ou mais: ${repetidas.join(', ')}` : ''}`)
+}
 
 // Rodada 15: o app de toda visita (assets/iniciar-*.js) não leva o texto dos
 // guias e das páginas. Ele ia junto porque o app importava routes.ts (470 kB,

@@ -100,6 +100,15 @@ const LIVRES = new Set([
   // Rodada 13 (01/01/2027): Wikimedia Commons, CC BY 3.0 e CC BY-SA 4.0.
   'maquina-manual-de-cortar-cabelo',
   'maquina-de-permanente-1923',
+  // Rodada 19 (01/01/2027): Wikimedia Commons (domínio público, CC0, CC BY 2.0,
+  // CC BY-SA 3.0 e 4.0): navalha, bacia, máquina manual, salão de 1960, touca
+  // de luzes e pincel de tinta.
+  'bacia-de-barbear-seculo-19-e-navalha',
+  'navalha-de-barbear-aberta',
+  'salao-de-cabeleireiro-de-1960-em-museu',
+  'maquina-de-cortar-cabelo-manual-sem-marca',
+  'touca-de-luzes-e-agulha-puxando-mechas',
+  'pincel-de-tinta-e-mecha-de-cabelo',
 ])
 
 function profileFor(name) {

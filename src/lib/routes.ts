@@ -111,6 +111,8 @@ export const ROUTES: Route[] = [
     title: `Serviços e preços: corte ${precoTexto(SERVICES.find((s) => s.id === 'corte')!)} em Goiânia · Silverado`,
     description:
       'Tabela de serviços e preços da Barbearia Silverado no Jardim América, Goiânia: corte R$ 47, barba R$ 47, corte + barba R$ 80, sobrancelha, pintura e mais.',
+    // Rodada 19: prévia com foto da casa (corte e barba), no lugar do /og.jpg.
+    og: ogDe('cliente-degrade', 'Cliente na cadeira da Barbearia Silverado, com degradê e barba recém-feitos'),
   },
   ...PAGINAS_SERVICO.map((p) => ({
     path: p.path,
@@ -124,12 +126,14 @@ export const ROUTES: Route[] = [
     // Rodada 17: "com nome e foto", o degradê com V e o preço (a busca é
     // "tipos de corte masculino nomes e fotos"). Sem número de cortes.
     description: `Tipos de corte masculino com nome e foto: degradê, low, mid e skin fade, degradê com V, militar, social, americano e mullet. Corte ${precoTexto(SERVICES[0])} em Goiânia.`,
+    // Rodada 19: prévia com a foto do primeiro corte da grade, no lugar do /og.jpg.
+    og: ogDe('corte-degrade', `Corte degradê masculino feito na ${BUSINESS.name}, em Goiânia`),
   },
   ...PAGINAS_CORTE.map((p) => ({
     path: p.path,
     title: p.titulo,
     description: limitar(p.descricao),
-    og: ogDe(p.corte.image, `Corte ${p.corte.name} feito na ${BUSINESS.name}, Jardim América, Goiânia`),
+    og: ogDe(p.corte.image, p.corte.alt),
   })),
   {
     path: '/guias',

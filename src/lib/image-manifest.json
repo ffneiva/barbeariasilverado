@@ -15,6 +15,14 @@
     "aspect": 1.2251,
     "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAACQBACdASoUABAAPu1iqU2ppaQiMAgBMB2JZgCdMoR4GB6Mkp5DEAB4x7LOFAAA/vDe+fGn/QzkEuLLFWiuJftnz/+a8nxV+SwmJ/8B8J+kE0C7OpeTx1BR/2W6dmHD4w9dovQA"
   },
+  "bacia-de-barbear-seculo-19-e-navalha": {
+    "widths": [
+      640,
+      1280
+    ],
+    "aspect": 2.0161,
+    "lqip": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAwBACdASoUAAoAPu1iqk4ppaQiMAgBMB2JZgCdMoRwACF/g4Ug295PQAAA/josZXpmEjchHFhh1gr60q8EOR8OiWGFqT6Ot5aZc9JS2wc9dlmP/InOAA=="
+  },
   "barbeiro-e-cliente-gravura-1801": {
     "widths": [
       640,
@@ -160,6 +168,14 @@
     "aspect": 0.8016,
     "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAQBQCdASoUABkAPu1orVCppaQiqAqpMB2JYwDImA0FN5aD5N4XKaTHPOzyqMKvM3TQAP7uOfvZx/4rcH//CWKwm1brmjzsYJoJaeDakhRU/ja7KiYwDfuHPTODU/H2cs3OdvOkVjE035zcOpnwpFQQoS+P3gfOAPxgtKAA"
   },
+  "maquina-de-cortar-cabelo-manual-sem-marca": {
+    "widths": [
+      640,
+      1280
+    ],
+    "aspect": 1.4937,
+    "lqip": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQAwCdASoUAA0APu1kqU2ppaQiMAgBMB2JYgAAidoVweAA/u1jfyU3RDOSMGuhNlT6/v+tsnOvYNWaHaQZnCogI8Q7AAAA"
+  },
   "maquina-de-permanente-1923": {
     "widths": [
       640,
@@ -175,6 +191,22 @@
     ],
     "aspect": 1.3513,
     "lqip": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAABQAwCdASoUAA8APu1iqU2ppaOiMAgBMB2JaQAAW8NrSDXoAAD9zsV7zUE3JSQowjPirTJJcJh8LZghRahXGotVgAA="
+  },
+  "navalha-de-barbear-aberta": {
+    "widths": [
+      640,
+      1280
+    ],
+    "aspect": 1.996,
+    "lqip": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACQAwCdASoUAAoAPu1kqk4ppaQiMAgBMB2JQBadAVa9317PnHgAAP7EyRGimwM7S9MCQUtVF+1zyOFvdOeNzm83U9qu4Fe7OedoAA=="
+  },
+  "pincel-de-tinta-e-mecha-de-cabelo": {
+    "widths": [
+      640,
+      1280
+    ],
+    "aspect": 1.4993,
+    "lqip": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAABQAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JaQAASn0ynZjUAAD+4T+9h7cmSVo/6zgSgXTIYJ53SCH6PrmgoAAA"
   },
   "poste-de-barbeiro-listrado": {
     "widths": [
@@ -224,6 +256,14 @@
     "aspect": 0.8003,
     "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQBACdASoUABkAPu1qqlAppiOiqA1RMB2JYwDMNaAAMI9lgkfFafLFA9eUng+P6AD+7ELcZZl6r9ju9HtJz3/ntk/Q22puaAiARDFr4ZF5dIj27suHpA34ejbcsOfYBey9ll+ForgAAA=="
   },
+  "salao-de-cabeleireiro-de-1960-em-museu": {
+    "widths": [
+      640,
+      1280
+    ],
+    "aspect": 1.1667,
+    "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABQBACdASoUABEAPu1sqk8ppqOiMBgIATAdiWMAgeECYm94Aqa+YMwu7iWAAOEAkmQMlybe1Y9mltdmwSAKHWptdjpezqWhMVrCsri+S3UYMOdVsL4NKlpkNjO/ZQtzHjBgsNFscmdbolSCgAA="
+  },
   "tesoura-e-pente-de-cabelo": {
     "widths": [
       640,
@@ -247,5 +287,13 @@
     ],
     "aspect": 1.4463,
     "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAABQBACdASoUAA4APu1oqk6ppiQiMAgBMB2JbACdMoR2WCRnXGyDRYQcxWWSAPb8I+yJGp8ga4hDJjW0KZDVp/ukvJCp78cSu4V0IM4CiKnEseUwpQ/Dp28/bE3BPJgXAAAAAA=="
+  },
+  "touca-de-luzes-e-agulha-puxando-mechas": {
+    "widths": [
+      640,
+      1280
+    ],
+    "aspect": 1.5,
+    "lqip": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQBACdASoUAA0APu1iqU2ppaOiMAgBMB2JZwC7ABujxQYnaE5fLOq03AD+6jCQUHcmGJZ0mXLleJm4ktbbe8C8lZGu8nWOxzqGcIqm3wAAAA=="
   }
 }

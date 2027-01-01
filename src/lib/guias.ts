@@ -334,6 +334,7 @@ export const GUIAS: Guia[] = [
         titulo: 'O que define uma barbearia clássica',
         figuras: [
           LIVRES.barbeiroMercado,
+          LIVRES.baciaNavalha,
         ],
         paragrafos: [
           'Três coisas. A ferramenta: tesoura e navalha, com a máquina de apoio. A conversa: o barbeiro pergunta o que você quer, olha o seu cabelo e diz o que funciona. E o acabamento: nuca, contorno e barba fechados na lâmina.',
@@ -1197,6 +1198,7 @@ export const GUIAS: Guia[] = [
             'Corte militar feito na Barbearia Silverado, Jardim América, Goiânia',
             'Corte militar feito na Barbearia Silverado, em Goiânia: máquina rente e a testa desenhada na navalha.',
           ),
+          LIVRES.maquinaMetal,
         ],
         paragrafos: [
           'É o cabelo inteiro na máquina, do pente 1 ao 4, com a mesma altura na cabeça toda ou com o topo um número acima. Sem franja, sem pomada, sem secador.',
@@ -2059,6 +2061,7 @@ export const GUIAS: Guia[] = [
     secoes: [
       {
         titulo: 'O que é',
+        figuras: [LIVRES.toucaLuzes],
         paragrafos: [
           'Nevou é o cabelo todo descolorido até ficar branco, como neve. Costuma vir com o cabelo curto ou raspado, o que deixa a cor ainda mais evidente.',
           'Platinado é o loiro bem claro, perto do prateado. Luzes e mechas clareiam só parte dos fios, em vez do cabelo inteiro.',
@@ -2066,6 +2069,7 @@ export const GUIAS: Guia[] = [
       },
       {
         titulo: 'Como é feito',
+        figuras: [LIVRES.pincelTinta],
         paragrafos: [
           'A base dos três é a descoloração: pó descolorante misturado com oxidante, aplicado no fio para tirar a cor natural. Antes, o profissional costuma fazer o teste de mecha, para ver como aquele cabelo reage.',
           'Cabelo escuro pode precisar de mais de uma sessão até chegar no branco ou no loiro claro. No fim vem a matização, que tira o tom amarelado que a descoloração deixa.',
@@ -2254,7 +2258,7 @@ export const GUIAS: Guia[] = [
       },
       {
         titulo: 'A navalha e o aparelho de barbear',
-        figuras: [LIVRES.afiacaoNavalha],
+        figuras: [LIVRES.afiacaoNavalha, LIVRES.navalhaAberta],
         paragrafos: [
           'As primeiras navalhas com fio de aço foram feitas em Sheffield, na Inglaterra, em 1680 (verbete "Straight razor" da Wikipedia em inglês). Depois, Benjamin Huntsman passou a fazer lâminas de aço fundido, por um processo que ele mesmo inventou.',
           'A navalha aberta pede cuidado: a lâmina é afiada na pedra e, de tempos em tempos, passada no couro, que endireita o fio microscópico do corte. Em algumas regiões, por motivo de saúde, a lei passou a exigir do barbeiro a navalha de lâmina trocável, o navalhete.',
@@ -2849,6 +2853,7 @@ export const GUIAS: Guia[] = [
       },
       {
         titulo: 'Anos 1960: mod cut, o cabelo dos Beatles e o fim do curto',
+        figuras: [LIVRES.salao1960],
         paragrafos: [
           'O mod cut, cabelo médio com franja cheia e camadas, vem dos mods, a juventude britânica dos anos 1960.',
           'Os Beatles, que provocaram a beatlemania em 1963, foram chamados de "moptops" por tabloides britânicos por causa do cabelo, de comprimento médio para a época e muito criticado pelos adultos, segundo o verbete "Cultural impact of the Beatles" da Wikipedia em inglês.',

@@ -40,7 +40,7 @@ function CutCard({ cut, index, onOpen }: { cut: Cut; index: number; onOpen: (cut
       <div className="relative aspect-3/4 overflow-hidden bg-steel-900">
         <Picture
           name={cut.image}
-          alt={`Corte ${cut.name} feito na Barbearia Silverado`}
+          alt={cut.alt}
           className="h-full w-full"
           imgClassName="transition-transform duration-[900ms] ease-[var(--ease-blade)] group-hover:scale-[1.06]"
           sizes="(min-width: 1024px) 30rem, 78vw"
@@ -97,7 +97,7 @@ function Lightbox({ cut, onClose }: { cut: Cut; onClose: () => void }) {
         <div className="relative aspect-4/5 md:aspect-auto">
           <Picture
             name={cut.image}
-            alt={`Corte ${cut.name} feito na Barbearia Silverado`}
+            alt={cut.alt}
             className="h-full w-full"
             sizes="(min-width: 768px) 45vw, 100vw"
             priority

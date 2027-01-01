@@ -50,6 +50,18 @@ export function medidas(nome: string): { largura: number; altura: number; aspect
 /** Caminho do WebP na maior largura: é a URL que vai no JSON-LD, no sitemap e no og:image. */
 export const caminhoImagem = (nome: string) => `/images/${nome}-${medidas(nome).largura}.webp`
 
+/**
+ * Autoria das fotos da casa no ImageObject (rodada 19): creator e
+ * copyrightHolder apontam para o HairSalon (#barbearia), que está no JSON-LD
+ * de toda página. Sem license nem acquireLicensePage: a casa não licencia as
+ * fotos dela.
+ */
+export const AUTORIA_CASA = {
+  creditText: BUSINESS.name,
+  creator: { '@id': `${BUSINESS.url}/#barbearia` },
+  copyrightHolder: { '@id': `${BUSINESS.url}/#barbearia` },
+} as const
+
 /** ImageObject do schema.org para uma figura. */
 export function imageObject(f: Figura, id?: string): Record<string, unknown> {
   const { largura, altura } = medidas(f.imagem)
@@ -61,7 +73,7 @@ export function imageObject(f: Figura, id?: string): Record<string, unknown> {
     height: altura,
     caption: f.legenda,
   }
-  if (f.casa) return { ...base, creditText: BUSINESS.name, creator: { '@type': 'Organization', name: BUSINESS.name } }
+  if (f.casa) return { ...base, ...AUTORIA_CASA }
   return {
     ...base,
     creditText: f.credito ?? `${f.autor}, via Wikimedia Commons`,
@@ -72,6 +84,7 @@ export function imageObject(f: Figura, id?: string): Record<string, unknown> {
 }
 
 const DOMINIO_PUBLICO = { nome: 'Domínio público', url: 'https://creativecommons.org/publicdomain/mark/1.0/' }
+const CC0 = { nome: 'CC0', url: 'https://creativecommons.org/publicdomain/zero/1.0/' }
 const PIXABAY = { nome: 'Licença de conteúdo do Pixabay', url: 'https://pixabay.com/service/license-summary/' }
 
 /**
@@ -229,5 +242,76 @@ export const LIVRES = {
     credito: 'Louis Calvete, CC BY-SA 4.0, recortada, via Wikimedia Commons',
     licenca: { nome: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
     fonte: 'https://commons.wikimedia.org/wiki/File:Icall_Machine_1920.jpg',
+  },
+  // Rodada 19 (01/01/2027): Wikimedia Commons, fotos de objeto e de ambiente,
+  // sem rosto e sem marca em destaque (a foto do salão de 1960 foi recortada à
+  // esquerda para tirar um cartaz de propaganda com o rosto de uma modelo).
+  // Domínio público e CC0 sem crédito obrigatório (vai assim mesmo); CC BY 2.0,
+  // CC BY-SA 3.0 e 4.0 com autor e licença na legenda.
+  baciaNavalha: {
+    imagem: 'bacia-de-barbear-seculo-19-e-navalha',
+    alt: 'Bacia de barbear de louça branca com flores pintadas, uma navalha aberta de cabo escuro e um assentador de couro com cabo de madeira, sobre uma mesa antiga',
+    legenda:
+      'Bacia de barbear de faiança e assentador de couro do século 19, com uma navalha da primeira metade do século 20, numa exposição em Bad Schussenried, na Alemanha. O recorte na borda da bacia é onde ela encosta no pescoço. Domínio público, recortada, via Wikimedia Commons.',
+    casa: false,
+    autor: 'AustinTowers',
+    credito: 'AustinTowers, domínio público, recortada, via Wikimedia Commons',
+    licenca: DOMINIO_PUBLICO,
+    fonte: 'https://commons.wikimedia.org/wiki/File:259_Rasierbecken_und_Rasiermesser_19Jh.jpg',
+  },
+  navalhaAberta: {
+    imagem: 'navalha-de-barbear-aberta',
+    alt: 'Navalha de barbear aberta, com a lâmina de aço polido e o cabo cor de âmbar, sobre um fundo claro',
+    legenda:
+      'Navalha aberta: a lâmina de aço gira no pino e, fechada, fica guardada dentro do cabo. É essa lâmina que se afia na pedra e se acerta no couro. Foto: Dr.K., CC BY-SA 3.0, via Wikimedia Commons.',
+    casa: false,
+    autor: 'Dr.K.',
+    credito: 'Dr.K., CC BY-SA 3.0, via Wikimedia Commons',
+    licenca: { nome: 'CC BY-SA 3.0', url: 'https://creativecommons.org/licenses/by-sa/3.0/' },
+    fonte: 'https://commons.wikimedia.org/wiki/File:No_name_straight_razor.JPG',
+  },
+  salao1960: {
+    imagem: 'salao-de-cabeleireiro-de-1960-em-museu',
+    alt: 'Salão de cabeleireiro dos anos 1960 montado num museu: cadeira giratória verde-água, pias de louça, secadores de capacete e uma cadeira de madeira na frente',
+    legenda:
+      'Salão de cabeleireiro de 1960 remontado no museu Auto & Uhrenwelt, em Schramberg, na Alemanha: cadeira giratória estofada, pias de louça verde-água, secadores de capacete e espelhos largos. Foto: Alf van Beem, CC0, recortada, via Wikimedia Commons.',
+    casa: false,
+    autor: 'Alf van Beem',
+    credito: 'Alf van Beem, CC0, recortada, via Wikimedia Commons',
+    licenca: CC0,
+    fonte: 'https://commons.wikimedia.org/wiki/File:1960_Friseursalon,_Auto_%26_Uhrenwelt_Schramberg_museum_bild_1.JPG',
+  },
+  maquinaMetal: {
+    imagem: 'maquina-de-cortar-cabelo-manual-sem-marca',
+    alt: 'Máquina manual de cortar cabelo, de metal e sem marca, com os dois cabos abertos e o pente de lâminas na ponta, sobre um feltro verde',
+    legenda:
+      'Máquina manual de cortar cabelo, de metal e sem marca: corta no aperto dos cabos, sem motor. O buzz cut de hoje sai da máquina elétrica, com o pente de encaixe que define a altura, do 1 ao 4. Foto: Andy Mabbett, CC BY-SA 4.0, via Wikimedia Commons.',
+    casa: false,
+    autor: 'Andy Mabbett',
+    credito: 'Andy Mabbett, CC BY-SA 4.0, via Wikimedia Commons',
+    licenca: { nome: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+    fonte: 'https://commons.wikimedia.org/wiki/File:Unbranded_hair_clippers_-_Andy_Mabbett_-_01.JPG',
+  },
+  toucaLuzes: {
+    imagem: 'touca-de-luzes-e-agulha-puxando-mechas',
+    alt: 'Mãos puxando mechas finas de cabelo pelos furos de uma touca de silicone transparente, com uma agulha de metal',
+    legenda:
+      'Touca de silicone furada e agulha de metal: a agulha puxa mechas finas pelos furos, e só elas recebem o descolorante. É um dos jeitos de fazer luzes, serviço que fica fora da casa. Foto: Mostafa Meraji, CC0, via Wikimedia Commons.',
+    casa: false,
+    autor: 'Mostafa Meraji',
+    credito: 'Mostafa Meraji, CC0, via Wikimedia Commons',
+    licenca: CC0,
+    fonte: 'https://commons.wikimedia.org/wiki/File:Hair_coloring,_Barbershop_From_Iran_10.jpg',
+  },
+  pincelTinta: {
+    imagem: 'pincel-de-tinta-e-mecha-de-cabelo',
+    alt: 'Pincel preto de aplicar tinta e descolorante, de cerdas largas e cabo fino em ponta, encostado numa mecha de cabelo acobreado sobre mármore e fundo preto',
+    legenda:
+      'Pincel de aplicar tinta e descolorante: as cerdas largas espalham a mistura no fio, e o cabo fino em ponta separa as mechas. Foto: geehairimages, CC BY 2.0, via Wikimedia Commons.',
+    casa: false,
+    autor: 'geehairimages',
+    credito: 'geehairimages, CC BY 2.0, via Wikimedia Commons',
+    licenca: { nome: 'CC BY 2.0', url: 'https://creativecommons.org/licenses/by/2.0/' },
+    fonte: 'https://commons.wikimedia.org/wiki/File:Tinting_Brush_for_Dying_Hair.jpg',
   },
 } satisfies Record<string, Figura>

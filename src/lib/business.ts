@@ -214,20 +214,27 @@ export type Cut = {
   /** Slug do arquivo em /images (sem extensão) */
   image: string
   blurb: string
+  /**
+   * Alt da foto (rodada 19): o que a foto mostra, só com traços que se veem
+   * nela (nada de "na tesoura" nem de altura que não aparece). Vale na grade de
+   * /cortes, no topo de /cortes/<id>, na home, no og:image:alt e na legenda do
+   * ImageObject.
+   */
+  alt: string
   /** Usado no filtro da galeria */
   family: 'Fade' | 'Clássico' | 'Autoral'
 }
 
 export const CUTS: Cut[] = [
-  { id: 'degrade', name: 'Degradê', image: 'corte-degrade', family: 'Fade', blurb: 'A transição limpa, da nuca ao topo, sem linha marcando. Volume em cima, névoa nas laterais.' },
-  { id: 'americano', name: 'Americano', image: 'corte-americano', family: 'Clássico', blurb: 'Risca marcada e topo penteado. O clássico que nunca sai do lugar.' },
-  { id: 'low-fade', name: 'Low Fade', image: 'corte-low-fade', family: 'Fade', blurb: 'Degradê baixo, discreto. Para quem quer estilo sem chamar atenção.' },
-  { id: 'militar', name: 'Militar', image: 'corte-militar', family: 'Clássico', blurb: 'Máquina rente, testa desenhada. Praticidade com acabamento impecável.' },
-  { id: 'degrade-v', name: 'Degradê com V', image: 'corte-degrade-v', family: 'Autoral', blurb: 'A nuca em V feita na lâmina livre. Detalhe que se vê de longe.' },
-  { id: 'skin-fade', name: 'Skin Fade', image: 'corte-skin-fade', family: 'Fade', blurb: 'Da pele ao volume sem nenhum degrau. O teste de fogo de qualquer barbeiro.' },
-  { id: 'mid-fade', name: 'Mid Fade', image: 'corte-mid-fade', family: 'Fade', blurb: 'O meio-termo perfeito: nem tão alto, nem tão baixo. Combina com quase todo rosto.' },
-  { id: 'mullet', name: 'Mullet', image: 'corte-mullet', family: 'Autoral', blurb: 'Curto na frente, solto atrás. O corte que voltou e ficou.' },
-  { id: 'social', name: 'Social', image: 'corte-social', family: 'Clássico', blurb: 'Discreto, alinhado e pronto para qualquer compromisso.' },
+  { id: 'degrade', name: 'Degradê', image: 'corte-degrade', family: 'Fade', blurb: 'A transição limpa, da nuca ao topo, sem linha marcando. Volume em cima, névoa nas laterais.', alt: 'Corte degradê masculino com a risca marcada na lateral e o topo penteado para cima e para o lado, feito na Barbearia Silverado, em Goiânia' },
+  { id: 'americano', name: 'Americano', image: 'corte-americano', family: 'Clássico', blurb: 'Risca marcada e topo penteado. O clássico que nunca sai do lugar.', alt: 'Corte americano masculino visto de lado: lateral e nuca curtas em degradê e o topo comprido penteado para trás, feito na Barbearia Silverado, em Goiânia' },
+  { id: 'low-fade', name: 'Low Fade', image: 'corte-low-fade', family: 'Fade', blurb: 'Degradê baixo, discreto. Para quem quer estilo sem chamar atenção.', alt: 'Corte low fade masculino em cabelo cacheado: transição baixa em volta da orelha e os cachos do topo soltos para a frente, feito na Barbearia Silverado, em Goiânia' },
+  { id: 'militar', name: 'Militar', image: 'corte-militar', family: 'Clássico', blurb: 'Máquina rente, testa desenhada. Praticidade com acabamento impecável.', alt: 'Corte militar masculino: laterais na máquina bem rente, topo curto e o contorno da testa marcado, feito na Barbearia Silverado, em Goiânia' },
+  { id: 'degrade-v', name: 'Degradê com V', image: 'corte-degrade-v', family: 'Autoral', blurb: 'A nuca em V feita na lâmina livre. Detalhe que se vê de longe.', alt: 'Corte degradê com V visto de trás: nuca até a pele com um V desenhado e o topo curto com os fios em pé, feito na Barbearia Silverado, em Goiânia' },
+  { id: 'skin-fade', name: 'Skin Fade', image: 'corte-skin-fade', family: 'Fade', blurb: 'Da pele ao volume sem nenhum degrau. O teste de fogo de qualquer barbeiro.', alt: 'Corte skin fade masculino em cabelo cacheado: lateral até a pele e volume de cacho no topo, feito na Barbearia Silverado, em Goiânia' },
+  { id: 'mid-fade', name: 'Mid Fade', image: 'corte-mid-fade', family: 'Fade', blurb: 'O meio-termo perfeito: nem tão alto, nem tão baixo. Combina com quase todo rosto.', alt: 'Corte mid fade masculino: transição no meio da lateral, cacho curto e fechado no topo, com barba, feito na Barbearia Silverado, em Goiânia' },
+  { id: 'mullet', name: 'Mullet', image: 'corte-mullet', family: 'Autoral', blurb: 'Curto na frente, solto atrás. O corte que voltou e ficou.', alt: 'Corte mullet masculino visto de lado: laterais curtas em volta da orelha e a nuca comprida e ondulada, feito na Barbearia Silverado, em Goiânia' },
+  { id: 'social', name: 'Social', image: 'corte-social', family: 'Clássico', blurb: 'Discreto, alinhado e pronto para qualquer compromisso.', alt: 'Corte social masculino visto de lado: laterais aparadas e o topo médio penteado para trás, com barba curta, feito na Barbearia Silverado, em Goiânia' },
 ]
 
 // ─────────────────────────────────────────────────────────────────────────────

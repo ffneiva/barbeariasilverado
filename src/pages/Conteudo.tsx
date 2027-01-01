@@ -321,7 +321,7 @@ export function Cortes() {
                 <div className="relative aspect-3/4 overflow-hidden bg-steel-900">
                   <Picture
                     name={c.image}
-                    alt={`Corte ${c.name} feito na Barbearia Silverado`}
+                    alt={c.alt}
                     className="h-full w-full transition-transform duration-700 group-hover:scale-[1.03]"
                     sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                   />
@@ -383,7 +383,7 @@ export function Corte({ path }: { path: string }) {
           <div className="relative aspect-3/4 overflow-hidden bg-steel-900">
             <Picture
               name={c.image}
-              alt={`Corte ${c.name} feito na Barbearia Silverado, Jardim América, Goiânia`}
+              alt={c.alt}
               className="h-full w-full"
               sizes="(min-width: 1024px) 45vw, 100vw"
               priority

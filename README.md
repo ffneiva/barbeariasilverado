@@ -322,6 +322,7 @@ outras verificações via.
 │   └── images/            AVIF + WebP + JPEG gerados
 ├── scripts/
 │   ├── optimize-images.mjs   assets-src → public/images + manifest com LQIP
+│   ├── favicon-ico.mjs       favicon.svg → favicon.ico (16, 32, 48) e favicon-48.png
 │   ├── generate-og.mjs       cartão social, favicons, manifest, robots, sitemap
 │   ├── fetch-fonts.mjs       baixa os subsets do Google Fonts
 │   ├── check-logic.ts        asserções de horário e agendamento

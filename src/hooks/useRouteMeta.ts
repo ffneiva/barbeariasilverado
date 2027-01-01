@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { canonicalFor, type Route } from '@/lib/routes'
+import { canonicalFor, type Route } from '@/lib/rotas-app'
 import { loadAds, trackConversion } from '@/lib/analytics'
 import { loadPixel, trackMetaPageView } from '@/lib/meta'
 import { watchOutboundClicks } from '@/lib/tracking'

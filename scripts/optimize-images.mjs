@@ -14,22 +14,73 @@ import path from 'node:path'
 const SRC = path.resolve(import.meta.dirname, '../assets-src')
 const OUT = path.resolve(import.meta.dirname, '../public/images')
 
-/** Larguras geradas por imagem, por finalidade. */
+/**
+ * Larguras geradas por imagem, por finalidade.
+ *
+ * `quality` é a base do WebP (quality + 8) e do JPG (quality + 12); `avif` é a
+ * qualidade própria do AVIF. Até a rodada 15 de SEO (01/01/2027) o AVIF usava
+ * a mesma `quality`, e no sharp isso fica perto do sem perda: 61 dos 69 AVIF
+ * saíam de 1% a 38% MAIORES que o WebP da mesma largura, e é o AVIF que o
+ * navegador baixa (vem primeiro no <picture>). Os valores abaixo saíram de uma
+ * varredura nas 69 larguras (46, 50, 52 e 55), medindo o PSNR de cada
+ * arquivo contra a imagem original redimensionada: é a menor qualidade de
+ * cada perfil que não fica mais de 0,5 dB abaixo do WebP em nenhuma imagem
+ * (cortes: 50 ficava até 0,84 dB abaixo, 52 fica no mínimo 0,12 dB acima).
+ * O WebP e o JPG não mudaram (mesmos bytes).
+ */
 const PROFILES = {
-  cut: { widths: [640, 960, 1280], quality: 62 },
-  hero: { widths: [960, 1440, 1920], quality: 60 },
+  cut: { widths: [640, 960, 1280], quality: 62, avif: 52 },
+  hero: { widths: [960, 1440, 1920], quality: 60, avif: 48 },
   // A textura de couro entra a 18–28% de opacidade sobre um fundo quase preto:
   // detalhe nenhum sobrevive a isso. Comprimir forte é literalmente invisível e
   // derruba o maior asset do caminho crítico de 268 kB para ~26 kB.
-  texture: { widths: [960, 1280], quality: 30 },
+  // O AVIF dela já era 30 e fica como estava (os mesmos bytes), sem a
+  // conferência de PSNR: perder nitidez aqui é de propósito.
+  texture: { widths: [960, 1280], quality: 30, avif: 30, semPsnr: true },
   // O card de produto pede 22rem no desktop e uma miniatura de 5rem no celular
   // (ver o `sizes` em sections/Products.tsx). 720px cobre 352 CSS px em telas
   // de densidade dupla; qualquer coisa acima disso é peso que ninguém vê.
-  product: { widths: [400, 720], quality: 62 },
+  product: { widths: [400, 720], quality: 62, avif: 48 },
   // Imagens livres (Wikimedia Commons e Pixabay) que ilustram os guias: a figura ocupa
   // a coluna do texto, então 1280 cobre a tela de densidade dupla e 640 o
   // celular. Fonte, autor e licença de cada uma em CREDITOS-IMAGENS.md.
-  livre: { widths: [640, 1280], quality: 62 },
+  livre: { widths: [640, 1280], quality: 62, avif: 50 },
+}
+
+/** O AVIF tem que sair abaixo de 90% do WebP de mesma largura (validar-seo.mjs confere). */
+const AVIF_MAX_DO_WEBP = 0.9
+/** Nem mais que 0,5 dB de PSNR abaixo do WebP, contra a original redimensionada. */
+const AVIF_MAX_PERDA_DB = 0.5
+const AVIF_QUALIDADE_MINIMA = 40
+
+/** PSNR (dB) entre duas imagens RGB do mesmo tamanho. */
+async function psnr(referencia, arquivo) {
+  const b = await sharp(arquivo).removeAlpha().raw().toBuffer()
+  let soma = 0
+  for (let i = 0; i < referencia.length; i++) {
+    const d = referencia[i] - b[i]
+    soma += d * d
+  }
+  return 10 * Math.log10((255 * 255) / (soma / referencia.length))
+}
+
+/**
+ * AVIF na qualidade do perfil. Se ele sair com 90% ou mais do tamanho do WebP
+ * (acontece em algumas fotos de 1280 px, em que o codificador guarda o grão da
+ * foto original), tenta de 2 em 2 pontos abaixo, até 40. Falha se não couber
+ * ou se a imagem perder mais de 0,5 dB de PSNR em relação ao WebP.
+ */
+async function avifCabendo(base, webp, qualidade, nome, semPsnr = false) {
+  const referencia = await base.clone().removeAlpha().raw().toBuffer()
+  const alvoDb = semPsnr ? -Infinity : (await psnr(referencia, webp)) - AVIF_MAX_PERDA_DB
+  for (let q = qualidade; q >= Math.min(qualidade, AVIF_QUALIDADE_MINIMA); q -= 2) {
+    const avif = await base.clone().avif({ quality: q, effort: 6 }).toBuffer()
+    if (avif.length >= webp.length * AVIF_MAX_DO_WEBP) continue
+    const db = await psnr(referencia, avif)
+    if (db < alvoDb) throw new Error(`${nome}: AVIF na qualidade ${q} perde mais de ${AVIF_MAX_PERDA_DB} dB para o WebP (${db.toFixed(2)} dB, mínimo ${alvoDb.toFixed(2)})`)
+    return { avif, q }
+  }
+  throw new Error(`${nome}: AVIF não fica abaixo de ${AVIF_MAX_DO_WEBP * 100}% do WebP nem na qualidade ${AVIF_QUALIDADE_MINIMA}`)
 }
 
 /** Arquivos de assets-src que são imagens livres de terceiros (ver CREDITOS-IMAGENS.md). */
@@ -117,16 +168,20 @@ async function main() {
       continue
     }
 
-    const { widths, quality } = profileFor(name)
+    const { widths, quality, avif: qualidadeAvif, semPsnr } = profileFor(name)
     const meta = await sharp(input).metadata()
     const sizes = []
+    const qualidades = []
 
     for (const width of widths) {
       if (width > meta.width * 1.2) continue
       const base = sharp(input).resize({ width, withoutEnlargement: true })
-      await base.clone().avif({ quality, effort: 6 }).toFile(path.join(OUT, `${name}-${width}.avif`))
-      await base.clone().webp({ quality: quality + 8 }).toFile(path.join(OUT, `${name}-${width}.webp`))
+      const webp = await base.clone().webp({ quality: quality + 8 }).toBuffer()
+      const { avif, q } = await avifCabendo(base, webp, qualidadeAvif, `${name}-${width}`, semPsnr)
+      await writeFile(path.join(OUT, `${name}-${width}.avif`), avif)
+      await writeFile(path.join(OUT, `${name}-${width}.webp`), webp)
       sizes.push(width)
+      qualidades.push(q)
     }
 
     // Fallback universal, na maior largura do perfil.
@@ -144,7 +199,7 @@ async function main() {
       aspect: +(meta.width / meta.height).toFixed(4),
       lqip: `data:image/webp;base64,${lqip.toString('base64')}`,
     }
-    console.log(`✓ ${name} → ${sizes.join(', ')}`)
+    console.log(`✓ ${name} → ${sizes.join(', ')} (AVIF ${qualidades.join(', ')})`)
   }
 
   await writeFile(

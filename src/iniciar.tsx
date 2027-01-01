@@ -3,7 +3,7 @@ import { Montado } from './components/Montado'
 import { createRoot } from 'react-dom/client'
 import App from './App'
 import { ErrorBoundary } from './components/ErrorBoundary'
-import { routeFor } from './lib/routes'
+import { routeFor } from './lib/rotas-app'
 import { preCarregar } from './pages/carregar'
 
 /**

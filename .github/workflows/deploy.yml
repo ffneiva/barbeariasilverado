@@ -120,6 +120,12 @@ jobs:
             --cache-control "public,max-age=31536000,immutable" \
             --metadata-directive REPLACE
 
+          # /favicon.ico (rodada 15 de SEO): o mimetypes pode não saber o .ico,
+          # e com nosniff um tipo errado vira ícone quebrado.
+          aws s3 cp dist/favicon.ico "s3://${{ vars.S3_BUCKET_NAME }}/favicon.ico" \
+            --no-progress --content-type "image/x-icon" \
+            --cache-control "public,max-age=31536000,immutable"
+
       # 3) Os index.html referenciam os assets com hash: se ficarem em cache,
       #    o visitante continua vendo a versão antiga do site.
       #
@@ -246,6 +252,17 @@ jobs:
                 echo "::error::/$rota não está servindo o HTML próprio da rota (esperado $ESPERADO)"
                 exit 1
               fi
+            done
+
+            # Ícones pedidos direto pelo caminho (Bing, leitores de link): o
+            # /favicon.ico dava 404 com a página de erro (rodada 15 de SEO).
+            for icone in favicon.ico favicon-48.png favicon.svg; do
+              TIPO=$(curl -s -o /dev/null -w "%{http_code} %{content_type}" --max-time 20 "https://barbeariasilverado.com.br/$icone")
+              echo "  /$icone → $TIPO"
+              case "$TIPO" in
+                "200 image/"*) ;;
+                *) echo "::error::/$icone não respondeu 200 com imagem ($TIPO)"; exit 1 ;;
+              esac
             done
             exit 0
           fi

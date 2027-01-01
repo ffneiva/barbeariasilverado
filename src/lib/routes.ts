@@ -2,14 +2,20 @@ import { BUSINESS, SERVICES } from './business.ts'
 import { caminhoImagem, type Figura, medidas } from './figuras.ts'
 import { figurasDoGuia, GUIAS, type Guia } from './guias.ts'
 import { PAGINAS_CORTE, PAGINAS_SERVICO, precoTexto } from './paginas.ts'
+import { buscarRota, type Og, rotaConhecida, type Route } from './rotas-base.ts'
 
 /**
  * As rotas do site, com os metadados de cada uma.
  *
- * Este arquivo é importado dos DOIS lados: pelo React em tempo de execução e
- * pelo `vite.config.ts` em tempo de build, que usa a mesma lista para gerar um
- * HTML estático por rota. É por isso que ele não toca em `window` nem importa
- * nada de DOM.
+ * Quem lê este arquivo é o build: o `vite.config.ts` (HTML estático por rota,
+ * sitemap, JSON-LD por seo.ts) e os scripts. Ele não toca em `window` nem
+ * importa nada de DOM.
+ *
+ * O app NÃO importa este arquivo (rodada 15 de SEO, 01/01/2027): importando,
+ * o texto inteiro dos guias e das páginas (guias.ts e paginas.ts, que dão
+ * título, descrição e og:image) ia junto no iniciar.js, cerca de 44% dele
+ * comprimido, baixado até por quem só abre a home. O app recebe a mesma lista,
+ * pronta e sem o texto, pelo módulo virtual do vite.config.ts (rotas-app.ts).
  *
  * Por que HTML por rota, e não só trocar o `document.title` no cliente: as
  * páginas /agendar e /produtos são destino de anúncio pago. O robô do Google Ads
@@ -18,37 +24,8 @@ import { PAGINAS_CORTE, PAGINAS_SERVICO, precoTexto } from './paginas.ts'
  * o que mostrar.
  */
 
-export type Route = {
-  path: string
-  /** `<title>` da página. */
-  title: string
-  description: string
-  /**
-   * Rótulo da conversão do Google Ads disparada ao abrir esta rota.
-   *
-   * O ID da conta é global (ver lib/analytics); aqui fica só a parte final do
-   * `send_to`. Cada rota dispara UMA conversão — disparar as três em toda
-   * página contaria três conversões por visita e inutilizaria a otimização da
-   * campanha.
-   */
-  adsConversion?: string
-  /** Mantém a página fora do índice do Google (404 e painel). */
-  noindex?: boolean
-  /**
-   * Imagem de prévia própria (WhatsApp, Instagram, Google Imagens), com o
-   * caminho relativo ao site, o texto alternativo e as medidas do arquivo.
-   * Sem ela, a página usa /og.jpg (1200x630).
-   */
-  og?: Og
-  /**
-   * Endereço antigo que mostra a mesma página de outra rota: a canônica aponta
-   * para ela e o endereço fica fora do sitemap. /loja continua abrindo (links
-   * e anúncios antigos), mas o endereço oficial é /produtos.
-   */
-  canonical?: string
-}
-
-export type Og = { src: string; alt: string; largura: number; altura: number }
+export type { ArquivoDePagina, Og, Route } from './rotas-base.ts'
+export { arquivoDaRota, canonicalFor, NAO_ENCONTRADA } from './rotas-base.ts'
 
 /** og:image a partir de uma imagem de /images (o WebP na maior largura). */
 export function ogDe(imagem: string, alt: string): Og {
@@ -205,56 +182,12 @@ function limitar(texto: string, max = 155): string {
   return `${texto.slice(0, texto.lastIndexOf(' ', max - 1)).replace(/[,.:;]$/, '')}.`
 }
 
-/**
- * Rota usada quando o endereço não existe.
- *
- * `noindex` é o ponto: sem ele, uma URL errada devolveria a home com status
- * 200 — o *soft 404* que o Google trata como sinal de site mal cuidado.
- */
-export const NAO_ENCONTRADA: Route = {
-  path: '/404',
-  title: 'Página não encontrada · Barbearia Silverado',
-  description: 'Este endereço não existe no site da Barbearia Silverado.',
-  noindex: true,
-}
-
-/** Normaliza o pathname (ignora barra final e diferenças de caixa). */
-function limpar(pathname: string): string {
-  return pathname.replace(/\/+$/, '').toLowerCase() || '/'
-}
-
 /** Devolve a rota correspondente, ou a de 404 se o endereço não existir. */
 export function routeFor(pathname: string): Route {
-  return ROUTES.find((r) => r.path === limpar(pathname)) ?? NAO_ENCONTRADA
+  return buscarRota(ROUTES, pathname)
 }
 
 /** `true` quando o endereço corresponde a uma página real. */
 export function isKnownRoute(pathname: string): boolean {
-  return ROUTES.some((r) => r.path === limpar(pathname))
-}
-
-export function canonicalFor(route: Route): string {
-  const path = route.canonical ?? route.path
-  return path === '/' ? `${BUSINESS.url}/` : `${BUSINESS.url}${path}`
-}
-
-/**
- * Arquivo de página (chunk) que cada rota precisa, além do app.
- *
- * O App monta estas páginas com `lazy`; o iniciar.tsx espera o arquivo chegar
- * ANTES da primeira montagem, e o build põe <link rel="modulepreload"> dele no
- * HTML da rota (vite.config.ts). Sem isso o React pintava cabeçalho e rodapé
- * antes da página, o rodapé ocupava a tela e depois saltava para baixo: CLS de
- * ~1,0 em todas as internas (medido na rodada 8 de SEO, 01/01/2027).
- */
-export type ArquivoDePagina = 'conteudo' | 'loja' | 'privacidade'
-
-export function arquivoDaRota(path: string): ArquivoDePagina | null {
-  if (path === '/produtos' || path === '/loja') return 'loja'
-  if (path === '/politica-de-privacidade') return 'privacidade'
-  if (/^\/(servicos|cortes|guias)(\/|$)/.test(path)) return 'conteudo'
-  if (['/perguntas-frequentes', '/como-chegar', '/barbearia-em-goiania', '/sobre-a-barbearia'].includes(path)) {
-    return 'conteudo'
-  }
-  return null
+  return rotaConhecida(ROUTES, pathname)
 }

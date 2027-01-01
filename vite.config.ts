@@ -37,6 +37,46 @@ function jsonLdPlugin(): Plugin {
   }
 }
 
+/**
+ * Módulo virtual `virtual:silverado-rotas`: a lista das rotas para o app.
+ *
+ * O app (src/lib/rotas-app.ts) precisa de caminho, título, descrição,
+ * canônica, noindex e conversão do Ads de cada rota. Importando routes.ts
+ * direto, o texto inteiro dos guias e das páginas ia junto no iniciar.js
+ * (de 418 kB na rodada 8 a 470 kB na 14, cerca de 44% dele comprimido), e
+ * toda visita, inclusive à home, baixava e processava os 37 guias. No build
+ * o módulo sai como JSON já calculado, só com esses campos; o texto fica no
+ * arquivo da página (Conteudo), que só as internas pedem (rodada 15 de SEO,
+ * 01/01/2027). No `npm run dev` ele reexporta routes.ts, para editar um guia
+ * sem reiniciar o servidor.
+ */
+function rotasDoAppPlugin(): Plugin {
+  const ID = 'virtual:silverado-rotas'
+  const RESOLVIDO = `\0${ID}`
+  let build = false
+  return {
+    name: 'silverado-rotas-do-app',
+    configResolved(config) {
+      build = config.command === 'build'
+    },
+    resolveId(id) {
+      return id === ID ? RESOLVIDO : undefined
+    },
+    load(id) {
+      if (id !== RESOLVIDO) return undefined
+      if (!build) return `export { ROUTES as default } from '/src/lib/routes.ts'`
+      const leves = ROUTES.map((r) => ({
+        path: r.path,
+        title: r.title,
+        description: r.description,
+        adsConversion: r.adsConversion,
+        noindex: r.noindex,
+        canonical: r.canonical,
+      }))
+      return `export default ${JSON.stringify(leves)}`
+    },
+  }
+}
 
 /**
  * Gera um HTML estático por rota, a partir do index.html já construído.
@@ -360,6 +400,7 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    rotasDoAppPlugin(),
     jsonLdPlugin(),
     perRouteHtmlPlugin(),
     sitemapPlugin(),

@@ -1,5 +1,5 @@
 import { lazy, type ComponentType } from 'react'
-import { arquivoDaRota, type ArquivoDePagina } from '@/lib/routes'
+import { arquivoDaRota, type ArquivoDePagina } from '@/lib/rotas-base'
 
 /**
  * Páginas internas em arquivo próprio, carregadas sob demanda.

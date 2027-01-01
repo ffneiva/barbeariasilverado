@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { Route } from '@/lib/routes'
+import type { Route } from '@/lib/rotas-app'
 
 /**
  * Anuncia a troca de rota e devolve o foco ao começo do conteúdo.

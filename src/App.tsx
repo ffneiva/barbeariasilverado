@@ -17,7 +17,7 @@ import { Faq } from '@/sections/Faq'
 import { FinalCta } from '@/sections/FinalCta'
 import { NaoEncontrada } from '@/pages/NaoEncontrada'
 import { Agendar } from '@/pages/Agendar'
-import { routeFor } from '@/lib/routes'
+import { routeFor } from '@/lib/rotas-app'
 import { sem } from '@/lib/utils'
 import { iniciarProfundidade } from '@/lib/profundidade'
 import { pagina } from '@/pages/carregar'
@@ -68,8 +68,9 @@ import { scrollToSection, useSmoothScroll } from '@/hooks/useSmoothScroll'
  * São quatro telas (a landing, /agendar, /produtos e a política de privacidade),
  * o que ainda não justifica os ~15 kB do react-router. A History API resolve.
  *
- * As rotas e seus metadados vivem em lib/routes.ts, que também é lido pelo
- * build para gerar um HTML estático por rota: assim /agendar e /produtos chegam ao
+ * As rotas e seus metadados vivem em lib/routes.ts, que é lido pelo build
+ * (o app recebe a mesma lista, sem o texto dos guias, por lib/rotas-app.ts)
+ * para gerar um HTML estático por rota: assim /agendar e /produtos chegam ao
  * robô do Google Ads e ao leitor de link do WhatsApp já com título e descrição
  * próprios, sem depender de a aplicação rodar.
  */

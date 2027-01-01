@@ -341,6 +341,38 @@ for (const [url, pagina] of imagensMarcadas)
   if (!sitemap.includes(`<image:loc>${url}</image:loc>`)) erros.push(`${pagina}: ImageObject ${url} fora do sitemap de imagens`)
 if (/<lastmod>(?!\d{4}-\d{2}-\d{2}<)/.test(sitemap)) erros.push('sitemap com lastmod fora do formato AAAA-MM-DD')
 
+// Rodada 15: o app de toda visita (assets/iniciar-*.js) não leva o texto dos
+// guias e das páginas. Ele ia junto porque o app importava routes.ts (470 kB,
+// 127 kB comprimido; sem o texto, 294 kB e 76 kB). "tioglicolato" só existe no
+// corpo do guia do permanente. O teto de 350 kB deixa folga para o app e pega
+// a volta do texto, que soma perto de 180 kB.
+const ASSETS = path.join(DIST, 'assets')
+const iniciar = readdirSync(ASSETS).filter((f) => /^iniciar-.*\.js$/.test(f))
+if (iniciar.length !== 1) erros.push(`assets/iniciar-*.js: esperado 1 arquivo, veio ${iniciar.length}`)
+for (const f of iniciar) {
+  const js = readFileSync(path.join(ASSETS, f), 'utf8')
+  const kb = Buffer.byteLength(js) / 1024
+  if (kb > 350) erros.push(`assets/${f}: ${kb.toFixed(0)} kB sem compressão (máximo 350; o texto dos guias voltou para o app?)`)
+  if (js.includes('tioglicolato')) erros.push(`assets/${f}: leva o texto dos guias (achou "tioglicolato"); o app deve importar rotas-app.ts, não routes.ts`)
+}
+
+// Rodada 15: ícones pedidos direto pelo caminho (Bing e leitores de link pedem
+// /favicon.ico sem ler o <head>; antes dava 404). Gerados por scripts/favicon-ico.mjs.
+for (const f of ['favicon.ico', 'favicon-48.png', 'favicon.svg', 'favicon-32.png'])
+  if (!existsSync(path.join(DIST, f))) erros.push(`dist/${f} não existe (rodar node scripts/favicon-ico.mjs)`)
+
+// Rodada 15: AVIF com 90% ou mais do tamanho do WebP de mesmo nome e largura.
+// O navegador baixa o AVIF (vem primeiro no <picture>); com a qualidade 62 de
+// antes, 61 dos 69 saíam maiores que o WebP. scripts/optimize-images.mjs
+// recomprime; aqui o build barra se um arquivo escapar.
+const IMAGENS = path.resolve('public/images')
+for (const f of readdirSync(IMAGENS).filter((n) => /-\d+\.avif$/.test(n))) {
+  const webp = path.join(IMAGENS, f.replace(/\.avif$/, '.webp'))
+  if (!existsSync(webp)) continue
+  const razao = statSync(path.join(IMAGENS, f)).size / statSync(webp).size
+  if (razao >= 0.9) erros.push(`public/images/${f}: ${(razao * 100).toFixed(0)}% do tamanho do WebP (máximo 90%; rodar npm run assets)`)
+}
+
 if (semFigura.length) {
   const guias = semFigura.filter((c) => c.startsWith('/guias/')).sort()
   const servicos = semFigura.filter((c) => c.startsWith('/servicos/')).sort()

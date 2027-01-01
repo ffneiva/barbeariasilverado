@@ -196,6 +196,11 @@ for (const arquivo of htmls(DIST)) {
     const faltam = palavras.filter((p) => !leadNorm.includes(p))
     // Basta metade das palavras ("Barba desenhada na navalha" com "barba desenhada").
     if (!/\d/.test(lead) && (palavras.length - faltam.length) * 2 < palavras.length) avisos.push(`${rel}: lead sem número e sem "${faltam.join('", "')}" do h1 (responde a busca logo de cara?)`)
+    // Rodada 24: o lead responde, não fala do guia. Nos guias do que a casa
+    // não faz, "Este guia explica o que é..." ocupava a frase que o Google e
+    // as IAs usam como resumo; o molde é o aviso de que a casa não faz e, logo
+    // depois, a definição.
+    if (/\beste guia\b/i.test(lead)) falha(`lead fala do guia ("Este guia...") em vez de responder; depois do aviso vem a definição`)
   }
 
   // Rodada 17: o lead de /servicos/<id> (LEAD_SERVICO em paginas.ts) diz o

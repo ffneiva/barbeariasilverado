@@ -221,11 +221,10 @@ export const GUIAS: Guia[] = [
     id: 'cortes-classicos-masculinos',
     publicado: '2026-12-06',
     atualizado: '2027-01-01',
-    titulo: 'Cortes clássicos masculinos: guia · Silverado, Goiânia',
+    titulo: 'Cortes clássicos masculinos: nomes e origem · Silverado',
     h1: 'Cortes clássicos masculinos',
-    descricao:
-      'Social, americano, militar, risca lateral e penteado para trás: o que é cada corte clássico masculino, para quem serve e onde fazer em Goiânia.',
-    lead: 'Social, risca lateral, americano, penteado para trás, militar e pompadour: cortes de lateral curta e acabamento limpo, que não dependem de moda.',
+    descricao: `Social, side part, americano, slicked back, militar e pompadour: o que é cada corte clássico masculino e a origem. Na Silverado, em Goiânia: ${precoTexto(corte)}.`,
+    lead: `Cortes clássicos masculinos são os de lateral curta e acabamento limpo que não dependem de moda: social, side part (risca lateral), americano, slicked back (penteado para trás), militar e pompadour. Pedem retoque a cada 3 a 4 semanas e, na Silverado, saem pelo preço do corte: ${precoTexto(corte)}.`,
     secoes: [
       {
         titulo: 'O que faz um corte ser clássico',
@@ -1118,11 +1117,11 @@ export const GUIAS: Guia[] = [
     id: 'shag-masculino',
     publicado: '2026-12-08',
     atualizado: '2027-01-01',
-    titulo: 'Shag masculino: corte em camadas · Silverado',
+    titulo: 'Shag masculino: o que é e como pedir o corte · Silverado',
     h1: 'Shag masculino',
     descricao:
       'O shag masculino é o corte médio em camadas, com franja desfiada e movimento. Como é feito na tesoura, para quem combina e onde fazer em Goiânia.',
-    lead: 'Shag é o cabelo médio todo em camadas, mais curto no topo e mais longo nas pontas, com franja desfiada. Corte de tesoura do começo ao fim.',
+    lead: `Shag masculino é o corte médio todo em camadas, curtas no alto da cabeça e longas nas pontas, com franja desfiada, feito na tesoura. Fica melhor no ondulado e no liso grosso, dura de 6 a 8 semanas e, na Silverado, sai pelo preço do corte: ${precoTexto(corte)}.`,
     secoes: [
       {
         titulo: 'O que é',
@@ -1210,7 +1209,7 @@ export const GUIAS: Guia[] = [
     id: 'buzz-cut',
     publicado: '2026-12-08',
     atualizado: '2027-01-01',
-    titulo: 'Buzz cut e raspado sob medida · Silverado',
+    titulo: 'Buzz cut: o que é e números do pente · Silverado',
     h1: 'Buzz cut, o raspado sob medida',
     descricao:
       'Buzz cut é o cabelo raspado na máquina, com a mesma altura em tudo ou quase. Números de pente, para quem combina, manutenção e onde fazer em Goiânia.',
@@ -1280,11 +1279,11 @@ export const GUIAS: Guia[] = [
     id: 'curto-com-textura',
     publicado: '2026-12-08',
     atualizado: '2027-01-01',
-    titulo: 'Corte curto com textura masculino · Silverado',
+    titulo: 'Corte curto com textura: o que é e finalização · Silverado',
     h1: 'Corte curto com textura',
     descricao:
       'O corte curto com textura tem topo picotado, com movimento, e lateral baixa. O que é, para quem combina, como finalizar e onde fazer em Goiânia.',
-    lead: 'Corte curto com textura é o curto que não parece capacete: o topo é picotado para os fios se separarem e a lateral desce em taper ou degradê baixo.',
+    lead: `Corte curto com textura é o curto que não parece capacete: topo picotado para os fios se separarem e lateral em taper ou degradê baixo. Dura de 3 a 4 semanas, finaliza com pomada sem brilho ou pó e sai por ${precoTexto(corte)} na Silverado.`,
     secoes: [
       {
         titulo: 'O que é',
@@ -1353,11 +1352,11 @@ export const GUIAS: Guia[] = [
     id: 'jit-fade',
     publicado: '2026-12-14',
     atualizado: '2027-01-01',
-    titulo: 'Jit fade: o que é e como pedir · Silverado',
+    titulo: 'Jit fade: o que é, manutenção e como pedir · Silverado',
     h1: 'Jit fade',
     descricao:
       'Jit fade é o degradê alto e bem marcado, com contorno reto e topo com textura ou cachos. O que é, para quem combina, manutenção e onde fazer em Goiânia.',
-    lead: 'Jit fade é o degradê alto que viralizou no TikTok: lateral e nuca bem curtas subindo rápido até o topo, contorno da testa reto e o cabelo de cima com textura, cacho ou twist.',
+    lead: `Jit fade é o degradê alto que viralizou no TikTok: lateral e nuca bem curtas subindo rápido até o topo, contorno da testa reto e topo com textura, cacho ou twist. Perde o contraste em 2 a 3 semanas e, na Silverado, sai por ${precoTexto(corte)}.`,
     secoes: [
       {
         titulo: 'De onde vem o nome',
@@ -1452,7 +1451,7 @@ export const GUIAS: Guia[] = [
     h1: 'Mod cut masculino',
     descricao:
       'O mod cut, também escrito mood cut, é o corte médio com franja cheia e camadas, feito na tesoura. O que é, para quem combina e onde fazer em Goiânia.',
-    lead: 'O mod cut é o corte médio com franja e camadas que veio da Inglaterra dos anos 1960 e voltou forte. Nas listas brasileiras ele aparece também como "mood cut".',
+    lead: `Mod cut, que nas listas brasileiras aparece como mood cut, é o corte médio com franja cheia e camadas, da Inglaterra dos anos 1960. Pede de 8 a 12 centímetros no topo e corte a cada 4 a 6 semanas; na Silverado, sai por ${precoTexto(corte)}.`,
     secoes: [
       {
         titulo: 'O que é',
@@ -1543,7 +1542,7 @@ export const GUIAS: Guia[] = [
     h1: 'Wolf cut masculino',
     descricao:
       'Wolf cut é o corte com volume no topo, camadas desfiadas e nuca mais longa, misturando shag e mullet. Para quem combina e onde fazer em Goiânia.',
-    lead: 'O wolf cut mistura o shag e o mullet: muito volume e camadas no topo, franja desfiada e a nuca mais comprida. O nome vem do visual meio selvagem, de juba.',
+    lead: `Wolf cut é o shag com a nuca do mullet: volume e camadas no topo, franja desfiada e nuca mais longa, sem degrau. O nome vem do visual de juba. A manutenção é a cada 6 a 8 semanas e, na Silverado, sai pelo preço do corte: ${precoTexto(corte)}.`,
     secoes: [
       {
         titulo: 'O que é',
@@ -1926,9 +1925,8 @@ export const GUIAS: Guia[] = [
     atualizado: '2027-01-01',
     titulo: 'Selagem, botox ou progressiva masculina? · Silverado',
     h1: 'Selagem, progressiva ou botox capilar masculino',
-    descricao:
-      'Diferença entre selagem, progressiva e botox capilar no cabelo masculino, o que cada um faz no fio, cuidados depois e preço na Silverado, em Goiânia.',
-    lead: 'Os três mexem no volume e no frizz, mas não fazem a mesma coisa: a selagem e a progressiva reduzem o volume e alinham o fio; o botox preenche o fio e devolve o brilho sem alisar.',
+    descricao: `Selagem e progressiva reduzem o volume; o botox capilar preenche o fio sem alisar. Na Silverado, em Goiânia: selagem ${precoTexto(selagem)} e botox ${precoTexto(botox)}.`,
+    lead: `Selagem e progressiva servem para baixar o volume e alinhar o fio; o botox capilar faz outra coisa: preenche o fio e devolve o brilho sem alisar. Na Silverado, em Goiânia, o botox custa ${precoTexto(botox)} e a selagem, ${precoTexto(selagem)}, fechada pelo comprimento do cabelo antes de começar.`,
     secoes: [
       {
         titulo: 'O que cada um faz',
@@ -2088,8 +2086,8 @@ export const GUIAS: Guia[] = [
     titulo: 'Nevou e platinado masculino: o que é · Silverado',
     h1: 'Nevou, platinado e luzes no cabelo masculino',
     descricao:
-      'O que é o nevou, o platinado e as luzes masculinas, como a descoloração é feita e os cuidados depois. A Silverado não faz: veja o que ela faz de próximo.',
-    lead: 'A Silverado não faz nevou, platinado, luzes nem descoloração: é uma barbearia clássica, de tesoura, barba e navalha. Este guia explica o que é cada um, para quem está pensando em fazer.',
+      'Nevou é o cabelo descolorido até o branco; platinado, o loiro quase prateado; luzes clareiam parte dos fios. Como é feito e cuidados. A Silverado não faz.',
+    lead: 'A Silverado não faz nevou, platinado, luzes nem descoloração: é uma barbearia clássica, de tesoura, barba e navalha. Nevou é o cabelo todo descolorido até o branco; platinado, o loiro bem claro, quase prateado; luzes e mechas clareiam só parte dos fios.',
     secoes: [
       {
         titulo: 'O que é',
@@ -2174,7 +2172,7 @@ export const GUIAS: Guia[] = [
     titulo: 'Pompadour masculino: origem e como pedir · Silverado',
     h1: 'Pompadour, o topete clássico',
     descricao: `De onde vem o pompadour, como virou corte masculino nos anos 1950, como pedir ao barbeiro e qual pomada segura o topete. Corte ${precoTexto(corte)} na Silverado.`,
-    lead: 'O pompadour é o topete alto na frente e penteado para trás, com as laterais curtas. Ficou famoso no rock dos anos 1950 e é um dos cortes clássicos de barbearia.',
+    lead: `Pompadour é o topete alto na frente, penteado para trás, com as laterais curtas: o clássico do rock dos anos 1950. A lateral é acertada a cada 3 a 4 semanas e, na Silverado, o pompadour custa ${precoTexto(corte)}, como qualquer corte.`,
     secoes: [
       {
         titulo: 'De onde vem o nome',
@@ -2468,8 +2466,8 @@ export const GUIAS: Guia[] = [
     titulo: 'Micropigmentação capilar masculina: o que é · Silverado',
     h1: 'Micropigmentação capilar masculina',
     descricao:
-      'O que é a micropigmentação capilar, como é feita, quanto dura e quem faz. A Silverado não faz: veja o que a barbearia faz de mais próximo em Goiânia.',
-    lead: 'A Silverado não faz micropigmentação capilar: é uma barbearia clássica, de tesoura, barba e navalha. Este guia explica o que é, para quem está pensando em fazer.',
+      'Micropigmentação capilar é tatuagem cosmética no couro cabeludo que imita o fio raspado: como é feita, quantas sessões e quem faz. A Silverado não faz.',
+    lead: 'A Silverado não faz micropigmentação capilar: é uma barbearia clássica, de tesoura, barba e navalha. Micropigmentação capilar é pigmento aplicado na pele do couro cabeludo, em pontos que imitam a raiz do fio raspado, como uma tatuagem superficial, em 3 a 4 sessões de cerca de 2 horas.',
     secoes: [
       {
         titulo: 'O que é',
@@ -3010,8 +3008,8 @@ export const GUIAS: Guia[] = [
     titulo: 'Permanente masculino: o que é e como é feito · Silverado',
     h1: 'Permanente masculino',
     descricao:
-      'O que é o permanente masculino, como a química forma o cacho, quanto dura e quem faz. A Silverado não faz: veja o que ela faz de mais próximo em Goiânia.',
-    lead: 'A Silverado não faz permanente: é uma barbearia clássica, e a química da casa (selagem, progressiva, botox e pintura) não forma cacho. Este guia explica o que é o permanente masculino, para quem está pensando em fazer.',
+      'Permanente masculino é a química que deixa onda ou cacho por meses, com o fio enrolado em bigudinhos: como é feito e cuidados. A Silverado não faz.',
+    lead: 'A Silverado não faz permanente: é uma barbearia clássica, e a química da casa (selagem, progressiva, botox e pintura) não forma cacho. Permanente masculino é a química feita com o fio enrolado em bigudinhos, que muda o formato dele e deixa onda ou cacho por alguns meses.',
     secoes: [
       {
         titulo: 'O que é',
@@ -3340,8 +3338,8 @@ export const GUIAS: Guia[] = [
     titulo: 'Transplante capilar e o corte de cabelo · Silverado',
     h1: 'Transplante capilar e o corte de cabelo',
     descricao:
-      'A Silverado não faz transplante capilar. O que é, quem faz, quando dá para voltar a cortar e o que muda na cadeira depois da cirurgia, em Goiânia.',
-    lead: `A Silverado não faz transplante capilar: é cirurgia, feita por médico em clínica. Este guia explica o que é e o que muda no corte antes e depois. Quem libera o primeiro corte é o cirurgião; depois disso, o corte na casa sai por ${precoTexto(corte)}.`,
+      'Transplante capilar leva fios da parte de trás da cabeça para a área calva, pela FUT ou pela FUE. Quando voltar a cortar e o que muda. A Silverado não faz.',
+    lead: `A Silverado não faz transplante capilar: é cirurgia, feita por médico em clínica. Nela, fios normalmente da parte de trás da cabeça vão para a área calva, pela FUT ou pela FUE. Quem libera o primeiro corte é o cirurgião; depois, o corte na casa sai por ${precoTexto(corte)}.`,
     secoes: [
       {
         titulo: 'O que é',
@@ -3555,8 +3553,8 @@ export const GUIAS: Guia[] = [
     titulo: 'Cabelo colorido masculino: como é feito · Silverado',
     h1: 'Cabelo colorido masculino',
     descricao:
-      'Cabelo colorido masculino em azul, rosa, verde ou roxo: como é feito, por que pede descoloração e cuidados. A Silverado não faz: veja o mais próximo.',
-    lead: 'A Silverado não faz cabelo colorido: a pintura da casa só escurece ou iguala a cor, e a casa não descolore. Este guia explica como é feita a cor fantasia, em azul, rosa, verde ou roxo, para quem está pensando em fazer.',
+      'Cabelo colorido masculino (azul, rosa, verde, roxo) pede descoloração no fio do castanho médio ao preto: como é feito e cuidados. A Silverado não faz.',
+    lead: 'A Silverado não faz cabelo colorido: a pintura da casa só escurece ou iguala a cor, e a casa não descolore. Cor fantasia é o cabelo em azul, rosa, verde ou roxo; do castanho médio ao preto, o fio precisa ser descolorido antes para a cor pegar.',
     secoes: [
       {
         titulo: 'O que é',

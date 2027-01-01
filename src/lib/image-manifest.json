@@ -168,6 +168,30 @@
     "aspect": 1.5018,
     "lqip": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAABwAwCdASoUAA0APu1iqU2ppaQiMAgBMB2JZwAAW+qrD63t/wAA/tjdWHFqerEuDUrC3OjzWam7OXugAAA="
   },
+  "fio-de-cabelo-humano-cuticula-microscopio-cor-falsa": {
+    "widths": [
+      640,
+      1280
+    ],
+    "aspect": 1.3432,
+    "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAQBACdASoUAA8APu1iqU2ppaOiMAgBMB2JbACdMoRwIsAAFOrdHlnpqAD30U5wG5oELyJ4rWamBkj4rODTFvriOJFnSIBrsdOVy0TFoDrtvK0iOWr+DkHB/8HIx/deNXtQAA=="
+  },
+  "fio-de-cabelo-no-microscopio-eletronico-cuticula": {
+    "widths": [
+      640,
+      1280
+    ],
+    "aspect": 1.3123,
+    "lqip": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAACQAwCdASoUAA8APu1iqU2ppaQiMAgBMB2JaQAAXK09DqCcrRt0AP7w1KNlIa1DroQi/rczHE4Mfo6yu1AAAA=="
+  },
+  "formatos-de-rosto-masculino-esquema": {
+    "widths": [
+      640,
+      1280
+    ],
+    "aspect": 1.1636,
+    "lqip": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAACQAwCdASoUABEAPu1wsFKppiSiqAgBMB2JaQDL4BaiM32zd1wAAP7wHT0a/NKIuoeh5iPSVuDJ3AAA"
+  },
   "henrique-viii-e-os-barbeiros-cirurgioes-holbein-1543": {
     "widths": [
       640,
@@ -223,6 +247,22 @@
     ],
     "aspect": 1.996,
     "lqip": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACQAwCdASoUAAoAPu1kqk4ppaQiMAgBMB2JQBadAVa9317PnHgAAP7EyRGimwM7S9MCQUtVF+1zyOFvdOeNzm83U9qu4Fe7OedoAA=="
+  },
+  "navalha-de-lamina-trocavel-cabo-de-madeira": {
+    "widths": [
+      640,
+      1280
+    ],
+    "aspect": 0.8,
+    "lqip": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAwBACdASoUABkAPulgo02pJaMiMAwBIB0JZwDCgBEyq7lavZUNw7BKvIAA9wP5emHqFGNqgchovyAYSE1KQiSYtOESCv5g/Zh2wH2ty3b/Fb0iLm2AAA=="
+  },
+  "navalha-tesoura-e-pente-sobre-pano-preto": {
+    "widths": [
+      640,
+      1280
+    ],
+    "aspect": 1.5004,
+    "lqip": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JZQAAW/EzuyzuyD0tv6MoAP7uneMGZ3xvbFnvGvc97H8z5xe6Sy8vUmQWHkAA"
   },
   "pincel-de-tinta-e-mecha-de-cabelo": {
     "widths": [
@@ -287,6 +327,14 @@
     ],
     "aspect": 1.1667,
     "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABQBACdASoUABEAPu1sqk8ppqOiMBgIATAdiWMAgeECYm94Aqa+YMwu7iWAAOEAkmQMlybe1Y9mltdmwSAKHWptdjpezqWhMVrCsri+S3UYMOdVsL4NKlpkNjO/ZQtzHjBgsNFscmdbolSCgAA="
+  },
+  "tesoura-de-corte-e-pente-sobre-toalha": {
+    "widths": [
+      640,
+      1280
+    ],
+    "aspect": 0.747,
+    "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABQBQCdASoUABsAPu1gpk4ppSMiMBgMATAdiWcAvVgLOfRd+wBYspyx2p3fVQPIXr0aXowA9g9FMtBK5vqiHPiTq2P1eWIs9Iys1bRGvmWkpyy41c5vjLzwvOj5MbH2yf+tAh5miJDg92sAAAA="
   },
   "tesoura-e-pente-de-cabelo": {
     "widths": [

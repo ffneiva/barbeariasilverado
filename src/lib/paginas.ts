@@ -1,5 +1,5 @@
 import { BUSINESS, CUTS, type Cut, FAQ, SERVICES, type Service } from './business.ts'
-import { daCasa, type Figura } from './figuras.ts'
+import { daCasa, type Figura, LIVRES } from './figuras.ts'
 
 /**
  * Conteúdo das páginas de serviço, de corte e de perguntas.
@@ -458,9 +458,14 @@ export const ondeFazerServico = (id: string): Pergunta =>
 
 /**
  * Foto da casa em cada serviço que tem uma foto equivalente (as mesmas da
- * home e de /cortes). Os serviços de química, pintura, sobrancelha e
- * depilação ficam sem: não há foto da casa, e foto de banco de cabelo tratado
- * pareceria resultado. A legenda fecha com o preço da tabela.
+ * home e de /cortes). A legenda fecha com o preço da tabela.
+ *
+ * Pintura, pezinho, sobrancelha, depilação e hidratação ficam sem: não há
+ * foto da casa, e foto de banco de cabelo tratado pareceria resultado
+ * (rodadas 5, 12 e 19). Rodada 26: botox e selagem ganharam uma micrografia
+ * do fio de cabelo (Wellcome Collection, CC BY 4.0). É ilustração técnica do
+ * fio, não cabelo tratado nem resultado, e a legenda não leva preço nem nada
+ * da casa. A prévia (og:image) dessas duas continua o /og.jpg (routes.ts).
  */
 /** Preço sem quebra de linha entre "R$" e o número. */
 const precoNaLegenda = (s: Service) => precoTexto(s).replace('R$ ', 'R$\u00a0')
@@ -484,6 +489,8 @@ const FOTO_SERVICO: Record<string, (s: Service) => Figura> = {
       'Cliente na cadeira da Barbearia Silverado, com degradê e barba recém-feitos',
       `Degradê e barba feitos na mesma cadeira da Barbearia Silverado, no Jardim América, em Goiânia. ${s.name}: ${precoNaLegenda(s)}.`,
     ),
+  botox: () => LIVRES.fioMicroscopio,
+  selagem: () => LIVRES.fioCorFalsa,
 }
 
 export const PAGINAS_SERVICO: PaginaServico[] = SERVICES.map((s) => {

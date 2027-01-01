@@ -1,5 +1,5 @@
 import { BUSINESS, PRODUCT_GROUPS, PRODUCTS, SERVICES } from './business.ts'
-import { daCasa, type Figura, LIVRES } from './figuras.ts'
+import { daCasa, type Figura, ILUSTRACOES, LIVRES } from './figuras.ts'
 import { type Pergunta, precoTexto } from './paginas.ts'
 
 /**
@@ -96,6 +96,8 @@ export const GUIAS: Guia[] = [
     secoes: [
       {
         titulo: 'O que muda em relação à máquina',
+        // Rodada 26: foto de ferramenta (Pexels), arquivo próprio deste guia.
+        figuras: [LIVRES.tesouraToalha],
         paragrafos: [
           'A máquina corta todos os fios na mesma altura, definida pelo pente. A tesoura corta mecha por mecha, e o barbeiro decide o comprimento de cada uma olhando o caimento, o redemoinho e o volume daquele cabelo.',
           'Por isso o corte na tesoura não tem degrau nem linha marcada: uma mecha se conecta na outra. Quando cresce, ele perde a forma aos poucos, em vez de ficar com a lateral "estourada" depois de duas semanas.',
@@ -252,6 +254,9 @@ export const GUIAS: Guia[] = [
             'Corte social feito na Barbearia Silverado, Jardim América, Goiânia',
             'Corte social feito na Barbearia Silverado: laterais curtas sem pele aparecendo e o topo proporcional.',
           ),
+          // Rodada 26: as ferramentas do segundo parágrafo (Pexels). Fica em
+          // segundo para a prévia do guia continuar sendo a foto da casa.
+          LIVRES.navalhaTesouraPente,
         ],
         paragrafos: [
           'Proporção. As laterais são curtas, mas não raspadas; o topo tem comprimento para pentear; a transição entre os dois é suave. Nada no corte chama mais atenção que o rosto.',
@@ -434,9 +439,9 @@ export const GUIAS: Guia[] = [
     secoes: [
       {
         titulo: 'O que é desenhar a barba',
-        figuras: [
-          LIVRES.barbeiroGravura,
-        ],
+        // Rodada 26: a navalha de lâmina trocável (Pexels) ao lado da gravura,
+        // na seção que fala da navalha aberta.
+        figuras: [LIVRES.barbeiroGravura, LIVRES.navalhaMadeira],
         paragrafos: [
           'É aparar o volume e definir duas linhas: a de cima, na bochecha, e a de baixo, no pescoço. As duas são fechadas na navalha aberta, que deixa o contorno mais limpo e por mais tempo do que a máquina.',
           'A linha do pescoço é onde mais se erra em casa. Alta demais, a barba parece um queixo postiço; baixa demais, vira pescoço peludo. O ponto certo fica cerca de dois dedos acima do pomo de adão.',
@@ -587,6 +592,8 @@ export const GUIAS: Guia[] = [
     secoes: [
       {
         titulo: 'Pelo formato do rosto',
+        // Rodada 26: esquema feito para o site, com os 4 formatos desta seção.
+        figuras: [ILUSTRACOES.formatosDeRosto],
         paragrafos: [
           'Rosto redondo: laterais baixas e volume no topo, para alongar. Evite corte rente por igual, que arredonda mais.',
           'Rosto quadrado: quase tudo funciona. Laterais curtas mostram o maxilar; topo com textura suaviza.',
@@ -2005,6 +2012,15 @@ export const GUIAS: Guia[] = [
     secoes: [
       {
         titulo: 'O que cada um faz',
+        // Rodada 26: micrografia do fio (Wellcome, CC BY 4.0), com legenda
+        // própria (a da página do botox é outra). Não mostra cabelo tratado.
+        figuras: [
+          {
+            ...LIVRES.fioMicroscopio,
+            legenda:
+              'A cutícula, camada de fora do fio de cabelo, vista no microscópio eletrônico de varredura: escamas sobrepostas, num fio humano de cerca de 95 micrômetros de largura, em aumento de cerca de 750 vezes. Foto: Lauren Holden, Wellcome Collection, CC BY 4.0.',
+          },
+        ],
         paragrafos: [
           `Selagem e progressiva reduzem o volume e alinham o fio. Os nomes mudam de um salão para outro e de um produto para outro; na tabela da Silverado são um serviço só, ${precoTexto(selagem)}, com o valor final pelo comprimento do cabelo, combinado antes de começar.`,
           `O botox capilar não alisa. Ele preenche o fio danificado e devolve o brilho, mantendo o formato e o movimento do cabelo. Na Silverado custa ${precoTexto(botox)}.`,

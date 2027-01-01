@@ -120,10 +120,24 @@ const LIVRES = new Set([
   // cabelo crespo).
   'aparelho-de-barbear-pincel-e-caneca-de-espuma',
   'corte-cesar-busto-de-augusto-gliptoteca-munique',
+  // Rodada 26 (01/01/2027): micrografias do fio de cabelo da Wellcome
+  // Collection (CC BY 4.0), para botox, selagem e o guia de química, e fotos
+  // de ferramenta do Pexels (licença Pexels), sem pessoa nem marca legível.
+  'fio-de-cabelo-no-microscopio-eletronico-cuticula',
+  'fio-de-cabelo-humano-cuticula-microscopio-cor-falsa',
+  'tesoura-de-corte-e-pente-sobre-toalha',
+  'navalha-tesoura-e-pente-sobre-pano-preto',
+  'navalha-de-lamina-trocavel-cabo-de-madeira',
 ])
 
+/**
+ * Ilustrações feitas para o site (rodada 26): mesmo tamanho das imagens livres,
+ * porque ocupam a mesma coluna de texto nos guias.
+ */
+const ILUSTRACOES = new Set(['formatos-de-rosto-masculino-esquema'])
+
 function profileFor(name) {
-  if (LIVRES.has(name)) return PROFILES.livre
+  if (LIVRES.has(name) || ILUSTRACOES.has(name)) return PROFILES.livre
   if (name.startsWith('corte-')) return PROFILES.cut
   if (name.startsWith('produto-')) return PROFILES.product
   if (name === 'leather') return PROFILES.texture

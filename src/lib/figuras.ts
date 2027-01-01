@@ -12,7 +12,7 @@ import { BUSINESS } from './business.ts'
  * Duas origens, que nunca se misturam:
  * · `casa: true`: foto de trabalho feito na Silverado (as mesmas de /cortes e
  *   da home). A legenda pode dizer "feito na Barbearia Silverado".
- * · `casa: false`: imagem livre de terceiros (Wikimedia Commons ou Pixabay). Alt e
+ * · `casa: false`: imagem livre de terceiros (Wikimedia Commons, Pixabay, Pexels ou Wellcome Collection). Alt e
  *   legenda descrevem a cena de forma genérica, com autor e licença, e nunca
  *   sugerem que é trabalho da casa. scripts/validar-seo.mjs barra o build se
  *   uma delas disser "Silverado", "feito na", "nosso" ou "nossa", ou se o
@@ -86,6 +86,7 @@ export function imageObject(f: Figura, id?: string): Record<string, unknown> {
 const DOMINIO_PUBLICO = { nome: 'Domínio público', url: 'https://creativecommons.org/publicdomain/mark/1.0/' }
 const CC0 = { nome: 'CC0', url: 'https://creativecommons.org/publicdomain/zero/1.0/' }
 const PIXABAY = { nome: 'Licença de conteúdo do Pixabay', url: 'https://pixabay.com/service/license-summary/' }
+const PEXELS = { nome: 'Licença Pexels', url: 'https://www.pexels.com/license/' }
 
 /**
  * Foto de trabalho da casa. `legenda` já vem escrita por inteiro; o alt
@@ -365,4 +366,83 @@ export const LIVRES = {
     licenca: DOMINIO_PUBLICO,
     fonte: 'https://commons.wikimedia.org/wiki/File:Augustus_Bevilacqua_Glyptothek_Munich_317.jpg',
   },
+  // Rodada 26 (01/01/2027): micrografias do fio de cabelo da Wellcome
+  // Collection (CC BY 4.0, licença conferida na API do catálogo), baixadas
+  // pelo IIIF. São ilustração técnica do fio, sem pessoa e sem cabelo tratado:
+  // não vão contra a decisão das rodadas 5, 12 e 19 (foto de banco de química
+  // pareceria resultado). As legendas só dizem o que a fonte diz; nada de
+  // "fecha" ou "preenche a cutícula".
+  fioMicroscopio: {
+    imagem: 'fio-de-cabelo-no-microscopio-eletronico-cuticula',
+    alt: 'Fio de cabelo humano visto no microscópio eletrônico de varredura, com as escamas da cutícula sobrepostas na superfície',
+    legenda:
+      'Fio de cabelo humano no microscópio eletrônico de varredura, em aumento de cerca de 750 vezes: a camada de fora, a cutícula, é feita de escamas sobrepostas. O fio tem cerca de 95 micrômetros de largura. Foto: Lauren Holden, Wellcome Collection, CC BY 4.0.',
+    casa: false,
+    autor: 'Lauren Holden',
+    credito: 'Lauren Holden, Wellcome Collection, CC BY 4.0',
+    licenca: { nome: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' },
+    fonte: 'https://wellcomecollection.org/works/aguhenyw',
+  },
+  fioCorFalsa: {
+    imagem: 'fio-de-cabelo-humano-cuticula-microscopio-cor-falsa',
+    alt: 'Fio de cabelo humano em laranja sobre fundo verde, imagem de microscópio eletrônico colorida, com as bordas das escamas da cutícula marcadas ao longo do fio',
+    legenda:
+      'Superfície de um fio de cabelo humano no microscópio eletrônico de varredura, em cor falsa (o microscópio não registra cor, ela é acrescentada depois): as bordas das escamas da cutícula aparecem como linhas finas ao longo do fio. Foto: David Gregory e Debbie Marshall, Wellcome Collection, CC BY 4.0.',
+    casa: false,
+    autor: 'David Gregory e Debbie Marshall',
+    credito: 'David Gregory e Debbie Marshall, Wellcome Collection, CC BY 4.0',
+    licenca: { nome: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' },
+    fonte: 'https://wellcomecollection.org/works/sxpwwms7',
+  },
+  // Rodada 26 (01/01/2027): fotos de ferramenta do Pexels (licença Pexels:
+  // uso comercial livre, sem exigir crédito; o crédito vai na legenda assim
+  // mesmo), sem rosto, sem marca legível e sem salão identificável. As
+  // navalhas são de lâmina trocável: a legenda não diz que a casa usa
+  // navalhete (pergunta em aberto ao Lucas).
+  tesouraToalha: {
+    imagem: 'tesoura-de-corte-e-pente-sobre-toalha',
+    alt: 'Tesoura de corte de cabelo com anéis azul-esverdeados e um pente preto de dentes finos sobre uma toalha branca',
+    legenda:
+      'Tesoura de corte e pente de dentes finos, as duas ferramentas do corte na tesoura: o pente separa a mecha e a tesoura acerta o comprimento dela, uma de cada vez. Foto: Cleber wendder Nascimento, licença Pexels, via Pexels.',
+    casa: false,
+    autor: 'Cleber wendder Nascimento',
+    credito: 'Cleber wendder Nascimento, licença Pexels, via Pexels',
+    licenca: PEXELS,
+    fonte: 'https://www.pexels.com/photo/a-pair-of-scissors-and-a-comb-7465903/',
+  },
+  navalhaTesouraPente: {
+    imagem: 'navalha-tesoura-e-pente-sobre-pano-preto',
+    alt: 'Navalha de lâmina trocável com cabo dourado aberta, uma tesoura de ponta fina e um pente claro sobre um pano preto',
+    legenda:
+      'Navalha de lâmina trocável, tesoura e pente sobre um pano preto: a tesoura e o pente fazem quase todo o corte clássico, e a navalha fecha a nuca e o contorno. Foto: RDNE Stock project, licença Pexels, via Pexels.',
+    casa: false,
+    autor: 'RDNE Stock project',
+    credito: 'RDNE Stock project, licença Pexels, via Pexels',
+    licenca: PEXELS,
+    fonte: 'https://www.pexels.com/photo/barber-tools-on-a-black-cloth-7697490/',
+  },
+  navalhaMadeira: {
+    imagem: 'navalha-de-lamina-trocavel-cabo-de-madeira',
+    alt: 'Navalha de lâmina trocável aberta, com cabo de madeira escura e o suporte da lâmina em metal claro, sobre uma bancada cinza',
+    legenda:
+      'Navalha de lâmina trocável com cabo de madeira: é uma navalha aberta em que a lâmina descartável entra num suporte de metal, no lugar do fio afiado na pedra. Foto: Erik Mclean, licença Pexels, via Pexels.',
+    casa: false,
+    autor: 'Erik Mclean',
+    credito: 'Erik Mclean, licença Pexels, via Pexels',
+    licenca: PEXELS,
+    fonte: 'https://www.pexels.com/photo/a-sharp-straight-razor-9456810/',
+  },
+} satisfies Record<string, Figura>
+
+/**
+ * Rodada 26: ilustração feita para o site (desenho geométrico, sem pessoa e
+ * sem IA), tratada como imagem da casa (AUTORIA_CASA no JSON-LD). Não é foto
+ * de corte: a legenda não diz "feito na".
+ */
+export const ILUSTRACOES = {
+  formatosDeRosto: daCasa(
+    'formatos-de-rosto-masculino-esquema',
+    'Esquema com os formatos de rosto masculino: redondo, quadrado, comprido e oval, em contornos claros sobre fundo escuro',
+    'Os formatos de rosto citados neste guia, em esquema: redondo, quadrado, comprido e oval. Ilustração da Barbearia Silverado.',
+  ),
 } satisfies Record<string, Figura>

@@ -119,7 +119,9 @@ export const ROUTES: Route[] = [
     path: p.path,
     title: p.titulo,
     description: limitar(p.descricao),
-    ...(p.figura ? { og: ogDaFigura(p.figura) } : {}),
+    // Rodada 26: só foto da casa vira prévia de serviço. A micrografia do
+    // fio (botox e selagem) confundiria na prévia do WhatsApp; fica o /og.jpg.
+    ...(p.figura?.casa ? { og: ogDaFigura(p.figura) } : {}),
   })),
   {
     path: '/cortes',

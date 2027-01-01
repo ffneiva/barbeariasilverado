@@ -1,5 +1,5 @@
 import { BUSINESS, CUTS, type Cut, FAQ, SERVICES, type Service } from './business.ts'
-import { daCasa, type Figura, LIVRES } from './figuras.ts'
+import { daCasa, type Figura, ILUSTRACOES, LIVRES } from './figuras.ts'
 
 /**
  * Conteúdo das páginas de serviço, de corte e de perguntas.
@@ -511,6 +511,14 @@ export const ondeFazerServico = (id: string): Pergunta =>
  * do fio de cabelo (Wellcome Collection, CC BY 4.0). É ilustração técnica do
  * fio, não cabelo tratado nem resultado, e a legenda não leva preço nem nada
  * da casa. A prévia (og:image) dessas duas continua o /og.jpg (routes.ts).
+ *
+ * Rodada 33: as três pinturas e a depilação ganharam foto de objeto do Pexels
+ * (tigela, pincel, pente e presilhas; cera em pérolas), sem pessoa, sem cabelo
+ * pintado e sem cor de tinta; a hidratação, outra micrografia da Wellcome; o
+ * pezinho, um esquema desenhado para o site (ILUSTRACOES). Nenhuma legenda diz
+ * que a casa usa aquele material. Todas ficam com o /og.jpg na prévia. Só a
+ * sobrancelha segue sem figura: não se sabe se a casa usa pinça, linha ou
+ * navalha (pendência do Lucas).
  */
 /** Preço sem quebra de linha entre "R$" e o número. */
 const precoNaLegenda = (s: Service) => precoTexto(s).replace('R$ ', 'R$\u00a0')
@@ -536,6 +544,12 @@ const FOTO_SERVICO: Record<string, (s: Service) => Figura> = {
     ),
   botox: () => LIVRES.fioMicroscopio,
   selagem: () => LIVRES.fioCorFalsa,
+  'pintura-cabelo': () => LIVRES.pinturaCabelo,
+  'pintura-barba': () => LIVRES.pinturaBarba,
+  'pintura-barba-cabelo': () => LIVRES.pinturaBarbaCabelo,
+  hidratacao: () => LIVRES.fioCorRealcada,
+  depilacao: () => LIVRES.ceraPerolas,
+  pezinho: () => ILUSTRACOES.contornoPezinho,
 }
 
 export const PAGINAS_SERVICO: PaginaServico[] = SERVICES.map((s) => {

@@ -1,5 +1,5 @@
 import { BUSINESS, SERVICES } from './business.ts'
-import { caminhoImagem, type Figura, medidas } from './figuras.ts'
+import { caminhoImagem, eIlustracao, type Figura, medidas } from './figuras.ts'
 import { figurasDoGuia, GUIAS, type Guia } from './guias.ts'
 import { PAGINAS_CORTE, PAGINAS_SERVICO, precoTexto } from './paginas.ts'
 import { buscarRota, type Og, rotaConhecida, type Route } from './rotas-base.ts'
@@ -121,7 +121,9 @@ export const ROUTES: Route[] = [
     description: limitar(p.descricao),
     // Rodada 26: só foto da casa vira prévia de serviço. A micrografia do
     // fio (botox e selagem) confundiria na prévia do WhatsApp; fica o /og.jpg.
-    ...(p.figura?.casa ? { og: ogDaFigura(p.figura) } : {}),
+    // Rodada 33: o esquema do pezinho é da casa, mas não é foto de trabalho:
+    // também fica o /og.jpg.
+    ...(p.figura?.casa && !eIlustracao(p.figura) ? { og: ogDaFigura(p.figura) } : {}),
   })),
   {
     path: '/cortes',

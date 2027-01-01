@@ -449,6 +449,80 @@ export const LIVRES = {
     licenca: DOMINIO_PUBLICO,
     fonte: 'https://wellcomecollection.org/works/jp8qjpja',
   },
+  // Rodada 33 (01/01/2027): material de pintura e cera do Pexels (licença
+  // Pexels), só objetos, sem pessoa, sem cabelo tratado e sem marca legível
+  // (o relevo no fundo da tigela é numeração do molde). As fotos da tigela
+  // foram recortadas de 2:3 para 4:5. Nada de cor de tinta na legenda (cor
+  // fantasia é pendência do Lucas), nada de "usado na casa". E duas
+  // micrografias da Wellcome Collection (CC BY 4.0, licença conferida na API
+  // do catálogo), no mesmo caminho das da rodada 26: sem "fecha", "repõe" ou
+  // "preenche".
+  pinturaCabelo: {
+    imagem: 'tigela-pincel-e-pente-para-tinta-de-cabelo',
+    alt: 'Tigela preta, pincel de tinta e pente fino sobre mármore claro, material para pintura de cabelo',
+    legenda:
+      'Tigela, pincel e pente: a tinta é preparada na tigela e passada no fio com o pincel, e o pente separa as mechas. Foto: Nataliya Vaitkevich, licença Pexels, recortada, via Pexels.',
+    casa: false,
+    autor: 'Nataliya Vaitkevich',
+    credito: 'Nataliya Vaitkevich, licença Pexels, recortada, via Pexels',
+    licenca: PEXELS,
+    fonte: 'https://www.pexels.com/photo/black-hair-coloring-supplies-8468135/',
+  },
+  pinturaBarba: {
+    imagem: 'pincel-de-tinta-tigela-e-pente-sobre-marmore',
+    alt: 'Pincel de tinta de cerdas pretas, pente fino e tigela preta de mistura vistos de perto sobre mármore claro',
+    legenda:
+      'Pincel de tinta, pente fino e tigela de mistura: o material da pintura com tinta, que na barba cobre o branco e disfarça as falhas. Foto: Nataliya Vaitkevich, licença Pexels, recortada, via Pexels.',
+    casa: false,
+    autor: 'Nataliya Vaitkevich',
+    credito: 'Nataliya Vaitkevich, licença Pexels, recortada, via Pexels',
+    licenca: PEXELS,
+    fonte: 'https://www.pexels.com/photo/equipment-for-dyeing-hair-8468131/',
+  },
+  pinturaBarbaCabelo: {
+    imagem: 'tigela-pinceis-e-presilhas-para-pintura-de-cabelo',
+    alt: 'Tigela preta, dois pincéis de tinta, duas presilhas de separar mecha e uma escova redonda sobre uma superfície clara',
+    legenda:
+      'Tigela de mistura, dois pincéis de tinta, presilhas de separar mecha e escova redonda. Quando barba e cabelo são pintados na mesma sessão, a cor sai igualada nos dois. Foto: Nataliya Vaitkevich, licença Pexels, recortada, via Pexels.',
+    casa: false,
+    autor: 'Nataliya Vaitkevich',
+    credito: 'Nataliya Vaitkevich, licença Pexels, recortada, via Pexels',
+    licenca: PEXELS,
+    fonte: 'https://www.pexels.com/photo/black-hair-coloring-supplies-on-white-surface-8468139/',
+  },
+  ceraPerolas: {
+    imagem: 'cera-depilatoria-em-perolas',
+    alt: 'Cera depilatória rosa em pérolas, espalhada sobre um fundo claro',
+    legenda:
+      'Cera depilatória em pérolas, do tipo que é aquecida até derreter antes de ir na pele. Foto: Irina P, licença Pexels, via Pexels.',
+    casa: false,
+    autor: 'Irina P',
+    credito: 'Irina P, licença Pexels, via Pexels',
+    licenca: PEXELS,
+    fonte: 'https://www.pexels.com/photo/pink-hard-wax-beads-for-hair-removal-15577126/',
+  },
+  fioCorRealcada: {
+    imagem: 'fio-de-cabelo-microscopio-eletronico-cor-realcada',
+    alt: 'Superfície de um fio de cabelo humano no microscópio eletrônico, em laranja sobre fundo verde-azulado, com as bordas irregulares da cutícula',
+    legenda:
+      'Fio de cabelo humano no microscópio eletrônico de varredura, em cor realçada (a imagem sai em tons de cinza e a cor é acrescentada depois). O que aparece por fora é a cutícula, a camada mais externa do fio. Foto: Liz Hirst, Medical Research Council, CC BY 4.0, via Wellcome Collection.',
+    casa: false,
+    autor: 'Liz Hirst',
+    credito: 'Liz Hirst, Medical Research Council, CC BY 4.0, via Wellcome Collection',
+    licenca: { nome: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' },
+    fonte: 'https://wellcomecollection.org/works/ed876hdk',
+  },
+  pontaDupla: {
+    imagem: 'ponta-dupla-de-fio-de-cabelo-microscopio-eletronico',
+    alt: 'Ponta dupla de um fio de cabelo humano vista no microscópio eletrônico, aberta em lascas, sobre fundo azul-esverdeado',
+    legenda:
+      'Ponta dupla de um fio de cabelo no microscópio eletrônico de varredura, em cor realçada: a camada de fora, a cutícula, envolve o córtex, que aparece aberto em lascas na ponta. Foto: Liz Hirst, Medical Research Council, CC BY 4.0, via Wellcome Collection.',
+    casa: false,
+    autor: 'Liz Hirst',
+    credito: 'Liz Hirst, Medical Research Council, CC BY 4.0, via Wellcome Collection',
+    licenca: { nome: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' },
+    fonte: 'https://wellcomecollection.org/works/y6fg945c',
+  },
 } satisfies Record<string, Figura>
 
 /**
@@ -474,4 +548,30 @@ export const ILUSTRACOES = {
     'Esquema dos quatro tipos de fio de cabelo: liso em linhas retas, ondulado em ondas largas, cacheado em ondas fechadas em S e crespo em espirais miúdas, em traço claro sobre fundo escuro',
     'Os quatro tipos de fio, em esquema: liso, ondulado, cacheado e crespo. A onda vai fechando de um para o outro. Ilustração da Barbearia Silverado.',
   ),
+  // Rodada 33 (01/01/2027): cabeça de perfil só em contorno, com a orelha e sem
+  // olhos nem boca, no estilo dos formatos de rosto. Cada desenho mostra só o
+  // que o texto da seção já diz (alturas de "Pela altura" nos tipos de
+  // degradê, "Taper ou fade" no low taper, e o DETALHE do pezinho).
+  alturasDegrade: daCasa(
+    'alturas-do-degrade-low-mid-high-esquema',
+    'Esquema de perfil de cabeça masculina com as três alturas do degradê: low fade logo acima da orelha, mid fade na altura das têmporas e high fade perto da curva da cabeça',
+    'As três alturas do degradê, em esquema: o low fade termina logo acima da orelha e na nuca, o mid fade na altura das têmporas e o high fade perto da curva da cabeça. Ilustração da Barbearia Silverado.',
+  ),
+  taperFade: daCasa(
+    'diferenca-taper-e-fade-esquema',
+    'Esquema com duas cabeças masculinas de perfil: no fade a faixa curta dá a volta por cima da orelha, da costeleta à nuca; no taper ela fica só na costeleta e na nuca',
+    'A diferença entre taper e fade, em esquema: no fade a parte curta dá a volta na cabeça, por cima da orelha; no taper ela aparece só na costeleta e na nuca, e a lateral em volta da orelha continua com cabelo. Ilustração da Barbearia Silverado.',
+  ),
+  contornoPezinho: daCasa(
+    'contorno-do-pezinho-nuca-lateral-costeleta-esquema',
+    'Esquema de cabeça masculina de perfil e de costas com o contorno do pezinho marcado na costeleta, em volta da orelha e na nuca',
+    'As três partes do contorno que o pezinho refaz, em esquema: a costeleta, a lateral em volta da orelha e a nuca. Ilustração da Barbearia Silverado.',
+  ),
 } satisfies Record<string, Figura>
+
+/**
+ * Rodada 33: imagens em ILUSTRACOES. Elas são da casa (AUTORIA_CASA), mas não
+ * são foto de trabalho: em serviço, não viram a prévia de link (routes.ts),
+ * que continua o /og.jpg, como nas imagens livres.
+ */
+export const eIlustracao = (f: Figura) => Object.values(ILUSTRACOES).some((i) => i.imagem === f.imagem)

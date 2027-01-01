@@ -201,8 +201,12 @@ export const GUIAS: Guia[] = [
       },
       {
         titulo: 'Cuidado em casa',
+        // Rodada 33: micrografia da ponta dupla (Wellcome Collection, CC BY 4.0),
+        // ao lado do parágrafo que explica a ponta dupla.
+        figuras: [LIVRES.pontaDupla],
         paragrafos: [
           'Cabelo comprido mostra ressecamento que o curto esconde. Hidratação a cada 15 dias segura o brilho, e a finalização muda tudo: pomada para segurar o penteado para trás, pouco produto e bem espalhado para o cabelo não pesar.',
+          'O sinal mais visível é a ponta dupla: o fio se abre na ponta, e o jeito de tirar é cortar. Ela sai no aparo, e é por isso que o cabelo comprido, mesmo com o comprimento feito, volta à cadeira a cada 2 ou 3 meses.',
           'As pomadas que o barbeiro usa na cadeira ficam à venda no balcão, e ele mostra a quantidade certa para o seu comprimento.',
         ],
       },
@@ -545,6 +549,8 @@ export const GUIAS: Guia[] = [
             'Low fade em cabelo cacheado, visto de lado, feito na Barbearia Silverado, Goiânia',
             'Low fade feito na Barbearia Silverado, para comparar com o low taper: no fade a transição dá a volta na cabeça; no taper ela fica só na costeleta e na nuca.',
           ),
+          // Rodada 33: esquema próprio, em segundo para a prévia seguir a foto da casa.
+          ILUSTRACOES.taperFade,
         ],
         paragrafos: [
           'No fade o degradê dá a volta na cabeça inteira, da costeleta até a nuca, passando por cima da orelha. No taper ele aparece só nas duas pontas.',
@@ -1864,6 +1870,9 @@ export const GUIAS: Guia[] = [
             'Corte degradê feito na Barbearia Silverado, Jardim América, Goiânia',
             'Degradê feito na Barbearia Silverado, com o topo penteado de lado: a transição pensada junto com o comprimento de cima.',
           ),
+          // Rodada 33: as três alturas em esquema próprio. Fica aqui, e não em
+          // "Pela altura", para não virar um trio de figuras (mudança de layout).
+          ILUSTRACOES.alturasDegrade,
         ],
         paragrafos: [
           'Quanto mais alto e mais perto da pele, mais o corte chama atenção e mais rápido ele cresce no olho: um skin fade alto pede retoque a cada 2 semanas; um taper baixo fica nítido por 2 a 3 semanas, e quem aceita que a transição cresça estica até 4 ou 5. O prazo de cada corte está no guia de quanto em quanto tempo cortar o cabelo.',

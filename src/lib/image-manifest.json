@@ -7,6 +7,14 @@
     "aspect": 1.4535,
     "lqip": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAwCdASoUAA4APu1kq04ppaQiMAgBMB2JZQCdACHZrJtPp3msPgPoAP7nZ2F0ch4yvYIHHAiw1a55q00YB/wEiNid7ABwAAA="
   },
+  "alturas-do-degrade-low-mid-high-esquema": {
+    "widths": [
+      640,
+      1280
+    ],
+    "aspect": 1.5006,
+    "lqip": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAABQAwCdASoUAA0APu1iqk4ppaQiMAgBMB2JaQAAW+nyDbrGAAD+7o7oYKbQ21Zt4icUM3PQwMAAAA=="
+  },
   "aparelho-de-barbear-pincel-e-caneca-de-espuma": {
     "widths": [
       640,
@@ -55,6 +63,14 @@
     "aspect": 1.4988,
     "lqip": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQBACdASoUAA0APu1yrU+pp6QiMAgBMB2JYwDE2CPso0cMQwfpKH50KAD2Vs27yOGLtnjFiVX19sM7tVH1R2uZyKsPG2HXJ3zBi1EXoI/nR13DkZR8AA=="
   },
+  "cera-depilatoria-em-perolas": {
+    "widths": [
+      640,
+      1280
+    ],
+    "aspect": 1.5094,
+    "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACQAwCdASoUAA0APu1krU6ppaSiMAgBMB2JagCdMoRwAAPKlNDAAHPEx4JzI52B7/o6DtOJsSVJP1RZjC47eyE+w6RWNpOu7rj6khfsAAA="
+  },
   "cliente-barba": {
     "widths": [
       960,
@@ -70,6 +86,14 @@
     ],
     "aspect": 1,
     "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADQBACdASoUABQAPu1cqE2ppKQiN/VYATAdiWMAzBwNrIlmZhoJBk5JZz6IiaDgQAD+05ZqTKSBJvPTAwLob/IC0vALOSyF7T59TJYNItPPCAFQhaC4PyLKvPDzUboeAAA="
+  },
+  "contorno-do-pezinho-nuca-lateral-costeleta-esquema": {
+    "widths": [
+      640,
+      1280
+    ],
+    "aspect": 1.5006,
+    "lqip": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAADQAgCdASoUAA0APu1iqU2ppaQiMAgBMB2JaQAAe/QAAP7wBCas93AqT4PKM0GBgAA="
   },
   "corte-americano": {
     "widths": [
@@ -168,6 +192,14 @@
     "aspect": 1.5018,
     "lqip": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAABwAwCdASoUAA0APu1iqU2ppaQiMAgBMB2JZwAAW+qrD63t/wAA/tjdWHFqerEuDUrC3OjzWam7OXugAAA="
   },
+  "diferenca-taper-e-fade-esquema": {
+    "widths": [
+      640,
+      1280
+    ],
+    "aspect": 1.5006,
+    "lqip": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAADQAgCdASoUAA0APu1iqU2ppaOiMAgBMB2JaQAAe/QAAP7v3+fNqElrlbwddG5xgYAAAA=="
+  },
   "fio-de-cabelo-humano-cuticula-microscopio-cor-falsa": {
     "widths": [
       640,
@@ -175,6 +207,14 @@
     ],
     "aspect": 1.3432,
     "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAQBACdASoUAA8APu1iqU2ppaOiMAgBMB2JbACdMoRwIsAAFOrdHlnpqAD30U5wG5oELyJ4rWamBkj4rODTFvriOJFnSIBrsdOVy0TFoDrtvK0iOWr+DkHB/8HIx/deNXtQAA=="
+  },
+  "fio-de-cabelo-microscopio-eletronico-cor-realcada": {
+    "widths": [
+      640,
+      1280
+    ],
+    "aspect": 1.4993,
+    "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAABwBACdASoUAA0APu1orU2ppqSiMAgBMB2JbACdMoRwACnIg+tB/W6dcB9IAAD+Tv39TzHUJSgjnBn5LuplOhYh/S2vu7RMbkGstEyIf2HldGMBPAaO5MN/FKI/FcNsmJs4yHhpN8yoAA=="
   },
   "fio-de-cabelo-no-microscopio-eletronico-cuticula": {
     "widths": [
@@ -288,6 +328,22 @@
     "aspect": 1.4993,
     "lqip": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAABQAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JaQAASn0ynZjUAAD+4T+9h7cmSVo/6zgSgXTIYJ53SCH6PrmgoAAA"
   },
+  "pincel-de-tinta-tigela-e-pente-sobre-marmore": {
+    "widths": [
+      640,
+      1280
+    ],
+    "aspect": 0.8,
+    "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADQBACdASoUABkAPtlgpE2oJiOiN/qoAQAbCWcAyFwYyW3HB+PkrkFUOC0O3HAvAAD+8eBiLnF5jRnAy5zJe2RGFX5iXlSll0sLUNiEdw/ceU1iiaTgcsv8TIa+twVLwKpbR4Jo+F4swBWQguYtAag8lDnZQAAA"
+  },
+  "ponta-dupla-de-fio-de-cabelo-microscopio-eletronico": {
+    "widths": [
+      640,
+      1280
+    ],
+    "aspect": 1.336,
+    "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADQAwCdASoUAA8APu1krU2ppaSiMAgBMB2JZACsAB9N5uO1yP3gPwAA8NWS/eHCCHu36aI+yIeIzuxJENvmwpQHboDB2rT2PN9cBw1bGlj3p2sjmuEkiaKWWngAAA=="
+  },
   "poste-de-barbeiro-listrado": {
     "widths": [
       640,
@@ -375,6 +431,22 @@
     ],
     "aspect": 1.4463,
     "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAABQBACdASoUAA4APu1oqk6ppiQiMAgBMB2JbACdMoR2WCRnXGyDRYQcxWWSAPb8I+yJGp8ga4hDJjW0KZDVp/ukvJCp78cSu4V0IM4CiKnEseUwpQ/Dp28/bE3BPJgXAAAAAA=="
+  },
+  "tigela-pinceis-e-presilhas-para-pintura-de-cabelo": {
+    "widths": [
+      640,
+      1280
+    ],
+    "aspect": 0.8,
+    "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAQBQCdASoUABkAPu1urlIppiQiqAgBMB2JZwDQGAm2K4Zdw6oYw+IlwLFqFI3cMhoAAP6yPYyOeTJJAxxRkaI7/ngFgsW6aK8ddjlyFGGlJFQ3yaT+AiNrObkRpqjQnOY5zxNkG+kzl8rQNVe1yVw0/M+L8aHlOCQLImtM1oAAAA=="
+  },
+  "tigela-pincel-e-pente-para-tinta-de-cabelo": {
+    "widths": [
+      640,
+      1280
+    ],
+    "aspect": 0.8,
+    "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADwBACdASoUABkAPu1grU+ppSQiMBgIATAdiWUAyngQ6OI/Bp3zK4OR/Jp3gfBKoAAA/u/OYjvWRvwm8ezSRQSw99lYZSfkUVMMNDJQaPMHWsCQUM0vRpPWHITkGlC03mlGWAAA"
   },
   "tinta-roxa-em-cabelo-descolorido": {
     "widths": [

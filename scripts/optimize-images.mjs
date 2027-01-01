@@ -136,6 +136,15 @@ const LIVRES = new Set([
   // Rodada 27 (01/01/2027): prancha de perucas da Encyclopédie (Wellcome
   // Collection, domínio público) no guia de prótese capilar.
   'perucas-prancha-perruquier-barbier-enciclopedia-1762',
+  // Rodada 33 (01/01/2027): material de pintura e cera do Pexels (licença
+  // Pexels), sem pessoa nem marca, nas pinturas e na depilação; micrografias
+  // da Wellcome Collection (CC BY 4.0) na hidratação e no guia de cabelo longo.
+  'tigela-pincel-e-pente-para-tinta-de-cabelo',
+  'pincel-de-tinta-tigela-e-pente-sobre-marmore',
+  'tigela-pinceis-e-presilhas-para-pintura-de-cabelo',
+  'cera-depilatoria-em-perolas',
+  'fio-de-cabelo-microscopio-eletronico-cor-realcada',
+  'ponta-dupla-de-fio-de-cabelo-microscopio-eletronico',
 ])
 
 /**
@@ -147,6 +156,10 @@ const ILUSTRACOES = new Set([
   // Rodada 30 (01/01/2027): tabela dos pentes da máquina em mm e os 4 tipos de fio.
   'numeros-do-pente-da-maquina-tabela-mm',
   'tipos-de-fio-liso-ondulado-cacheado-crespo-esquema',
+  // Rodada 33 (01/01/2027): alturas do degradê, taper x fade e o contorno do pezinho.
+  'alturas-do-degrade-low-mid-high-esquema',
+  'diferenca-taper-e-fade-esquema',
+  'contorno-do-pezinho-nuca-lateral-costeleta-esquema',
 ])
 
 /** Imagens livres que são gravura de hachura fina (perfil `gravura`). */

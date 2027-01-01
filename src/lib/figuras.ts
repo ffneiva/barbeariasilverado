@@ -341,4 +341,28 @@ export const LIVRES = {
     licenca: { nome: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
     fonte: 'https://commons.wikimedia.org/wiki/File:Dyeing_hair_purple.png',
   },
+  // Rodada 23 (01/01/2027). Objetos sem marca legível e escultura antiga, sem
+  // pessoa real e sem foto de pele.
+  aparelhoPincelCaneca: {
+    imagem: 'aparelho-de-barbear-pincel-e-caneca-de-espuma',
+    alt: 'Aparelho de barbear de metal com lâmina, pincel de cerdas com cabo de madeira e caneca branca com sabão de barbear espumado, sobre fundo branco',
+    legenda:
+      'Aparelho de barbear de lâmina, pincel e caneca com o sabão de barbear já espumado. Foto: Hustvedt, CC BY-SA 3.0, via Wikimedia Commons.',
+    casa: false,
+    autor: 'Hustvedt',
+    credito: 'Hustvedt, CC BY-SA 3.0, via Wikimedia Commons',
+    licenca: { nome: 'CC BY-SA 3.0', url: 'https://creativecommons.org/licenses/by-sa/3.0/' },
+    fonte: 'https://commons.wikimedia.org/wiki/File:Safety_razor_shaving_kit.jpg',
+  },
+  bustoAugusto: {
+    imagem: 'corte-cesar-busto-de-augusto-gliptoteca-munique',
+    alt: 'Busto romano de mármore do imperador Augusto, com a franja curta penteada para a frente sobre a testa e uma coroa de folhas no cabelo',
+    legenda:
+      'Busto do imperador Augusto com a coroa cívica, de folhas de carvalho, do tempo do reinado dele, na Gliptoteca de Munique (o chamado "Augusto Bevilacqua"). O corte César leva o nome dele porque as imagens de Augusto mostram o cabelo assim, com a franja curta para a frente. Foto: Bibi Saint-Pol, domínio público, recortada, via Wikimedia Commons.',
+    casa: false,
+    autor: 'Bibi Saint-Pol',
+    credito: 'Bibi Saint-Pol, domínio público, recortada, via Wikimedia Commons',
+    licenca: DOMINIO_PUBLICO,
+    fonte: 'https://commons.wikimedia.org/wiki/File:Augustus_Bevilacqua_Glyptothek_Munich_317.jpg',
+  },
 } satisfies Record<string, Figura>

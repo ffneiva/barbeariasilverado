@@ -432,6 +432,7 @@ export const GUIAS: Guia[] = [
         paragrafos: [
           'O desenho dura de 10 a 15 dias. Em casa, o que mantém a barba boa é lavar, secar e passar óleo, que amacia o fio e tira a coceira da fase de crescimento.',
           'Para falhas e fios brancos há dois caminhos na barbearia: a pintura de barba, que cobre o branco e fecha as falhas na hora, e o tratamento com minoxidil, que é de longo prazo.',
+          'Se o pescoço costuma ficar com bolinhas depois da navalha, avise o barbeiro antes. O guia de pelo encravado na barba e na nuca explica por que isso acontece, como barbear sem irritar e quando procurar o dermatologista.',
         ],
       },
       {
@@ -471,6 +472,7 @@ export const GUIAS: Guia[] = [
       ['Barba falhada', '/guias/barba-falhada'],
       ['Cabelo e barba brancos', '/guias/cabelo-branco-masculino'],
       ['Óleo e produtos', '/produtos'],
+      ['Pelo encravado na barba e na nuca', '/guias/pelo-encravado-barba-e-nuca'],
     ],
   }),
 
@@ -568,7 +570,7 @@ export const GUIAS: Guia[] = [
         paragrafos: [
           'Liso e fino: cortes com camadas na tesoura dão volume. Comprimento demais deixa o fio escorrido.',
           'Ondulado: é o mais versátil. Segura bem o médio penteado para trás e os cortes clássicos.',
-          'Cacheado e crespo: laterais em degradê ou taper com o topo solto valorizam o cacho. O corte é feito pensando no cabelo seco, que encolhe.',
+          'Cacheado e crespo: laterais em degradê ou taper com o topo solto valorizam o cacho. O corte é feito pensando no cabelo seco, que encolhe. Os guias de corte para cabelo cacheado e para cabelo crespo mostram os cortes de cada um.',
           'Entradas e cabelo ralo: cortes mais curtos disfarçam melhor do que tentar cobrir com comprimento. O guia de corte para entradas mostra o que funciona, o que piora e quando raspar.',
         ],
       },
@@ -603,6 +605,7 @@ export const GUIAS: Guia[] = [
       ['Cortes clássicos masculinos', '/guias/cortes-classicos-masculinos'],
       ['Corte para quem tem entradas', '/guias/corte-masculino-para-entradas'],
       ['Barba para cada rosto', '/guias/barba-desenhada'],
+      ['Corte para cabelo crespo', '/guias/corte-cabelo-crespo-masculino'],
     ],
   }),
 
@@ -963,6 +966,13 @@ export const GUIAS: Guia[] = [
         ],
       },
       {
+        titulo: 'French crop e corte César',
+        paragrafos: [
+          'O corte César é o parente clássico do french crop. Segundo o verbete "Caesar cut" da Wikipedia em inglês, ele tem a franja curta, cortada reta na horizontal, e o cabelo em camadas de 2 a 5 cm na cabeça toda, e leva o nome do imperador romano Augusto, retratado com o cabelo assim.',
+          'O french crop parte da mesma franja para a frente, mas deixa o topo mais comprido que a lateral, picotado na tesoura, com a lateral em taper ou degradê baixo. O guia de corte para cabelo crespo mostra o César com a foto de um busto de Augusto.',
+        ],
+      },
+      {
         titulo: 'Para quem combina',
         paragrafos: [
           'Para quem tem entradas leves: a franja para a frente disfarça. Para cabelo grosso, liso ou ondulado, e rosto oval ou comprido. Quem tem o rosto redondo costuma preferir o topo com um pouco mais de altura.',
@@ -990,11 +1000,16 @@ export const GUIAS: Guia[] = [
         q: 'Quanto tempo dura um french crop?',
         a: 'De 3 a 4 semanas com a franja no lugar. Depois ela começa a cair nos olhos.',
       },
+      {
+        q: 'Qual a diferença entre french crop e corte César?',
+        a: 'Os dois têm a franja curta para a frente. No César, o cabelo fica em camadas curtas e parecidas na cabeça toda, com a franja reta; no french crop, o topo é mais comprido e picotado, e a lateral desce em taper ou degradê.',
+      },
       { q: 'Onde fazer french crop em Goiânia?', a: ONDE },
     ],
     links: [
       ['Low fade com foto', '/cortes/low-fade'],
       ['Serviço de corte e preço', '/servicos/corte'],
+      ['Corte para cabelo crespo e corte César', '/guias/corte-cabelo-crespo-masculino'],
       ['Corte curto com textura', '/guias/curto-com-textura'],
       ['Corte para quem tem entradas', '/guias/corte-masculino-para-entradas'],
       ['Qual corte combina com o seu rosto', '/guias/corte-para-cada-rosto'],
@@ -1361,7 +1376,7 @@ export const GUIAS: Guia[] = [
       {
         titulo: 'Para quem combina',
         paragrafos: [
-          'Fica melhor em cabelo cacheado e crespo, que segura volume em cima sem produto. Em liso fino, o topo tende a deitar e o contraste some.',
+          'Fica melhor em cabelo cacheado e crespo, que segura volume em cima sem produto. Em liso fino, o topo tende a deitar e o contraste some. O guia de corte para cabelo crespo mostra os outros cortes que funcionam nesse cabelo.',
           'É um corte que chama atenção. Quem prefere algo mais discreto costuma ficar mais feliz com o low taper, que mantém cabelo na lateral.',
         ],
       },
@@ -1425,6 +1440,7 @@ export const GUIAS: Guia[] = [
       ['Corte para cabelo cacheado', '/guias/corte-cabelo-cacheado-masculino'],
       ['Tendências de cortes para 2027', '/guias/tendencias-cortes-masculinos-2027'],
       ['Low taper', '/guias/low-taper'],
+      ['Corte para cabelo crespo', '/guias/corte-cabelo-crespo-masculino'],
     ],
   }),
 
@@ -1597,6 +1613,7 @@ export const GUIAS: Guia[] = [
         paragrafos: [
           'O cacho encolhe quando seca. Um centímetro cortado molhado pode virar três a menos depois de seco, e cada mecha encolhe diferente da outra. Por isso o barbeiro olha o cacho formado antes de decidir o comprimento.',
           'Desbastar demais com navalha ou tesoura de desbaste abre o cacho e deixa a ponta arrepiada. O volume se tira com camada, não arrancando fio por dentro.',
+          'No cabelo crespo, de espiral mais fechada, o encolhimento é ainda maior. O guia de corte para cabelo crespo trata dele e dos cortes que funcionam, do low fade ao corte César.',
         ],
       },
       {
@@ -1657,6 +1674,7 @@ export const GUIAS: Guia[] = [
       ['Corte masculino na tesoura', '/guias/corte-na-tesoura'],
       ['Wolf cut masculino', '/guias/wolf-cut-masculino'],
       ['Permanente masculino (a casa não faz)', '/guias/permanente-masculino'],
+      ['Corte para cabelo crespo', '/guias/corte-cabelo-crespo-masculino'],
     ],
   }),
 
@@ -1723,6 +1741,7 @@ export const GUIAS: Guia[] = [
         paragrafos: [
           'Quanto mais alto e mais perto da pele, mais o corte chama atenção e mais rápido ele cresce no olho: um skin fade alto pede retoque a cada 2 semanas; um taper baixo fica nítido por 2 a 3 semanas, e quem aceita que a transição cresça estica até 4 ou 5. O prazo de cada corte está no guia de quanto em quanto tempo cortar o cabelo.',
           'Rosto mais redondo ganha com o degradê mais alto, que afina a lateral; rosto mais fino fica melhor com low fade ou taper, que mantêm volume dos lados.',
+          'Em fio crespo ou grosso, o degradê raspado até a pele pode fazer o pelo da nuca encravar. O guia de pelo encravado na barba e na nuca explica por que e o que pedir na cadeira.',
           `Na Silverado todos saem pelo preço do corte, ${precoTexto(corte)}. A casa faz degradê, mas o forte é o corte que conversa com o topo: a transição pensada junto com a tesoura.`,
         ],
       },
@@ -1751,6 +1770,7 @@ export const GUIAS: Guia[] = [
       ['Low taper', '/guias/low-taper'],
       ['Jit fade', '/guias/jit-fade'],
       ['De quanto em quanto tempo cortar', '/guias/de-quanto-em-quanto-tempo-cortar-o-cabelo'],
+      ['Pelo encravado na barba e na nuca', '/guias/pelo-encravado-barba-e-nuca'],
     ],
   }),
 
@@ -2341,6 +2361,7 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'crew-cut-ivy-league-flat-top',
     publicado: '2026-12-31',
+    atualizado: '2027-01-01',
     titulo: 'Crew cut, Ivy League e flat top: os clássicos · Silverado',
     h1: 'Crew cut, Ivy League e flat top',
     descricao:
@@ -2383,6 +2404,7 @@ export const GUIAS: Guia[] = [
           'No flat top, as laterais e a nuca ficam curtas e o topo fica curto, em pé e cortado reto em cima, como uma plataforma. Segundo o verbete "Flattop" da Wikipedia em inglês, foi popular no começo e no meio do século 20, e nos anos 1950 era arrumado com a cera que os americanos chamavam de butch wax. Nos anos 1980, foi a versão mais usada do crew cut.',
           'O topo costuma ser feito na máquina, passada sobre o pente, e também à mão livre. Alguns barbeiros usam um pente largo, de cerca de 10 cm, feito para o flat top. Na versão dos militares americanos, chamada de horseshoe (ferradura), a lateral e a nuca são raspadas e sobra uma faixa curva de cabelo no topo.',
           'Pede retoque a cada 2 a 3 semanas: a linha reta do topo é a primeira coisa que sai do lugar.',
+          'Segundo o mesmo verbete, quem tem o fio bem grosso às vezes mantém o topo em pé sem produto. O guia de corte para cabelo crespo mostra o flat top ao lado dos outros cortes para esse cabelo.',
         ],
       },
       {
@@ -2430,6 +2452,7 @@ export const GUIAS: Guia[] = [
       ['Tipos de degradê', '/guias/tipos-de-degrade'],
       ['Qual pomada usar', '/guias/qual-pomada-usar'],
       ['História da barbearia', '/guias/historia-da-barbearia'],
+      ['Corte para cabelo crespo', '/guias/corte-cabelo-crespo-masculino'],
     ],
   }),
 
@@ -2552,6 +2575,7 @@ export const GUIAS: Guia[] = [
           'A barba cheia ocupa tudo o que cresce no rosto: bigode, queixo, bochecha e costeleta. É a definição do verbete "List of facial hair styles" da Wikipedia em inglês, que serve de base para os nomes deste guia. Ela pode ser curta, aparada rente, ou longa. A barba por fazer é o pelo que já aparece, mas ainda não cobre a pele.',
           'Entre as longas, a Garibaldi é a barba cheia que desce por igual abaixo do queixo, até cerca de 20 centímetros, e leva o nome de Giuseppe Garibaldi.',
           'O que muda a cara de qualquer barba cheia são duas linhas: a da bochecha, que pode ficar natural ou ser baixada, e a do pescoço. Esta fica cerca de dois dedos acima do pomo de adão, como explica o guia de barba desenhada; mais alta, parece um queixo postiço.',
+          'Para quem tem pelo encravado, a barba curta aparada costuma incomodar menos que o rosto raspado rente: deixar a barba crescer é a prevenção mais eficiente, como explica o guia de pelo encravado na barba e na nuca.',
         ],
       },
       {
@@ -2639,6 +2663,7 @@ export const GUIAS: Guia[] = [
       ['Barba desenhada na navalha', '/guias/barba-desenhada'],
       ['Barba falhada', '/guias/barba-falhada'],
       ['Óleo para barba e produtos', '/produtos'],
+      ['Pelo encravado na barba e na nuca', '/guias/pelo-encravado-barba-e-nuca'],
     ],
   }),
 
@@ -3141,6 +3166,7 @@ export const GUIAS: Guia[] = [
         paragrafos: [
           'Não. O fio que nunca foi cortado sai da pele com a ponta fina; depois de raspado, ele volta com a ponta reta, e por isso parece mais grosso e fica mais áspero ao toque. É a explicação do verbete "Shaving" da Wikipedia em inglês para o mito.',
           'Os estudos sobre o barbear, desde o de Mildred Trotter, de 1928, não encontraram mudança na espessura, na cor nem na velocidade de crescimento do fio. Raspar não faz a falha fechar.',
+          'Raspar rente tem outro efeito em quem tem o pelo crespo ou grosso: o fio pode voltar a entrar na pele e formar bolinhas. O guia de pelo encravado na barba e na nuca explica por que isso acontece e como barbear sem irritar.',
         ],
       },
       {
@@ -3188,6 +3214,7 @@ export const GUIAS: Guia[] = [
       ['Tipos de barba e de bigode', '/guias/tipos-de-barba'],
       ['Cabelo e barba brancos', '/guias/cabelo-branco-masculino'],
       ['Minoxidil, óleo e produtos', '/produtos'],
+      ['Pelo encravado na barba e na nuca', '/guias/pelo-encravado-barba-e-nuca'],
     ],
   }),
 
@@ -3609,6 +3636,213 @@ export const GUIAS: Guia[] = [
     ],
   }),
 
+  // Pelo encravado (rodada 23, 01/01/2027): nenhuma barbearia de Goiânia
+  // responde a busca, só portais de saúde. Fatos do MSD Manuals em português
+  // ("Pelos da barba encravados", Wendy S. Levinbook, revisão de abril de
+  // 2024) e dos verbetes "Pseudofolliculitis barbae" e "Acne keloidalis
+  // nuchae" da Wikipedia em inglês, conferidos em 01/01/2027. Sem nome de
+  // remédio nem dose, sem foto de pele, e sem afirmar toalha quente,
+  // navalhete nem produto pós-barba da casa (pendências do Lucas). A casa não
+  // trata pele: o texto manda ao dermatologista.
+
+  guia({
+    id: 'pelo-encravado-barba-e-nuca',
+    publicado: '2027-01-01',
+    titulo: 'Pelo encravado na barba e na nuca: o que fazer · Silverado',
+    h1: 'Pelo encravado na barba e na nuca',
+    descricao: `Pelo encravado na barba e na nuca depois do degradê: por que acontece, como barbear sem irritar e quando ir ao dermatologista. Barba ${precoTexto(barba)} em Goiânia.`,
+    lead: 'Pelo encravado, ou pseudofoliculite, é o fio raspado que cresce curvado e volta a entrar na pele, formando uma bolinha. É irritação do barbear, não infecção, e aparece mais em barba crespa ou grossa e na nuca depois do degradê rente.',
+    secoes: [
+      {
+        titulo: 'O que é',
+        paragrafos: [
+          'Segundo o MSD Manuals, manual médico com versão em português (revisão de abril de 2024), os pelos da barba encravados são fios que, depois de raspados, penetram de novo na pele ou se curvam embaixo dela. Cada um forma uma espinha pequena, um pouco dolorida, com o fio curvado no meio, quase invisível. A inflamação vem da irritação do barbear, e não de uma infecção de verdade.',
+          'O nome médico é pseudofoliculite da barba, descrita pela primeira vez em 1956, segundo o verbete "Pseudofolliculitis barbae" da Wikipedia em inglês. O fio muito curvado, crespo ou grosso, tende a fazer a volta e entrar de novo na pele, e o MSD Manuals diz que o problema aparece com mais frequência na barba e no pescoço de homens negros. Sem cuidado, pode deixar mancha e cicatriz.',
+        ],
+      },
+      {
+        titulo: 'Pelo encravado, irritação da lâmina e foliculite',
+        paragrafos: [
+          'São três coisas parecidas, com causas diferentes. A irritação da lâmina, que em inglês se chama razor burn, é a vermelhidão na pele logo depois de barbear: passa sozinha e não tem infecção. O pelo encravado também não é infecção, mas dura mais, porque o fio continua preso na pele.',
+          'A foliculite da barba é outra coisa: a inflamação do folículo causada por bactéria ou vírus, segundo o mesmo verbete. Como a causa é uma infecção, quem avalia e trata é o médico.',
+        ],
+      },
+      {
+        titulo: 'Na nuca, depois do degradê',
+        paragrafos: [
+          'O mesmo acontece no contorno de trás da cabeça. O verbete chama de pseudofoliculite da nuca: aparece na linha da nuca quando o fio curvo é cortado bem curto e volta a crescer para dentro da pele. São as bolinhas que alguns homens notam no contorno depois de um degradê que chega na pele ou da nuca raspada.',
+          'Segundo o verbete, as duas formas são frequentes entre militares negros nos Estados Unidos, a ponto de as Forças Armadas de lá terem protocolo próprio para elas. Sem tratamento, a da nuca pode virar acne queloidiana da nuca, com caroços duros e escuros, parecidos com queloide.',
+        ],
+      },
+      {
+        titulo: 'Como barbear sem irritar',
+        figuras: [LIVRES.aparelhoPincelCaneca],
+        paragrafos: [
+          'Para quem vai continuar barbeando, o MSD Manuals recomenda molhar bem a barba antes, passar a lâmina a favor do pelo, no sentido em que ele cresce, não raspar rente demais e não passar a lâmina várias vezes no mesmo lugar. O verbete acrescenta a lâmina afiada, trocada a cada barbear, e a barba amolecida antes com um pano quente e molhado ou no banho. O verbete "Acne keloidalis nuchae" fala ainda em não esticar a pele durante o barbear.',
+          'A prevenção mais eficiente, segundo as duas fontes, é deixar a barba crescer. Quem prefere o rosto limpo pode trocar a lâmina pela máquina no pente mais baixo: o verbete cita de 0,5 mm a 1 mm como o comprimento que evita o fio voltar para dentro da pele.',
+          'Arrancar o fio pela raiz não é recomendado, segundo o verbete. Soltar um pelo preso com agulha estéril é trabalho de profissional de saúde, segundo o MSD Manuals; em casa, nada de espremer a bolinha nem cavar com pinça.',
+        ],
+      },
+      {
+        titulo: 'Na cadeira',
+        paragrafos: [
+          'Se a pele costuma encravar, avise o barbeiro antes de começar e mostre onde. Na barba, dá para combinar o comprimento: aparada, com a navalha só nas linhas da bochecha e do pescoço, em vez de raspada rente no rosto todo.',
+          'No cabelo, quem tem bolinhas na nuca depois do degradê na pele pode pedir a transição terminando no pente mais curto da máquina, sem chegar na pele. O guia de tipos de degradê explica o skin fade e os outros acabamentos, e o do low taper mostra o degradê mais discreto, só na costeleta e na nuca.',
+        ],
+      },
+      {
+        titulo: 'Quando procurar o dermatologista',
+        paragrafos: [
+          'Segundo o MSD Manuals, o tratamento começa por parar de barbear e fazer compressas mornas várias vezes ao dia. Pelo verbete, na maior parte dos casos, ficar de três a quatro semanas sem raspar faz as lesões sumirem.',
+          'Procure o dermatologista quando a bolinha tem pus, dói, se espalha ou não melhora depois desse tempo sem raspar, quando ficam manchas escuras ou cicatriz e quando aparecem caroços duros na nuca. O médico avalia e pode indicar creme ou remédio conforme o caso.',
+        ],
+      },
+      {
+        titulo: 'Na Silverado',
+        paragrafos: [
+          `A barba custa ${precoTexto(barba)}: aparo, desenho no formato do rosto e acabamento com navalha aberta. Com o corte, sai ${precoTexto(corteBarba)}. O acabamento pezinho, que retoca o contorno da nuca entre um corte e outro, custa ${precoTexto(pezinho)}.`,
+          'A casa não trata pele. Pelo encravado que inflamou, com pus, dor ou mancha, é com o dermatologista.',
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        q: 'O que é pelo encravado na barba?',
+        a: 'É o fio raspado que cresce curvado e volta a entrar na pele, formando uma espinha pequena com o pelo preso no meio. O nome médico é pseudofoliculite da barba. Vem da irritação do barbear, e não de infecção, e é mais comum em quem tem o pelo crespo ou grosso.',
+      },
+      {
+        q: 'Por que aparecem bolinhas na nuca depois do degradê?',
+        a: 'Quando o fio curvo é cortado muito curto no contorno da nuca, ele pode crescer de volta para dentro da pele. O verbete "Pseudofolliculitis barbae" da Wikipedia em inglês chama isso de pseudofoliculite da nuca. A prevenção segue a da barba: não cortar rente demais.',
+      },
+      {
+        q: 'Fazer a barba a favor do pelo evita o encravado?',
+        a: 'Ajuda. O MSD Manuals recomenda molhar a barba antes, barbear no sentido em que o pelo cresce, não raspar rente demais e não repetir a passada no mesmo ponto. A prevenção mais eficiente, segundo o manual, é deixar a barba crescer.',
+      },
+      {
+        q: 'Quando procurar o dermatologista?',
+        a: 'Quando a bolinha tem pus, dói, se espalha ou não melhora com algumas semanas sem raspar, quando fica mancha ou cicatriz e quando surgem caroços duros na nuca. Barbearia não trata pele: o tratamento é com o médico.',
+      },
+      {
+        q: 'Onde fazer a barba em Goiânia quando o pelo encrava?',
+        a: `${ONDE} A barba, ${precoTexto(barba)}, é aparada, desenhada e terminada na navalha aberta, e quem tem a pele que encrava avisa antes de começar. A Barbearia Silverado não trata pele: pelo encravado inflamado é com o dermatologista.`,
+      },
+    ],
+    links: [
+      ['Serviço de barba e preço', '/servicos/barba'],
+      ['Corte + barba', '/servicos/corte-barba'],
+      ['Acabamento pezinho', '/servicos/pezinho'],
+      ['Skin fade com foto', '/cortes/skin-fade'],
+      ['Tipos de degradê', '/guias/tipos-de-degrade'],
+      ['Low taper', '/guias/low-taper'],
+      ['Barba desenhada na navalha', '/guias/barba-desenhada'],
+      ['Tipos de barba e de bigode', '/guias/tipos-de-barba'],
+      ['Barba falhada', '/guias/barba-falhada'],
+      ['Corte para cabelo crespo', '/guias/corte-cabelo-crespo-masculino'],
+    ],
+  }),
+
+  // Cabelo crespo (rodada 23, 01/01/2027): a busca só traz revistas e apps.
+  // Fatos dos verbetes "Kinky hair" (encolhimento; o César e o hi-top fade),
+  // "Caesar cut", "Flattop" e "Hi-top fade" da Wikipedia em inglês, conferidos
+  // em 01/01/2027; prazos de retoque só os do guia de quanto em quanto tempo
+  // cortar. Nada de tranças, dreads, twist nem nudred (pendência do Lucas) e
+  // nada de datas dos blogs sobre o César. As fotos da casa não entram aqui:
+  // o alt delas diz cacheado, e arquivo repetido não abre entrada no Google
+  // Imagens.
+
+  guia({
+    id: 'corte-cabelo-crespo-masculino',
+    publicado: '2027-01-01',
+    titulo: 'Cabelo crespo masculino: cortes e como pedir · Silverado',
+    h1: 'Corte para cabelo crespo masculino',
+    descricao: `Cortes para cabelo crespo masculino: low fade, taper, corte César, flat top e buzz cut, o encolhimento do fio e como pedir. Corte ${precoTexto(corte)} em Goiânia.`,
+    lead: `Cabelo crespo encolhe ao secar, então o comprimento do topo se decide no fio seco. As laterais saem em degradê ou taper, e o topo fica curto, texturizado ou com volume, conforme o corte. Na Silverado, qualquer modelo sai pelo preço do corte, ${precoTexto(corte)}.`,
+    secoes: [
+      {
+        titulo: 'Por que o crespo é diferente',
+        paragrafos: [
+          'O fio crespo forma espirais bem fechadas, de poucos milímetros de diâmetro. Esticado, ele tem um tamanho; enrolado, parece bem mais curto. Segundo o verbete "Kinky hair" (cabelo crespo) da Wikipedia em inglês, quanto mais fechada a curvatura, maior esse encolhimento, e ele aparece mais quando o cabelo está ou acabou de ficar molhado.',
+          'Por isso o barbeiro decide o comprimento do topo olhando o cabelo do jeito que ele fica no dia a dia, e não esticado. É a mesma lógica do guia de corte para cabelo cacheado, só que mais forte, porque no crespo a diferença entre o fio esticado e o enrolado é maior.',
+        ],
+      },
+      {
+        titulo: 'Cortes que funcionam',
+        paragrafos: [
+          'Low fade e low taper com o topo crespo: a transição baixa, na costeleta e na nuca, e o volume natural em cima. São os mais fáceis de manter, de 2 a 3 semanas com a transição nítida.',
+          'Mid fade com o topo curto e texturizado: a transição termina no meio da lateral e o topo fica mais baixo, com as espirais à mostra. Pede retoque a cada 2 a 3 semanas.',
+          'Corte César: o topo curto e quase por igual, com a franja reta para a frente. Tem seção própria logo abaixo.',
+          'Flat top: o topo em pé e cortado reto, como uma plataforma. Segundo o verbete "Flattop", o fio mais grosso às vezes segura a forma sem produto, e o retoque vem a cada 2 a 3 semanas. A versão com o topo bem alto e a lateral raspada ficou conhecida nos anos 1980 como hi-top fade, segundo o verbete "Hi-top fade". O guia de crew cut, Ivy League e flat top explica o corte.',
+          'Buzz cut: tudo curto na máquina, no mesmo pente ou com a lateral mais baixa. Qualquer centímetro aparece, então o retoque também fica entre 2 e 3 semanas.',
+          'Corte social: a lateral afinando em taper até a nuca e o topo um pouco mais comprido, modelado com a mão. O guia do taper clássico explica a nuca e a costeleta.',
+        ],
+      },
+      {
+        titulo: 'O corte César',
+        figuras: [LIVRES.bustoAugusto],
+        paragrafos: [
+          'Segundo o verbete "Caesar cut" da Wikipedia em inglês, o corte César tem a franja curta, cortada reta na horizontal, e o cabelo em camadas de 2 a 5 cm na cabeça toda. O nome vem do imperador romano Augusto, cujas imagens costumam mostrar o cabelo assim, e o corte entrou na moda entre homens e meninos do Ocidente nos anos 1980.',
+          'No crespo, ele fica curto e parecido em cima, com a franja marcada na frente, e a lateral pode ir por igual ou em degradê. O verbete "Kinky hair" conta que, nos Estados Unidos, o César tomou o lugar do hi-top fade, comum entre homens e meninos negros nos anos 1980.',
+          'O french crop parte da mesma franja para a frente, com o topo mais comprido e picotado: o guia dele mostra a diferença.',
+        ],
+      },
+      {
+        titulo: 'Contorno e nuca',
+        paragrafos: [
+          `No crespo, o contorno da testa, da costeleta e da nuca é o primeiro a mostrar que o corte cresceu. O acabamento pezinho retoca essa linha entre um corte e outro, por ${precoTexto(pezinho)}.`,
+          'Se aparecem bolinhas no contorno depois de um corte rente, pode ser pelo encravado, mais comum em fio crespo. O guia de pelo encravado na barba e na nuca explica por que acontece e quando procurar o dermatologista.',
+        ],
+      },
+      {
+        titulo: 'Como pedir',
+        paragrafos: [
+          'Leve uma foto do corte, de frente e de lado. Conte como o cabelo fica seco no dia a dia, se você modela com a mão, penteia ou deixa solto, e mostre na cabeça onde a lateral deve parar: na costeleta, no meio ou mais alto.',
+          'Diga também se quer o topo com volume ou curto e por igual. Se a nuca costuma encravar, avise antes.',
+        ],
+      },
+      {
+        titulo: 'Na Silverado',
+        paragrafos: [
+          `Qualquer um desses cortes sai pelo preço do corte, ${precoTexto(corte)}, com o contorno finalizado na navalha. Com a barba, ${precoTexto(corteBarba)}.`,
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        q: 'Qual o melhor corte para cabelo crespo masculino?',
+        a: 'Depende de quanto volume a pessoa quer em cima. Low fade e low taper mantêm o topo crespo e são os mais fáceis de manter; o mid fade e o corte César deixam o topo curto; o flat top deixa o topo em pé e reto; o buzz cut deixa tudo curto na máquina. Em todos, o comprimento do topo se decide no fio seco.',
+      },
+      {
+        q: 'Por que o cabelo crespo parece mais curto depois de seco?',
+        a: 'Porque o fio volta a se enrolar em espirais fechadas, e enrolado ele ocupa bem menos do que esticado. Segundo o verbete "Kinky hair" da Wikipedia em inglês, quanto mais fechada a curvatura, maior o encolhimento.',
+      },
+      {
+        q: 'O que é o corte César?',
+        a: 'É o corte com a franja curta, cortada reta na horizontal, e o cabelo em camadas de 2 a 5 cm na cabeça toda. Leva o nome do imperador romano Augusto, retratado com o cabelo assim, e virou moda no Ocidente nos anos 1980, segundo o verbete "Caesar cut" da Wikipedia em inglês.',
+      },
+      {
+        q: 'O degradê funciona em cabelo crespo?',
+        a: `Funciona, com o topo cheio ou curto: low fade, mid fade e jit fade ficam bem no crespo. O degradê que chega na pele pede retoque mais cedo e, em quem tem pelo encravado, pode irritar a nuca. Na Barbearia Silverado, qualquer degradê sai pelo preço do corte, ${precoTexto(corte)}.`,
+      },
+      {
+        q: 'Onde cortar cabelo crespo em Goiânia?',
+        a: `${ONDE} Qualquer corte para cabelo crespo, do low fade ao César, sai pelo preço do corte, ${precoTexto(corte)}.`,
+      },
+    ],
+    links: [
+      ['Low fade com foto', '/cortes/low-fade'],
+      ['Skin fade com foto', '/cortes/skin-fade'],
+      ['Corte para cabelo cacheado', '/guias/corte-cabelo-cacheado-masculino'],
+      ['French crop', '/guias/french-crop'],
+      ['Crew cut, Ivy League e flat top', '/guias/crew-cut-ivy-league-flat-top'],
+      ['Buzz cut', '/guias/buzz-cut'],
+      ['Taper clássico: nuca e costeleta', '/guias/taper-classico-nuca-e-costeleta'],
+      ['Pelo encravado na barba e na nuca', '/guias/pelo-encravado-barba-e-nuca'],
+      ['De quanto em quanto tempo cortar o cabelo', '/guias/de-quanto-em-quanto-tempo-cortar-o-cabelo'],
+      ['Acabamento pezinho', '/servicos/pezinho'],
+      ['Serviço de corte e preço', '/servicos/corte'],
+    ],
+  }),
+
 ]
 
 /**
@@ -3631,14 +3865,14 @@ export const RELACIONADOS_GUIA: Record<string, string[]> = {
   'cabelo-flow-masculino': ['como-deixar-o-cabelo-crescer', 'cabelo-longo-masculino', 'shag-masculino', 'mod-cut', 'qual-pomada-usar'],
   'mullet-moderno': ['wolf-cut-masculino', 'shag-masculino', 'tendencias-cortes-masculinos-2027', 'tipos-de-degrade', 'como-deixar-o-cabelo-crescer'],
   'side-part': ['cortes-classicos-masculinos', 'pompadour-masculino', 'low-taper', 'qual-pomada-usar', 'taper-classico-nuca-e-costeleta'],
-  'french-crop': ['curto-com-textura', 'low-taper', 'tipos-de-degrade', 'qual-pomada-usar', 'corte-para-cada-rosto'],
+  'french-crop': ['curto-com-textura', 'low-taper', 'tipos-de-degrade', 'corte-cabelo-crespo-masculino', 'corte-para-cada-rosto'],
   'undercut': ['tipos-de-degrade', 'pompadour-masculino', 'side-part', 'cortes-masculinos-por-decada', 'qual-pomada-usar'],
   'shag-masculino': ['wolf-cut-masculino', 'mod-cut', 'cabelo-flow-masculino', 'mullet-moderno', 'corte-na-tesoura'],
   'buzz-cut': ['crew-cut-ivy-league-flat-top', 'corte-masculino-para-entradas', 'tipos-de-degrade', 'micropigmentacao-capilar-masculina', 'cortes-classicos-masculinos'],
-  'jit-fade': ['tipos-de-degrade', 'corte-cabelo-cacheado-masculino', 'low-taper', 'buzz-cut', 'tendencias-cortes-masculinos-2027'],
+  'jit-fade': ['tipos-de-degrade', 'corte-cabelo-cacheado-masculino', 'low-taper', 'buzz-cut', 'corte-cabelo-crespo-masculino'],
   'mod-cut': ['shag-masculino', 'cabelo-flow-masculino', 'wolf-cut-masculino', 'como-deixar-o-cabelo-crescer', 'corte-na-tesoura'],
   'wolf-cut-masculino': ['shag-masculino', 'mullet-moderno', 'mod-cut', 'cabelo-flow-masculino', 'cabelo-longo-masculino'],
-  'corte-cabelo-cacheado-masculino': ['jit-fade', 'cabelo-longo-masculino', 'como-deixar-o-cabelo-crescer', 'selagem-botox-progressiva-masculina', 'permanente-masculino'],
+  'corte-cabelo-cacheado-masculino': ['jit-fade', 'cabelo-longo-masculino', 'como-deixar-o-cabelo-crescer', 'selagem-botox-progressiva-masculina', 'corte-cabelo-crespo-masculino'],
   'tipos-de-degrade': ['low-taper', 'jit-fade', 'undercut', 'corte-infantil-masculino', 'de-quanto-em-quanto-tempo-cortar-o-cabelo'],
   'como-deixar-o-cabelo-crescer': ['cabelo-longo-masculino', 'cabelo-flow-masculino', 'mod-cut', 'corte-cabelo-cacheado-masculino', 'de-quanto-em-quanto-tempo-cortar-o-cabelo'],
   'qual-pomada-usar': ['curto-com-textura', 'french-crop', 'side-part', 'pompadour-masculino', 'cabelo-flow-masculino'],
@@ -3649,17 +3883,19 @@ export const RELACIONADOS_GUIA: Record<string, string[]> = {
   'historia-da-barbearia': ['barbearia-classica', 'cortes-classicos-masculinos', 'pompadour-masculino', 'crew-cut-ivy-league-flat-top', 'cortes-masculinos-por-decada'],
   'crew-cut-ivy-league-flat-top': ['buzz-cut', 'cortes-classicos-masculinos', 'historia-da-barbearia', 'side-part', 'tipos-de-degrade'],
   'micropigmentacao-capilar-masculina': ['corte-masculino-para-entradas', 'transplante-capilar-e-corte', 'cabelo-branco-masculino', 'buzz-cut', 'crew-cut-ivy-league-flat-top'],
-  'tipos-de-barba': ['barba-desenhada', 'barba-falhada', 'cabelo-branco-masculino', 'corte-para-cada-rosto', 'barbearia-classica'],
+  'tipos-de-barba': ['barba-desenhada', 'barba-falhada', 'cabelo-branco-masculino', 'corte-para-cada-rosto', 'pelo-encravado-barba-e-nuca'],
   'de-quanto-em-quanto-tempo-cortar-o-cabelo': ['tipos-de-degrade', 'corte-infantil-masculino', 'cortes-classicos-masculinos', 'como-deixar-o-cabelo-crescer', 'low-taper'],
   'corte-masculino-para-entradas': ['buzz-cut', 'french-crop', 'transplante-capilar-e-corte', 'micropigmentacao-capilar-masculina', 'corte-para-cada-rosto'],
   'curto-com-textura': ['french-crop', 'low-taper', 'qual-pomada-usar', 'tipos-de-degrade', 'tendencias-cortes-masculinos-2027'],
   'cortes-masculinos-por-decada': ['cortes-classicos-masculinos', 'pompadour-masculino', 'crew-cut-ivy-league-flat-top', 'undercut', 'mullet-moderno'],
   'permanente-masculino': ['corte-cabelo-cacheado-masculino', 'selagem-botox-progressiva-masculina', 'nevou-platinado-masculino', 'curto-com-textura', 'cabelo-colorido-masculino'],
-  'barba-falhada': ['barba-desenhada', 'tipos-de-barba', 'cabelo-branco-masculino', 'barbearia-classica', 'qual-pomada-usar'],
+  'barba-falhada': ['barba-desenhada', 'tipos-de-barba', 'cabelo-branco-masculino', 'barbearia-classica', 'pelo-encravado-barba-e-nuca'],
   'corte-infantil-masculino': ['de-quanto-em-quanto-tempo-cortar-o-cabelo', 'tipos-de-degrade', 'corte-cabelo-cacheado-masculino', 'buzz-cut', 'curto-com-textura'],
   'transplante-capilar-e-corte': ['corte-masculino-para-entradas', 'micropigmentacao-capilar-masculina', 'buzz-cut', 'cabelo-branco-masculino', 'barba-falhada'],
   'taper-classico-nuca-e-costeleta': ['cortes-classicos-masculinos', 'side-part', 'low-taper', 'corte-na-tesoura', 'cortes-masculinos-por-decada'],
   'cabelo-colorido-masculino': ['nevou-platinado-masculino', 'cabelo-branco-masculino', 'permanente-masculino', 'selagem-botox-progressiva-masculina', 'micropigmentacao-capilar-masculina'],
+  'pelo-encravado-barba-e-nuca': ['barba-desenhada', 'barba-falhada', 'tipos-de-barba', 'tipos-de-degrade', 'corte-cabelo-crespo-masculino'],
+  'corte-cabelo-crespo-masculino': ['corte-cabelo-cacheado-masculino', 'french-crop', 'crew-cut-ivy-league-flat-top', 'jit-fade', 'pelo-encravado-barba-e-nuca'],
 }
 
 /**

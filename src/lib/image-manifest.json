@@ -7,6 +7,14 @@
     "aspect": 1.4535,
     "lqip": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAwCdASoUAA4APu1kq04ppaQiMAgBMB2JZQCdACHZrJtPp3msPgPoAP7nZ2F0ch4yvYIHHAiw1a55q00YB/wEiNid7ABwAAA="
   },
+  "aparelho-de-barbear-pincel-e-caneca-de-espuma": {
+    "widths": [
+      640,
+      1280
+    ],
+    "aspect": 1.2365,
+    "lqip": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACQAwCdASoUABAAPu1iqk2ppaQiMAgBMB2JQBdgA1ss8aW+G4wcAP7qtTBypq1qGugT27WPVHIsN8JGHseA99lTYL72xNRagqYkd6PZhEAAAA=="
+  },
   "autorretrato-van-dyck-girassol-1633": {
     "widths": [
       640,
@@ -71,6 +79,14 @@
     ],
     "aspect": 1.5,
     "lqip": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQBACdASoUAA0APu1iqU2ppaQiMAgBMB2JZQC+SCHhr+n5wMkWCKO/wAD+4yfk7unEkR8ZcI29LApc5iCsSNrr2hSjdBAA"
+  },
+  "corte-cesar-busto-de-augusto-gliptoteca-munique": {
+    "widths": [
+      640,
+      1280
+    ],
+    "aspect": 0.8889,
+    "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADQBACdASoUABcAPu1kp04ppaMiMBgMATAdiWcAyywPQtrwETDbIWeWeNRG0D/MAAD+4zlIOlV6kj6aZYGASiXofYKpKVLGlU3+CAYFez/cFdJEHUXEQC9ZMpVV/CAA"
   },
   "corte-degrade-v": {
     "widths": [

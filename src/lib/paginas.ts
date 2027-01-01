@@ -218,14 +218,16 @@ const G = {
   infantil: ['Corte de cabelo infantil masculino', '/guias/corte-infantil-masculino'],
   taper: ['Taper clássico: nuca e costeleta', '/guias/taper-classico-nuca-e-costeleta'],
   colorido: ['Cabelo colorido (a casa não faz)', '/guias/cabelo-colorido-masculino'],
+  encravado: ['Pelo encravado na barba e na nuca', '/guias/pelo-encravado-barba-e-nuca'],
+  crespo: ['Corte para cabelo crespo', '/guias/corte-cabelo-crespo-masculino'],
 } satisfies Record<string, [string, string]>
 
 /** Guias que tratam do assunto de cada serviço (só onde o guia fala dele). */
 const GUIAS_DO_SERVICO: Record<string, [string, string][]> = {
-  corte: [G.tesoura, G.taper, G.degrade, G.classicos, G.crew, G.intervalo, G.entradas, G.infantil],
-  barba: [G.falhada, G.tiposBarba, G.barba],
-  'corte-barba': [G.falhada, G.tiposBarba, G.barba, G.tesoura],
-  pezinho: [G.intervalo, G.taper, G.degrade, G.jit],
+  corte: [G.tesoura, G.taper, G.degrade, G.classicos, G.crew, G.intervalo, G.entradas, G.infantil, G.crespo],
+  barba: [G.falhada, G.tiposBarba, G.barba, G.encravado],
+  'corte-barba': [G.falhada, G.tiposBarba, G.barba, G.tesoura, G.encravado],
+  pezinho: [G.intervalo, G.taper, G.degrade, G.jit, G.encravado],
   'pintura-barba': [G.falhada, G.tiposBarba, G.branco, G.barba],
   'pintura-cabelo': [G.branco, G.colorido, G.micro],
   'pintura-barba-cabelo': [G.branco, G.barba, G.colorido],
@@ -237,9 +239,9 @@ const GUIAS_DO_SERVICO: Record<string, [string, string][]> = {
 /** Guia de cada corte: o assunto por extenso, para quem quer ler mais. */
 const GUIAS_DO_CORTE: Record<string, [string, string][]> = {
   degrade: [G.degrade],
-  'low-fade': [G.degrade, G.lowTaper],
+  'low-fade': [G.degrade, G.lowTaper, G.crespo],
   'mid-fade': [G.degrade],
-  'skin-fade': [G.degrade],
+  'skin-fade': [G.degrade, G.crespo, G.encravado],
   'degrade-v': [G.degrade],
   mullet: [G.mullet, G.decada],
   social: [G.sidePart, G.taper, G.classicos],

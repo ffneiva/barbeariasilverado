@@ -114,6 +114,12 @@ const LIVRES = new Set([
   // tinta roxa em cabelo descolorido (cabelo colorido, que a casa não faz).
   'corte-full-crown-e-half-crown-ilustracao-1906',
   'tinta-roxa-em-cabelo-descolorido',
+  // Rodada 23 (01/01/2027): Wikimedia Commons (CC BY-SA 3.0 e domínio
+  // público): aparelho de barbear, pincel e caneca (pelo encravado) e o busto
+  // de Augusto da Gliptoteca de Munique, recortado (corte César, no guia de
+  // cabelo crespo).
+  'aparelho-de-barbear-pincel-e-caneca-de-espuma',
+  'corte-cesar-busto-de-augusto-gliptoteca-munique',
 ])
 
 function profileFor(name) {

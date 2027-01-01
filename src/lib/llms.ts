@@ -103,6 +103,9 @@ const PERGUNTAS_ASSISTENTES: Pergunta[] = [
     q: 'A Silverado faz cabelo colorido ou cor fantasia?',
     a: `${GUIAS.find((g) => g.id === 'cabelo-colorido-masculino')!.perguntas[0].a} Mais em ${U}/guias/cabelo-colorido-masculino.`,
   },
+  // Rodada 23 (01/01/2027): pelo encravado na barba e na nuca e corte para
+  // cabelo crespo, que na busca só têm portais de saúde e revistas.
+  ...['pelo-encravado-barba-e-nuca', 'corte-cabelo-crespo-masculino'].map(ondeDoGuia),
   {
     q: 'Quanto custa um corte de cabelo masculino em Goiânia?',
     a: `Na ${BUSINESS.name}, no ${BUSINESS.address.district}, em ${BUSINESS.address.city}, o corte custa ${precoTexto(servico('corte'))}, qualquer que seja o modelo; a barba, ${precoTexto(servico('barba'))}; corte e barba juntos, ${precoTexto(servico('corte-barba'))}; e o acabamento pezinho, ${precoTexto(servico('pezinho'))}. A tabela completa está em ${U}/servicos.`,

@@ -16,3 +16,12 @@ export function sem(efeito: string): boolean {
   if (typeof window === 'undefined') return false
   return (new URLSearchParams(window.location.search).get('sem') ?? '').split(',').includes(efeito)
 }
+
+/**
+ * "R$ 47" sem quebra de linha entre o "R$" e o número, só no desenho da
+ * página: FAQPage, llms e JSON-LD continuam com espaço comum. Replace por
+ * função, nunca por string com "$" (rodada 5: o "$&" colava o #root no HTML).
+ * Rodada 18: também nas respostas do FAQ da home e das listas de perguntas
+ * ("R$ 45" quebrava no celular na resposta dos produtos).
+ */
+export const precoSemQuebra = (texto: string) => texto.replace(/R\$ (?=\d)/g, () => 'R$\u00a0')

@@ -76,6 +76,15 @@ function ids(no, achados = new Set()) {
   return achados
 }
 
+/**
+ * Rodada 18: primeira pessoa numa resposta ("Fazemos", "Vendemos", "a gente
+ * encaixa"). Citada sozinha por uma IA, ela não diz que casa é. "muita gente"
+ * não conta.
+ */
+function primeiraPessoa(texto) {
+  return texto.match(/\b(Fazemos|Vendemos|não fazemos)\b/)?.[0] ?? texto.match(/(?<!muita )\b[Aa] gente\b/)?.[0] ?? null
+}
+
 for (const arquivo of htmls(DIST)) {
   const rel = path.relative(DIST, arquivo).replaceAll('\\', '/')
   const html = readFileSync(arquivo, 'utf8')
@@ -264,7 +273,12 @@ for (const arquivo of htmls(DIST)) {
     // Google para dados estruturados: só marcar o que a pessoa vê).
     for (const no of [dado, ...(dado['@graph'] ?? [])])
       if (no?.['@type'] === 'FAQPage')
-        for (const q of no.mainEntity ?? []) perguntasMarcadas.push(q.name)
+        for (const q of no.mainEntity ?? []) {
+          perguntasMarcadas.push(q.name)
+          // Rodada 18: resposta citável sozinha, em terceira pessoa.
+          const primeira = primeiraPessoa(q.acceptedAnswer?.text ?? '')
+          if (primeira) falha(`FAQPage: a resposta de "${q.name}" diz "${primeira}" (escrever em terceira pessoa, com o nome da casa)`)
+        }
     // ImageObject: o arquivo tem de existir e estar no sitemap de imagens.
     const visitar = (no) => {
       if (Array.isArray(no)) return no.forEach(visitar)
@@ -312,6 +326,10 @@ for (const arquivo of htmls(DIST)) {
       if (!site?.name || !Array.isArray(site.alternateName) || !site.alternateName.length) falha('WebSite da home sem name ou alternateName')
       else if (site.name !== negocio?.name || JSON.stringify(site.alternateName) !== JSON.stringify(negocio?.alternateName))
         falha('WebSite da home com name ou alternateName diferente do HairSalon')
+      // Rodada 18: o url da entidade e do site é a canônica da home, com a barra.
+      const canonica = cabeca.match(/<link rel="canonical" href="([^"]+)"/)?.[1]
+      for (const [tipo, no] of [['WebSite', site], ['HairSalon', negocio]])
+        if (no && no.url !== canonica) falha(`${tipo} da home com url "${no.url}", diferente da canônica "${canonica}"`)
     }
     const existentes = ids(dado)
     for (const ref of referencias(dado))
@@ -340,6 +358,26 @@ if (!llms) erros.push('llms.txt não foi gerado')
 for (const f of ['llms.txt', 'llms-full.txt'])
   if (existsSync(path.join(DIST, f)) && /poucos minutos d/i.test(readFileSync(path.join(DIST, f), 'utf8')))
     erros.push(`${f}: "a poucos minutos de..." (use as distâncias de DISTANCIAS)`)
+// Rodada 18: nada de primeira pessoa nos llms; no llms-full, a casa primeiro
+// e os guias no fim (quem corta o arquivo não perde as perguntas da casa),
+// sem título de pergunta repetido nem a pergunta de criança duas vezes.
+const llmsFull = existsSync(path.join(DIST, 'llms-full.txt')) ? readFileSync(path.join(DIST, 'llms-full.txt'), 'utf8') : ''
+for (const [f, texto] of [['llms.txt', llms], ['llms-full.txt', llmsFull]]) {
+  const primeira = primeiraPessoa(texto)
+  if (primeira) erros.push(`${f}: diz "${primeira}" (escrever em terceira pessoa, com o nome da casa)`)
+}
+if (llmsFull) {
+  const secoes = [...llmsFull.matchAll(/^## (.+)$/gm)].map((m) => m[1])
+  const iPerguntas = secoes.indexOf('Perguntas frequentes')
+  const iGuias = secoes.indexOf('Guias')
+  if (iPerguntas < 0 || iGuias < 0 || iPerguntas > iGuias) erros.push('llms-full.txt: "## Perguntas frequentes" tem de vir antes de "## Guias"')
+  if (iGuias !== secoes.length - 1) erros.push(`llms-full.txt: "## Guias" tem de ser a última seção (veio ${secoes.slice(iGuias + 1).join(', ')} depois)`)
+  const titulos = [...llmsFull.matchAll(/^### (.+)$/gm)].map((m) => m[1])
+  const repetidos = [...new Set(titulos.filter((t, i) => titulos.indexOf(t) !== i))]
+  if (repetidos.length) erros.push(`llms-full.txt: "### " repetido: ${repetidos.join(' | ')}`)
+  const crianca = titulos.filter((t) => /atende(m)? criança/i.test(t))
+  if (crianca.length > 1) erros.push(`llms-full.txt: a pergunta de criança aparece ${crianca.length} vezes: ${crianca.join(' | ')}`)
+}
 const assistentes = llms.split('## Perguntas frequentes a assistentes')[1]?.split('\n## ')[0] ?? ''
 if (llms && !assistentes) erros.push('llms.txt sem a seção "Perguntas frequentes a assistentes"')
 for (const bloco of assistentes.split('\n### ').slice(1)) {

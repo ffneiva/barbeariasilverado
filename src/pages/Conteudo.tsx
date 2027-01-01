@@ -22,7 +22,7 @@ import {
   type Pergunta,
   precoTexto,
 } from '@/lib/paginas'
-import { cn } from '@/lib/utils'
+import { cn, precoSemQuebra } from '@/lib/utils'
 
 /**
  * "R$" e o número na mesma linha no lead (no celular o "47" caía sozinho na
@@ -31,8 +31,8 @@ import { cn } from '@/lib/utils'
  * com "$" (rodada 5: o "$&" colava o #root no HTML). Rodada 10 de SEO.
  * Rodada 16: também nos parágrafos dos guias ("R$ 47" quebrava no corpo do
  * guia do permanente no celular).
+ * Rodada 18: o helper foi para src/lib/utils.ts (o FAQ da home usa também).
  */
-const precoSemQuebra = (texto: string) => texto.replace(/R\$ (?=\d)/g, () => 'R$\u00a0')
 
 /**
  * As páginas de conteúdo: serviços, cortes e perguntas frequentes.
@@ -60,7 +60,7 @@ function Respostas({ itens, titulo = 'Perguntas frequentes' }: { itens: Pergunta
           {itens.map((p) => (
             <div key={p.q} className="grid gap-2 py-6 sm:grid-cols-[0.9fr_1.1fr] sm:gap-10">
               <dt className="text-base font-medium text-steel-100 sm:text-lg">{p.q}</dt>
-              <dd className="text-sm leading-relaxed text-steel-400 sm:text-base">{p.a}</dd>
+              <dd className="text-sm leading-relaxed text-steel-400 sm:text-base">{precoSemQuebra(p.a)}</dd>
             </div>
           ))}
         </dl>

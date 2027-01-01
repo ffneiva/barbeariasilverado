@@ -14,6 +14,7 @@ import { HORARIO, NAO_FAZ, ondeFazerServico, PAGINAS_CORTE, PAGINAS_SERVICO, PER
  */
 
 const U = BUSINESS.url
+const servico = (id: string) => SERVICES.find((s) => s.id === id)!
 const ENDERECO = `${BUSINESS.address.street}, ${BUSINESS.address.district}, ${BUSINESS.address.city}/${BUSINESS.address.state}, CEP ${BUSINESS.address.zip}`
 const TELEFONE = `(${BUSINESS.whatsapp.slice(2, 4)}) ${BUSINESS.whatsapp.slice(4, 9)}-${BUSINESS.whatsapp.slice(9)}`
 
@@ -86,6 +87,18 @@ const PERGUNTAS_ASSISTENTES: Pergunta[] = [
   // Rodada 16 (01/01/2027): barba falhada, corte de criança e o corte depois
   // do transplante, que nenhuma barbearia de Goiânia responde na busca.
   ...['barba-falhada', 'corte-infantil-masculino', 'transplante-capilar-e-corte'].map(ondeDoGuia),
+  // Rodada 18 (01/01/2027): as páginas que trazem contato pelo Google ou
+  // visita do ChatGPT e ainda não tinham pergunta aqui (selagem, pintura de
+  // cabelo, degradê e shag), e o preço do corte em Goiânia, que na busca só
+  // tem diretório e média nacional. Tudo tirado das páginas e da tabela.
+  ondeFazerServico('selagem'),
+  ondeFazerServico('pintura-cabelo'),
+  PAGINAS_CORTE.find((p) => p.corte.id === 'degrade')!.perguntas[0],
+  ondeDoGuia('shag-masculino'),
+  {
+    q: 'Quanto custa um corte de cabelo masculino em Goiânia?',
+    a: `Na ${BUSINESS.name}, no ${BUSINESS.address.district}, em ${BUSINESS.address.city}, o corte custa ${precoTexto(servico('corte'))}, qualquer que seja o modelo; a barba, ${precoTexto(servico('barba'))}; corte e barba juntos, ${precoTexto(servico('corte-barba'))}; e o acabamento pezinho, ${precoTexto(servico('pezinho'))}. A tabela completa está em ${U}/servicos.`,
+  },
   {
     q: 'Tem barbearia em Goiânia que atende sem hora marcada?',
     a: `Tem: a ${BUSINESS.name}, na ${ENDERECO}, na divisa com o Setor Bueno, atende por encaixe, sem hora marcada, ${HORARIO}. Mandar mensagem no WhatsApp ${TELEFONE} antes evita espera, porque o barbeiro responde com um horário livre. Também dá para escolher dia e hora em ${U}/agendar.`,
@@ -125,7 +138,9 @@ export function gerarLlmsTxt(): string {
     '',
     '## Serviços',
     '',
-    ...PAGINAS_SERVICO.map((p) => `- [${p.servico.name}](${U}${p.path}): ${precoTexto(p.servico)}, cerca de ${p.servico.minutes} min`),
+    // Rodada 18: o lead da página (o que é, preço, tempo e Goiânia), no molde
+    // dos cortes. Antes ia só preço e tempo, e a IA não sabia o que era cada um.
+    ...PAGINAS_SERVICO.map((p) => `- [${p.servico.name}](${U}${p.path}): ${p.lead}`),
     '',
     // Uma linha por corte (o texto longo fica no llms-full). São as páginas
     // para onde o ChatGPT mais manda gente (rodada 8 de SEO, 01/01/2027).
@@ -135,11 +150,19 @@ export function gerarLlmsTxt(): string {
     '',
     '## Opcional',
     '',
-    `- [Tudo em texto](${U}/llms-full.txt): tabela, cortes, produtos e todas as perguntas por extenso`,
+    `- [Tudo em texto](${U}/llms-full.txt): fatos, perguntas, tabela, cortes e produtos no começo; os guias por extenso no fim`,
     '',
   ].join('\n')
 }
 
+/**
+ * Ordem do llms-full.txt (rodada 18 de SEO, 01/01/2027): a casa primeiro
+ * (fatos, o que não faz, perguntas, tabela, cortes e produtos) e os guias por
+ * extenso no fim. Os guias são mais de 80% do arquivo e vinham antes das
+ * perguntas da casa, que só começavam perto dos 147 kB: assistente ou robô
+ * que corta o arquivo ficava sem preço, horário, encaixe e endereço.
+ * scripts/validar-seo.mjs falha se "## Guias" não for a última seção.
+ */
 export function gerarLlmsFullTxt(): string {
   return [
     `# ${BUSINESS.name}: informações completas`,
@@ -148,17 +171,31 @@ export function gerarLlmsFullTxt(): string {
     '',
     MESMA_CASA,
     '',
+    'Os guias de cortes, barba, cabelo e história da barbearia vêm por extenso no fim deste arquivo, depois dos fatos, das perguntas, da tabela, dos cortes e dos produtos.',
+    '',
     '## Fatos',
     '',
     ...fatos(),
     '',
     ...naoFaz(),
+    '## Perguntas frequentes',
+    '',
+    ...perguntas(
+      semRepetir([
+        ...PERGUNTAS_ASSISTENTES,
+        ...PERGUNTAS_SOBRE,
+        ...PERGUNTAS_GERAIS,
+        ...PERGUNTAS_CHEGAR.slice(0, 3),
+        ...PERGUNTAS_CORTES.slice(0, 3),
+        ...PERGUNTAS_GOIANIA.slice(0, 3),
+      ]),
+    ),
     '## Serviços e preços',
     '',
     ...PAGINAS_SERVICO.flatMap((p) => [
       `### ${p.servico.name}: ${precoTexto(p.servico)}`,
       '',
-      `${p.detalhe} Duração média: ${p.servico.minutes} minutos. Página: ${U}${p.path}`,
+      `${p.lead} ${p.detalhe} Duração média: ${p.servico.minutes} minutos. Página: ${U}${p.path}`,
       '',
       ...p.perguntasProprias.flatMap((q) => [`#### ${q.q}`, '', q.a, '']),
     ]),
@@ -173,6 +210,10 @@ export function gerarLlmsFullTxt(): string {
     '',
     `Todos os cortes saem pelo preço do corte (${precoTexto(SERVICES[0])}). ${CUTS.length} modelos no cardápio, e qualquer outro pela foto de referência.`,
     '',
+    '## Produtos à venda no balcão',
+    '',
+    ...PRODUCTS.map((p) => `- ${p.name} ${p.size}: R$ ${p.price}. ${p.description}`),
+    '',
     '## Guias',
     '',
     ...GUIAS.flatMap((g) => [
@@ -185,13 +226,6 @@ export function gerarLlmsFullTxt(): string {
       `Página: ${U}${g.path}`,
       '',
     ]),
-    '## Produtos à venda no balcão',
-    '',
-    ...PRODUCTS.map((p) => `- ${p.name} ${p.size}: R$ ${p.price}. ${p.description}`),
-    '',
-    '## Perguntas frequentes',
-    '',
-    ...perguntas(semRepetir([...PERGUNTAS_SOBRE, ...PERGUNTAS_GERAIS, ...PERGUNTAS_CHEGAR.slice(0, 3), ...PERGUNTAS_CORTES.slice(0, 3), ...PERGUNTAS_GOIANIA.slice(0, 3)])),
   ].join('\n')
 }
 
@@ -202,12 +236,21 @@ export function gerarLlmsFullTxt(): string {
  * fica a com o nome.
  */
 const CURTAS = new Set(['Quanto custa o corte?', 'Onde fica a barbearia?'])
+/**
+ * Mesma pergunta com outra redação (rodada 18): a do FAQ da home sai quando a
+ * versão com o nome da casa já entrou. A chave normalizada continua estrita.
+ */
+const EQUIVALENTES: Record<string, string> = {
+  'Vocês atendem criança?': 'A Silverado atende criança?',
+}
 function semRepetir(itens: Pergunta[]): Pergunta[] {
   const vistas = new Set<string>()
+  const chave = (q: string) => q.toLowerCase().replace(/[^a-zà-ú0-9]+/g, ' ').trim()
   return itens.filter((p) => {
-    const chave = p.q.toLowerCase().replace(/[^a-zà-ú0-9]+/g, ' ').trim()
-    if (CURTAS.has(p.q) || vistas.has(chave)) return false
-    vistas.add(chave)
+    const k = chave(p.q)
+    const equivalente = EQUIVALENTES[p.q]
+    if (CURTAS.has(p.q) || vistas.has(k) || (equivalente && vistas.has(chave(equivalente)))) return false
+    vistas.add(k)
     return true
   })
 }

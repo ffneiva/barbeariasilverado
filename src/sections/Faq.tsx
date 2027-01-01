@@ -3,7 +3,7 @@ import { Plus } from 'lucide-react'
 import { Section, SectionHeading } from '@/components/SectionHeading'
 import { Reveal } from '@/components/Reveal'
 import { FAQ, whatsappUrl } from '@/lib/business'
-import { cn } from '@/lib/utils'
+import { cn, precoSemQuebra } from '@/lib/utils'
 
 /**
  * Acordeão de dúvidas.
@@ -77,7 +77,7 @@ export function Faq() {
                   style={{ gridTemplateRows: open ? '1fr' : '0fr' }}
                 >
                   <div className="overflow-hidden">
-                    <p className="pr-12 pb-6 text-sm leading-relaxed text-steel-400">{item.a}</p>
+                    <p className="pr-12 pb-6 text-sm leading-relaxed text-steel-400">{precoSemQuebra(item.a)}</p>
                   </div>
                 </div>
               </li>

@@ -496,6 +496,25 @@ export const GOOGLE_PERFIL_KG = 'https://www.google.com/search?kgmid=/g/11zc0mcw
 export const DISTANCIAS =
   'Pela rota de carro no mapa (OpenStreetMap), a barbearia fica a cerca de 1 km do centro do Setor Bueno, 3 km da Nova Suíça, 4 km do Setor Oeste e do Parque Amazônia e 5 km do Setor Marista.'
 
+/** Preço de tabela em texto ("R$ 47"), para o FAQ não ter um segundo preço. */
+const reaisServico = (id: string) => `R$ ${SERVICES.find((s) => s.id === id)!.price}`
+const reaisProduto = (id: string) => `R$ ${PRODUCTS.find((p) => p.id === id)!.price}`
+const minutosDe = (id: string) => SERVICES.find((s) => s.id === id)!.minutes
+/** 70 -> "1h10" */
+const horas = (min: number) => `${Math.floor(min / 60)}h${String(min % 60).padStart(2, '0')}`
+const PINTURA_CADA =
+  reaisServico('pintura-barba') === reaisServico('pintura-cabelo')
+    ? `${reaisServico('pintura-barba')} cada uma`
+    : `${reaisServico('pintura-barba')} a de barba e ${reaisServico('pintura-cabelo')} a de cabelo`
+
+/**
+ * Rodada 18 de SEO (01/01/2027): toda resposta em terceira pessoa, com o nome
+ * da casa. Elas vão no FAQPage da home e de /perguntas-frequentes e no
+ * llms-full.txt, e um assistente cita a resposta sozinha, sem a pergunta nem
+ * a página: "Vendemos." ou "a gente encaixa" não dizem que casa é.
+ * scripts/validar-seo.mjs falha com "Fazemos", "Vendemos", "não fazemos" ou
+ * "a gente" numa resposta de FAQPage ou nos llms.
+ */
 export const FAQ = [
   {
     q: 'Preciso agendar ou posso chegar sem hora marcada?',
@@ -503,15 +522,15 @@ export const FAQ = [
   },
   {
     q: 'Quais formas de pagamento vocês aceitam?',
-    a: 'Pix, dinheiro e cartões de débito e crédito.',
+    a: 'A Barbearia Silverado aceita Pix, dinheiro e cartões de débito e de crédito.',
   },
   {
     q: 'Não sei explicar o corte que eu quero. Tem problema?',
-    a: 'Nenhum. Traga uma foto de referência, ou nem isso. A gente olha o formato do seu rosto, o seu tipo de cabelo e quanto você quer manter, e sugere o que combina.',
+    a: 'Nenhum. Na Barbearia Silverado dá para trazer uma foto de referência, ou nem isso: o barbeiro olha o formato do rosto, o tipo de cabelo e quanto você quer manter, e sugere o que combina.',
   },
   {
-    q: 'Quanto tempo demora?',
-    a: 'Um corte leva cerca de 40 minutos. Corte com barba fica em torno de 1h10, porque os dois terminam no acabamento com navalha.',
+    q: 'Quanto tempo demora o corte na Barbearia Silverado?',
+    a: `Um corte leva cerca de ${minutosDe('corte')} minutos, e corte com barba, cerca de ${minutosDe('corte-barba')} minutos (${horas(minutosDe('corte-barba'))}), porque os dois terminam no acabamento com navalha.`,
   },
   {
     q: 'Vocês atendem criança?',
@@ -519,11 +538,11 @@ export const FAQ = [
   },
   {
     q: 'E se eu precisar remarcar?',
-    a: 'Avise pelo WhatsApp assim que souber e a gente encaixa você em outro horário.',
+    a: `É só avisar a Barbearia Silverado pelo WhatsApp ${BUSINESS.phoneDisplay} assim que souber, e o barbeiro encaixa você em outro horário.`,
   },
   {
     q: 'Vocês fazem pigmentação?',
-    a: 'Fazemos pintura de barba e de cabelo: tinta que cobre o branco e fecha as falhas. R$ 25 cada uma, ou R$ 40 as duas na mesma sessão. O que não fazemos é o pó que disfarça o degradê: aqui o degradê sai com o efeito natural, sem nada por cima.',
+    a: `A Barbearia Silverado faz pintura de barba e de cabelo: tinta que cobre o branco e fecha as falhas. ${PINTURA_CADA}, ou ${reaisServico('pintura-barba-cabelo')} as duas na mesma sessão. O que a casa não faz é o pó que disfarça o degradê: na Silverado o degradê sai com o efeito natural, sem nada por cima.`,
   },
   {
     q: 'Vocês trabalham com plano ou mensalidade?',
@@ -543,15 +562,15 @@ export const FAQ = [
   },
   {
     q: 'Quanto custa o corte?',
-    a: 'O corte de cabelo sai R$ 47 e o corte com barba, R$ 80. A tabela completa, com o preço de cada serviço, está em barbeariasilverado.com.br/servicos.',
+    a: `Na Barbearia Silverado, o corte de cabelo sai ${reaisServico('corte')} e o corte com barba, ${reaisServico('corte-barba')}. A tabela completa, com o preço de cada serviço, está em barbeariasilverado.com.br/servicos.`,
   },
   {
     q: 'Vocês fazem os cortes da moda, como mullet, flow e side part?',
-    a: 'Fazem, pelo mesmo preço do corte. Como esses cortes pedem camada e comprimento, saem na tesoura, que é o forte da casa. O guia de tendências explica cada um: barbeariasilverado.com.br/guias/tendencias-cortes-masculinos-2027.',
+    a: `A Barbearia Silverado faz, pelo mesmo preço do corte (${reaisServico('corte')}). Como esses cortes pedem camada e comprimento, saem na tesoura, que é o forte da casa. O guia de tendências explica cada um: barbeariasilverado.com.br/guias/tendencias-cortes-masculinos-2027.`,
   },
   {
     q: 'Vocês vendem os produtos usados no atendimento?',
-    a: 'Vendemos. Pomada Vision (R$ 30), Pomada Infinity (R$ 45 ou R$ 80), óleo para barba Classe A (R$ 40), minoxidil manipulado (R$ 90) e derma roller (R$ 45). A lista completa está na página de produtos: barbeariasilverado.com.br/produtos.',
+    a: `Sim. A Barbearia Silverado vende no balcão a Pomada Vision (${reaisProduto('pomada-vision')}), a Pomada Infinity (${reaisProduto('pomada-infinity-80')} ou ${reaisProduto('pomada-infinity-160')}), o óleo para barba Classe A (${reaisProduto('oleo-classe-a')}), o minoxidil manipulado (${reaisProduto('minoxidil')}) e o derma roller (${reaisProduto('derma-roller')}). A lista completa está em barbeariasilverado.com.br/produtos.`,
   },
 ]
 

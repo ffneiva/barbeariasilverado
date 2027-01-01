@@ -423,7 +423,8 @@ export function buildJsonLd(caminho = '/') {
         employee: BARBEIRO,
         slogan: BUSINESS.tagline,
         description: BUSINESS.description,
-        url: BUSINESS.url,
+        // Rodada 18: igual à canônica da home (com a barra), como os @id.
+        url: `${BUSINESS.url}/`,
         // E.164 legível: +55 62 99857-5858.
         telephone: `+${BUSINESS.whatsapp.slice(0, 2)} ${BUSINESS.whatsapp.slice(2, 4)} ${BUSINESS.whatsapp.slice(4, 9)}-${BUSINESS.whatsapp.slice(9)}`,
         email: BUSINESS.email,
@@ -517,7 +518,7 @@ export function buildJsonLd(caminho = '/') {
       {
         '@type': 'WebSite',
         '@id': `${BUSINESS.url}/#site`,
-        url: BUSINESS.url,
+        url: `${BUSINESS.url}/`,
         name: BUSINESS.name,
         // Rodada 17: o Google monta o nome do site no resultado pelo WebSite
         // (name e alternateName). Os mesmos nomes do HairSalon, sem nome novo.

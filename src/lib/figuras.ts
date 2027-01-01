@@ -314,4 +314,31 @@ export const LIVRES = {
     licenca: { nome: 'CC BY 2.0', url: 'https://creativecommons.org/licenses/by/2.0/' },
     fonte: 'https://commons.wikimedia.org/wiki/File:Tinting_Brush_for_Dying_Hair.jpg',
   },
+  // Rodada 20 (01/01/2027): Wikimedia Commons. A ilustração de 1906 é de um
+  // manual de escola de barbeiros (desenho, sem pessoa real), recortada em
+  // cima para tirar o cabeçalho das páginas. A foto da tinta roxa não tem
+  // rosto nem marca (só cabelo descolorido e a mão de luva), recortada no
+  // trecho da tinta.
+  fullCrownHalfCrown: {
+    imagem: 'corte-full-crown-e-half-crown-ilustracao-1906',
+    alt: 'Duas ilustrações antigas de perfil de homem de bigode: à esquerda, a lateral e a nuca curtas na máquina até perto do alto da cabeça; à direita, a máquina só na parte de baixo e o cabelo mais comprido em cima da orelha',
+    legenda:
+      'Ilustrações de um manual de instrução da Robinson System of Barber Colleges, rede de escolas de barbeiros, de 1906: à esquerda, o corte na máquina, chamado "full crown", com a lateral curta quase até o alto da cabeça; à direita, o "half crown", em que a máquina sai do cabelo no meio do caminho. Domínio público, recortada, via Wikimedia Commons.',
+    casa: false,
+    autor: 'Robinson System of Barber Colleges',
+    credito: 'Robinson System of Barber Colleges (1906), domínio público, recortada, via Wikimedia Commons',
+    licenca: DOMINIO_PUBLICO,
+    fonte: 'https://commons.wikimedia.org/wiki/File:Half_vs_full_crown.png',
+  },
+  tintaRoxa: {
+    imagem: 'tinta-roxa-em-cabelo-descolorido',
+    alt: 'Mão de luva segurando mechas de cabelo loiro descolorido, com dois pontos de tinta roxa escura passados no meio dos fios',
+    legenda:
+      'Tinta roxa passada no cabelo já descolorido e seco, com a mão de luva. O fundo amarelado do fio clareado aparece em volta da tinta: quando a descoloração não clareia o bastante, esse fundo pode sujar a cor, principalmente o rosa, o azul e o verde. Foto: WhatamIdoing, CC BY-SA 4.0, recortada, via Wikimedia Commons.',
+    casa: false,
+    autor: 'WhatamIdoing',
+    credito: 'WhatamIdoing, CC BY-SA 4.0, recortada, via Wikimedia Commons',
+    licenca: { nome: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+    fonte: 'https://commons.wikimedia.org/wiki/File:Dyeing_hair_purple.png',
+  },
 } satisfies Record<string, Figura>

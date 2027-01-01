@@ -114,6 +114,7 @@ export const GUIAS: Guia[] = [
         titulo: 'Como pedir',
         paragrafos: [
           'Diga quanto quer tirar em dedos ou centímetros, mostre onde o cabelo incomoda (franja, lateral, nuca) e como você costuma pentear. Foto ajuda, mas neste corte a conversa pesa mais que a foto.',
+          'No social, a lateral na tesoura sobre o pente, a nuca afinada ou quadrada e a altura da costeleta são escolhas do taper clássico, que tem guia próprio.',
           `Na Silverado o corte na tesoura sai pelo preço do corte, ${precoTexto(corte)}, com a nuca e o contorno terminados na navalha.`,
         ],
       },
@@ -135,6 +136,7 @@ export const GUIAS: Guia[] = [
     ],
     links: [
       ['Corte social', '/cortes/social'],
+      ['Taper clássico: nuca e costeleta', '/guias/taper-classico-nuca-e-costeleta'],
       ['Cabelo longo masculino', '/guias/cabelo-longo-masculino'],
       ['Shag masculino', '/guias/shag-masculino'],
       ['Corte para cabelo cacheado', '/guias/corte-cabelo-cacheado-masculino'],
@@ -237,6 +239,7 @@ export const GUIAS: Guia[] = [
         paragrafos: [
           'Proporção. As laterais são curtas, mas não raspadas; o topo tem comprimento para pentear; a transição entre os dois é suave. Nada no corte chama mais atenção que o rosto.',
           'São cortes feitos principalmente na tesoura, com a nuca e o contorno fechados na navalha.',
+          'A lateral e a nuca seguem o taper clássico: o cabelo vai ficando mais curto de cima para baixo até o contorno, e a nuca pode ser afinada, quadrada ou redonda. O guia de taper clássico explica a nuca, a costeleta e de onde vem esse corte.',
         ],
       },
       {
@@ -257,7 +260,7 @@ export const GUIAS: Guia[] = [
           'Social: laterais curtas e alinhadas, topo proporcional penteado de lado. É o mais discreto e o que cresce melhor.',
           'Risca lateral: o social com a divisão marcada, no pente ou na navalha. Pede cabelo liso ou levemente ondulado.',
           'Americano: laterais e nuca curtas na máquina, com transição suave para um topo mais comprido.',
-          'Penteado para trás: topo médio levado para trás com pomada, laterais mais baixas. Valoriza quem tem bastante cabelo. Com a lateral curta por igual e a linha marcada até o topo, vira o undercut.',
+          'Penteado para trás (slicked back): topo médio levado para trás com pomada, laterais mais baixas. Valoriza quem tem bastante cabelo. Com a lateral curta por igual e a linha marcada até o topo, vira o undercut.',
           'Militar: rente na cabeça toda, com a testa desenhada. É o clássico de quem não quer pentear.',
           'Pompadour: o topete alto na frente e penteado para trás, com as laterais curtas, que ficou famoso no rock dos anos 1950. Tem guia próprio, com a origem do nome.',
           'Crew cut, Ivy League e flat top: os curtos clássicos de origem americana, com o topo mais comprido que a lateral. Também têm guia próprio, com a origem de cada um.',
@@ -303,6 +306,10 @@ export const GUIAS: Guia[] = [
         q: 'Qual a origem dos cortes clássicos masculinos?',
         a: 'A maioria vem do começo do século 20 e das décadas seguintes: o undercut e o crew cut já eram populares nos anos 1920, e o pompadour e o ducktail ficaram famosos nos anos 1950. O guia de cortes masculinos por década conta a origem de cada um.',
       },
+      {
+        q: 'O que é o corte slicked back?',
+        a: `É o nome em inglês do penteado para trás: topo médio levado para trás com pomada, normalmente de brilho, e laterais mais baixas, na tesoura, em taper ou em undercut. Na Barbearia Silverado sai pelo preço do corte, ${precoTexto(corte)}.`,
+      },
       { q: 'Onde fazer corte clássico masculino em Goiânia?', a: ONDE },
     ],
     links: [
@@ -310,6 +317,7 @@ export const GUIAS: Guia[] = [
       ['Corte americano', '/cortes/americano'],
       ['Corte militar', '/cortes/militar'],
       ['Cortes masculinos por década', '/guias/cortes-masculinos-por-decada'],
+      ['Taper clássico: nuca e costeleta', '/guias/taper-classico-nuca-e-costeleta'],
       ['Undercut e corte Peaky Blinders', '/guias/undercut'],
       ['Side part', '/guias/side-part'],
       ['Pompadour', '/guias/pompadour-masculino'],
@@ -494,6 +502,7 @@ export const GUIAS: Guia[] = [
         paragrafos: [
           'No fade o degradê dá a volta na cabeça inteira, da costeleta até a nuca, passando por cima da orelha. No taper ele aparece só nas duas pontas.',
           'O resultado é um corte limpo de perto e discreto de longe. É o que muita gente quer quando pede "um degradê bem baixinho".',
+          'O low taper também não é o taper clássico do corte social, em que a lateral e a nuca inteiras afinam de cima para baixo até o contorno. O guia de taper clássico mostra essa diferença e as escolhas de nuca e de costeleta.',
         ],
       },
       {
@@ -529,6 +538,7 @@ export const GUIAS: Guia[] = [
       ['Low fade', '/cortes/low-fade'],
       ['Mid fade', '/cortes/mid-fade'],
       ['Tipos de degradê', '/guias/tipos-de-degrade'],
+      ['Taper clássico: nuca e costeleta', '/guias/taper-classico-nuca-e-costeleta'],
       ['De quanto em quanto tempo cortar', '/guias/de-quanto-em-quanto-tempo-cortar-o-cabelo'],
       ['Tipos de corte masculino', '/cortes'],
     ],
@@ -888,7 +898,7 @@ export const GUIAS: Guia[] = [
           ),
         ],
         paragrafos: [
-          'O clássico tem a lateral na tesoura, curta mas sem pele aparecendo, e o topo penteado com pomada de brilho. É o corte que se via em barbearia antiga e segue o mesmo.',
+          'O clássico tem a lateral na tesoura, curta mas sem pele aparecendo, e o topo penteado com pomada de brilho. É o corte que se via em barbearia antiga e segue o mesmo. A lateral dele é um taper clássico, afinando de cima para baixo até o contorno; o guia de taper clássico explica como escolher a nuca e a costeleta.',
           'O moderno desce a lateral em taper baixo e deixa o topo com textura, penteado com a mão e pomada sem brilho. Mais solto, mas a risca continua lá.',
         ],
       },
@@ -926,6 +936,7 @@ export const GUIAS: Guia[] = [
       ['Americano', '/cortes/americano'],
       ['Social', '/cortes/social'],
       ['Cortes clássicos masculinos', '/guias/cortes-classicos-masculinos'],
+      ['Taper clássico: nuca e costeleta', '/guias/taper-classico-nuca-e-costeleta'],
     ],
   }),
 
@@ -1987,7 +1998,7 @@ export const GUIAS: Guia[] = [
         paragrafos: [
           'Na Silverado o serviço se chama pintura: tinta profissional que cobre o branco e iguala a cor. É o que muita gente procura como pigmentação de barba ou de cabelo.',
           'Na barba, a tinta também disfarça as falhas, porque escurece os fios em volta e o contorno fica mais cheio. Ela não faz nascer pelo novo: para isso existe o tratamento de longo prazo com minoxidil, que o barbeiro explica no atendimento. O guia de barba falhada junta as outras saídas.',
-          'No cabelo, a pintura cobre o branco sem mexer no corte. Ela escurece ou iguala a cor; não serve para clarear.',
+          'No cabelo, a pintura cobre o branco sem mexer no corte. Ela escurece ou iguala a cor; não serve para clarear nem para cor fantasia, como azul ou rosa, que a casa não faz; o guia de cabelo colorido explica como ela é feita.',
         ],
       },
       {
@@ -2042,6 +2053,7 @@ export const GUIAS: Guia[] = [
       ['Pintura de cabelo', '/servicos/pintura-cabelo'],
       ['Pintura de barba e cabelo', '/servicos/pintura-barba-cabelo'],
       ['Micropigmentação capilar', '/guias/micropigmentacao-capilar-masculina'],
+      ['Cabelo colorido (a casa não faz)', '/guias/cabelo-colorido-masculino'],
       ['Barba desenhada', '/guias/barba-desenhada'],
       ['Barba falhada', '/guias/barba-falhada'],
       ['Cortes clássicos masculinos', '/guias/cortes-classicos-masculinos'],
@@ -2065,6 +2077,7 @@ export const GUIAS: Guia[] = [
         paragrafos: [
           'Nevou é o cabelo todo descolorido até ficar branco, como neve. Costuma vir com o cabelo curto ou raspado, o que deixa a cor ainda mais evidente.',
           'Platinado é o loiro bem claro, perto do prateado. Luzes e mechas clareiam só parte dos fios, em vez do cabelo inteiro.',
+          'Cabelo azul, rosa, verde ou roxo é outra coisa, a cor fantasia, mas começa do mesmo jeito, pela descoloração. A casa também não faz, e o guia de cabelo colorido explica como ela é feita.',
         ],
       },
       {
@@ -2124,6 +2137,7 @@ export const GUIAS: Guia[] = [
       ['Hidratação capilar', '/servicos/hidratacao'],
       ['Pintura de cabelo', '/servicos/pintura-cabelo'],
       ['Cabelo e barba brancos', '/guias/cabelo-branco-masculino'],
+      ['Cabelo colorido (a casa não faz)', '/guias/cabelo-colorido-masculino'],
       ['Serviço de corte e preço', '/servicos/corte'],
     ],
   }),
@@ -2136,6 +2150,7 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'pompadour-masculino',
     publicado: '2026-12-31',
+    atualizado: '2027-01-01',
     titulo: 'Pompadour masculino: origem e como pedir · Silverado',
     h1: 'Pompadour, o topete clássico',
     descricao: `De onde vem o pompadour, como virou corte masculino nos anos 1950, como pedir ao barbeiro e qual pomada segura o topete. Corte ${precoTexto(corte)} na Silverado.`,
@@ -2155,6 +2170,13 @@ export const GUIAS: Guia[] = [
         paragrafos: [
           'Nos anos 1950 o pompadour virou a marca dos músicos de rockabilly e de rock, como Elvis Presley, Johnny Cash e Chuck Berry, e de atores como James Dean.',
           'Depois de décadas como corte "de época", voltou a partir dos anos 2010 numa versão moderna, com as laterais mais baixas e o topo com mais textura.',
+        ],
+      },
+      {
+        titulo: 'Pompadour, quiff e topete',
+        paragrafos: [
+          'O quiff é o parente mais próximo. Segundo o verbete "Quiff" da Wikipedia em inglês, ele junta o pompadour e o flat top dos anos 1950, às vezes com moicano, e nasceu como reação aos cortes curtos e rígidos do pós-guerra. Foi marca dos Teddy Boys britânicos, voltou na Europa no começo dos anos 1980 e de novo nos anos 1990.',
+          'A origem do nome é incerta: pode vir do francês coiffe, que quer dizer penteado, ou do holandês kuif, que quer dizer crista. Na cadeira, a diferença é a direção: o pompadour vai para trás, e o quiff fica mais para cima e para a frente, com o cabelo mais comprido na frente e mais curto atrás.',
         ],
       },
       {
@@ -2188,6 +2210,10 @@ export const GUIAS: Guia[] = [
       {
         q: 'Pompadour e topete são a mesma coisa?',
         a: 'O pompadour é um tipo de topete: alto na frente, penteado para trás e com as laterais curtas. Topete é o nome geral para qualquer cabelo levantado na frente.',
+      },
+      {
+        q: 'Qual a diferença entre pompadour e quiff?',
+        a: 'O pompadour é o topete alto penteado para trás. O quiff fica mais para cima e para a frente, com o cabelo mais comprido na frente e mais curto atrás; segundo o verbete "Quiff" da Wikipedia em inglês, ele junta o pompadour e o flat top dos anos 1950. Na Barbearia Silverado os dois saem pelo preço do corte.',
       },
       {
         q: 'Pompadour funciona em cabelo ondulado?',
@@ -3368,6 +3394,221 @@ export const GUIAS: Guia[] = [
     ],
   }),
 
+  // ── Rodada 20 de SEO (01/01/2027) ────────────────────────────────────────
+  // Taper clássico: a base do corte social, pedida no PLANO ("regulation cut,
+  // taper clássico") desde a rodada 6 e deixada de fora por falta de fonte.
+  // Fatos do verbete "Regular haircut" da Wikipedia em inglês ("Short back
+  // and sides" redireciona para ele), conferido em 01/01/2027: outros nomes,
+  // legionários romanos, Renascimento, Regência e o imposto de William Pitt, o
+  // Jovem, sobre o pó de cabelo, 1890 a 1910, businessman do pós-guerra, as
+  // três partes (edging, siding, topping), two line x one line (block cut),
+  // tapers de curto a extra longo, costeleta e pescoço. De propósito, nada do
+  // trecho sobre os soldados alemães (mesma decisão da rodada 13 no undercut).
+  // "Taper" aqui é o do corte social, não o low taper da moda: o guia separa
+  // os dois.
+
+  guia({
+    id: 'taper-classico-nuca-e-costeleta',
+    publicado: '2027-01-01',
+    titulo: 'Taper clássico: nuca, costeleta e origem · Silverado',
+    h1: 'Taper clássico: a nuca, a costeleta e o corte regular',
+    descricao:
+      'Taper clássico é a lateral e a nuca afinando de cima para baixo até o contorno. Nuca afinada ou quadrada, costeleta, origem e como pedir em Goiânia.',
+    lead: `Taper clássico é a lateral e a nuca que vão ficando mais curtas de cima para baixo, acompanhando a cabeça, até o contorno. É a base do corte social, que em inglês se chama regular haircut ou short back and sides. Na Silverado sai pelo preço do corte, ${precoTexto(corte)}, com o contorno fechado na navalha.`,
+    secoes: [
+      {
+        titulo: 'O que é',
+        paragrafos: [
+          'Segundo o verbete "Regular haircut" da Wikipedia em inglês, o corte regular tem o topo com comprimento para pentear, com a risca do lado marcada ou desfeita, e a lateral e a nuca em taper: o cabelo diminui de comprimento da parte de cima da cabeça até a borda de baixo, seguindo o formato da cabeça. O mesmo corte também é chamado de taper cut, side part, short back and sides, businessman cut e corte profissional.',
+          'No Brasil, hoje, "taper" costuma querer dizer o low taper, o degradê baixo que aparece só na costeleta e na nuca. O taper clássico é mais amplo: é a lateral inteira afinando, e vai do curto, quase todo na máquina, ao extra longo, quase todo na tesoura. A versão mais curta o verbete também chama de fade, o nome em inglês do degradê.',
+        ],
+      },
+      {
+        titulo: 'De onde vem',
+        paragrafos: [
+          'O curto atrás e dos lados vem do Império Romano: era o corte regulamentar dos legionários, segundo o mesmo verbete. Além de evitar piolho, o cabelo curto e o rosto barbeado impediam que o inimigo agarrasse o soldado pela barba.',
+          'O corte voltou no Renascimento, usado com barba comprida, quando a Europa redescobriu a arte grega e romana. Voltou de novo na Regência, por volta de 1810 a 1830, quando os dândis ingleses largaram as perucas empoadas, caras e pouco práticas, por causa do imposto de William Pitt, o Jovem, sobre o pó de cabelo.',
+          'Nos anos 1890 ele foi tomando o lugar do cabelo mais comprido e das costeletas largas, na moda desde os anos 1840, e em 1910 já era o padrão dos homens de profissão liberal. Depois da Segunda Guerra, penteado de lado, virou o businessman cut, o corte esperado nos escritórios até o fim dos anos 1960. O que veio depois está no guia de cortes masculinos por década.',
+        ],
+      },
+      {
+        titulo: 'As três partes do corte',
+        paragrafos: [
+          'O verbete divide o corte em três partes, feitas nesta ordem. Primeiro o contorno, a borda de baixo do cabelo, da costeleta em volta da orelha até a nuca, normalmente na máquina. Depois as laterais e a nuca, entre o contorno e o topo, normalmente na tesoura sobre o pente. Por último o topo, da testa até o alto da cabeça, na tesoura sobre os dedos.',
+          'Na tesoura sobre os dedos, o barbeiro levanta a mecha com o pente, prende entre o indicador e o dedo médio e corta. O ângulo em que a mecha sai da cabeça decide como as camadas caem. O mesmo corte também pode ser feito todo na máquina, todo na tesoura ou todo na navalha.',
+        ],
+      },
+      {
+        titulo: 'Nuca afinada, quadrada ou redonda',
+        paragrafos: [
+          'Na nuca afinada, o cabelo vai sumindo até a pele com a lâmina mais fina da máquina, sem linha marcada: é o taper padrão. Na nuca fechada em linha, que em inglês se chama block cut, a borda é raspada de uma costeleta à outra, e o cabelo termina de uma vez numa linha quadrada ou arredondada. A quadrada ainda pode ter os cantos retos ou redondos.',
+          'O pescoço ajuda a escolher, segundo o verbete: pescoço ou queixo mais curto pede a linha da nuca um pouco mais alta, e mais comprido, um pouco mais baixa. Pescoço largo fica melhor com a nuca mais estreita, e pescoço fino ou orelha de abano, com a nuca mais larga.',
+          'Entre um corte e outro, esse contorno da nuca, da lateral e da costeleta é o que o acabamento pezinho retoca.',
+        ],
+      },
+      {
+        titulo: 'Taper curto, médio e longo',
+        figuras: [LIVRES.fullCrownHalfCrown],
+        paragrafos: [
+          'O que separa um taper do outro é a altura em que a máquina sai do cabelo. No curto, ela sobe quase até o alto da cabeça; no semicurto, vai até mais ou menos o meio do caminho; no médio, o taper termina no alto da orelha; no longo, no meio da orelha; e no extra longo, abaixo dela, com a lateral quase toda na tesoura.',
+          'O curto também é chamado de full crown, e o semicurto, de half crown, os nomes das ilustrações de 1906 abaixo. O longo e o extra longo são os que mais aparecem com a nuca fechada em linha, quadrada ou redonda.',
+        ],
+      },
+      {
+        titulo: 'A costeleta',
+        paragrafos: [
+          'A altura da costeleta acompanha o taper. Pelo verbete, a curta vai até onde a cartilagem da orelha encontra a cabeça; a média, até o alto da abertura do ouvido; a longa, até o meio dessa abertura; e a extra longa, até o alto do lóbulo da orelha.',
+          'Ela também mexe no rosto: a costeleta um pouco mais comprida do que o corte pede encurta o rosto, e a um pouco mais curta alonga. Quem tem o queixo ou a parte de baixo do rosto mais comprida costuma ficar melhor com a costeleta mais longa, e quem tem o rosto mais curto, com ela mais curta.',
+        ],
+      },
+      {
+        titulo: 'Como pedir',
+        paragrafos: [
+          'Diga três coisas: a altura do taper (curto, médio ou longo, ou mostrando na orelha onde a máquina para), a nuca (afinada, quadrada ou redonda) e a altura da costeleta. Diga também se a lateral vai na tesoura e como você penteia o topo, com ou sem risca. Se tiver foto do corte visto de trás, leve.',
+          'Se o que você quer é o degradê só na costeleta e na nuca, peça low taper: o guia dele mostra a diferença para o low fade.',
+        ],
+      },
+      {
+        titulo: 'Na Silverado',
+        paragrafos: [
+          `O taper clássico, na tesoura ou na máquina, sai pelo preço do corte, ${precoTexto(corte)}, com o contorno fechado na navalha. É o corte de base de uma barbearia clássica como a Silverado, de tesoura, pente e navalha.`,
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        q: 'O que é taper clássico?',
+        a: 'É a lateral e a nuca ficando mais curtas de cima para baixo, acompanhando a cabeça, até o contorno. É a base do corte social, que em inglês se chama regular haircut ou short back and sides, e pode ser curto, médio ou longo, conforme a altura em que a máquina sai do cabelo.',
+      },
+      {
+        q: 'Nuca quadrada ou afinada: qual escolher?',
+        a: 'A afinada some até a pele sem linha marcada. A fechada em linha, quadrada ou redonda, marca o corte por trás e é a mais comum nos tapers mais longos. Segundo o verbete "Regular haircut" da Wikipedia em inglês, pescoço curto pede a linha da nuca um pouco mais alta, e pescoço fino ou orelha de abano, a nuca mais larga.',
+      },
+      {
+        q: 'Qual a diferença entre taper clássico e low taper?',
+        a: `O low taper é o degradê baixo só na costeleta e na nuca, e deixa a lateral com cabelo. O taper clássico afina a lateral e a nuca inteiras, de cima para baixo, e vai do curto, quase todo na máquina, ao extra longo, quase todo na tesoura. Na Barbearia Silverado os dois saem pelo preço do corte, ${precoTexto(corte)}.`,
+      },
+      {
+        q: 'De onde vem o corte social?',
+        a: 'O curto atrás e dos lados já era o corte regulamentar dos legionários romanos, segundo o verbete "Regular haircut" da Wikipedia em inglês. Voltou no Renascimento e na Regência, de 1810 a 1830, em 1910 era o padrão dos homens de profissão liberal e, depois da Segunda Guerra, virou o corte dos escritórios até o fim dos anos 1960.',
+      },
+      {
+        q: 'Onde fazer taper clássico na tesoura em Goiânia?',
+        a: `${ONDE} O taper clássico sai pelo preço do corte, ${precoTexto(corte)}, com o contorno fechado na navalha.`,
+      },
+    ],
+    links: [
+      ['Corte social com foto', '/cortes/social'],
+      ['Corte americano com foto', '/cortes/americano'],
+      ['Low taper', '/guias/low-taper'],
+      ['Tipos de degradê', '/guias/tipos-de-degrade'],
+      ['Side part', '/guias/side-part'],
+      ['Cortes clássicos masculinos', '/guias/cortes-classicos-masculinos'],
+      ['Cortes masculinos por década', '/guias/cortes-masculinos-por-decada'],
+      ['Corte masculino na tesoura', '/guias/corte-na-tesoura'],
+      ['Acabamento pezinho', '/servicos/pezinho'],
+      ['Serviço de corte e preço', '/servicos/corte'],
+    ],
+  }),
+
+  // Cabelo colorido (cor fantasia): do que a casa NÃO faz, no molde do nevou e
+  // do permanente (diz no começo, no fim e na primeira pergunta). A base é o
+  // NAO_FAZ ("A Silverado não faz descoloração. A pintura da tabela só
+  // escurece ou iguala a cor."). Fatos do verbete "Hair coloring" da
+  // Wikipedia em inglês, conferido em 01/01/2027 ("Alternative color": vivid
+  // color, tinta só com pigmento e sem oxidante, descolorir o cabelo escuro
+  // antes, fundo dourado, amarelo ou laranja que suja rosa, azul e verde, azul
+  // e roxo que levam meses para sair do fio descolorido; alergia que pode
+  // aparecer horas ou um dia depois). Sem prazo em semanas, sem nome nem
+  // preço de terceiros, sem foto de rosto.
+
+  guia({
+    id: 'cabelo-colorido-masculino',
+    publicado: '2027-01-01',
+    titulo: 'Cabelo colorido masculino: como é feito · Silverado',
+    h1: 'Cabelo colorido masculino',
+    descricao:
+      'Cabelo colorido masculino em azul, rosa, verde ou roxo: como é feito, por que pede descoloração e cuidados. A Silverado não faz: veja o mais próximo.',
+    lead: 'A Silverado não faz cabelo colorido: a pintura da casa só escurece ou iguala a cor, e a casa não descolore. Este guia explica como é feita a cor fantasia, em azul, rosa, verde ou roxo, para quem está pensando em fazer.',
+    secoes: [
+      {
+        titulo: 'O que é',
+        paragrafos: [
+          'Cabelo colorido, ou cor fantasia, é o cabelo tingido numa cor que não existe no cabelo natural, como azul, verde, rosa, roxo ou fúcsia. No ramo, em inglês, ela se chama "vivid color" ou cor alternativa, segundo o verbete "Hair coloring" da Wikipedia em inglês.',
+          'Pode ir no cabelo inteiro ou só em parte dele, como as pontas ou algumas mechas. Cabelo azul ou rosa é diferente do nevou e do platinado, que são o branco e o loiro bem claro, mas os três começam do mesmo jeito: pela descoloração.',
+        ],
+      },
+      {
+        titulo: 'Como é feito',
+        figuras: [LIVRES.tintaRoxa],
+        paragrafos: [
+          'A tinta de cor fantasia costuma ter só o pigmento, sem oxidante, segundo o mesmo verbete. Por isso ela só chega na cor da embalagem em cabelo loiro bem claro. Cabelo do castanho médio ao preto precisa ser descolorido antes, para a cor pegar do jeito esperado.',
+          'Se a descoloração não clareou o bastante, o fundo dourado, amarelo ou laranja que fica no fio suja a cor, principalmente o rosa, o azul e o verde. A descoloração é a mesma do nevou e do platinado, e o guia deles explica como ela é feita e os riscos.',
+        ],
+      },
+      {
+        titulo: 'Quanto dura',
+        paragrafos: [
+          'Depende da cor e da tinta. Algumas cores, como o azul e o roxo, são semipermanentes e desbotam um pouco a cada lavagem, e o cabelo que nasce vem com a cor natural. Mesmo assim, segundo o verbete, elas podem levar meses para sair por completo do fio descolorido, e quem quer voltar à cor natural precisa contar com isso.',
+        ],
+      },
+      {
+        titulo: 'Cuidados',
+        paragrafos: [
+          'Quem já tem outra química, como selagem, progressiva ou permanente, conta antes ao profissional, que avalia se o fio aguenta a descoloração. O fio descolorido resseca, e shampoo e máscara hidratantes entram na rotina.',
+          'A tinta pode dar alergia ou irritação na pele, e a reação às vezes só aparece horas ou um dia depois. Quem já teve reação a tinta de cabelo avisa antes.',
+        ],
+      },
+      {
+        titulo: 'Quem faz',
+        paragrafos: [
+          'Cabeleireiro ou colorista, em salão que trabalha com descoloração e cor. Como em qualquer química, vale perguntar qual produto vai ser usado e se ele tem registro na Anvisa.',
+        ],
+      },
+      {
+        titulo: 'O que a Silverado faz de mais próximo',
+        paragrafos: [
+          `A pintura de cabelo, ${precoTexto(pinturaCabelo)}, que cobre o branco e iguala a cor. Ela escurece; não clareia e não tem cor fantasia.`,
+          `O corte. Quem coloriu o cabelo em outro lugar corta na casa do mesmo jeito, pelo preço do corte, ${precoTexto(corte)}.`,
+          `A hidratação capilar, ${precoTexto(hidratacao)}, para o fio ressecado do dia a dia. Ela ajuda no toque e no brilho, mas não desfaz o dano de uma descoloração.`,
+          'Cabelo colorido, cor fantasia e qualquer descoloração ficam de fora: a Silverado não faz.',
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        q: 'A Silverado faz cabelo colorido?',
+        a: 'Não. A Barbearia Silverado, em Goiânia, não faz cor fantasia (azul, rosa, verde ou roxo) nem descoloração: a pintura da casa só escurece ou iguala a cor. Quem faz cabelo colorido é o cabeleireiro ou colorista de salão que trabalha com descoloração.',
+      },
+      {
+        q: 'Precisa descolorir para pintar o cabelo de azul?',
+        a: 'No cabelo do castanho médio ao preto, sim. A tinta de cor fantasia costuma ter só pigmento, sem oxidante, e só chega na cor da embalagem em cabelo loiro bem claro. Se o fio ficar amarelado ou alaranjado, o azul sai com outro tom.',
+      },
+      {
+        q: 'Quanto tempo dura a cor fantasia?',
+        a: 'Depende da cor e da tinta. A semipermanente, como o azul e o roxo, desbota com as lavagens, mas essas cores podem levar meses para sair por completo do fio descolorido, segundo o verbete "Hair coloring" da Wikipedia em inglês.',
+      },
+      {
+        q: 'A pintura de cabelo da Silverado clareia?',
+        a: `Não. Na Barbearia Silverado a pintura de cabelo, ${precoTexto(pinturaCabelo)}, cobre o branco e iguala a cor: ela escurece e não clareia.`,
+      },
+      {
+        q: 'Posso cortar na Silverado com o cabelo colorido?',
+        a: `Pode. ${ONDE} O corte sai pelo preço de qualquer corte, ${precoTexto(corte)}.`,
+      },
+    ],
+    links: [
+      ['Nevou e platinado (a casa não faz)', '/guias/nevou-platinado-masculino'],
+      ['Cabelo e barba brancos', '/guias/cabelo-branco-masculino'],
+      ['Pintura de cabelo masculino', '/servicos/pintura-cabelo'],
+      ['Pintura de barba e cabelo', '/servicos/pintura-barba-cabelo'],
+      ['Hidratação capilar', '/servicos/hidratacao'],
+      ['Permanente masculino (a casa não faz)', '/guias/permanente-masculino'],
+      ['Selagem, progressiva ou botox', '/guias/selagem-botox-progressiva-masculina'],
+      ['Serviço de corte e preço', '/servicos/corte'],
+    ],
+  }),
+
 ]
 
 /**
@@ -3379,17 +3620,17 @@ export const GUIAS: Guia[] = [
  * existem, nenhum deles ele mesmo, e que todo guia é listado por pelo menos 2.
  */
 export const RELACIONADOS_GUIA: Record<string, string[]> = {
-  'corte-na-tesoura': ['cabelo-longo-masculino', 'shag-masculino', 'mod-cut', 'cortes-classicos-masculinos', 'barbearia-classica'],
+  'corte-na-tesoura': ['cabelo-longo-masculino', 'shag-masculino', 'taper-classico-nuca-e-costeleta', 'cortes-classicos-masculinos', 'barbearia-classica'],
   'cabelo-longo-masculino': ['como-deixar-o-cabelo-crescer', 'cabelo-flow-masculino', 'corte-na-tesoura', 'selagem-botox-progressiva-masculina', 'corte-cabelo-cacheado-masculino'],
-  'cortes-classicos-masculinos': ['side-part', 'pompadour-masculino', 'crew-cut-ivy-league-flat-top', 'historia-da-barbearia', 'cortes-masculinos-por-decada'],
+  'cortes-classicos-masculinos': ['side-part', 'pompadour-masculino', 'crew-cut-ivy-league-flat-top', 'taper-classico-nuca-e-costeleta', 'cortes-masculinos-por-decada'],
   'barbearia-classica': ['historia-da-barbearia', 'corte-na-tesoura', 'barba-desenhada', 'cortes-classicos-masculinos', 'tipos-de-barba'],
   'barba-desenhada': ['tipos-de-barba', 'barba-falhada', 'barbearia-classica', 'cabelo-branco-masculino', 'corte-para-cada-rosto'],
-  'low-taper': ['tipos-de-degrade', 'curto-com-textura', 'french-crop', 'side-part', 'jit-fade'],
+  'low-taper': ['tipos-de-degrade', 'curto-com-textura', 'taper-classico-nuca-e-costeleta', 'side-part', 'jit-fade'],
   'corte-para-cada-rosto': ['corte-masculino-para-entradas', 'tendencias-cortes-masculinos-2027', 'cortes-classicos-masculinos', 'tipos-de-degrade', 'barba-desenhada'],
   'tendencias-cortes-masculinos-2027': ['cabelo-flow-masculino', 'mullet-moderno', 'shag-masculino', 'mod-cut', 'low-taper'],
   'cabelo-flow-masculino': ['como-deixar-o-cabelo-crescer', 'cabelo-longo-masculino', 'shag-masculino', 'mod-cut', 'qual-pomada-usar'],
   'mullet-moderno': ['wolf-cut-masculino', 'shag-masculino', 'tendencias-cortes-masculinos-2027', 'tipos-de-degrade', 'como-deixar-o-cabelo-crescer'],
-  'side-part': ['cortes-classicos-masculinos', 'pompadour-masculino', 'low-taper', 'qual-pomada-usar', 'crew-cut-ivy-league-flat-top'],
+  'side-part': ['cortes-classicos-masculinos', 'pompadour-masculino', 'low-taper', 'qual-pomada-usar', 'taper-classico-nuca-e-costeleta'],
   'french-crop': ['curto-com-textura', 'low-taper', 'tipos-de-degrade', 'qual-pomada-usar', 'corte-para-cada-rosto'],
   'undercut': ['tipos-de-degrade', 'pompadour-masculino', 'side-part', 'cortes-masculinos-por-decada', 'qual-pomada-usar'],
   'shag-masculino': ['wolf-cut-masculino', 'mod-cut', 'cabelo-flow-masculino', 'mullet-moderno', 'corte-na-tesoura'],
@@ -3403,7 +3644,7 @@ export const RELACIONADOS_GUIA: Record<string, string[]> = {
   'qual-pomada-usar': ['curto-com-textura', 'french-crop', 'side-part', 'pompadour-masculino', 'cabelo-flow-masculino'],
   'selagem-botox-progressiva-masculina': ['cabelo-longo-masculino', 'cabelo-branco-masculino', 'corte-cabelo-cacheado-masculino', 'nevou-platinado-masculino', 'permanente-masculino'],
   'cabelo-branco-masculino': ['barba-desenhada', 'barba-falhada', 'micropigmentacao-capilar-masculina', 'nevou-platinado-masculino', 'selagem-botox-progressiva-masculina'],
-  'nevou-platinado-masculino': ['cabelo-branco-masculino', 'selagem-botox-progressiva-masculina', 'buzz-cut', 'curto-com-textura', 'permanente-masculino'],
+  'nevou-platinado-masculino': ['cabelo-branco-masculino', 'selagem-botox-progressiva-masculina', 'cabelo-colorido-masculino', 'curto-com-textura', 'permanente-masculino'],
   'pompadour-masculino': ['cortes-classicos-masculinos', 'side-part', 'historia-da-barbearia', 'undercut', 'qual-pomada-usar'],
   'historia-da-barbearia': ['barbearia-classica', 'cortes-classicos-masculinos', 'pompadour-masculino', 'crew-cut-ivy-league-flat-top', 'cortes-masculinos-por-decada'],
   'crew-cut-ivy-league-flat-top': ['buzz-cut', 'cortes-classicos-masculinos', 'historia-da-barbearia', 'side-part', 'tipos-de-degrade'],
@@ -3413,10 +3654,12 @@ export const RELACIONADOS_GUIA: Record<string, string[]> = {
   'corte-masculino-para-entradas': ['buzz-cut', 'french-crop', 'transplante-capilar-e-corte', 'micropigmentacao-capilar-masculina', 'corte-para-cada-rosto'],
   'curto-com-textura': ['french-crop', 'low-taper', 'qual-pomada-usar', 'tipos-de-degrade', 'tendencias-cortes-masculinos-2027'],
   'cortes-masculinos-por-decada': ['cortes-classicos-masculinos', 'pompadour-masculino', 'crew-cut-ivy-league-flat-top', 'undercut', 'mullet-moderno'],
-  'permanente-masculino': ['corte-cabelo-cacheado-masculino', 'selagem-botox-progressiva-masculina', 'nevou-platinado-masculino', 'curto-com-textura', 'qual-pomada-usar'],
+  'permanente-masculino': ['corte-cabelo-cacheado-masculino', 'selagem-botox-progressiva-masculina', 'nevou-platinado-masculino', 'curto-com-textura', 'cabelo-colorido-masculino'],
   'barba-falhada': ['barba-desenhada', 'tipos-de-barba', 'cabelo-branco-masculino', 'barbearia-classica', 'qual-pomada-usar'],
   'corte-infantil-masculino': ['de-quanto-em-quanto-tempo-cortar-o-cabelo', 'tipos-de-degrade', 'corte-cabelo-cacheado-masculino', 'buzz-cut', 'curto-com-textura'],
   'transplante-capilar-e-corte': ['corte-masculino-para-entradas', 'micropigmentacao-capilar-masculina', 'buzz-cut', 'cabelo-branco-masculino', 'barba-falhada'],
+  'taper-classico-nuca-e-costeleta': ['cortes-classicos-masculinos', 'side-part', 'low-taper', 'corte-na-tesoura', 'cortes-masculinos-por-decada'],
+  'cabelo-colorido-masculino': ['nevou-platinado-masculino', 'cabelo-branco-masculino', 'permanente-masculino', 'selagem-botox-progressiva-masculina', 'micropigmentacao-capilar-masculina'],
 }
 
 /**

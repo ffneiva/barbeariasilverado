@@ -95,6 +95,14 @@ const PERGUNTAS_ASSISTENTES: Pergunta[] = [
   ondeFazerServico('pintura-cabelo'),
   PAGINAS_CORTE.find((p) => p.corte.id === 'degrade')!.perguntas[0],
   ondeDoGuia('shag-masculino'),
+  // Rodada 20 (01/01/2027): o taper clássico da nuca e da costeleta, que
+  // nenhuma página em português explica, e o cabelo colorido, que a casa não
+  // faz (a resposta diz isso e aponta o guia).
+  ondeDoGuia('taper-classico-nuca-e-costeleta'),
+  {
+    q: 'A Silverado faz cabelo colorido ou cor fantasia?',
+    a: `${GUIAS.find((g) => g.id === 'cabelo-colorido-masculino')!.perguntas[0].a} Mais em ${U}/guias/cabelo-colorido-masculino.`,
+  },
   {
     q: 'Quanto custa um corte de cabelo masculino em Goiânia?',
     a: `Na ${BUSINESS.name}, no ${BUSINESS.address.district}, em ${BUSINESS.address.city}, o corte custa ${precoTexto(servico('corte'))}, qualquer que seja o modelo; a barba, ${precoTexto(servico('barba'))}; corte e barba juntos, ${precoTexto(servico('corte-barba'))}; e o acabamento pezinho, ${precoTexto(servico('pezinho'))}. A tabela completa está em ${U}/servicos.`,

@@ -109,6 +109,11 @@ const LIVRES = new Set([
   'maquina-de-cortar-cabelo-manual-sem-marca',
   'touca-de-luzes-e-agulha-puxando-mechas',
   'pincel-de-tinta-e-mecha-de-cabelo',
+  // Rodada 20 (01/01/2027): Wikimedia Commons (domínio público e CC BY-SA
+  // 4.0): ilustração de 1906 do full crown e do half crown (taper clássico) e
+  // tinta roxa em cabelo descolorido (cabelo colorido, que a casa não faz).
+  'corte-full-crown-e-half-crown-ilustracao-1906',
+  'tinta-roxa-em-cabelo-descolorido',
 ])
 
 function profileFor(name) {

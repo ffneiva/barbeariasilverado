@@ -216,17 +216,19 @@ const G = {
   permanente: ['Permanente masculino (a casa não faz)', '/guias/permanente-masculino'],
   falhada: ['Barba falhada', '/guias/barba-falhada'],
   infantil: ['Corte de cabelo infantil masculino', '/guias/corte-infantil-masculino'],
+  taper: ['Taper clássico: nuca e costeleta', '/guias/taper-classico-nuca-e-costeleta'],
+  colorido: ['Cabelo colorido (a casa não faz)', '/guias/cabelo-colorido-masculino'],
 } satisfies Record<string, [string, string]>
 
 /** Guias que tratam do assunto de cada serviço (só onde o guia fala dele). */
 const GUIAS_DO_SERVICO: Record<string, [string, string][]> = {
-  corte: [G.tesoura, G.degrade, G.classicos, G.crew, G.intervalo, G.entradas, G.infantil],
+  corte: [G.tesoura, G.taper, G.degrade, G.classicos, G.crew, G.intervalo, G.entradas, G.infantil],
   barba: [G.falhada, G.tiposBarba, G.barba],
   'corte-barba': [G.falhada, G.tiposBarba, G.barba, G.tesoura],
-  pezinho: [G.intervalo, G.degrade, G.jit],
+  pezinho: [G.intervalo, G.taper, G.degrade, G.jit],
   'pintura-barba': [G.falhada, G.tiposBarba, G.branco, G.barba],
-  'pintura-cabelo': [G.branco, G.micro],
-  'pintura-barba-cabelo': [G.branco, G.barba],
+  'pintura-cabelo': [G.branco, G.colorido, G.micro],
+  'pintura-barba-cabelo': [G.branco, G.barba, G.colorido],
   hidratacao: [G.quimica, G.longo, G.crescer, G.cacheado],
   selagem: [G.quimica, G.longo, G.crescer, G.permanente],
   botox: [G.quimica, G.longo, G.crescer],
@@ -240,8 +242,8 @@ const GUIAS_DO_CORTE: Record<string, [string, string][]> = {
   'skin-fade': [G.degrade],
   'degrade-v': [G.degrade],
   mullet: [G.mullet, G.decada],
-  social: [G.sidePart, G.classicos],
-  americano: [G.sidePart, G.classicos, G.crew],
+  social: [G.sidePart, G.taper, G.classicos],
+  americano: [G.sidePart, G.taper, G.classicos, G.crew],
   militar: [G.buzz, G.classicos, G.crew, G.entradas],
 }
 
@@ -792,7 +794,8 @@ export const PERGUNTAS_GOIANIA: Pergunta[] = [
  * Só o que já está escrito no site: guia do nevou, guia do cabelo branco e o
  * guia da micropigmentação capilar (rodada 6), guia do permanente (rodada 13:
  * a tabela não tem química que forme cacho) e guia do transplante capilar
- * (rodada 16: é cirurgia, feita por médico). Risquinho e desenho ficam de fora de
+ * (rodada 16: é cirurgia, feita por médico) e guia do cabelo colorido
+ * (rodada 20: cor fantasia pede descoloração, que a casa não faz). Risquinho e desenho ficam de fora de
  * propósito: a casa faz sob consulta. Plano e mensalidade também: o Lucas não
  * quer conteúdo sobre isso (a resposta curta continua no FAQ).
  */
@@ -802,6 +805,12 @@ export const NAO_FAZ: { titulo: string; texto: string; link: [string, string] }[
     texto:
       'A Silverado não faz descoloração. A pintura da tabela só escurece ou iguala a cor. Para quem quer clarear, o guia explica o que é cada um e o que a casa faz de mais próximo.',
     link: ['Nevou e platinado masculino', '/guias/nevou-platinado-masculino'],
+  },
+  {
+    titulo: 'Cabelo colorido e cor fantasia',
+    texto:
+      'A Silverado não faz cabelo colorido (azul, rosa, verde ou roxo): a cor fantasia em cabelo escuro pede descoloração, que a casa não faz. O guia explica como ela é feita e o que a casa faz de mais próximo.',
+    link: ['Cabelo colorido masculino', '/guias/cabelo-colorido-masculino'],
   },
   {
     titulo: 'O pó escuro no degradê',

@@ -1,5 +1,6 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Reveal, SplitHeading } from './Reveal'
+import { SemEntrada } from './semEntrada'
 import { OpenBadge } from './OpenBadge'
 import { Picture } from './Picture'
 
@@ -27,14 +28,25 @@ export function PageHero({
   /** Logo abaixo de uma trilha de navegação: menos espaço em cima. */
   compacto?: boolean
 }) {
+  // Nas páginas de conteúdo o cabeçalho já aparece pelo HTML pré-renderizado,
+  // antes do JavaScript (`data-pre='pagina'`, ver index.css e
+  // scripts/prerender.mjs). Na primeira montagem ele fica parado, igual ao
+  // HTML: sem entrada e sem o fade da textura. Lido uma vez, na montagem: o
+  // Montado tira o atributo logo depois, e numa navegação interna a entrada
+  // volta a acontecer (rodada 8 de SEO, 01/01/2027).
+  const [parado] = useState(
+    () => typeof document !== 'undefined' && document.getElementById('root')?.getAttribute('data-pre') === 'pagina',
+  )
+
   return (
+    <SemEntrada.Provider value={parado}>
     <header className={`relative overflow-hidden pb-10 sm:pb-14 ${compacto ? 'pt-6 sm:pt-8' : 'pt-32 sm:pt-40'}`}>
       {/* Mesma textura do Hero, bem mais discreta: identidade sem competir
           com o conteúdo que vem logo abaixo. `priority`: é o maior elemento
           da primeira tela (o LCP) em todas as internas, e com lazy ele só
           começava a baixar depois do layout (rodada 8 de SEO). */}
       <div aria-hidden className="absolute inset-0 -z-10">
-        <Picture name="leather" alt="" className="h-full w-full opacity-[0.18]" sizes="100vw" priority />
+        <Picture name="leather" alt="" className="h-full w-full opacity-[0.18]" sizes="100vw" priority semFade={parado} />
         <div className="absolute inset-0 bg-linear-to-b from-void/70 via-void/85 to-void" />
       </div>
 
@@ -69,5 +81,6 @@ export function PageHero({
         )}
       </div>
     </header>
+    </SemEntrada.Provider>
   )
 }

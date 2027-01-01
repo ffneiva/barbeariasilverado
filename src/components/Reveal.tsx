@@ -1,4 +1,5 @@
-import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react'
+import { Fragment, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
+import { SemEntrada } from './semEntrada'
 import { cn } from '@/lib/utils'
 import { useReducedMotion } from '@/hooks/useMediaQuery'
 
@@ -66,7 +67,8 @@ type Props = {
 }
 
 export function Reveal({ children, className, delay = 0, y = 28, as: Tag = 'div' }: Props) {
-  const reduced = useReducedMotion()
+  const semEntrada = useContext(SemEntrada)
+  const reduced = useReducedMotion() || semEntrada
   const { ref, visivel } = useEntrou(reduced)
 
   return (
@@ -115,7 +117,8 @@ type SplitProps = {
  *   o espaço final da caixa e as palavras grudam ("JARDIMAMÉRICA").
  */
 export function SplitHeading({ text, className, stagger = 0.07 }: SplitProps) {
-  const reduced = useReducedMotion()
+  const semEntrada = useContext(SemEntrada)
+  const reduced = useReducedMotion() || semEntrada
   const { ref, visivel } = useEntrou(reduced)
   const words = text.split(' ')
 

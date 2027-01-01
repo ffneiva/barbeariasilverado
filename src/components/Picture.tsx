@@ -14,6 +14,9 @@ type Props = {
   /** Atributo `sizes` — quanto mais honesto, menos byte o browser baixa. */
   sizes?: string
   priority?: boolean
+  /** Já visível desde a montagem, sem o fade do placeholder (imagem que já
+   *  apareceu pelo HTML pré-renderizado; ver PageHero). */
+  semFade?: boolean
   /** Parallax do quadro (lib/profundidade). */
   'data-px'?: string
   'data-px-min'?: string
@@ -28,8 +31,8 @@ type Props = {
  * "revela" em vez de aparecer sobre um retângulo cinza. Como ele já vem no
  * bundle JS, não custa nenhuma requisição extra.
  */
-export function Picture({ name, alt, className, imgClassName, sizes = '100vw', priority = false, ...dados }: Props) {
-  const [loaded, setLoaded] = useState(false)
+export function Picture({ name, alt, className, imgClassName, sizes = '100vw', priority = false, semFade = false, ...dados }: Props) {
+  const [loaded, setLoaded] = useState(semFade)
   const entry = IMAGES[name]
 
   if (!entry) {

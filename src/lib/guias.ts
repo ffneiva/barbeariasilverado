@@ -1157,7 +1157,7 @@ export const GUIAS: Guia[] = [
       },
       {
         q: 'De quanto em quanto tempo manter o undercut?',
-        a: 'A lateral a cada 3 semanas, para a linha continuar nítida. O topo dura de 6 a 8.',
+        a: 'A lateral a cada 3 semanas, para a linha continuar nítida. O topo dura de 6 a 8 semanas.',
       },
       {
         q: 'O que é o corte Peaky Blinders?',
@@ -4380,7 +4380,7 @@ export const GUIAS: Guia[] = [
         titulo: 'Finalização e manutenção',
         paragrafos: [
           'Pomada sem brilho ou pó no topo seguram a textura do curto; pomada de brilho deixa o social e o penteado para trás alinhados. O guia de pomadas mostra os tipos e quanto usar.',
-          'Os clássicos na tesoura aguentam de 3 a 4 semanas. Com degradê, a lateral pede retoque a cada 2 a 3 semanas. O shag dura de 6 a 8.',
+          'Os clássicos na tesoura aguentam de 3 a 4 semanas. Com degradê, a lateral pede retoque a cada 2 a 3 semanas. O shag dura de 6 a 8 semanas.',
         ],
       },
       {

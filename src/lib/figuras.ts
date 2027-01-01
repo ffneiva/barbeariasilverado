@@ -204,4 +204,30 @@ export const LIVRES = {
     licenca: PIXABAY,
     fonte: 'https://pixabay.com/photos/male-hair-cutting-comb-scissors-4541760/',
   },
+  // Rodada 13 (01/01/2027): Wikimedia Commons. As duas licenças pedem crédito
+  // (CC BY 3.0 e CC BY-SA 4.0), que vai na legenda. Sem rosto e sem marca: a
+  // foto da máquina de permanente foi recortada para tirar o rosto da modelo e
+  // o nome do fabricante impresso no anúncio.
+  maquinaManual: {
+    imagem: 'maquina-manual-de-cortar-cabelo',
+    alt: 'Máquina manual de cortar cabelo, cromada, com o pente de lâminas na ponta e dois cabos de apertar, sobre um pano claro',
+    legenda:
+      'Máquina manual de cortar cabelo: a cada aperto dos cabos, uma lâmina em pente desliza sobre a outra e corta o fio que ficou entre os dentes. Com o tempo, a máquina elétrica tomou o lugar dela em muitos países. Foto: Lemur12, CC BY 3.0, via Wikimedia Commons.',
+    casa: false,
+    autor: 'Lemur12',
+    credito: 'Lemur12, CC BY 3.0, via Wikimedia Commons',
+    licenca: { nome: 'CC BY 3.0', url: 'https://creativecommons.org/licenses/by/3.0/' },
+    fonte: 'https://commons.wikimedia.org/wiki/File:Manual_hair_clippers.JPG',
+  },
+  maquinaPermanente: {
+    imagem: 'maquina-de-permanente-1923',
+    alt: 'Foto antiga em preto e branco de uma máquina de permanente: um lustre de metal com dezenas de fios pendurados, cada um com um aquecedor em forma de tubo na ponta',
+    legenda:
+      'Máquina de permanente de 1923, com 22 aquecedores em forma de tubo pendurados pelos fios num lustre: cada mecha era enrolada e aquecida dentro de um deles. O permanente moderno é químico e dispensa a máquina. Foto: Louis Calvete, CC BY-SA 4.0, recortada, via Wikimedia Commons.',
+    casa: false,
+    autor: 'Louis Calvete',
+    credito: 'Louis Calvete, CC BY-SA 4.0, recortada, via Wikimedia Commons',
+    licenca: { nome: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+    fonte: 'https://commons.wikimedia.org/wiki/File:Icall_Machine_1920.jpg',
+  },
 } satisfies Record<string, Figura>

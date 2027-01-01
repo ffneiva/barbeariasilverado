@@ -157,6 +157,8 @@ const G = {
   tiposBarba: ['Tipos de barba e de bigode', '/guias/tipos-de-barba'],
   intervalo: ['De quanto em quanto tempo cortar o cabelo', '/guias/de-quanto-em-quanto-tempo-cortar-o-cabelo'],
   entradas: ['Corte para quem tem entradas', '/guias/corte-masculino-para-entradas'],
+  decada: ['Cortes masculinos por década', '/guias/cortes-masculinos-por-decada'],
+  permanente: ['Permanente masculino (a casa não faz)', '/guias/permanente-masculino'],
 } satisfies Record<string, [string, string]>
 
 /** Guias que tratam do assunto de cada serviço (só onde o guia fala dele). */
@@ -169,7 +171,7 @@ const GUIAS_DO_SERVICO: Record<string, [string, string][]> = {
   'pintura-cabelo': [G.branco, G.micro],
   'pintura-barba-cabelo': [G.branco, G.barba],
   hidratacao: [G.quimica, G.longo, G.crescer, G.cacheado],
-  selagem: [G.quimica, G.longo, G.crescer],
+  selagem: [G.quimica, G.longo, G.crescer, G.permanente],
   botox: [G.quimica, G.longo, G.crescer],
 }
 
@@ -180,7 +182,7 @@ const GUIAS_DO_CORTE: Record<string, [string, string][]> = {
   'mid-fade': [G.degrade],
   'skin-fade': [G.degrade],
   'degrade-v': [G.degrade],
-  mullet: [G.mullet],
+  mullet: [G.mullet, G.decada],
   social: [G.sidePart, G.classicos],
   americano: [G.sidePart, G.classicos, G.crew],
   militar: [G.buzz, G.classicos, G.crew, G.entradas],
@@ -720,7 +722,8 @@ export const PERGUNTAS_GOIANIA: Pergunta[] = [
 /**
  * O que a casa NÃO faz, num lugar só (página /sobre-a-barbearia e llms.txt).
  * Só o que já está escrito no site: guia do nevou, guia do cabelo branco e o
- * guia da micropigmentação capilar (rodada 6). Risquinho e desenho ficam de fora de
+ * guia da micropigmentação capilar (rodada 6) e guia do permanente (rodada 13:
+ * a tabela não tem química que forme cacho). Risquinho e desenho ficam de fora de
  * propósito: a casa faz sob consulta. Plano e mensalidade também: o Lucas não
  * quer conteúdo sobre isso (a resposta curta continua no FAQ).
  */
@@ -742,6 +745,12 @@ export const NAO_FAZ: { titulo: string; texto: string; link: [string, string] }[
     texto:
       'A Silverado não faz micropigmentação capilar, a tatuagem feita na pele para disfarçar a calvície. O que a casa chama de pigmentação é a pintura: tinta profissional no fio, que cobre o branco. O guia explica o que é a micropigmentação e o que a casa faz de mais próximo.',
     link: ['Micropigmentação capilar masculina', '/guias/micropigmentacao-capilar-masculina'],
+  },
+  {
+    titulo: 'Permanente e química que faz cacho',
+    texto:
+      'A Silverado não faz permanente nem outra química que forme onda ou cacho. A química da casa (selagem, progressiva, botox e pintura) reduz o volume, trata o fio ou cobre o branco. O guia explica o que é o permanente e o que a casa faz de mais próximo.',
+    link: ['Permanente masculino', '/guias/permanente-masculino'],
   },
 ]
 

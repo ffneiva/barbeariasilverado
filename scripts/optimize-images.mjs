@@ -46,6 +46,9 @@ const LIVRES = new Set([
   'tesoura-e-pente-de-cabelo',
   'tesouras-de-barbeiro-penduradas-no-estojo',
   'cabelo-grisalho-curto-aparado-com-tesoura-e-pente',
+  // Rodada 13 (01/01/2027): Wikimedia Commons, CC BY 3.0 e CC BY-SA 4.0.
+  'maquina-manual-de-cortar-cabelo',
+  'maquina-de-permanente-1923',
 ])
 
 function profileFor(name) {

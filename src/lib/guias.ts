@@ -252,7 +252,7 @@ export const GUIAS: Guia[] = [
           'Social: laterais curtas e alinhadas, topo proporcional penteado de lado. É o mais discreto e o que cresce melhor.',
           'Risca lateral: o social com a divisão marcada, no pente ou na navalha. Pede cabelo liso ou levemente ondulado.',
           'Americano: laterais e nuca curtas na máquina, com transição suave para um topo mais comprido.',
-          'Penteado para trás: topo médio levado para trás com pomada, laterais mais baixas. Valoriza quem tem bastante cabelo.',
+          'Penteado para trás: topo médio levado para trás com pomada, laterais mais baixas. Valoriza quem tem bastante cabelo. Com a lateral curta por igual e a linha marcada até o topo, vira o undercut.',
           'Militar: rente na cabeça toda, com a testa desenhada. É o clássico de quem não quer pentear.',
           'Pompadour: o topete alto na frente e penteado para trás, com as laterais curtas, que ficou famoso no rock dos anos 1950. Tem guia próprio, com a origem do nome.',
           'Crew cut, Ivy League e flat top: os curtos clássicos de origem americana, com o topo mais comprido que a lateral. Também têm guia próprio, com a origem de cada um.',
@@ -261,7 +261,9 @@ export const GUIAS: Guia[] = [
       {
         titulo: 'De onde vêm',
         paragrafos: [
-          'O pompadour leva o nome de Madame de Pompadour, mas virou corte de homem no rock dos anos 1950. O crew cut vem das equipes de remo das universidades americanas e foi popular nos anos 1920 e 1930. A história do ofício, do barbeiro-cirurgião ao poste listrado, está no guia de história da barbearia.',
+          'O pompadour leva o nome de Madame de Pompadour, mas virou corte de homem no rock dos anos 1950. O crew cut vem das equipes de remo das universidades americanas e foi popular nos anos 1920 e 1930.',
+          'O undercut era o corte dos rapazes da classe trabalhadora até os anos 1920, como os Peaky Blinders, de Birmingham, segundo a Wikipedia em inglês. O ducktail, penteado para trás e dividido no meio da nuca, teria sido criado em 1940 pelo barbeiro Joe Cirello, de Filadélfia, segundo ele mesmo contava.',
+          'A linha do tempo completa, década por década, está no guia de cortes masculinos por década. A história do ofício, do barbeiro-cirurgião ao poste listrado, está no guia de história da barbearia.',
         ],
       },
       {
@@ -292,12 +294,18 @@ export const GUIAS: Guia[] = [
         q: 'De quanto em quanto tempo retocar um corte clássico?',
         a: 'De 3 a 4 semanas. Como não há degradê marcado, ele cresce sem perder a forma de uma vez.',
       },
+      {
+        q: 'Qual a origem dos cortes clássicos masculinos?',
+        a: 'A maioria vem do começo do século 20 e das décadas seguintes: o undercut e o crew cut já eram populares nos anos 1920, e o pompadour e o ducktail ficaram famosos nos anos 1950. O guia de cortes masculinos por década conta a origem de cada um.',
+      },
       { q: 'Onde fazer corte clássico masculino em Goiânia?', a: ONDE },
     ],
     links: [
       ['Corte social', '/cortes/social'],
       ['Corte americano', '/cortes/americano'],
       ['Corte militar', '/cortes/militar'],
+      ['Cortes masculinos por década', '/guias/cortes-masculinos-por-decada'],
+      ['Undercut e corte Peaky Blinders', '/guias/undercut'],
       ['Side part', '/guias/side-part'],
       ['Pompadour', '/guias/pompadour-masculino'],
       ['Crew cut, Ivy League e flat top', '/guias/crew-cut-ivy-league-flat-top'],
@@ -978,17 +986,28 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'undercut',
     publicado: '2026-12-08',
-    atualizado: '2026-12-31',
-    titulo: 'Undercut masculino: o que é e para quem combina · Silverado',
-    h1: 'Undercut',
+    atualizado: '2027-01-01',
+    titulo: 'Undercut e corte Peaky Blinders: o que é · Silverado',
+    h1: 'Undercut e corte Peaky Blinders',
     descricao:
-      'Undercut é o corte com lateral bem curta e topo comprido, sem transição. A diferença para o degradê, como pentear e onde fazer undercut em Goiânia.',
-    lead: 'No undercut a lateral é curta por igual e o topo fica comprido, com um corte seco entre os dois. Sem degradê no meio.',
+      'Undercut é a lateral curta por igual e o topo comprido, sem transição. De onde vem, o corte Peaky Blinders, como pedir e onde fazer em Goiânia.',
+    lead: `Undercut é o corte de lateral e nuca curtas por igual e topo comprido, separados por uma linha, sem degradê no meio. O corte Peaky Blinders é um undercut com a lateral bem curta e o topo penteado para trás ou de lado com pomada. Na Silverado sai pelo preço do corte, ${precoTexto(corte)}.`,
     secoes: [
       {
         titulo: 'O que é',
         paragrafos: [
           'A lateral e a nuca vão na máquina, na mesma altura, e o topo fica com comprimento: de alguns centímetros até a altura do queixo. A separação entre os dois é uma linha, sem transição.',
+        ],
+      },
+      // Rodada 13 (01/01/2027): origem conferida no verbete "Undercut
+      // (hairstyle)" da Wikipedia em inglês. Ficam de fora de propósito os
+      // trechos do verbete sobre o exército alemão, a extrema direita e os
+      // apelidos políticos do corte.
+      {
+        titulo: 'De onde vem',
+        paragrafos: [
+          'Segundo o verbete "Undercut (hairstyle)" da Wikipedia em inglês, da virada do século 20 até os anos 1920 o undercut era comum entre os rapazes da classe trabalhadora e as gangues de rua, como os Peaky Blinders, de Birmingham, na Inglaterra: cabelo comprido era desvantagem numa briga. O mesmo verbete conta que o corte era associado a quem não podia pagar um barbeiro que fizesse a transição da lateral.',
+          'Foi moda dos anos 1910 aos anos 1940 e seguiu comum até os anos 1960, quando o cabelo mais comprido dos mods e das bandas britânicas tomou o lugar dele. Voltou no começo dos anos 2010, na versão dos anos 1930 e 1940, com pomada e o topo penteado para trás ou de lado, e ficou associado a personagens de séries de época como Boardwalk Empire e Peaky Blinders.',
         ],
       },
       {
@@ -1008,6 +1027,13 @@ export const GUIAS: Guia[] = [
         titulo: 'Como usar o topo',
         paragrafos: [
           'Penteado para trás com pomada, que é a versão mais pedida a partir dos 30; de lado, com risca; ou solto, caindo sobre a lateral. O mesmo corte vira três, dependendo de como você penteia.',
+        ],
+      },
+      {
+        titulo: 'Corte Peaky Blinders: como pedir',
+        paragrafos: [
+          'O corte Peaky Blinders é um undercut: lateral e nuca bem curtas na máquina, por igual, e a linha marcada onde começa o topo, sem transição. É o que muitas listas chamam de undercut desconectado.',
+          'O topo fica com comprimento para pentear para trás ou de lado. Com pomada de brilho, o acabamento fica alinhado, como na versão dos anos 1930 e 1940; com pomada sem brilho, fica mais solto. Leve uma foto de frente e de perfil e diga a altura da lateral.',
         ],
       },
       {
@@ -1031,11 +1057,25 @@ export const GUIAS: Guia[] = [
         q: 'De quanto em quanto tempo manter o undercut?',
         a: 'A lateral a cada 3 semanas, para a linha continuar nítida. O topo dura de 6 a 8.',
       },
-      { q: 'Onde fazer undercut em Goiânia?', a: ONDE },
+      {
+        q: 'O que é o corte Peaky Blinders?',
+        a: 'É um undercut: lateral e nuca bem curtas por igual, a linha marcada onde começa o topo e o topo penteado para trás ou de lado com pomada. O nome vem da gangue de Birmingham do começo do século 20, que usava esse tipo de corte, e da série de TV sobre ela.',
+      },
+      {
+        q: 'Qual a origem do undercut?',
+        a: 'Da virada do século 20 até os anos 1920, era o corte dos rapazes da classe trabalhadora e de gangues de rua, como os Peaky Blinders, de Birmingham. Foi moda até os anos 1940 e voltou no começo dos anos 2010, com pomada no topo.',
+      },
+      {
+        q: 'Onde fazer undercut ou corte Peaky Blinders em Goiânia?',
+        a: `${ONDE} O undercut, com o topo para trás ou de lado, sai pelo preço do corte, ${precoTexto(corte)}.`,
+      },
     ],
     links: [
       ['Degradê', '/cortes/degrade'],
       ['Side part', '/guias/side-part'],
+      ['Cortes masculinos por década', '/guias/cortes-masculinos-por-decada'],
+      ['Qual pomada usar', '/guias/qual-pomada-usar'],
+      ['Serviço de corte e preço', '/servicos/corte'],
       ['Tendências de cortes para 2027', '/guias/tendencias-cortes-masculinos-2027'],
     ],
   }),
@@ -1567,6 +1607,7 @@ export const GUIAS: Guia[] = [
         paragrafos: [
           'Lavar com menos frequência que cabelo liso, não pentear seco e aplicar creme ou gel com o cabelo ainda molhado, apertando as mechas de baixo para cima. Secar sem esfregar a toalha.',
           'Cabelo cacheado ressecado perde a definição. Uma hidratação de tempos em tempos ajuda, e a casa faz no salão.',
+          'Cacho feito com química, o permanente, a Silverado não faz. O guia do permanente masculino explica o que é, e o cabelo com permanente feito em outro lugar se corta aqui do mesmo jeito, na tesoura.',
         ],
       },
     ],
@@ -1590,6 +1631,7 @@ export const GUIAS: Guia[] = [
       ['Low taper', '/guias/low-taper'],
       ['Corte masculino na tesoura', '/guias/corte-na-tesoura'],
       ['Wolf cut masculino', '/guias/wolf-cut-masculino'],
+      ['Permanente masculino (a casa não faz)', '/guias/permanente-masculino'],
     ],
   }),
 
@@ -1836,6 +1878,7 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'selagem-botox-progressiva-masculina',
     publicado: '2026-12-31',
+    atualizado: '2027-01-01',
     titulo: 'Selagem, botox ou progressiva masculina? · Silverado',
     h1: 'Selagem, progressiva ou botox capilar masculino',
     descricao:
@@ -1856,6 +1899,7 @@ export const GUIAS: Guia[] = [
           'Cabelo armado, com volume demais ou que não obedece ao pente: selagem. É o caso de quem quer o cabelo mais baixo e alinhado.',
           'Fio opaco e áspero, mas com vontade de manter o volume, a onda ou o cacho: botox. Ele trata o fio sem mudar o formato.',
           'Fio só ressecado, sem problema de volume: hidratação. Na dúvida, o barbeiro olha o cabelo na cadeira e diz qual dos três faz sentido.',
+          'Quem quer o contrário, formar onda ou cacho no cabelo liso, está procurando o permanente, que a Silverado não faz. O guia do permanente masculino explica o que é.',
         ],
       },
       {
@@ -1910,6 +1954,7 @@ export const GUIAS: Guia[] = [
       ['Hidratação capilar', '/servicos/hidratacao'],
       ['Cabelo longo masculino', '/guias/cabelo-longo-masculino'],
       ['Corte para cabelo cacheado', '/guias/corte-cabelo-cacheado-masculino'],
+      ['Permanente masculino (a casa não faz)', '/guias/permanente-masculino'],
     ],
   }),
 
@@ -1991,6 +2036,7 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'nevou-platinado-masculino',
     publicado: '2026-12-31',
+    atualizado: '2027-01-01',
     titulo: 'Nevou e platinado masculino: o que é · Silverado',
     h1: 'Nevou, platinado e luzes no cabelo masculino',
     descricao:
@@ -2153,6 +2199,7 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'historia-da-barbearia',
     publicado: '2026-12-31',
+    atualizado: '2027-01-01',
     titulo: 'História da barbearia e do barbeiro · Silverado, Goiânia',
     h1: 'História da barbearia e do barbeiro',
     descricao:
@@ -2203,7 +2250,7 @@ export const GUIAS: Guia[] = [
       {
         titulo: 'O que ficou',
         paragrafos: [
-          'Tesoura, pente, navalha e conversa. A barbearia deixou a sangria e o barbear de todo dia, mas continua sendo o lugar onde o homem senta, explica o que quer e sai com o cabelo e a barba terminados na lâmina.',
+          'Tesoura, pente, navalha e conversa. A barbearia deixou a sangria e o barbear de todo dia, mas continua sendo o lugar onde o homem senta, explica o que quer e sai com o cabelo e a barba terminados na lâmina. Os cortes que saíram dessas cadeiras, do undercut dos anos 1920 ao mullet dos anos 80, estão no guia de cortes masculinos por década.',
           `Na Barbearia Silverado, no Jardim América, em Goiânia, o Lucas, barbeiro e dono, cresceu dentro de barbearia tradicional e trabalha do mesmo jeito até hoje: tesoura, barba desenhada na navalha e cortes clássicos. O corte custa ${precoTexto(corte)}, a barba ${precoTexto(barba)} e os dois juntos ${precoTexto(corteBarba)}.`,
         ],
       },
@@ -2230,6 +2277,7 @@ export const GUIAS: Guia[] = [
     links: [
       ['Barbearia clássica', '/guias/barbearia-classica'],
       ['Cortes clássicos masculinos', '/guias/cortes-classicos-masculinos'],
+      ['Cortes masculinos por década', '/guias/cortes-masculinos-por-decada'],
       ['Crew cut, Ivy League e flat top', '/guias/crew-cut-ivy-league-flat-top'],
       ['Pompadour', '/guias/pompadour-masculino'],
       ['Barba desenhada', '/guias/barba-desenhada'],
@@ -2739,6 +2787,230 @@ export const GUIAS: Guia[] = [
     ],
   }),
 
+  // ── Rodada 13 de SEO (01/01/2027) ────────────────────────────────────────
+  // Cortes por década: fatos conferidos em 01/01/2027 na Wikipedia em inglês,
+  // verbetes "Undercut (hairstyle)", "Ducktail", "Cultural impact of the
+  // Beatles" (para onde "Mop-top" redireciona), "Mullet (haircut)", "Hair
+  // clipper" e "Permanent wave", mais o que os guias do crew cut, do pompadour
+  // e do mod cut já diziam com fonte. A fonte vai no texto onde o fato pode
+  // ser discutido. Sem data que não esteja nos verbetes, sem foto de
+  // celebridade nem de série, e sem afirmar que o Lucas faz flat top
+  // (pendência aberta desde a rodada 6).
+
+  guia({
+    id: 'cortes-masculinos-por-decada',
+    publicado: '2027-01-01',
+    titulo: 'Cortes masculinos por década: dos anos 20 aos 90 · Silverado',
+    h1: 'Cortes masculinos por década',
+    descricao:
+      'Do undercut dos anos 1920 ao mullet dos anos 80: os cortes masculinos de cada década, de onde vieram e como pedir numa barbearia clássica em Goiânia.',
+    lead: `Anos 1920: undercut e crew cut. Anos 1950: pompadour, ducktail e flat top. Anos 1960: mod cut e o cabelo dos Beatles. Anos 1980: mullet. Os cortes de época voltam de tempos em tempos e, na Silverado, saem pelo preço do corte: ${precoTexto(corte)}.`,
+    secoes: [
+      {
+        titulo: 'Anos 1900 a 1930: undercut, curto atrás e dos lados e crew cut',
+        figuras: [LIVRES.maquinaManual],
+        paragrafos: [
+          'Segundo o verbete "Undercut (hairstyle)" da Wikipedia em inglês, da virada do século 20 até os anos 1920 o undercut, com o topo comprido e a lateral e a nuca bem curtas, era o corte dos rapazes da classe trabalhadora e das gangues de rua, como os Peaky Blinders, de Birmingham: cabelo comprido era desvantagem numa briga. Nos anos 1920 e 1930, esse tipo de corte já era moda comum.',
+          'Depois da Primeira Guerra Mundial, o curto atrás e dos lados (em inglês, short back and sides), que os barbeiros militares faziam depressa e quase igual em todos os soldados, virou o padrão no Reino Unido, segundo o mesmo verbete.',
+          'O crew cut vem das equipes de remo (crew) das universidades americanas e foi popular nos anos 1920 e 1930. A máquina manual de cortar cabelo, que os barbeiros usavam para cortar rente e rápido, é de cerca de 1855; a elétrica foi patenteada em 1921, segundo o verbete "Hair clipper".',
+        ],
+      },
+      {
+        titulo: 'Anos 1940 e 1950: ducktail, pompadour e flat top',
+        paragrafos: [
+          'O ducktail é o cabelo com pomada, penteado para trás nas laterais e dividido no meio da nuca, como o rabo de um pato. Segundo o verbete "Ducktail" da Wikipedia em inglês, o barbeiro Joe Cirello, de Filadélfia, dizia ter criado o corte em 1940. Nos anos 1950 ele virou marca dos jovens rebeldes nos países de língua inglesa e, no Reino Unido, dos teddy boys e dos rockers.',
+          'O pompadour, o topete alto penteado para trás, virou a marca do rock dos anos 1950, com Elvis Presley e Johnny Cash. O flat top, com o topo curto, em pé e reto, era arrumado nessa época com a butch wax, uma cera feita para isso.',
+          'Os cortes dessas décadas dependiam de produto: o ducktail, por exemplo, pedia bastante pomada para ficar no lugar o dia todo.',
+        ],
+      },
+      {
+        titulo: 'Anos 1960: mod cut, o cabelo dos Beatles e o fim do curto',
+        paragrafos: [
+          'O mod cut, cabelo médio com franja cheia e camadas, vem dos mods, a juventude britânica dos anos 1960.',
+          'Os Beatles, que provocaram a beatlemania em 1963, foram chamados de "moptops" por tabloides britânicos por causa do cabelo, de comprimento médio para a época e muito criticado pelos adultos, segundo o verbete "Cultural impact of the Beatles" da Wikipedia em inglês.',
+          'Com o cabelo mais comprido dos mods e das bandas da chamada invasão britânica, o undercut perdeu espaço, e o crew cut também, a partir da metade da década.',
+        ],
+      },
+      {
+        titulo: 'Anos 1970 e 1980: shag, mullet e a volta do curto',
+        figuras: [
+          daCasa(
+            'corte-mullet',
+            'Mullet de perfil, com a lateral curta e a nuca mais comprida, feito na Barbearia Silverado, Goiânia',
+            'Mullet feito na Barbearia Silverado, em Goiânia: lateral curta e a nuca mais comprida que o resto, a mesma ideia do mullet dos anos 80.',
+          ),
+        ],
+        paragrafos: [
+          'Nos anos 1970 o cabelo desceu. Segundo o verbete "Mullet (haircut)" da Wikipedia em inglês, o shag, todo em camadas, ficou conhecido com cantores como David Cassidy e Rod Stewart, e no começo da década David Bowie e Paul McCartney já usavam o cabelo mais comprido atrás. O crew cut voltou no fim da década.',
+          'Nos anos 1980 o mullet, curto na frente e nas laterais e comprido atrás, estava em toda parte nos Estados Unidos, no Reino Unido e na Austrália. O nome é mais novo que o corte: segundo o Oxford English Dictionary, citado pelo mesmo verbete, foi popularizado pelo grupo Beastie Boys numa música de 1994. O flat top foi, nessa década, a versão mais usada do crew cut.',
+          'Os anos 1970 e 1980 também foram uma época forte do permanente, o cacho feito com química, segundo o verbete "Permanent wave". Esse a Silverado não faz; o guia do permanente masculino explica o que é.',
+        ],
+      },
+      {
+        titulo: 'Anos 1990: o repartido ao meio',
+        paragrafos: [
+          'Segundo o verbete do undercut, no fim dos anos 1980 voltou o corte repartido ao meio, que vem do corte em cuia, e no começo dos anos 1990 a versão na altura da gola, chamada em inglês de curtained hair (cabelo em cortina), chegou ao grande público.',
+          'É o médio repartido ao meio, com a frente caindo dos dois lados do rosto. Sai na tesoura, como todo cabelo médio.',
+        ],
+      },
+      {
+        titulo: 'Anos 2010 e 2020: a volta dos clássicos',
+        figuras: [
+          daCasa(
+            'corte-degrade',
+            'Corte masculino com risca lateral marcada e lateral em degradê, feito na Barbearia Silverado, Goiânia',
+            'Risca lateral marcada e lateral em degradê, feitas na Barbearia Silverado, em Goiânia: o corte penteado de lado, clássico de barbearia, com a lateral mais baixa da versão moderna.',
+          ),
+        ],
+        paragrafos: [
+          'No começo dos anos 2010 o undercut voltou na versão dos anos 1930 e 1940, com pomada e o topo penteado para trás ou de lado, e ficou associado a personagens de séries de época como Boardwalk Empire e Peaky Blinders. É o corte que muita gente pede pelo nome da série.',
+          'O pompadour voltou na mesma época, com as laterais mais baixas e o topo com mais textura. Nos anos 2020 foi a vez do mullet, agora com taper ou degradê na lateral, no lugar do degrau dos anos 80.',
+        ],
+      },
+      {
+        titulo: 'Como pedir um corte de época',
+        paragrafos: [
+          'Leve uma foto, de frente e de perfil, e diga o nome do corte: os nomes de época mudam de um lugar para outro, e a foto tira a dúvida. Diga também a altura da lateral, se quer a linha marcada do undercut ou a transição do degradê, e como penteia o topo.',
+          'Os cortes com pomada, como o pompadour, o ducktail e o undercut penteado para trás, pedem produto de fixação: com brilho para o acabamento de época, sem brilho para um ar mais natural. O guia de pomadas explica qual escolher.',
+        ],
+      },
+      {
+        titulo: 'Na Silverado',
+        paragrafos: [
+          `Qualquer corte de época sai pelo preço do corte, ${precoTexto(corte)}, como todo modelo feito pela foto de referência, com a nuca e o contorno terminados na navalha. O prazo de retoque de cada corte está no guia de quanto em quanto tempo cortar o cabelo.`,
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        q: 'Qual era o corte masculino dos anos 20?',
+        a: 'O undercut, com o topo comprido e a lateral e a nuca bem curtas, e o curto atrás e dos lados, que virou o padrão no Reino Unido depois da Primeira Guerra. O crew cut, das equipes de remo das universidades americanas, também era popular nos anos 1920 e 1930.',
+      },
+      {
+        q: 'Qual o corte masculino dos anos 50?',
+        a: 'O pompadour, topete alto penteado para trás; o ducktail, penteado para trás e dividido no meio da nuca; e o flat top, com o topo curto, em pé e reto. Os três pediam pomada ou cera.',
+      },
+      {
+        q: 'Qual o corte masculino dos anos 80?',
+        a: 'O mullet, curto na frente e nas laterais e comprido atrás, e o flat top, a versão mais usada do crew cut na década. O permanente também teve a sua época.',
+      },
+      {
+        q: 'O que é o corte ducktail?',
+        a: 'É o cabelo com pomada, penteado para trás nas laterais e dividido no meio da nuca, como o rabo de um pato. Virou marca dos teddy boys e dos rockers nos anos 1950. Na barba, ducktail é outra coisa: a barba que termina em ponta no queixo.',
+      },
+      {
+        q: 'Onde fazer corte masculino de época em Goiânia?',
+        a: `Na Barbearia Silverado: ${ENDERECO}, na divisa com o Setor Bueno. Qualquer corte de época sai pelo preço do corte, ${precoTexto(corte)}, pela foto de referência, e a casa abre ${HORARIO}.`,
+      },
+    ],
+    links: [
+      ['Cortes clássicos masculinos', '/guias/cortes-classicos-masculinos'],
+      ['Undercut e corte Peaky Blinders', '/guias/undercut'],
+      ['Pompadour', '/guias/pompadour-masculino'],
+      ['Crew cut, Ivy League e flat top', '/guias/crew-cut-ivy-league-flat-top'],
+      ['Mod cut', '/guias/mod-cut'],
+      ['Mullet moderno e baby mullet', '/guias/mullet-moderno'],
+      ['Corte mullet com foto', '/cortes/mullet'],
+      ['Qual pomada usar', '/guias/qual-pomada-usar'],
+      ['Permanente masculino (a casa não faz)', '/guias/permanente-masculino'],
+      ['Serviço de corte e preço', '/servicos/corte'],
+    ],
+  }),
+
+  // Permanente masculino: conteúdo do que a casa NÃO faz (PLANO.md, 31/12/2026),
+  // no molde do nevou e da micropigmentação. A base para dizer que a casa não
+  // faz: o PLANO ("não faz o que não for clássico") e a tabela de business.ts,
+  // cuja química só reduz volume, trata ou cobre o branco. Fatos do verbete
+  // "Permanent wave" da Wikipedia em inglês (01/01/2027). Sem indicar
+  // profissional, sem preço de terceiros e sem foto de cabelo tratado.
+
+  guia({
+    id: 'permanente-masculino',
+    publicado: '2027-01-01',
+    titulo: 'Permanente masculino: o que é e como é feito · Silverado',
+    h1: 'Permanente masculino',
+    descricao:
+      'O que é o permanente masculino, como a química forma o cacho, quanto dura e quem faz. A Silverado não faz: veja o que ela faz de mais próximo em Goiânia.',
+    lead: 'A Silverado não faz permanente: é uma barbearia clássica, e a química da casa (selagem, progressiva, botox e pintura) não forma cacho. Este guia explica o que é o permanente masculino, para quem está pensando em fazer.',
+    secoes: [
+      {
+        titulo: 'O que é',
+        paragrafos: [
+          'Permanente é a química que muda o formato do fio e deixa o cabelo com onda ou cacho. O nome vem da duração: o cacho fica por meses, segundo o verbete "Permanent wave" da Wikipedia em inglês.',
+          'Em inglês ele também é chamado de perm ou curly perm, para não confundir com o alisamento químico, que usa o mesmo tipo de reação com o fio esticado em vez de enrolado.',
+        ],
+      },
+      {
+        titulo: 'Como é feito',
+        figuras: [LIVRES.maquinaPermanente],
+        paragrafos: [
+          'O cabelo é dividido em mechas, e cada mecha é enrolada numa haste, o bigudinho. Por cima vai uma loção à base de tioglicolato, que abre as ligações da queratina, a proteína do fio. Depois vem o neutralizante, com água oxigenada, que fecha essas ligações de novo, agora no formato da haste.',
+          'O tamanho da haste decide o cacho: haste menor faz cacho menor e mais fechado e deixa o cabelo com cara de mais curto. O permanente alcalino é o clássico para fio grosso; o ácido, mais lento e mais suave, é o usado em fio fino ou mais frágil e pede calor, normalmente debaixo do secador.',
+          'Esse permanente a frio, sem máquina, é de 1938. Antes dele, o cabelo era enrolado e aquecido em máquinas elétricas, como a da foto.',
+        ],
+      },
+      {
+        titulo: 'Quanto dura',
+        paragrafos: [
+          'Alguns meses. O cacho fica só no trecho do fio que recebeu a química: o cabelo que nasce depois vem com a textura natural, e o cacho vai saindo aos poucos com os cortes.',
+        ],
+      },
+      {
+        titulo: 'Cuidados e riscos',
+        paragrafos: [
+          'A química mexe na estrutura do fio. Quem já tem descoloração, selagem, progressiva ou outra química precisa contar antes ao profissional, que avalia se o fio aguenta mais uma.',
+          'Existem kits para fazer em casa, mas o erro não tem volta até o cabelo crescer. É trabalho para quem tem experiência em química.',
+        ],
+      },
+      {
+        titulo: 'Quem faz',
+        paragrafos: [
+          'Cabeleireiro ou salão com experiência em química e em permanente. Como em qualquer química, vale perguntar qual produto vai ser usado e se ele tem registro na Anvisa.',
+        ],
+      },
+      {
+        titulo: 'O que a Silverado faz de mais próximo',
+        paragrafos: [
+          `O corte de cabelo cacheado, para quem já tem cacho natural: na tesoura, mecha por mecha, com o comprimento decidido no cacho formado. Sai pelo preço do corte, ${precoTexto(corte)}.`,
+          'O curto com textura, em que a tesoura picota o topo e os fios se separam, com pomada sem brilho ou pó na ponta dos dedos para dar movimento ao cabelo liso.',
+          `A hidratação capilar, ${precoTexto(hidratacao)}, para o fio ressecado. Ela trata o fio, mas não faz cacho.`,
+          'A química da casa vai no sentido contrário do permanente: a selagem e a progressiva reduzem o volume e alinham o fio, e o botox preenche o fio sem mudar o formato. Permanente e qualquer química que forme cacho ficam de fora: a Silverado não faz.',
+        ],
+      },
+    ],
+    perguntas: [
+      {
+        q: 'A Silverado faz permanente masculino?',
+        a: 'Não. A Barbearia Silverado, em Goiânia, é uma barbearia clássica e não faz permanente nem outra química que forme cacho. Quem faz é o cabeleireiro ou salão com experiência em química.',
+      },
+      {
+        q: 'Qual a diferença entre permanente e selagem?',
+        a: `O permanente forma onda ou cacho. A selagem faz o contrário: reduz o volume e alinha o fio. Na Silverado a selagem custa ${precoTexto(selagem)}, com o valor final pelo comprimento do cabelo; o permanente a casa não faz.`,
+      },
+      {
+        q: 'Permanente estraga o cabelo?',
+        a: 'A química abre e fecha de novo as ligações da proteína do fio, então o cabelo fica mais sensível, principalmente se já tem descoloração ou outra química. O permanente ácido é o mais suave e o usado em fio fino. Quem avalia se o seu fio aguenta é o profissional de química.',
+      },
+      {
+        q: 'Quanto tempo dura o permanente masculino?',
+        a: 'Alguns meses. O cacho fica só no fio que recebeu a química: o cabelo novo nasce com a textura natural, e o cacho sai aos poucos com os cortes.',
+      },
+      {
+        q: 'Posso cortar aí com o cabelo com permanente?',
+        a: `Pode. ${ONDE} O corte sai pelo preço de qualquer corte, ${precoTexto(corte)}, na tesoura, com o comprimento decidido no cacho formado.`,
+      },
+    ],
+    links: [
+      ['Corte para cabelo cacheado', '/guias/corte-cabelo-cacheado-masculino'],
+      ['Corte curto com textura', '/guias/curto-com-textura'],
+      ['Selagem, progressiva ou botox', '/guias/selagem-botox-progressiva-masculina'],
+      ['Hidratação capilar', '/servicos/hidratacao'],
+      ['Qual pomada usar', '/guias/qual-pomada-usar'],
+      ['Cortes masculinos por década', '/guias/cortes-masculinos-por-decada'],
+      ['Serviço de corte e preço', '/servicos/corte'],
+    ],
+  }),
+
 ]
 
 /**
@@ -2752,7 +3024,7 @@ export const GUIAS: Guia[] = [
 export const RELACIONADOS_GUIA: Record<string, string[]> = {
   'corte-na-tesoura': ['cabelo-longo-masculino', 'shag-masculino', 'mod-cut', 'cortes-classicos-masculinos', 'barbearia-classica'],
   'cabelo-longo-masculino': ['como-deixar-o-cabelo-crescer', 'cabelo-flow-masculino', 'corte-na-tesoura', 'selagem-botox-progressiva-masculina', 'corte-cabelo-cacheado-masculino'],
-  'cortes-classicos-masculinos': ['side-part', 'pompadour-masculino', 'crew-cut-ivy-league-flat-top', 'historia-da-barbearia', 'buzz-cut'],
+  'cortes-classicos-masculinos': ['side-part', 'pompadour-masculino', 'crew-cut-ivy-league-flat-top', 'historia-da-barbearia', 'cortes-masculinos-por-decada'],
   'barbearia-classica': ['historia-da-barbearia', 'corte-na-tesoura', 'barba-desenhada', 'cortes-classicos-masculinos', 'tipos-de-barba'],
   'barba-desenhada': ['tipos-de-barba', 'barbearia-classica', 'cabelo-branco-masculino', 'historia-da-barbearia', 'corte-para-cada-rosto'],
   'low-taper': ['tipos-de-degrade', 'curto-com-textura', 'french-crop', 'side-part', 'jit-fade'],
@@ -2762,27 +3034,29 @@ export const RELACIONADOS_GUIA: Record<string, string[]> = {
   'mullet-moderno': ['wolf-cut-masculino', 'shag-masculino', 'tendencias-cortes-masculinos-2027', 'tipos-de-degrade', 'como-deixar-o-cabelo-crescer'],
   'side-part': ['cortes-classicos-masculinos', 'pompadour-masculino', 'low-taper', 'qual-pomada-usar', 'crew-cut-ivy-league-flat-top'],
   'french-crop': ['curto-com-textura', 'low-taper', 'tipos-de-degrade', 'qual-pomada-usar', 'corte-para-cada-rosto'],
-  'undercut': ['tipos-de-degrade', 'pompadour-masculino', 'side-part', 'buzz-cut', 'qual-pomada-usar'],
+  'undercut': ['tipos-de-degrade', 'pompadour-masculino', 'side-part', 'cortes-masculinos-por-decada', 'qual-pomada-usar'],
   'shag-masculino': ['wolf-cut-masculino', 'mod-cut', 'cabelo-flow-masculino', 'mullet-moderno', 'corte-na-tesoura'],
   'buzz-cut': ['crew-cut-ivy-league-flat-top', 'corte-masculino-para-entradas', 'tipos-de-degrade', 'micropigmentacao-capilar-masculina', 'cortes-classicos-masculinos'],
   'jit-fade': ['tipos-de-degrade', 'corte-cabelo-cacheado-masculino', 'low-taper', 'buzz-cut', 'tendencias-cortes-masculinos-2027'],
   'mod-cut': ['shag-masculino', 'cabelo-flow-masculino', 'wolf-cut-masculino', 'como-deixar-o-cabelo-crescer', 'corte-na-tesoura'],
   'wolf-cut-masculino': ['shag-masculino', 'mullet-moderno', 'mod-cut', 'cabelo-flow-masculino', 'cabelo-longo-masculino'],
-  'corte-cabelo-cacheado-masculino': ['jit-fade', 'cabelo-longo-masculino', 'como-deixar-o-cabelo-crescer', 'selagem-botox-progressiva-masculina', 'corte-para-cada-rosto'],
+  'corte-cabelo-cacheado-masculino': ['jit-fade', 'cabelo-longo-masculino', 'como-deixar-o-cabelo-crescer', 'selagem-botox-progressiva-masculina', 'permanente-masculino'],
   'tipos-de-degrade': ['low-taper', 'jit-fade', 'undercut', 'buzz-cut', 'de-quanto-em-quanto-tempo-cortar-o-cabelo'],
   'como-deixar-o-cabelo-crescer': ['cabelo-longo-masculino', 'cabelo-flow-masculino', 'mod-cut', 'corte-cabelo-cacheado-masculino', 'de-quanto-em-quanto-tempo-cortar-o-cabelo'],
   'qual-pomada-usar': ['curto-com-textura', 'french-crop', 'side-part', 'pompadour-masculino', 'cabelo-flow-masculino'],
-  'selagem-botox-progressiva-masculina': ['cabelo-longo-masculino', 'cabelo-branco-masculino', 'corte-cabelo-cacheado-masculino', 'nevou-platinado-masculino', 'como-deixar-o-cabelo-crescer'],
+  'selagem-botox-progressiva-masculina': ['cabelo-longo-masculino', 'cabelo-branco-masculino', 'corte-cabelo-cacheado-masculino', 'nevou-platinado-masculino', 'permanente-masculino'],
   'cabelo-branco-masculino': ['barba-desenhada', 'micropigmentacao-capilar-masculina', 'nevou-platinado-masculino', 'selagem-botox-progressiva-masculina', 'buzz-cut'],
-  'nevou-platinado-masculino': ['cabelo-branco-masculino', 'selagem-botox-progressiva-masculina', 'buzz-cut', 'curto-com-textura', 'tendencias-cortes-masculinos-2027'],
+  'nevou-platinado-masculino': ['cabelo-branco-masculino', 'selagem-botox-progressiva-masculina', 'buzz-cut', 'curto-com-textura', 'permanente-masculino'],
   'pompadour-masculino': ['cortes-classicos-masculinos', 'side-part', 'historia-da-barbearia', 'undercut', 'qual-pomada-usar'],
-  'historia-da-barbearia': ['barbearia-classica', 'cortes-classicos-masculinos', 'pompadour-masculino', 'crew-cut-ivy-league-flat-top', 'barba-desenhada'],
+  'historia-da-barbearia': ['barbearia-classica', 'cortes-classicos-masculinos', 'pompadour-masculino', 'crew-cut-ivy-league-flat-top', 'cortes-masculinos-por-decada'],
   'crew-cut-ivy-league-flat-top': ['buzz-cut', 'cortes-classicos-masculinos', 'historia-da-barbearia', 'side-part', 'tipos-de-degrade'],
   'micropigmentacao-capilar-masculina': ['corte-masculino-para-entradas', 'cabelo-branco-masculino', 'buzz-cut', 'crew-cut-ivy-league-flat-top', 'corte-para-cada-rosto'],
   'tipos-de-barba': ['barba-desenhada', 'cabelo-branco-masculino', 'historia-da-barbearia', 'corte-para-cada-rosto', 'barbearia-classica'],
   'de-quanto-em-quanto-tempo-cortar-o-cabelo': ['tipos-de-degrade', 'cortes-classicos-masculinos', 'como-deixar-o-cabelo-crescer', 'low-taper', 'barba-desenhada'],
   'corte-masculino-para-entradas': ['buzz-cut', 'french-crop', 'curto-com-textura', 'micropigmentacao-capilar-masculina', 'corte-para-cada-rosto'],
   'curto-com-textura': ['french-crop', 'low-taper', 'qual-pomada-usar', 'tipos-de-degrade', 'tendencias-cortes-masculinos-2027'],
+  'cortes-masculinos-por-decada': ['cortes-classicos-masculinos', 'pompadour-masculino', 'crew-cut-ivy-league-flat-top', 'undercut', 'mullet-moderno'],
+  'permanente-masculino': ['corte-cabelo-cacheado-masculino', 'selagem-botox-progressiva-masculina', 'nevou-platinado-masculino', 'curto-com-textura', 'qual-pomada-usar'],
 }
 
 /** Todas as figuras de um guia, na ordem em que aparecem na página. */

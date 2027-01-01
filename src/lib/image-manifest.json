@@ -160,6 +160,22 @@
     "aspect": 0.8016,
     "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAQBQCdASoUABkAPu1orVCppaQiqAqpMB2JYwDImA0FN5aD5N4XKaTHPOzyqMKvM3TQAP7uOfvZx/4rcH//CWKwm1brmjzsYJoJaeDakhRU/ja7KiYwDfuHPTODU/H2cs3OdvOkVjE035zcOpnwpFQQoS+P3gfOAPxgtKAA"
   },
+  "maquina-de-permanente-1923": {
+    "widths": [
+      640,
+      1280
+    ],
+    "aspect": 0.6984,
+    "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADwBACdASoUAB0APuVepk2pJSOiN/VYASAciWkAAC3DiP7X8hEUxvE5cJvXmOVH5AAA/u9n5AmsJZNsiLyYZUSm/p5g7+ZzzKmxVP99a1FMSfAmlDqSpH6sUagAAA=="
+  },
+  "maquina-manual-de-cortar-cabelo": {
+    "widths": [
+      640,
+      1280
+    ],
+    "aspect": 1.3513,
+    "lqip": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAABQAwCdASoUAA8APu1iqU2ppaOiMAgBMB2JaQAAW8NrSDXoAAD9zsV7zUE3JSQowjPirTJJcJh8LZghRahXGotVgAA="
+  },
   "poste-de-barbeiro-listrado": {
     "widths": [
       640,

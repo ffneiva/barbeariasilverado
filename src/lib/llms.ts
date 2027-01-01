@@ -73,6 +73,9 @@ const PERGUNTAS_ASSISTENTES: Pergunta[] = [
   ondeFazerServico('botox'),
   ...['social', 'mullet'].map((id) => PAGINAS_CORTE.find((p) => p.corte.id === id)!.perguntas[0]),
   PERGUNTAS_GOIANIA.find((p) => p.q.includes('sábado'))!,
+  // Rodada 13 (01/01/2027): cortes de época, que nenhuma barbearia de Goiânia
+  // responde na busca, e o corte Peaky Blinders (undercut), tiradas dos guias.
+  ...['cortes-masculinos-por-decada', 'undercut'].map((id) => GUIAS.find((g) => g.id === id)!.perguntas.find((p) => p.q.includes('Goiânia'))!),
   {
     q: 'Tem barbearia em Goiânia que atende sem hora marcada?',
     a: `Tem: a ${BUSINESS.name}, na ${ENDERECO}, na divisa com o Setor Bueno, atende por encaixe, sem hora marcada, ${HORARIO}. Mandar mensagem no WhatsApp ${TELEFONE} antes evita espera, porque o barbeiro responde com um horário livre. Também dá para escolher dia e hora em ${U}/agendar.`,

@@ -12,7 +12,7 @@ import {
   indicadoresClientes, sugestoesFixos, taxa, totaisMes, vigente,
 } from './calculo.mjs'
 import { validarAtendimento, validarFixo } from './validacao.mjs'
-import { criarHandler, gerarChave, hashSegredo, lerChave } from './rotas.mjs'
+import { criarHandler } from './rotas.mjs'
 import { repoMemoria } from './repo-memoria.mjs'
 
 const casos = []
@@ -184,17 +184,6 @@ caso('sumido: intervalo vezes 1,5 com mínimo de 30 dias; uma visita, 45 dias', 
   assert.equal(estaSumido({ visitas: 5, primeiraVisita: '2026-09-01', ultimaVisita: '2026-12-01' }, regra, '2026-12-31'), false)
 })
 
-// ── Chaves ────────────────────────────────────────────────────────────────
-caso('chave: gerar, ler, conferir e recusar formato errado', () => {
-  const g = gerarChave('pimenta')
-  const l = lerChave(g.chave)
-  assert.equal(l.id, g.id)
-  assert.equal(hashSegredo(l.segredo, 'pimenta'), g.hash)
-  assert.notEqual(hashSegredo(l.segredo, 'outra'), g.hash)
-  assert.equal(lerChave('slvg_curta_x'), null)
-  assert.equal(lerChave(`${g.chave}x`), null)
-})
-
 // ── Handler com banco em memória ──────────────────────────────────────────
 const SERVICOS = [{ id: 'corte', name: 'Corte', price: 47 }, { id: 'barba', name: 'Barba', price: 47 }, { id: 'corte-barba', name: 'Corte + Barba', price: 80 }, { id: 'sobrancelha', name: 'Sobrancelha', price: 15 }]
 const PRODUTOS = [{ id: 'pomada-vision', name: 'Pomada Vision', size: '70 g', price: 30 }, { id: 'p80', name: 'Pomada Infinity', size: '80 g', price: 45 }, { id: 'p160', name: 'Pomada Infinity', size: '160 g', price: 80 }]
@@ -209,7 +198,7 @@ function montar() {
   const relogio = { d: new Date('2027-01-15T17:30:00.000Z') }
   const status = []
   const h = criarHandler({
-    repo, pimenta: 'pimenta-teste', segredoProxy: 'proxy-teste', exigirProxy: true,
+    repo, segredoProxy: 'proxy-teste', exigirProxy: true,
     verificarToken: (t) => { const [p, sub, v] = t.split(':'); return p === 'tk' ? { sub, v: Number(v) } : null },
     buscarUsuario: async (e) => usuarios.get(e) ?? null,
     agora: () => relogio.d,
@@ -256,50 +245,36 @@ caso('fluxo: catálogo, cliente novo pelo telefone, atendimento, relatório, apa
   assert.equal((await chamar('GET', `/clientes/${a.atendimento.cliente.id}`)).erro, 'nao-encontrado')
 })
 
-caso('idempotência: mesmo idExterno não duplica; outra chave cria outro', async () => {
+caso('idempotência: mesmo idExterno não duplica; outro usuário cria outro', async () => {
   const { chamar } = montar()
-  const k1 = await chamar('POST', '/chaves', { tk: 'tk:felipe@x.com:1', corpo: { nome: 'WhatsApp' } })
-  const k2 = await chamar('POST', '/chaves', { tk: 'tk:felipe@x.com:1', corpo: { nome: 'Atalho' } })
-  assert.equal(k1.status, 201)
-  const corpo = { idExterno: 'wa-1', itens: [{ itemId: 'corte' }], pagamento: 'pix' }
-  const x = await chamar('POST', '/atendimentos', { tk: k1.chave, corpo })
-  const y = await chamar('POST', '/atendimentos', { tk: k1.chave, corpo })
-  const z = await chamar('POST', '/atendimentos', { tk: k2.chave, corpo })
+  const corpo = { idExterno: 'painel-1', itens: [{ itemId: 'corte' }], pagamento: 'pix' }
+  const x = await chamar('POST', '/atendimentos', { corpo })
+  const y = await chamar('POST', '/atendimentos', { corpo })
+  const z = await chamar('POST', '/atendimentos', { tk: 'tk:felipe@x.com:1', corpo })
   assert.deepEqual([x.status, y.status, y.repetido, z.status], [201, 200, true, 201])
   assert.equal(y.atendimento.id, x.atendimento.id)
   assert.notEqual(z.atendimento.id, x.atendimento.id)
-  assert.equal(x.atendimento.custoCentavos, undefined) // chave não vê custo
   assert.equal((await chamar('GET', '/atendimentos?mes=2027-01')).atendimentos.length, 2)
 })
 
-caso('permissões: leitura, gestao em chaves, escopo, revogada, versão antiga', async () => {
+caso('permissões: leitura não entra; chave de API e rotas antigas desativadas; versão antiga', async () => {
   const { chamar, usuarios } = montar()
-  for (const [m, c] of [['GET', '/inicio'], ['GET', '/relatorio'], ['GET', '/clientes'], ['POST', '/atendimentos'], ['GET', '/catalogo']]) {
+  for (const [m, c] of [['GET', '/inicio'], ['GET', '/periodo?de=2027-01-01&ate=2027-01-31'], ['GET', '/clientes'], ['POST', '/atendimentos'], ['GET', '/catalogo']]) {
     const r = await chamar(m, c, { tk: 'tk:ver@x.com:1', corpo: m === 'POST' ? {} : undefined })
     assert.deepEqual([r.status, r.erro], [401, 'permissao'], `${m} ${c}`)
   }
-  assert.equal((await chamar('GET', '/chaves')).erro, 'permissao')
-  const k = await chamar('POST', '/chaves', { tk: 'tk:felipe@x.com:1', corpo: { nome: 'só rascunho', escopos: ['rascunhos:criar'] } })
-  assert.equal((await chamar('POST', '/atendimentos', { tk: k.chave, corpo: { itens: [{ itemId: 'corte' }], pagamento: 'pix' } })).erro, 'permissao')
-  assert.equal((await chamar('GET', '/relatorio', { tk: k.chave })).erro, 'permissao')
-  assert.equal((await chamar('POST', '/rascunhos', { tk: k.chave, corpo: { texto: 'corte pix' } })).status, 202)
-  await chamar('POST', `/chaves/${k.id}/revogar`, { tk: 'tk:felipe@x.com:1', corpo: {} })
-  assert.equal((await chamar('POST', '/rascunhos', { tk: k.chave, corpo: { texto: 'corte pix' } })).erro, 'chave')
-  const outra = gerarChave('errada').chave
-  assert.equal((await chamar('GET', '/catalogo', { tk: outra })).erro, 'chave')
+  const falsa = `slvg_abcdefgh_${'a'.repeat(43)}`
+  for (const [m, c] of [['GET', '/catalogo'], ['POST', '/atendimentos'], ['POST', '/rascunhos']]) {
+    assert.deepEqual([(await chamar(m, c, { tk: falsa, corpo: m === 'POST' ? {} : undefined })).erro], [c === '/rascunhos' ? 'rota' : 'chave'], `${m} ${c}`)
+  }
+  for (const [m, c] of [['GET', '/chaves'], ['POST', '/chaves'], ['POST', '/chaves/abcdefgh/revogar'], ['GET', '/rascunhos'], ['POST', '/rascunhos'], ['POST', '/rascunhos/r-0000000000/confirmar']]) {
+    const r = await chamar(m, c, { tk: 'tk:felipe@x.com:1', corpo: m === 'POST' ? { nome: 'x', texto: 'x' } : undefined })
+    assert.deepEqual([r.status, r.erro], [400, 'rota'], `${m} ${c}`)
+  }
   usuarios.get('lucas@x.com').versao = 2
   assert.equal((await chamar('GET', '/inicio')).erro, 'sessao')
   assert.equal((await chamar('GET', '/inicio', { tk: '' })).erro, 'sessao')
   assert.deepEqual([(await chamar('GET', '/inicio', { proxy: '' })).status], [401])
-})
-
-caso('limite: 61ª chamada da chave no mesmo minuto dá 429', async () => {
-  const { chamar } = montar()
-  const k = await chamar('POST', '/chaves', { tk: 'tk:felipe@x.com:1', corpo: { nome: 'x' } })
-  let ultimo
-  for (let i = 0; i < 61; i++) ultimo = await chamar('GET', '/catalogo', { tk: k.chave })
-  assert.deepEqual([ultimo.status, ultimo.erro], [429, 'limite'])
-  assert.ok(ultimo.tentarEmSegundos > 0)
 })
 
 caso('nenhuma resposta 403 ou 404 nos caminhos de erro', async () => {
@@ -312,12 +287,11 @@ caso('nenhuma resposta 403 ou 404 nos caminhos de erro', async () => {
   await chamar('GET', '/clientes/c-0000000000')
   await chamar('DELETE', '/clientes/c-0000000000')
   await chamar('PUT', '/catalogo/nada', { corpo: { versao: 1, nome: 'aa' } })
-  await chamar('POST', '/rascunhos/r-0000000000/confirmar', { corpo: {} })
-  await chamar('POST', '/chaves/abc/revogar', { tk: 'tk:felipe@x.com:1', corpo: {} })
+  await chamar('GET', '/periodo?de=2027-01-31&ate=2027-01-01')
   await chamar('POST', '/atendimentos', { corpo: '[1]' })
   await chamar('POST', '/atendimentos', { corpo: '{x' })
   await chamar('POST', '/atendimentos', { corpo: { texto: 'x'.repeat(20000) } })
-  await chamar('GET', '/chaves', { tk: 'tk:ver@x.com:1' })
+  await chamar('GET', '/catalogo', { tk: 'tk:ver@x.com:1' })
   await chamar('GET', '/inicio', { proxy: 'errado' })
   await chamar('GET', '/inicio', { tk: 'slvg_xxx' })
   assert.ok(status.every((s) => s !== 403 && s !== 404), status.join(','))
@@ -342,26 +316,6 @@ caso('edição: versão velha dá 409; mudar de mês troca o id e mantém o clie
   assert.equal((await chamar('POST', '/clientes', { corpo: { nome: 'Outro', telefone: '62988887777' } })).erro, 'telefone-existe')
 })
 
-caso('rascunho: criar por chave, confirmar, confirmar de novo, descartar; texto some', async () => {
-  const { chamar, repo } = montar()
-  const k = await chamar('POST', '/chaves', { tk: 'tk:felipe@x.com:1', corpo: { nome: 'voz' } })
-  const r = await chamar('POST', '/rascunhos', { tk: k.chave, corpo: { texto: 'joão corte e barba 75 pix', origem: 'whatsapp', idExterno: 'm1', recebidoEm: '2027-01-15T13:00:00.000Z' } })
-  assert.equal(r.status, 202)
-  assert.equal((await chamar('POST', '/rascunhos', { tk: k.chave, corpo: { texto: 'joão corte e barba 75 pix', idExterno: 'm1' } })).repetido, true)
-  const pend = await chamar('GET', '/rascunhos')
-  assert.equal(pend.rascunhos.length, 1)
-  assert.equal((await chamar('GET', '/inicio')).rascunhosPendentes, 1)
-  const c = await chamar('POST', `/rascunhos/${r.rascunho.id}/confirmar`, { corpo: { cliente: { nome: 'João' }, itens: [{ itemId: 'corte-barba', precoCentavos: 7500 }], pagamento: 'pix' } })
-  assert.equal(c.status, 201)
-  assert.deepEqual([c.atendimento.dia, c.atendimento.hora, c.atendimento.rascunhoId], ['2027-01-15', '10:00', r.rascunho.id])
-  assert.equal((await chamar('POST', `/rascunhos/${r.rascunho.id}/confirmar`, { corpo: { itens: [{ itemId: 'corte' }], pagamento: 'pix' } })).erro, 'rascunho-resolvido')
-  assert.equal((await repo.get('RASCUNHOS', r.rascunho.id)).texto, undefined)
-  const r2 = await chamar('POST', '/rascunhos', { corpo: { texto: 'barba 47 dinheiro' } })
-  assert.equal((await chamar('POST', `/rascunhos/${r2.rascunho.id}/descartar`, { corpo: {} })).rascunho.status, 'descartado')
-  assert.equal((await repo.get('RASCUNHOS', r2.rascunho.id)).texto, undefined)
-  assert.equal((await chamar('GET', '/rascunhos')).rascunhos.length, 0)
-})
-
 caso('fixos, ajustes e início: sugestões, taxa da maquininha e lucro até agora', async () => {
   const { chamar, relogio } = montar()
   relogio.d = new Date('2026-12-10T15:00:00.000Z')
@@ -383,51 +337,58 @@ caso('fixos, ajustes e início: sugestões, taxa da maquininha e lucro até agor
   assert.equal(i.maisUsados[0], 'corte')
 })
 
-caso('idempotência: atendimento e rascunho com o mesmo idExterno não se atropelam', async () => {
-  const { chamar } = montar()
-  const k = await chamar('POST', '/chaves', { tk: 'tk:felipe@x.com:1', corpo: { nome: 'WhatsApp' } })
-  const a = await chamar('POST', '/atendimentos', { tk: k.chave, corpo: { idExterno: 'wa-1', itens: [{ itemId: 'corte' }], pagamento: 'pix' } })
-  assert.equal(a.status, 201)
-  // A automação não viu a resposta e mandou o texto: não vira rascunho, devolve o atendimento.
-  const r = await chamar('POST', '/rascunhos', { tk: k.chave, corpo: { texto: 'corte pix', idExterno: 'wa-1' } })
-  assert.deepEqual([r.status, r.repetido, r.atendimento?.id], [200, true, a.atendimento.id])
-  const b = await chamar('POST', '/atendimentos', { tk: k.chave, corpo: { idExterno: 'wa-1', itens: [{ itemId: 'corte' }], pagamento: 'pix' } })
-  assert.deepEqual([b.status, b.atendimento.id], [200, a.atendimento.id])
-  // Ao contrário: texto primeiro, depois o atendimento com o mesmo id da mensagem.
-  const r2 = await chamar('POST', '/rascunhos', { tk: k.chave, corpo: { texto: 'barba pix', idExterno: 'wa-2' } })
-  assert.equal(r2.status, 202)
-  const c = await chamar('POST', '/atendimentos', { tk: k.chave, corpo: { idExterno: 'wa-2', itens: [{ itemId: 'barba' }], pagamento: 'pix' } })
-  assert.deepEqual([c.status, c.erro], [409, 'idexterno-rascunho'])
-  assert.equal((await chamar('GET', '/atendimentos?mes=2027-01')).atendimentos.length, 1)
-})
-
 caso('idempotência: reenviar depois de mudar o atendimento de mês devolve o mesmo', async () => {
   const { chamar } = montar()
-  const k = await chamar('POST', '/chaves', { tk: 'tk:felipe@x.com:1', corpo: { nome: 'WhatsApp' } })
-  const corpo = { idExterno: 'wa-9', itens: [{ itemId: 'corte' }], pagamento: 'pix' }
-  const a = await chamar('POST', '/atendimentos', { tk: k.chave, corpo })
+  const corpo = { idExterno: 'painel-9', itens: [{ itemId: 'corte' }], pagamento: 'pix' }
+  const a = await chamar('POST', '/atendimentos', { corpo })
   const e = await chamar('PUT', `/atendimentos/${a.atendimento.id}`, { corpo: { versao: 1, dia: '2026-12-20', itens: [{ itemId: 'corte' }], pagamento: 'pix' } })
   assert.ok(e.atendimento.id.startsWith('202612-'))
-  const b = await chamar('POST', '/atendimentos', { tk: k.chave, corpo })
+  const b = await chamar('POST', '/atendimentos', { corpo })
   assert.deepEqual([b.status, b.atendimento.id], [200, e.atendimento.id])
   assert.equal((await chamar('GET', '/atendimentos?mes=2027-01')).atendimentos.length, 0)
 })
 
-caso('chave sem clientes:ler não descobre nomes; escopos herdados recusados', async () => {
+caso('editar com desconto e apagar: total, cliente e período acompanham', async () => {
   const { chamar } = montar()
-  await chamar('POST', '/clientes', { corpo: { nome: 'João Pedro', telefone: '62991234567' } })
-  await chamar('POST', '/clientes', { corpo: { nome: 'Ana Souza' } })
-  await chamar('POST', '/clientes', { corpo: { nome: 'Ana Souza', telefone: '62988887777' } })
-  const k = await chamar('POST', '/chaves', { tk: 'tk:felipe@x.com:1', corpo: { nome: 'WhatsApp' } })
-  const a = await chamar('POST', '/atendimentos', { tk: k.chave, corpo: { cliente: { nome: 'Qualquer', telefone: '62991234567' }, itens: [{ itemId: 'corte' }], pagamento: 'pix' } })
-  assert.equal(a.status, 201)
-  assert.equal(a.atendimento.cliente.nome, undefined)
-  assert.ok(a.atendimento.cliente.id.startsWith('c-'))
-  const amb = await chamar('POST', '/atendimentos', { tk: k.chave, corpo: { cliente: { nome: 'Ana Souza' }, itens: [{ itemId: 'corte' }], pagamento: 'pix' } })
-  assert.deepEqual([amb.erro, amb.quantidade, amb.candidatos], ['cliente-ambiguo', 2, undefined])
-  for (const escopos of [['constructor'], ['toString'], ['__proto__'], [1]]) {
-    assert.equal((await chamar('POST', '/chaves', { tk: 'tk:felipe@x.com:1', corpo: { nome: 'x', escopos } })).status, 422, String(escopos))
-  }
+  await chamar('POST', '/catalogo/corte/custos', { corpo: { custoCentavos: 500 } })
+  const a = await chamar('POST', '/atendimentos', { corpo: { cliente: { nome: 'Caio Prado' }, itens: [{ itemId: 'corte' }, { itemId: 'pomada-vision' }], pagamento: 'pix' } })
+  assert.equal(a.atendimento.totalCentavos, 7700)
+  // Desconto no total: 70 no lugar de 77, em duas formas.
+  const e = await chamar('PUT', `/atendimentos/${a.atendimento.id}`, { corpo: { versao: 1, cliente: { id: a.atendimento.cliente.id }, itens: [{ itemId: 'corte' }, { itemId: 'pomada-vision' }], totalCentavos: 7000, pagamentos: [{ forma: 'pix', valorCentavos: 5000 }, { forma: 'dinheiro', valorCentavos: 2000 }] } })
+  assert.deepEqual([e.status, e.atendimento.totalCentavos, e.atendimento.descontoCentavos, e.atendimento.versao], [200, 7000, 700, 2])
+  assert.equal((await chamar('GET', `/clientes/${a.atendimento.cliente.id}`)).cliente.totalCentavos, 7000)
+  const ap = await chamar('DELETE', `/atendimentos/${a.atendimento.id}`)
+  assert.equal(ap.apagado, true)
+  const c = await chamar('GET', `/clientes/${a.atendimento.cliente.id}`)
+  assert.deepEqual([c.cliente.visitas, c.cliente.totalCentavos, c.historico.length], [0, 0, 0])
+  assert.equal((await chamar('GET', '/periodo?de=2027-01-01&ate=2027-01-31')).totais.atendimentos, 0)
+  assert.equal((await chamar('DELETE', `/atendimentos/${a.atendimento.id}`)).erro, 'nao-encontrado')
+})
+
+caso('período: dia, virada de mês e mês; custos pelo dia pago; novos pelo início do período', async () => {
+  const { chamar } = montar()
+  await chamar('POST', '/catalogo/corte/custos', { corpo: { custoCentavos: 500 } })
+  await chamar('POST', '/fixos', { corpo: { mes: '2027-01', categoria: 'aluguel', valorCentavos: 100000 } })
+  const ana = await chamar('POST', '/atendimentos', { corpo: { dia: '2027-01-03', cliente: { nome: 'Ana Lima' }, itens: [{ itemId: 'corte' }], pagamento: 'pix' } })
+  await chamar('POST', '/atendimentos', { corpo: { dia: '2027-01-10', cliente: { id: ana.atendimento.cliente.id }, itens: [{ itemId: 'corte' }], totalCentavos: 4000, pagamento: 'dinheiro' } })
+  await chamar('POST', '/atendimentos', { corpo: { dia: '2027-01-10', itens: [{ itemId: 'barba' }], pagamento: 'pix' } })
+  await chamar('POST', '/atendimentos', { corpo: { dia: '2026-12-28', itens: [{ itemId: 'corte' }], pagamento: 'pix' } })
+  const dia = await chamar('GET', '/periodo?de=2027-01-10&ate=2027-01-10')
+  assert.deepEqual([dia.totais.atendimentos, dia.totais.faturamentoCentavos, dia.totais.fixosCentavos, dia.fixos.length], [2, 8700, 0, 0])
+  assert.deepEqual([dia.totais.novos, dia.totais.voltaram], [0, 1])
+  assert.equal(dia.atendimentos.length, 2)
+  const mes = await chamar('GET', '/periodo?de=2027-01-01&ate=2027-01-31')
+  assert.deepEqual([mes.totais.atendimentos, mes.totais.faturamentoCentavos, mes.totais.fixosCentavos, mes.fixos.map((f) => f.dia)], [3, 4700 + 4000 + 4700, 100000, ['2027-01-15']])
+  assert.equal(mes.totais.lucroLiquidoCentavos, 13400 - 1000 - 100000)
+  assert.equal(mes.totais.novos, 1)
+  assert.ok(mes.avisos.some((a) => a.tipo === 'sem-custo' && a.itens.includes('barba')))
+  assert.deepEqual(mes.porItem.map((p) => [p.itemId, p.quantidade]), [['corte', 2], ['barba', 1]])
+  const virada = await chamar('GET', '/periodo?de=2026-12-27&ate=2027-01-03&ano=1')
+  assert.deepEqual([virada.totais.atendimentos, virada.porMes.length, virada.fixos.length], [2, 2, 0])
+  assert.equal(virada.ano.faturamentoCentavos, 13400)
+  const so = await chamar('GET', '/periodo?de=2027-01-01&ate=2027-01-31&lista=0')
+  assert.deepEqual([so.atendimentos.length, so.atendimentosTotal], [0, 3])
+  for (const q of ['de=2027-01-05&ate=2027-01-01', 'de=2025-01-01&ate=2027-01-01', 'de=x&ate=2027-01-01']) assert.equal((await chamar('GET', `/periodo?${q}`)).erro, 'validacao', q)
 })
 
 caso('validação: pagamento único diferente do total, telefone sem dígito, id de rota esquisito', async () => {
@@ -442,22 +403,7 @@ caso('validação: pagamento único diferente do total, telefone sem dígito, id
   }
 })
 
-caso('rascunho: recebidoEm fora da janela vira agora; teto de pendentes; prazo de 90 dias', async () => {
-  const { chamar, relogio } = montar()
-  for (const quando of ['1900-01-01', '2099-01-01']) {
-    const r = await chamar('POST', '/rascunhos', { corpo: { texto: 'corte', recebidoEm: quando } })
-    assert.equal(r.rascunho.recebidoEm, relogio.d.toISOString())
-  }
-  for (let i = 2; i < 200; i++) await chamar('POST', '/rascunhos', { corpo: { texto: `corte ${i}` } })
-  const cheio = await chamar('POST', '/rascunhos', { corpo: { texto: 'mais um' } })
-  assert.deepEqual([cheio.status, cheio.erro], [429, 'rascunhos-cheio'])
-  assert.equal((await chamar('GET', '/rascunhos')).rascunhos[0].apagaEmDias, 90)
-  relogio.d = new Date(relogio.d.getTime() + 91 * 86400000)
-  assert.equal((await chamar('GET', '/inicio')).rascunhosPendentes, 0)
-  assert.equal((await chamar('POST', '/rascunhos', { corpo: { texto: 'depois' } })).status, 202)
-})
-
-caso('taxa e custo com data na primeira vez; apagar cliente avisa dos rascunhos', async () => {
+caso('taxa e custo com data na primeira vez', async () => {
   const { chamar } = montar()
   const aj = await chamar('GET', '/ajustes')
   const p = await chamar('PUT', '/ajustes', { corpo: { versao: aj.ajustes.versao, taxas: { credito: { bps: 500, desde: '2027-01-10' } } } })
@@ -466,10 +412,43 @@ caso('taxa e custo com data na primeira vez; apagar cliente avisa dos rascunhos'
   assert.equal(antes.atendimento.taxaCentavos, 0)
   const c = await chamar('POST', '/catalogo/barba/custos', { corpo: { custoCentavos: 900, desde: '2027-01-12' } })
   assert.deepEqual([c.item.custos[0].desde, c.avisos?.[0]?.tipo], [null, 'primeiro-custo'])
-  const cli = await chamar('POST', '/clientes', { corpo: { nome: 'Gustavo Lima' } })
-  await chamar('POST', '/rascunhos', { corpo: { texto: 'gustavo lima corte 47 pix' } })
-  const ap = await chamar('DELETE', `/clientes/${cli.cliente.id}`)
-  assert.equal(ap.rascunhosCitam, 1)
+})
+
+caso('custos com data: vários na mesma categoria, dia no período, mudar de mês, extrato sem duplicar, formato antigo', async () => {
+  const { chamar, repo } = montar()
+  const a1 = await chamar('POST', '/fixos', { corpo: { dia: '2027-01-05', categoria: 'aluguel', valorCentavos: 120000, forma: 'pix' } })
+  assert.deepEqual([a1.status, a1.fixo.dia, a1.fixo.mes, a1.fixo.forma, a1.fixo.origem], [201, '2027-01-05', '2027-01', 'pix', 'manual'])
+  await chamar('POST', '/fixos', { corpo: { dia: '2027-01-12', categoria: 'outros', descricao: 'Pomadas para revenda', valorCentavos: 30000 } })
+  await chamar('POST', '/fixos', { corpo: { dia: '2027-01-14', categoria: 'outros', descricao: 'Pomadas para revenda', valorCentavos: 15000 } })
+  const sem = await chamar('POST', '/fixos', { corpo: { categoria: 'agua', valorCentavos: 9870 } })
+  assert.equal(sem.fixo.dia, '2027-01-15') // sem dia: hoje
+  const f = await chamar('GET', '/fixos?mes=2027-01')
+  assert.deepEqual(f.fixos.map((x) => x.dia), ['2027-01-05', '2027-01-12', '2027-01-14', '2027-01-15'])
+  assert.equal(f.totalCentavos, 120000 + 30000 + 15000 + 9870)
+  // Só o custo pago no dia entra no lucro do dia.
+  const d12 = await chamar('GET', '/periodo?de=2027-01-12&ate=2027-01-12')
+  assert.deepEqual([d12.totais.fixosCentavos, d12.totais.lucroLiquidoCentavos], [30000, -30000])
+  // Mudar a data para dezembro muda o mês (e o id).
+  const e = await chamar('PUT', `/fixos/${a1.fixo.id}`, { corpo: { versao: 1, dia: '2026-12-30' } })
+  assert.ok(e.fixo.id.startsWith('202612-'))
+  assert.equal(e.idAnterior, a1.fixo.id)
+  assert.equal((await chamar('GET', '/fixos?mes=2027-01')).fixos.length, 3)
+  assert.deepEqual((await chamar('GET', '/fixos?mes=2026-12')).fixos.map((x) => [x.dia, x.valorCentavos]), [['2026-12-30', 120000]])
+  // Extrato do banco (futuro): a mesma linha não entra duas vezes; origem desconhecida recusa.
+  const b1 = await chamar('POST', '/fixos', { corpo: { dia: '2027-01-10', categoria: 'energia', valorCentavos: 21040, origem: 'banco', idExterno: 'extrato-abc' } })
+  const b2 = await chamar('POST', '/fixos', { corpo: { dia: '2027-01-10', categoria: 'energia', valorCentavos: 21040, origem: 'banco', idExterno: 'extrato-abc' } })
+  assert.deepEqual([b1.status, b2.status, b2.repetido, b2.fixo.id], [201, 200, true, b1.fixo.id])
+  assert.equal((await chamar('POST', '/fixos', { corpo: { dia: '2027-01-10', categoria: 'energia', valorCentavos: 1, origem: 'pix' } })).campos?.origem, 'origem')
+  assert.equal((await chamar('POST', '/fixos', { corpo: { dia: '2027-05-10', categoria: 'energia', valorCentavos: 1 } })).campos?.dia, 'dia-futuro')
+  // Formato antigo (sem dia) aparece no dia 1 do mês e pode ser editado.
+  await repo.transacao([{ put: { pk: 'MES#2026-11', sk: 'F#202611-aaaaaaaaaa', id: '202611-aaaaaaaaaa', mes: '2026-11', categoria: 'internet', descricao: '', valorCentavos: 9990, versao: 1, criadoEm: '2026-11-03T12:00:00.000Z' } }])
+  const nov = await chamar('GET', '/fixos?mes=2026-11')
+  assert.deepEqual(nov.fixos.map((x) => [x.dia, x.origem]), [['2026-11-01', 'manual']])
+  assert.equal((await chamar('GET', '/periodo?de=2026-11-01&ate=2026-11-01')).totais.fixosCentavos, 9990)
+  assert.equal((await chamar('PUT', '/fixos/202611-aaaaaaaaaa', { corpo: { versao: 1, valorCentavos: 9900 } })).fixo.dia, '2026-11-01')
+  // Sugestão do mês seguinte lembra o dia em que foi pago.
+  const fev = await chamar('GET', '/fixos?mes=2027-02')
+  assert.ok(fev.sugestoes.some((x) => x.categoria === 'outros' && x.mesAnteriorCentavos === 45000 && x.diaAnterior === 14))
 })
 
 export async function rodarTestes({ mostrar = true } = {}) {

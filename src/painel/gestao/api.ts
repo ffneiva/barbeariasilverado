@@ -20,7 +20,7 @@ export type Aviso = { tipo: string; itens?: string[]; categorias?: { categoria: 
 export type Atendimento = {
   id: string; dia: string; hora: string; versao: number; cliente: { id: string; nome: string; novo?: boolean } | null
   itens: LinhaAt[]; totalCentavos: number; descontoCentavos: number; custoCentavos: number; taxaCentavos: number; lucroBrutoCentavos: number
-  pagamentos: Pagamento[]; observacao: string; origem: string; rascunhoId: string | null; avisos: Aviso[]
+  pagamentos: Pagamento[]; observacao: string; origem: string; avisos: Aviso[]
 }
 export type Inicio = {
   hoje: { dia: string; atendimentos: number; faturamentoCentavos: number; lucroBrutoCentavos: number; lista: Atendimento[] }
@@ -28,27 +28,26 @@ export type Inicio = {
     mes: string; ateDia: number; atendimentos: number; faturamentoCentavos: number; lucroBrutoCentavos: number; fixosLancadosCentavos: number; lucroLiquidoAteAgoraCentavos: number
     anteriorMesmoPeriodo: { atendimentos: number; faturamentoCentavos: number; lucroBrutoCentavos: number }
   }
-  rascunhosPendentes: number; avisos: Aviso[]; maisUsados: string[]
+  avisos: Aviso[]; maisUsados: string[]
 }
 export type Totais = {
   tabelaCentavos: number; descontoCentavos: number; faturamentoCentavos: number; custoItensCentavos: number; taxasCentavos: number; lucroBrutoCentavos: number
-  fixosCentavos: number; lucroLiquidoCentavos: number; atendimentos: number; ticketMedioCentavos: number; clientesAtendidos: number; semCadastro: number
-  novos: number; voltaram: number; recorrencia: number; custoFixoPorAtendimentoCentavos: number; pontoEquilibrioAtendimentos: number | null
-  intervaloMedioDias?: number | null; retornoNovosMesAnterior?: { novos: number; voltaram: number } | null
+  fixosCentavos: number; lucroLiquidoCentavos: number; atendimentos: number; clientesAtendidos: number; semCadastro: number; novos: number; voltaram: number
 }
 export type PorItem = { itemId: string; tipo: string; nome: string; quantidade: number; faturamentoCentavos: number; descontoCentavos: number; custoCentavos: number; lucroCentavos: number; semCusto: boolean }
-export type Relatorio = {
-  mes: string; fechado: boolean; corrente: boolean; ateDia: number; totais: Totais; porItem: PorItem[]
+/** GET /periodo: o que as telas Início e Relatório mostram. */
+export type Periodo = {
+  de: string; ate: string; hoje: string; totais: Totais; mesesComFixos: string[]
+  fixos: { id: string; mes: string; categoria: Categoria; descricao: string; valorCentavos: number }[]
+  porItem: PorItem[]
   porPagamento: { forma: Forma; nome: string; pagamentos: number; valorCentavos: number; taxasCentavos: number }[]
-  porDia: { dia: string; atendimentos: number; faturamentoCentavos: number; lucroBrutoCentavos: number }[]
-  porSemana: { semana: number; atendimentos: number; faturamentoCentavos: number }[]
-  fixos: { id: string; categoria: Categoria; descricao: string; valorCentavos: number }[]
-  anterior: Totais; anteriorMesmoPeriodo: Totais | null; ano: { ano: string; faturamentoCentavos: number; limiteMeiCentavos: number }; avisos: Aviso[]
+  porMes: { mes: string; atendimentos: number; faturamentoCentavos: number; lucroCentavos: number }[]
+  atendimentos: Atendimento[]; atendimentosTotal: number
+  ano: { ano: string; faturamentoCentavos: number; limiteMeiCentavos: number } | null
+  avisos: (Aviso & { mes?: string })[]
 }
 export type Fixo = { id: string; mes: string; categoria: Categoria; descricao: string; valorCentavos: number; versao: number }
 export type Sugestao = { categoria: Categoria; descricao: string; mesAnteriorCentavos: number | null }
-export type Rascunho = { id: string; status: string; texto: string; origem: string; recebidoEm: string; antigo: boolean; versao: number; proposta: unknown }
-export type Chave = { id: string; nome: string; escopos: string[]; final: string; criadaPor: string; criadaEm: string; ultimoUso: string | null; revogadaEm: string | null }
 export type Ajustes = {
   taxas: Record<Forma, { desde: string | null; bps: number }[]>; limiteMeiCentavos: number
   sumido: { fator: number; minimoDias: number; umaVisitaDias: number }; versao: number
@@ -60,8 +59,9 @@ export const E = {
   catalogo: null as ItemCat[] | null,
   clientes: null as Cliente[] | null,
   inicio: null as Inicio | null,
+  /** Período escolhido (ver periodo.ts); vale para Início e Relatório enquanto o painel está aberto. */
+  periodo: '',
 }
-export const ehAdmin = () => E.ctx.eu.papel === 'admin'
 
 export class ErroGestao extends Error {
   status: number

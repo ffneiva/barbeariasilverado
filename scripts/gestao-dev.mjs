@@ -7,7 +7,7 @@
  *
  * Abre http://localhost:4195/painel/ . Entre com qualquer senha:
  *   lucas@teste    papel gestao (cai direto na Gestão)
- *   felipe@teste   papel admin (vê também Usuários e Chaves)
+ *   felipe@teste   papel admin (vê também Usuários)
  *   leitura@teste  papel leitura (não vê a Gestão)
  *
  * /api/gestao/* passa pelo MESMO código da Lambda (api/gestao/rotas.mjs) com o
@@ -156,8 +156,6 @@ export async function iniciar({ porta = 4195, comExemplo = false, silencioso = f
     repo,
     verificarToken: (t) => (t.startsWith('dev.') ? { sub: t.slice(4), v: 1 } : null),
     buscarUsuario: async (email) => USUARIOS.get(email) ?? null,
-    pimenta: 'pimenta-so-para-desenvolvimento',
-    espera: async () => {},
     log: silencioso ? () => {} : (x) => { if (x.status >= 400) console.log('[gestao]', JSON.stringify(x)) },
   })
   if (comExemplo) {

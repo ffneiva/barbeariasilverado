@@ -9,7 +9,7 @@
  *   TABELA_USUARIOS  silverado-usuarios (só GetItem)
  *   SEGREDO_JWT      o mesmo da Lambda do painel
  *   SEGREDO_PROXY    cabeçalho x-geo-proxy que o CloudFront põe (próprio da gestão)
- *   SEGREDO_CHAVES   pimenta do HMAC das chaves de API
+ *   SEGREDO_CHAVES   (sem uso desde 01/2027: as chaves de API foram desativadas)
  *   EXIGIR_PROXY     "1": recusa (401 "proxy") quem chama a Function URL direto
  *   PAPEIS_GESTAO    papéis com acesso (padrão admin,gestao)
  *
@@ -24,7 +24,6 @@ export const handler = criarHandler({
   repo: repoDynamo({ tabela: env.TABELA_GESTAO ?? 'silverado-gestao' }),
   verificarToken: (t) => verificar(t, env.SEGREDO_JWT ?? ''),
   buscarUsuario: lerUsuarioDynamo(env.TABELA_USUARIOS ?? 'silverado-usuarios'),
-  pimenta: env.SEGREDO_CHAVES ?? '',
   segredoProxy: env.SEGREDO_PROXY ?? '',
   exigirProxy: env.EXIGIR_PROXY === '1',
   papeis: String(env.PAPEIS_GESTAO ?? 'admin,gestao').split(',').map((x) => x.trim()).filter(Boolean),

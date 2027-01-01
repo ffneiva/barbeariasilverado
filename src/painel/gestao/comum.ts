@@ -86,31 +86,18 @@ export function aviso(texto: string, acao?: { rotulo: string; fazer: () => void 
   toastTimer = window.setTimeout(() => t.remove(), segundos * 1000)
 }
 
-/** Seletor de mês (← dezembro de 2026 →). */
+/** Barra ‹ Janeiro de 2027 › de uma tela que é sempre por mês (Custos). Sem avançar depois de max. */
 export function seletorMes(mes: string, base: string, max?: string) {
   const [a, m] = mes.split('-').map(Number)
   const ant = m === 1 ? `${a - 1}-12` : `${a}-${String(m - 1).padStart(2, '0')}`
   const prox = m === 12 ? `${a + 1}-01` : `${a}-${String(m + 1).padStart(2, '0')}`
-  return `<div class="g-mes"><a class="botao-icone" href="#gestao/${base}/${ant}" aria-label="Mês anterior">‹</a><strong>${nomeMes(mes)}</strong>${!max || prox <= max ? `<a class="botao-icone" href="#gestao/${base}/${prox}" aria-label="Próximo mês">›</a>` : '<span class="botao-icone vazio" aria-hidden="true"></span>'}</div>`
+  const nome = nomeMes(mes)
+  return `<div class="g-mes"><a class="botao-icone" href="#gestao/${base}/${ant}" aria-label="Mês anterior">‹</a><strong>${nome.charAt(0).toUpperCase()}${nome.slice(1)}</strong>${!max || prox <= max ? `<a class="botao-icone" href="#gestao/${base}/${prox}" aria-label="Próximo mês">›</a>` : '<span class="botao-icone vazio" aria-hidden="true"></span>'}</div>`
 }
 
-/** Variação contra um valor anterior, no estilo do painel. */
-export const variacao = (atual: number, anterior: number, bomSobe = true) => E.ctx.util.delta(atual, anterior, bomSobe, (n) => reais(n))
-
-/**
- * Variação de um valor que pode ser negativo (lucro): (atual − anterior) ÷
- * |anterior|. De +R$ 1.000 para −R$ 3.000 é queda de 400%; de −R$ 1.000 para
- * −R$ 200 é melhora de 80%. Mesmas classes e dica do delta do painel.
- */
-export function variacaoComSinal(atual: number, anterior: number) {
-  const dica = `No período anterior: ${reais(anterior)}&#10;Agora: ${reais(atual)}`
-  if (!anterior && !atual) return '<span class="delta neutro">sem mudança</span>'
-  if (!anterior) return '<span class="delta neutro" tabindex="0" data-tip-l="No período anterior: R$ 0,00">antes: 0</span>'
-  const d = (atual - anterior) / Math.abs(anterior)
-  if (Math.abs(d) < 0.005) return `<span class="delta neutro" tabindex="0" data-tip-l="${dica}">igual</span>`
-  const pct = Math.round(Math.abs(d) * 100).toLocaleString('pt-BR')
-  return `<span class="delta ${d > 0 ? 'bom' : 'ruim'}" tabindex="0" data-tip-l="${dica}"><span aria-hidden="true">${d > 0 ? '▲' : '▼'}</span> ${pct}%</span>`
+/** Botão de lançar, fixo no rodapé (ao alcance do polegar). dia: lançar já nesse dia. */
+export function botaoLancar(opc: { cliente?: string; dia?: string } = {}) {
+  const partes = [opc.dia && opc.dia !== hoje() ? `dia/${opc.dia}` : '', opc.cliente ? `cliente/${opc.cliente}` : ''].filter(Boolean).join('/')
+  const texto = opc.dia && opc.dia !== hoje() ? `Lançar atendimento em ${diaCurto(opc.dia)}` : 'Lançar atendimento'
+  return `<div class="g-rodape-fixo"><a class="botao" href="#gestao/lancar${partes ? `/${partes}` : ''}" data-lancar>${texto}</a></div>`
 }
-
-/** Botão de lançar, fixo no rodapé (ao alcance do polegar). */
-export const botaoLancar = (alvoCliente?: string) => `<div class="g-rodape-fixo"><a class="botao" href="#gestao/lancar${alvoCliente ? `/${alvoCliente}` : ''}" data-lancar>Lançar atendimento</a></div>`

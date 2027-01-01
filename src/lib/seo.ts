@@ -1,5 +1,6 @@
 import { BUSINESS, CUTS, FAQ, GOOGLE_PERFIL_KG, PRODUCTS, SCHEDULE, SERVICES, type Product } from './business.ts'
-import { GUIAS } from './guias.ts'
+import { imageObject, medidas } from './figuras.ts'
+import { figurasDoGuia, GUIAS } from './guias.ts'
 import { PAGINAS_CORTE, PAGINAS_SERVICO, PERGUNTAS_CHEGAR, PERGUNTAS_CORTES, PERGUNTAS_GERAIS, PERGUNTAS_GOIANIA, PERGUNTAS_SOBRE, type Pergunta } from './paginas.ts'
 import { canonicalFor, routeFor } from './routes.ts'
 
@@ -155,15 +156,19 @@ function nosDaRota(caminho: string) {
   const ps = PAGINAS_SERVICO.find((p) => p.path === rota.path)
   if (ps) {
     const s = ps.servico
+    // Foto da casa em "Como é feito", quando o serviço tem uma (paginas.ts).
+    const foto = ps.figura ? imageObject(ps.figura, `${url}#foto`) : undefined
     return [
       trilha3(['Serviços', '/servicos'], s.name),
-      pagina({ mainEntity: { '@id': `${url}#servico` } }),
+      pagina({ mainEntity: { '@id': `${url}#servico` }, ...(foto ? { primaryImageOfPage: { '@id': `${url}#foto` } } : {}) }),
+      ...(foto ? [foto] : []),
       {
         '@type': 'Service',
         '@id': `${url}#servico`,
         name: s.name,
         serviceType: s.name,
         description: ps.detalhe,
+        ...(foto ? { image: { '@id': `${url}#foto` } } : {}),
         provider: { '@id': ID_NEGOCIO },
         areaServed: { '@type': 'City', name: 'Goiânia' },
         ...(s.price !== null && {
@@ -191,6 +196,8 @@ function nosDaRota(caminho: string) {
         '@type': 'ImageObject',
         '@id': `${url}#foto`,
         contentUrl: `${BUSINESS.url}/images/${pc.corte.image}-1280.webp`,
+        width: medidas(pc.corte.image).largura,
+        height: medidas(pc.corte.image).altura,
         caption: `Corte ${pc.corte.name} feito na ${BUSINESS.name}`,
         creditText: BUSINESS.name,
       },
@@ -256,10 +263,12 @@ function nosDaRota(caminho: string) {
 
   const guia = GUIAS.find((g) => g.path === rota.path)
   if (guia) {
-    const corteDaFoto = guia.foto ? CUTS.find((c) => c.image === guia.foto) : undefined
+    const figuras = figurasDoGuia(guia)
+    const imagens = figuras.map((f, i) => imageObject(f, `${url}#figura-${i + 1}`))
     return [
       trilha3(['Guias', '/guias'], guia.h1),
-      pagina(),
+      pagina(imagens.length ? { primaryImageOfPage: { '@id': `${url}#figura-1` } } : {}),
+      ...imagens,
       {
         '@type': 'Article',
         '@id': `${url}#artigo`,
@@ -269,15 +278,10 @@ function nosDaRota(caminho: string) {
         mainEntityOfPage: url,
         datePublished: guia.publicado,
         dateModified: guia.atualizado ?? guia.publicado,
-        // A foto do corte equivalente, quando a casa tem uma; senão a imagem
-        // de prévia do site.
-        image: corteDaFoto
-          ? {
-              '@type': 'ImageObject',
-              contentUrl: `${BUSINESS.url}/images/${corteDaFoto.image}-1280.webp`,
-              caption: `Corte ${corteDaFoto.name} feito na ${BUSINESS.name}`,
-              creditText: BUSINESS.name,
-            }
+        // As figuras que aparecem no guia (fotos da casa e imagens livres com
+        // crédito e licença); sem figura, a imagem de prévia do site.
+        image: imagens.length
+          ? imagens.map((_, i) => ({ '@id': `${url}#figura-${i + 1}` }))
           : {
               '@type': 'ImageObject',
               contentUrl: `${BUSINESS.url}/og.jpg`,

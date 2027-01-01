@@ -1,4 +1,5 @@
 import { BUSINESS, SERVICES } from './business.ts'
+import { daCasa, type Figura, LIVRES } from './figuras.ts'
 import { type Pergunta, precoTexto } from './paginas.ts'
 
 /**
@@ -26,7 +27,11 @@ export type Guia = {
   descricao: string
   /** Abre a página e resume a resposta. */
   lead: string
-  secoes: { titulo: string; paragrafos: string[] }[]
+  /**
+   * `figuras`: imagens da seção, mostradas depois dos parágrafos, com legenda
+   * (ver lib/figuras.ts). Vão também no JSON-LD do Article e no sitemap.
+   */
+  secoes: { titulo: string; paragrafos: string[]; figuras?: Figura[] }[]
   perguntas: Pergunta[]
   /** Para onde seguir: [rótulo, caminho]. */
   links: [string, string][]
@@ -35,8 +40,9 @@ export type Guia = {
   /** Última mudança de texto ou de links (AAAA-MM-DD). Vai no JSON-LD e no sitemap. */
   atualizado?: string
   /**
-   * Foto da casa que ilustra o guia no JSON-LD e na prévia de link, quando há
-   * um corte equivalente fotografado (slug em /images, sem extensão).
+   * Foto da casa que vai na prévia de link (og:image), quando há um corte
+   * equivalente fotografado (slug em /images, sem extensão). Sem ela, a
+   * prévia usa a primeira figura do guia, e sem figura, /og.jpg.
    */
   foto?: string
 }
@@ -59,7 +65,7 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'corte-na-tesoura',
     publicado: '2026-12-06',
-    atualizado: '2026-12-14',
+    atualizado: '2026-12-31',
     titulo: 'Corte masculino na tesoura em Goiânia · Silverado',
     h1: 'Corte masculino na tesoura',
     descricao:
@@ -75,6 +81,13 @@ export const GUIAS: Guia[] = [
       },
       {
         titulo: 'Para quem ele serve',
+        figuras: [
+          daCasa(
+            'corte-social',
+            'Corte social masculino visto de lado, feito na Barbearia Silverado, Jardim América, Goiânia',
+            'Corte social feito na Barbearia Silverado, em Goiânia: laterais curtas e o topo com comprimento para pentear.',
+          ),
+        ],
         paragrafos: [
           'Para quem usa o cabelo médio ou comprido, para quem quer um corte social ou clássico sem degradê, e para quem tem cabelo ondulado ou cacheado e quer manter o movimento.',
           'Também é o caminho para quem está deixando o cabelo crescer: a tesoura tira o peso e arruma o formato sem perder comprimento.',
@@ -138,6 +151,13 @@ export const GUIAS: Guia[] = [
       },
       {
         titulo: 'Os formatos mais pedidos',
+        figuras: [
+          daCasa(
+            'corte-mullet',
+            'Mullet masculino de perfil, com a nuca comprida, feito na Barbearia Silverado, Goiânia',
+            'Mullet feito na Barbearia Silverado, em Goiânia: curto na frente e solto atrás.',
+          ),
+        ],
         paragrafos: [
           'Médio penteado para trás, que funciona bem em cabelo liso e ondulado. Médio repartido ao meio ou de lado, com a frente na altura do queixo. Comprido em camadas, que dá movimento ao ondulado e ao cacheado. E o mullet, curto na frente e solto atrás.',
           'Em todos eles as mechas precisam se conectar: é o que impede o cabelo de armar ou de ficar com um degrau quando seca.',
@@ -196,6 +216,13 @@ export const GUIAS: Guia[] = [
     secoes: [
       {
         titulo: 'O que faz um corte ser clássico',
+        figuras: [
+          daCasa(
+            'corte-social',
+            'Corte social feito na Barbearia Silverado, Jardim América, Goiânia',
+            'Corte social feito na Barbearia Silverado: laterais curtas sem pele aparecendo e o topo proporcional.',
+          ),
+        ],
         paragrafos: [
           'Proporção. As laterais são curtas, mas não raspadas; o topo tem comprimento para pentear; a transição entre os dois é suave. Nada no corte chama mais atenção que o rosto.',
           'São cortes feitos principalmente na tesoura, com a nuca e o contorno fechados na navalha.',
@@ -203,6 +230,18 @@ export const GUIAS: Guia[] = [
       },
       {
         titulo: 'Os principais',
+        figuras: [
+          daCasa(
+            'corte-americano',
+            'Corte americano feito na Barbearia Silverado, Jardim América, Goiânia',
+            'Corte americano feito na Barbearia Silverado: laterais e nuca curtas na máquina, com transição suave para o topo mais comprido.',
+          ),
+          daCasa(
+            'corte-militar',
+            'Corte militar feito na Barbearia Silverado, Jardim América, Goiânia',
+            'Corte militar feito na Barbearia Silverado: máquina rente e a testa desenhada.',
+          ),
+        ],
         paragrafos: [
           'Social: laterais curtas e alinhadas, topo proporcional penteado de lado. É o mais discreto e o que cresce melhor.',
           'Risca lateral: o social com a divisão marcada, no pente ou na navalha. Pede cabelo liso ou levemente ondulado.',
@@ -263,6 +302,9 @@ export const GUIAS: Guia[] = [
     secoes: [
       {
         titulo: 'O que define uma barbearia clássica',
+        figuras: [
+          LIVRES.barbeiroMercado,
+        ],
         paragrafos: [
           'Três coisas. A ferramenta: tesoura e navalha, com a máquina de apoio. A conversa: o barbeiro pergunta o que você quer, olha o seu cabelo e diz o que funciona. E o acabamento: nuca, contorno e barba fechados na lâmina.',
           'O resto é cenário. Cadeira bonita e máquina nova não fazem o corte.',
@@ -277,6 +319,13 @@ export const GUIAS: Guia[] = [
       },
       {
         titulo: 'A Silverado',
+        figuras: [
+          daCasa(
+            'cliente-degrade',
+            'Cliente na cadeira da Barbearia Silverado, com degradê e barba recém-feitos',
+            'Degradê e barba terminados na lâmina, na cadeira da Barbearia Silverado, no Jardim América, em Goiânia.',
+          ),
+        ],
         paragrafos: [
           'O Lucas, barbeiro e dono da casa, cresceu dentro de barbearia tradicional e trabalha do mesmo jeito até hoje. O forte dele é tesoura e barba: cabelo médio e comprido, cortes clássicos e barba desenhada na navalha. Degradê também sai da casa todos os dias.',
           `A tabela é uma só: corte ${precoTexto(corte)}, barba R$ 47, os dois juntos R$ 80.`,
@@ -319,6 +368,9 @@ export const GUIAS: Guia[] = [
     secoes: [
       {
         titulo: 'O que é desenhar a barba',
+        figuras: [
+          LIVRES.barbeiroGravura,
+        ],
         paragrafos: [
           'É aparar o volume e definir duas linhas: a de cima, na bochecha, e a de baixo, no pescoço. As duas são fechadas na navalha aberta, que deixa o contorno mais limpo e por mais tempo do que a máquina.',
           'A linha do pescoço é onde mais se erra em casa. Alta demais, a barba parece um queixo postiço; baixa demais, vira pescoço peludo. O ponto certo fica cerca de dois dedos acima do pomo de adão.',
@@ -340,6 +392,13 @@ export const GUIAS: Guia[] = [
       },
       {
         titulo: 'Na Silverado',
+        figuras: [
+          daCasa(
+            'cliente-barba',
+            'Barba desenhada na navalha, na cadeira da Barbearia Silverado',
+            'Barba desenhada na Barbearia Silverado, em Goiânia: volume aparado e as linhas da bochecha e do pescoço fechadas na navalha.',
+          ),
+        ],
         paragrafos: [
           `Barba é um dos fortes da casa. Custa R$ 47, ou R$ 80 junto com o corte (${precoTexto(corte)} separado). O óleo para barba usado na cadeira fica à venda no balcão.`,
         ],
@@ -372,7 +431,7 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'low-taper',
     publicado: '2026-12-06',
-    atualizado: '2026-12-14',
+    atualizado: '2026-12-31',
     titulo: 'Low taper: o que é e diferença do fade · Silverado',
     h1: 'Low taper',
     descricao:
@@ -387,6 +446,13 @@ export const GUIAS: Guia[] = [
       },
       {
         titulo: 'Taper ou fade',
+        figuras: [
+          daCasa(
+            'corte-low-fade',
+            'Low fade em cabelo cacheado, visto de lado, feito na Barbearia Silverado, Goiânia',
+            'Low fade feito na Barbearia Silverado, para comparar com o low taper: no fade a transição dá a volta na cabeça; no taper ela fica só na costeleta e na nuca.',
+          ),
+        ],
         paragrafos: [
           'No fade o degradê dá a volta na cabeça inteira, da costeleta até a nuca, passando por cima da orelha. No taper ele aparece só nas duas pontas.',
           'O resultado é um corte limpo de perto e discreto de longe. É o que muita gente quer quando pede "um degradê bem baixinho".',
@@ -506,6 +572,13 @@ export const GUIAS: Guia[] = [
     secoes: [
       {
         titulo: 'O que muda',
+        figuras: [
+          daCasa(
+            'corte-skin-fade',
+            'Corte skin fade feito na Barbearia Silverado, Jardim América, Goiânia',
+            'Skin fade feito na Barbearia Silverado: a transição alta até a pele, que agora divide espaço com o taper baixo.',
+          ),
+        ],
         paragrafos: [
           'Depois de anos de skin fade com o topo curto, o corte masculino está ganhando comprimento. Os modelos em alta têm camadas, fios que se mexem e caimento natural, e pedem menos produto para ficar em pé.',
           'O degradê não some: ele desce. Em vez da transição alta até a pele, aparece o taper baixo, só na costeleta e na nuca, deixando a lateral com cabelo para conversar com o topo.',
@@ -526,6 +599,13 @@ export const GUIAS: Guia[] = [
       },
       {
         titulo: 'A partir dos 30',
+        figuras: [
+          daCasa(
+            'corte-mullet',
+            'Mullet moderno de perfil, com a nuca comprida, feito na Barbearia Silverado, Goiânia',
+            'Mullet moderno feito na Barbearia Silverado: a nuca mais longa, com transição suave e lateral discreta.',
+          ),
+        ],
         paragrafos: [
           'Undercut: lateral curta por igual e topo comprido, penteado para trás ou para o lado, sem degradê no meio.',
           'Shag masculino: médio todo em camadas, com franja desfiada. Corte de tesoura do começo ao fim.',
@@ -644,6 +724,7 @@ export const GUIAS: Guia[] = [
     id: 'mullet-moderno',
     foto: 'corte-mullet',
     publicado: '2026-12-08',
+    atualizado: '2026-12-31',
     titulo: 'Mullet moderno e baby mullet: diferenças · Silverado',
     h1: 'Mullet moderno e baby mullet',
     descricao:
@@ -652,6 +733,13 @@ export const GUIAS: Guia[] = [
     secoes: [
       {
         titulo: 'Mullet moderno',
+        figuras: [
+          daCasa(
+            'corte-mullet',
+            'Corte mullet feito na Barbearia Silverado, Jardim América, Goiânia',
+            'Mullet moderno feito na Barbearia Silverado, em Goiânia: topo com textura, lateral baixa e a nuca mais comprida que o resto.',
+          ),
+        ],
         paragrafos: [
           'Lateral curta ou em taper baixo, topo com textura e a nuca mais comprida que o resto. A diferença para o mullet dos anos 80 está na ligação: em vez de um degrau entre a nuca e a lateral, uma passagem gradual, feita na tesoura.',
         ],
@@ -702,6 +790,7 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'side-part',
     publicado: '2026-12-08',
+    atualizado: '2026-12-31',
     titulo: 'Side part: corte social com risca lateral · Silverado',
     h1: 'Side part, o corte com risca lateral',
     descricao:
@@ -716,6 +805,13 @@ export const GUIAS: Guia[] = [
       },
       {
         titulo: 'Clássico ou moderno',
+        figuras: [
+          daCasa(
+            'corte-degrade',
+            'Corte masculino com risca lateral marcada e degradê, feito na Barbearia Silverado, Goiânia',
+            'Risca lateral marcada com a lateral em degradê, feita na Barbearia Silverado: a versão moderna do side part, com o topo penteado de lado.',
+          ),
+        ],
         paragrafos: [
           'O clássico tem a lateral na tesoura, curta mas sem pele aparecendo, e o topo penteado com pomada de brilho. É o corte que se via em barbearia antiga e segue o mesmo.',
           'O moderno desce a lateral em taper baixo e deixa o topo com textura, penteado com a mão e pomada sem brilho. Mais solto, mas a risca continua lá.',
@@ -818,6 +914,7 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'undercut',
     publicado: '2026-12-08',
+    atualizado: '2026-12-31',
     titulo: 'Undercut masculino: o que é e para quem combina · Silverado',
     h1: 'Undercut',
     descricao:
@@ -832,6 +929,13 @@ export const GUIAS: Guia[] = [
       },
       {
         titulo: 'Undercut ou degradê',
+        figuras: [
+          daCasa(
+            'corte-degrade',
+            'Corte degradê feito na Barbearia Silverado, Jardim América, Goiânia',
+            'Degradê feito na Barbearia Silverado: a lateral vai diminuindo até sumir. No undercut ela fica curta por igual, separada do topo por uma linha.',
+          ),
+        ],
         paragrafos: [
           'No degradê a lateral vai diminuindo até sumir. No undercut ela é curta por igual e o contraste com o topo é o próprio desenho do corte. Também existe o undercut com taper baixo, para quem quer a nuca mais limpa.',
         ],
@@ -935,6 +1039,7 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'buzz-cut',
     publicado: '2026-12-08',
+    atualizado: '2026-12-31',
     titulo: 'Buzz cut e raspado sob medida · Silverado',
     h1: 'Buzz cut, o raspado sob medida',
     descricao:
@@ -943,6 +1048,13 @@ export const GUIAS: Guia[] = [
     secoes: [
       {
         titulo: 'O que é',
+        figuras: [
+          daCasa(
+            'corte-militar',
+            'Corte militar feito na Barbearia Silverado, Jardim América, Goiânia',
+            'Corte militar feito na Barbearia Silverado, em Goiânia: máquina rente e a testa desenhada na navalha.',
+          ),
+        ],
         paragrafos: [
           'É o cabelo inteiro na máquina, do pente 1 ao 4, com a mesma altura na cabeça toda ou com o topo um número acima. Sem franja, sem pomada, sem secador.',
         ],
@@ -1293,6 +1405,18 @@ export const GUIAS: Guia[] = [
     secoes: [
       {
         titulo: 'Pela altura',
+        figuras: [
+          daCasa(
+            'corte-low-fade',
+            'Corte low fade feito na Barbearia Silverado, Jardim América, Goiânia',
+            'Low fade feito na Barbearia Silverado: a transição baixa, logo acima da orelha e na nuca.',
+          ),
+          daCasa(
+            'corte-mid-fade',
+            'Corte mid fade feito na Barbearia Silverado, Jardim América, Goiânia',
+            'Mid fade feito na Barbearia Silverado: a transição termina no meio da lateral.',
+          ),
+        ],
         paragrafos: [
           'Low fade: a transição fica baixa, logo acima da orelha e na nuca. É o mais discreto e o que cresce melhor.',
           'Mid fade: termina no meio da lateral, mais ou menos na altura das têmporas. É o meio-termo e o mais pedido.',
@@ -1301,6 +1425,18 @@ export const GUIAS: Guia[] = [
       },
       {
         titulo: 'Pelo acabamento',
+        figuras: [
+          daCasa(
+            'corte-skin-fade',
+            'Corte skin fade feito na Barbearia Silverado, Jardim América, Goiânia',
+            'Skin fade feito na Barbearia Silverado: a parte mais baixa chega na pele.',
+          ),
+          daCasa(
+            'corte-degrade-v',
+            'Degradê com a nuca em V desenhada na lâmina, feito na Barbearia Silverado, Goiânia',
+            'Degradê com a nuca em V, desenhada na lâmina na Barbearia Silverado.',
+          ),
+        ],
         paragrafos: [
           'Skin fade: a parte mais baixa chega na pele, com navalha ou lâmina. Pode ser low, mid ou high.',
           'Taper: só a costeleta e a nuca ficam curtas, e o resto da lateral mantém cabelo. É o degradê que acompanha a volta do cabelo médio.',
@@ -1309,6 +1445,13 @@ export const GUIAS: Guia[] = [
       },
       {
         titulo: 'Qual escolher',
+        figuras: [
+          daCasa(
+            'corte-degrade',
+            'Corte degradê feito na Barbearia Silverado, Jardim América, Goiânia',
+            'Degradê feito na Barbearia Silverado, com o topo penteado de lado: a transição pensada junto com o comprimento de cima.',
+          ),
+        ],
         paragrafos: [
           'Quanto mais alto e mais perto da pele, mais o corte chama atenção e mais rápido ele cresce no olho: um skin fade alto pede retoque a cada 2 semanas; um taper baixo aguenta de 4 a 5.',
           'Rosto mais redondo ganha com o degradê mais alto, que afina a lateral; rosto mais fino fica melhor com low fade ou taper, que mantêm volume dos lados.',
@@ -1708,6 +1851,9 @@ export const GUIAS: Guia[] = [
     secoes: [
       {
         titulo: 'De onde vem o nome',
+        figuras: [
+          LIVRES.pompadour,
+        ],
         paragrafos: [
           'O nome homenageia Madame de Pompadour (1721 a 1764), da corte do rei Luís XV, na França. Segundo a enciclopédia, o penteado não tem quase nada a ver com o dela, que usava o cabelo puxado para trás, sem altura no topo: o nome foi dado bem depois, já no século 20.',
         ],
@@ -1770,3 +1916,6 @@ export const GUIAS: Guia[] = [
     ],
   }),
 ]
+
+/** Todas as figuras de um guia, na ordem em que aparecem na página. */
+export const figurasDoGuia = (g: Guia): Figura[] => g.secoes.flatMap((s) => s.figuras ?? [])

@@ -1,0 +1,118 @@
+import manifest from './image-manifest.json' with { type: 'json' }
+import { BUSINESS } from './business.ts'
+
+/**
+ * Figuras com legenda dentro dos guias e das páginas de serviço.
+ *
+ * Pedido do Felipe (31/12/2026, _seo-rodadas/PLANO.md): muitas imagens nos
+ * cortes, serviços e guias, para o site aparecer no Google Imagens. Cada
+ * figura fica perto do texto que a explica, com alt, legenda, ImageObject no
+ * JSON-LD e entrada no sitemap de imagens.
+ *
+ * Duas origens, que nunca se misturam:
+ * · `casa: true`: foto de trabalho feito na Silverado (as mesmas de /cortes e
+ *   da home). A legenda pode dizer "feito na Barbearia Silverado".
+ * · `casa: false`: imagem livre de terceiros (Wikimedia Commons). Alt e
+ *   legenda descrevem a cena de forma genérica, com autor e licença, e nunca
+ *   sugerem que é trabalho da casa. scripts/validar-seo.mjs barra o build se
+ *   uma delas disser "Silverado", "feito na", "nosso" ou "nossa", ou se o
+ *   arquivo não estiver em CREDITOS-IMAGENS.md.
+ *
+ * Importado também pelo vite.config.ts (JSON-LD, sitemap, og:image): nada de
+ * `window` aqui.
+ */
+
+type Entrada = { widths: number[]; aspect: number; lqip: string }
+const IMAGENS = manifest as Record<string, Entrada>
+
+export type Figura = {
+  /** Nome base do arquivo em /images, sem extensão nem largura. */
+  imagem: string
+  alt: string
+  legenda: string
+  casa: boolean
+  /** Só nas imagens livres: quem fez, licença e a página do arquivo na fonte. */
+  autor?: string
+  /** Texto de crédito (creditText); sem ele, "<autor>, via Wikimedia Commons". */
+  credito?: string
+  licenca?: { nome: string; url: string }
+  fonte?: string
+}
+
+/** Largura e altura do maior arquivo gerado (o que vai no JSON-LD e no og:image). */
+export function medidas(nome: string): { largura: number; altura: number; aspecto: number } {
+  const e = IMAGENS[nome]
+  if (!e) throw new Error(`[figuras] "${nome}" não existe no image-manifest.json`)
+  const largura = Math.max(...e.widths)
+  return { largura, altura: Math.round(largura / e.aspect), aspecto: e.aspect }
+}
+
+/** Caminho do WebP na maior largura: é a URL que vai no JSON-LD, no sitemap e no og:image. */
+export const caminhoImagem = (nome: string) => `/images/${nome}-${medidas(nome).largura}.webp`
+
+/** ImageObject do schema.org para uma figura. */
+export function imageObject(f: Figura, id?: string): Record<string, unknown> {
+  const { largura, altura } = medidas(f.imagem)
+  const base = {
+    '@type': 'ImageObject',
+    ...(id ? { '@id': id } : {}),
+    contentUrl: `${BUSINESS.url}${caminhoImagem(f.imagem)}`,
+    width: largura,
+    height: altura,
+    caption: f.legenda,
+  }
+  if (f.casa) return { ...base, creditText: BUSINESS.name, creator: { '@type': 'Organization', name: BUSINESS.name } }
+  return {
+    ...base,
+    creditText: f.credito ?? `${f.autor}, via Wikimedia Commons`,
+    ...(f.autor ? { creator: { '@type': 'Person', name: f.autor } } : {}),
+    ...(f.licenca ? { license: f.licenca.url } : {}),
+    ...(f.fonte ? { acquireLicensePage: f.fonte } : {}),
+  }
+}
+
+const DOMINIO_PUBLICO = { nome: 'Domínio público', url: 'https://creativecommons.org/publicdomain/mark/1.0/' }
+
+/**
+ * Foto de trabalho da casa. `legenda` já vem escrita por inteiro; o alt
+ * descreve o que aparece na foto.
+ */
+export const daCasa = (imagem: string, alt: string, legenda: string): Figura => ({ imagem, alt, legenda, casa: true })
+
+/**
+ * Imagens livres de terceiros. Cada uma tem a linha dela em
+ * CREDITOS-IMAGENS.md, com a URL da fonte e a data em que foi baixada.
+ */
+export const LIVRES = {
+  pompadour: {
+    imagem: 'madame-de-pompadour-retrato-boucher-1750',
+    alt: 'Retrato de Madame de Pompadour pintado por François Boucher, com o cabelo puxado para trás e preso',
+    legenda:
+      'Madame de Pompadour em retrato de François Boucher, de 1750. O corte leva o nome dela, mas ela usava o cabelo puxado para trás, sem altura no topo. Pintura em domínio público, via Wikimedia Commons.',
+    casa: false,
+    autor: 'François Boucher',
+    licenca: DOMINIO_PUBLICO,
+    fonte: 'https://commons.wikimedia.org/wiki/File:Boucher,_Fran%C3%A7ois_-_Marquise_de_Pompadour_at_the_Toilet-Table.jpg',
+  },
+  barbeiroMercado: {
+    imagem: 'barbeiro-no-mercado-simonet-1897',
+    alt: 'Pintura de um barbeiro de turbante atendendo um cliente sentado, no meio de um mercado, com um menino segurando a vasilha',
+    legenda:
+      '"El barbero del zoco" (o barbeiro do mercado), pintura de Enrique Simonet, de 1897: o barbeiro atende o cliente sentado, no meio da rua, e um menino segura a vasilha ao lado. Domínio público, via Wikimedia Commons.',
+    casa: false,
+    autor: 'Enrique Simonet',
+    licenca: DOMINIO_PUBLICO,
+    fonte: 'https://commons.wikimedia.org/wiki/File:Enrique_Simonet_-_El_barbero_del_zoco_-_1897.jpg',
+  },
+  barbeiroGravura: {
+    imagem: 'barbeiro-e-cliente-gravura-1801',
+    alt: 'Gravura colorida antiga de um barbeiro levando a bacia de espuma até um cliente ensaboado, sentado de capa',
+    legenda:
+      '"The Shaver and the Shavee", gravura colorida de Charles Bretherton, de 1801, a partir de desenho de Henry William Bunbury: o barbeiro leva a bacia de espuma até o cliente, já ensaboado para a navalha. Wellcome Collection, CC BY 4.0, via Wikimedia Commons.',
+    casa: false,
+    autor: 'Charles Bretherton',
+    credito: 'Charles Bretherton, a partir de Henry William Bunbury. Wellcome Collection, CC BY 4.0, via Wikimedia Commons',
+    licenca: { nome: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' },
+    fonte: 'https://commons.wikimedia.org/wiki/File:A_barber_getting_ready_to_shave_the_face_of_a_seated_custome_Wellcome_V0019707.jpg',
+  },
+} satisfies Record<string, Figura>

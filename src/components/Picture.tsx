@@ -38,6 +38,12 @@ export function Picture({ name, alt, className, imgClassName, sizes = '100vw', p
     return null
   }
 
+  // Medidas do maior arquivo: o navegador reserva o espaço antes de baixar e o
+  // Google lê o tamanho real. O CSS (h-full w-full) continua mandando no
+  // tamanho na tela, então nada muda no layout.
+  const largura = Math.max(...entry.widths)
+  const altura = Math.round(largura / entry.aspect)
+
   const srcSet = (ext: string) =>
     entry.widths.map((w) => `/images/${name}-${w}.${ext} ${w}w`).join(', ')
 
@@ -57,6 +63,8 @@ export function Picture({ name, alt, className, imgClassName, sizes = '100vw', p
         <img
           src={`/images/${name}.jpg`}
           alt={alt}
+          width={largura}
+          height={altura}
           loading={priority ? 'eager' : 'lazy'}
           decoding={priority ? 'sync' : 'async'}
           fetchPriority={priority ? 'high' : 'auto'}

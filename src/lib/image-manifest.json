@@ -1,4 +1,20 @@
 {
+  "barbeiro-e-cliente-gravura-1801": {
+    "widths": [
+      640,
+      1280
+    ],
+    "aspect": 0.937,
+    "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQBACdASoUABUAPu1qrVCppaQiqAqpMB2JZwC7ABDetsXMzBnRsKOYrTlQP5eiQAD97Ic9huyxQn8JwVB7mJwFQy5UwNNFoR414sKKBeDimzemOu1PlKCYbzYu0jeVq4X2RuDqSSAAAA=="
+  },
+  "barbeiro-no-mercado-simonet-1897": {
+    "widths": [
+      640,
+      1280
+    ],
+    "aspect": 1.5385,
+    "lqip": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAwCdASoUAA0APu1iqU2ppaQiMAgBMB2JQBdgA8OmnnX7khlM4g4AAP2cceQtHnxXBnTWQmDO3nW9y0iSyJvpAZzTCkjbK6kBRGKzFBVfu8AA"
+  },
   "cliente-barba": {
     "widths": [
       960,
@@ -103,6 +119,14 @@
     ],
     "aspect": 1.4982,
     "lqip": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAACQAwCdASoUAA0APu1iqk2ppaQiMAgBMB2JaQAAUqt8bYYxfpqYAP65/YEQ8mbqrOjvIigAAAA="
+  },
+  "madame-de-pompadour-retrato-boucher-1750": {
+    "widths": [
+      640,
+      1280
+    ],
+    "aspect": 0.8016,
+    "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAQBQCdASoUABkAPu1orVCppaQiqAqpMB2JYwDImA0FN5aD5N4XKaTHPOzyqMKvM3TQAP7uOfvZx/4rcH//CWKwm1brmjzsYJoJaeDakhRU/ja7KiYwDfuHPTODU/H2cs3OdvOkVjE035zcOpnwpFQQoS+P3gfOAPxgtKAA"
   },
   "produto-derma-roller": {
     "widths": [

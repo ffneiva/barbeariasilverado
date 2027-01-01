@@ -26,9 +26,21 @@ const PROFILES = {
   // (ver o `sizes` em sections/Products.tsx). 720px cobre 352 CSS px em telas
   // de densidade dupla; qualquer coisa acima disso é peso que ninguém vê.
   product: { widths: [400, 720], quality: 62 },
+  // Imagens livres (Wikimedia Commons) que ilustram os guias: a figura ocupa
+  // a coluna do texto, então 1280 cobre a tela de densidade dupla e 640 o
+  // celular. Fonte, autor e licença de cada uma em CREDITOS-IMAGENS.md.
+  livre: { widths: [640, 1280], quality: 62 },
 }
 
+/** Arquivos de assets-src que são imagens livres de terceiros (ver CREDITOS-IMAGENS.md). */
+const LIVRES = new Set([
+  'madame-de-pompadour-retrato-boucher-1750',
+  'barbeiro-no-mercado-simonet-1897',
+  'barbeiro-e-cliente-gravura-1801',
+])
+
 function profileFor(name) {
+  if (LIVRES.has(name)) return PROFILES.livre
   if (name.startsWith('corte-')) return PROFILES.cut
   if (name.startsWith('produto-')) return PROFILES.product
   if (name === 'leather') return PROFILES.texture

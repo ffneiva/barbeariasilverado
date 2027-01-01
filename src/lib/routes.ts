@@ -1,5 +1,6 @@
 import { BUSINESS } from './business.ts'
-import { GUIAS } from './guias.ts'
+import { caminhoImagem, type Figura, medidas } from './figuras.ts'
+import { figurasDoGuia, GUIAS, type Guia } from './guias.ts'
 import { PAGINAS_CORTE, PAGINAS_SERVICO } from './paginas.ts'
 
 /**
@@ -33,14 +34,41 @@ export type Route = {
   adsConversion?: string
   /** Mantém a página fora do índice do Google (404 e painel). */
   noindex?: boolean
-  /** Imagem de prévia própria (WhatsApp, Instagram), relativa ao site. */
-  og?: string
+  /**
+   * Imagem de prévia própria (WhatsApp, Instagram, Google Imagens), com o
+   * caminho relativo ao site, o texto alternativo e as medidas do arquivo.
+   * Sem ela, a página usa /og.jpg (1200x630).
+   */
+  og?: Og
   /**
    * Endereço antigo que mostra a mesma página de outra rota: a canônica aponta
    * para ela e o endereço fica fora do sitemap. /loja continua abrindo (links
    * e anúncios antigos), mas o endereço oficial é /produtos.
    */
   canonical?: string
+}
+
+export type Og = { src: string; alt: string; largura: number; altura: number }
+
+/** og:image a partir de uma imagem de /images (o WebP na maior largura). */
+export function ogDe(imagem: string, alt: string): Og {
+  const { largura, altura } = medidas(imagem)
+  return { src: caminhoImagem(imagem), alt, largura, altura }
+}
+
+const ogDaFigura = (f: Figura): Og => ogDe(f.imagem, f.alt)
+
+/**
+ * Prévia do guia: a foto escolhida em `foto` (rodada 1: mullet e degradê),
+ * senão a primeira figura do guia. Sem figura, /og.jpg.
+ */
+function ogDoGuia(g: Guia): Og | undefined {
+  const figuras = figurasDoGuia(g)
+  if (g.foto) {
+    const f = figuras.find((x) => x.imagem === g.foto)
+    return ogDe(g.foto, f?.alt ?? `${g.h1}: foto de corte feito na ${BUSINESS.name}`)
+  }
+  return figuras[0] ? ogDaFigura(figuras[0]) : undefined
 }
 
 /**
@@ -105,7 +133,12 @@ export const ROUTES: Route[] = [
     description:
       'Tabela de serviços e preços da Barbearia Silverado no Jardim América, Goiânia: corte R$ 47, barba R$ 47, corte + barba R$ 80, sobrancelha, pintura e mais.',
   },
-  ...PAGINAS_SERVICO.map((p) => ({ path: p.path, title: p.titulo, description: limitar(p.descricao) })),
+  ...PAGINAS_SERVICO.map((p) => ({
+    path: p.path,
+    title: p.titulo,
+    description: limitar(p.descricao),
+    ...(p.figura ? { og: ogDaFigura(p.figura) } : {}),
+  })),
   {
     path: '/cortes',
     title: 'Tipos de corte masculino: nomes e fotos · Silverado, Goiânia',
@@ -116,7 +149,7 @@ export const ROUTES: Route[] = [
     path: p.path,
     title: p.titulo,
     description: limitar(p.descricao),
-    og: `/images/${p.corte.image}-1280.webp`,
+    og: ogDe(p.corte.image, `Corte ${p.corte.name} feito na ${BUSINESS.name}, Jardim América, Goiânia`),
   })),
   {
     path: '/guias',
@@ -128,7 +161,7 @@ export const ROUTES: Route[] = [
     path: g.path,
     title: g.titulo,
     description: g.descricao,
-    ...(g.foto ? { og: `/images/${g.foto}-1280.webp` } : {}),
+    ...(ogDoGuia(g) ? { og: ogDoGuia(g) } : {}),
   })),
   {
     path: '/perguntas-frequentes',

@@ -6,7 +6,9 @@ import { execFileSync } from 'node:child_process'
 import { buildJsonLd } from './src/lib/seo.ts'
 import { ROUTES, NAO_ENCONTRADA, canonicalFor } from './src/lib/routes.ts'
 import { BUSINESS, CUTS, PRODUCTS } from './src/lib/business.ts'
-import { GUIAS } from './src/lib/guias.ts'
+import { caminhoImagem } from './src/lib/figuras.ts'
+import { figurasDoGuia, GUIAS } from './src/lib/guias.ts'
+import { PAGINAS_SERVICO } from './src/lib/paginas.ts'
 import { gerarLlmsFullTxt, gerarLlmsTxt } from './src/lib/llms.ts'
 
 /**
@@ -99,11 +101,19 @@ function perRouteHtmlPlugin(): Plugin {
           )
           .replace(
             /(<meta property="og:image" content=")[^"]*(")/,
-            `$1${BUSINESS.url}${route.og ?? '/og.jpg'}$2`,
+            `$1${BUSINESS.url}${route.og?.src ?? '/og.jpg'}$2`,
+          )
+          // Medidas e alt da prévia: antes ficavam os 1200x630 do /og.jpg
+          // também nas páginas com foto própria.
+          .replace(/(<meta property="og:image:width" content=")[^"]*(")/, `$1${route.og?.largura ?? 1200}$2`)
+          .replace(/(<meta property="og:image:height" content=")[^"]*(")/, `$1${route.og?.altura ?? 630}$2`)
+          .replace(
+            /(<meta property="og:image:alt" content=")[^"]*(")/,
+            `$1${route.og ? escapeHtml(route.og.alt) : 'Barbearia Silverado, o talento da lâmina'}$2`,
           )
           .replace(
             /(<meta name="twitter:image" content=")[^"]*(")/,
-            `$1${BUSINESS.url}${route.og ?? '/og.jpg'}$2`,
+            `$1${BUSINESS.url}${route.og?.src ?? '/og.jpg'}$2`,
           )
           .replace(
             /(<meta name="robots" content=")[^"]*(")/,
@@ -188,7 +198,11 @@ function lastmodDe(caminho: string, cache: Map<string, string>): string {
   return git('conteudo')
 }
 
-/** Fotos que aparecem na página (só as da casa e dos produtos). */
+/**
+ * Imagens que aparecem na página: fotos da casa e dos produtos, e as figuras
+ * dos guias e dos serviços (inclusive as imagens livres com crédito). A URL é
+ * a mesma do contentUrl do JSON-LD.
+ */
 function imagensDe(caminho: string): string[] {
   const corte = (c: (typeof CUTS)[number]) => `/images/${c.image}-1280.webp`
   const produtos = [...new Set(PRODUCTS.flatMap((p) => (p.image ? [`/images/${p.image}-720.webp`] : [])))]
@@ -197,7 +211,12 @@ function imagensDe(caminho: string): string[] {
   if (caminho === '/cortes') return CUTS.map(corte)
   if (caminho === '/produtos') return produtos
   const c = CUTS.find((x) => `/cortes/${x.id}` === caminho)
-  return c ? [corte(c)] : []
+  if (c) return [corte(c)]
+  const g = GUIAS.find((x) => x.path === caminho)
+  if (g) return [...new Set(figurasDoGuia(g).map((f) => caminhoImagem(f.imagem)))]
+  const s = PAGINAS_SERVICO.find((x) => x.path === caminho)
+  if (s?.figura) return [caminhoImagem(s.figura.imagem)]
+  return []
 }
 
 function sitemapPlugin(): Plugin {

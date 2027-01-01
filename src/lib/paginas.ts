@@ -1,4 +1,5 @@
 import { BUSINESS, CUTS, type Cut, FAQ, SERVICES, type Service } from './business.ts'
+import { daCasa, type Figura } from './figuras.ts'
 
 /**
  * Conteúdo das páginas de serviço, de corte e de perguntas.
@@ -112,6 +113,8 @@ export type PaginaServico = {
   relacionados: Service[]
   /** Guias sobre o mesmo assunto: [rótulo, caminho]. */
   guias: [string, string][]
+  /** Foto real da casa em "Como é feito", quando existe uma do mesmo serviço. */
+  figura?: Figura
 }
 
 /**
@@ -318,6 +321,36 @@ function perguntasDoServico(s: Service): Pergunta[] {
   return p.length > 6 ? p.filter((x) => x.q !== 'Precisa agendar?') : p
 }
 
+/**
+ * Foto da casa em cada serviço que tem uma foto equivalente (as mesmas da
+ * home e de /cortes). Os serviços de química, pintura, sobrancelha e
+ * depilação ficam sem: não há foto da casa, e foto de banco de cabelo tratado
+ * pareceria resultado. A legenda fecha com o preço da tabela.
+ */
+/** Preço sem quebra de linha entre "R$" e o número. */
+const precoNaLegenda = (s: Service) => precoTexto(s).replace('R$ ', 'R$\u00a0')
+
+const FOTO_SERVICO: Record<string, (s: Service) => Figura> = {
+  corte: (s) =>
+    daCasa(
+      'corte-degrade',
+      'Corte masculino com degradê e risca lateral marcada, feito na Barbearia Silverado, Jardim América, Goiânia',
+      `Degradê com risca lateral feito na Barbearia Silverado, no Jardim América, em Goiânia. ${s.name}: ${precoNaLegenda(s)}.`,
+    ),
+  barba: (s) =>
+    daCasa(
+      'cliente-barba',
+      'Barba desenhada na navalha, na cadeira da Barbearia Silverado',
+      `Barba aparada e desenhada na navalha na Barbearia Silverado, no Jardim América, em Goiânia. ${s.name}: ${precoNaLegenda(s)}.`,
+    ),
+  'corte-barba': (s) =>
+    daCasa(
+      'cliente-degrade',
+      'Cliente na cadeira da Barbearia Silverado, com degradê e barba recém-feitos',
+      `Degradê e barba feitos na mesma cadeira da Barbearia Silverado, no Jardim América, em Goiânia. ${s.name}: ${precoNaLegenda(s)}.`,
+    ),
+}
+
 export const PAGINAS_SERVICO: PaginaServico[] = SERVICES.map((s) => {
   const termo = BUSCA[s.id] ?? s.name
   // Preço no título quando é fechado e cabe em 60 caracteres: nenhuma
@@ -340,6 +373,7 @@ export const PAGINAS_SERVICO: PaginaServico[] = SERVICES.map((s) => {
     perguntasProprias: perguntasProprias(s.id),
     relacionados: (RELACIONADOS[s.id] ?? []).map((id) => SERVICES.find((o) => o.id === id)).filter((o): o is Service => !!o),
     guias: GUIAS_DO_SERVICO[s.id] ?? [],
+    figura: FOTO_SERVICO[s.id]?.(s),
   }
 })
 

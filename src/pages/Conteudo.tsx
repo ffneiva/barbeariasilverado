@@ -6,6 +6,7 @@ import { Picture } from '@/components/Picture'
 import { Reveal } from '@/components/Reveal'
 import { BUSINESS, CUTS, GOOGLE_PROFILE, SERVICES, whatsappUrl } from '@/lib/business'
 import { cutMessage } from '@/lib/booking'
+import { type Figura, medidas } from '@/lib/figuras'
 import { GUIAS } from '@/lib/guias'
 import {
   COMO_ESCOLHER,
@@ -21,6 +22,7 @@ import {
   type Pergunta,
   precoTexto,
 } from '@/lib/paginas'
+import { cn } from '@/lib/utils'
 
 /**
  * As páginas de conteúdo: serviços, cortes e perguntas frequentes.
@@ -70,6 +72,49 @@ function ListaDeLinks({ itens }: { itens: [string, string][] }) {
         </span>
       ))}
     </>
+  )
+}
+
+/**
+ * Figuras com legenda: o mesmo quadro de foto de /cortes/<id>, no aspecto
+ * real da imagem (nada cortado, para o Google Imagens e para quem lê).
+ * Retrato fica estreito para não virar uma coluna de tela inteira.
+ * `data-casa` separa foto da casa de imagem livre: scripts/validar-seo.mjs
+ * confere o texto e o crédito de cada uma.
+ */
+function Figuras({ itens }: { itens: Figura[] }) {
+  const dupla = itens.length > 1
+  return (
+    <div className={cn('mt-8 grid gap-8', dupla && 'sm:grid-cols-2')}>
+      {itens.map((f) => {
+        const { aspecto } = medidas(f.imagem)
+        const retrato = aspecto < 1.1
+        return (
+          <figure
+            key={f.imagem}
+            data-casa={f.casa ? 'sim' : 'nao'}
+            data-imagem={f.imagem}
+            className={retrato ? 'max-w-sm' : 'max-w-2xl'}
+          >
+            <div className="relative overflow-hidden bg-steel-900" style={{ aspectRatio: aspecto }}>
+              <Picture
+                name={f.imagem}
+                alt={f.alt}
+                className="h-full w-full"
+                sizes={
+                  dupla
+                    ? '(min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw'
+                    : retrato
+                      ? '(min-width: 640px) 384px, 100vw'
+                      : '(min-width: 1024px) 672px, 100vw'
+                }
+              />
+            </div>
+            <figcaption className="mt-3 text-sm leading-relaxed text-steel-400">{f.legenda}</figcaption>
+          </figure>
+        )
+      })}
+    </div>
   )
 }
 
@@ -195,6 +240,7 @@ export function Servico({ path }: { path: string }) {
                 Para ler antes de vir: <ListaDeLinks itens={p.guias} />.
               </p>
             )}
+            {p.figura && <Figuras itens={[p.figura]} />}
           </Reveal>
           <Reveal delay={0.1} className="border border-steel-900 p-6">
             <span className="label-mono">Endereço</span>
@@ -744,6 +790,7 @@ export function Guia({ path }: { path: string }) {
                     {p}
                   </p>
                 ))}
+                {s.figuras && <Figuras itens={s.figuras} />}
               </div>
             </section>
           ))}

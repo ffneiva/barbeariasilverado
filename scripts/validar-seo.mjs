@@ -9,11 +9,20 @@
  * existe de verdade, alt em toda imagem, JSON-LD que é JSON válido e cujas
  * referências (`{ "@id": … }`) apontam para nós que existem no mesmo grafo, e
  * nenhum travessão no texto visível nem nos metadados.
+ *
+ * Figuras (guias e serviços, ver src/lib/figuras.ts): alt descritivo e
+ * legenda em toda figura com imagem; imagem livre de terceiros
+ * (data-casa="nao") sem texto que a faça passar por trabalho da casa e com
+ * crédito em CREDITOS-IMAGENS.md; todo ImageObject do JSON-LD com arquivo no
+ * dist e URL no sitemap de imagens.
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import path from 'node:path'
 
 const DIST = path.resolve('dist')
+const CREDITOS = existsSync(path.resolve('CREDITOS-IMAGENS.md')) ? readFileSync(path.resolve('CREDITOS-IMAGENS.md'), 'utf8') : ''
+/** contentUrl dos ImageObject das páginas indexáveis: conferidos contra o sitemap no fim. */
+const imagensMarcadas = new Map()
 const erros = []
 const avisos = []
 /** caminho → páginas que linkam para ele */
@@ -101,6 +110,25 @@ for (const arquivo of htmls(DIST)) {
   for (const img of corpo.match(/<img\s[^>]*>/g) ?? [])
     if (!/\salt=/.test(img)) falha(`imagem sem alt: ${img.slice(0, 80)}`)
 
+  // Figuras com imagem: alt que descreve, legenda, e regra das imagens livres.
+  for (const [, atributos, interior] of corpo.matchAll(/<figure([^>]*)>([\s\S]*?)<\/figure>/g)) {
+    const img = interior.match(/<img\s[^>]*>/)?.[0]
+    if (!img) continue
+    const nome = atributos.match(/data-imagem="([^"]+)"/)?.[1] ?? '?'
+    const casa = atributos.match(/data-casa="(sim|nao)"/)?.[1]
+    const alt = img.match(/\salt="([^"]*)"/)?.[1] ?? ''
+    const legenda = (interior.match(/<figcaption[^>]*>([\s\S]*?)<\/figcaption>/)?.[1] ?? '').replace(/<[^>]+>/g, '').trim()
+    if (!casa) falha(`figura ${nome} sem data-casa (foto da casa ou imagem livre?)`)
+    if (alt.length < 15) falha(`figura ${nome} com alt curto ou vazio: "${alt}"`)
+    if (!legenda) falha(`figura ${nome} sem figcaption`)
+    if (casa === 'nao') {
+      const texto = `${alt} ${legenda}`
+      const proibido = texto.match(/silverado|feito na|feita na|\bnoss[oa]s?\b/i)
+      if (proibido) falha(`imagem livre ${nome} com "${proibido[0]}" no alt ou na legenda (parece trabalho da casa)`)
+      if (!CREDITOS.includes(nome)) falha(`imagem livre ${nome} sem linha em CREDITOS-IMAGENS.md`)
+    }
+  }
+
   const perguntasMarcadas = []
   for (const bloco of cabeca.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g) ??
     []) {
@@ -116,6 +144,19 @@ for (const arquivo of htmls(DIST)) {
     for (const no of [dado, ...(dado['@graph'] ?? [])])
       if (no?.['@type'] === 'FAQPage')
         for (const q of no.mainEntity ?? []) perguntasMarcadas.push(q.name)
+    // ImageObject: o arquivo tem de existir e estar no sitemap de imagens.
+    const visitar = (no) => {
+      if (Array.isArray(no)) return no.forEach(visitar)
+      if (!no || typeof no !== 'object') return
+      if (no['@type'] === 'ImageObject' && typeof no.contentUrl === 'string') {
+        const local = no.contentUrl.replace(/^https:\/\/barbeariasilverado\.com\.br/, '')
+        if (local.startsWith('/') && !existsSync(path.join(DIST, local.replace(/^\//, ''))))
+          falha(`ImageObject ${local} não existe no dist`)
+        if (!noindex && local.startsWith('/images/')) imagensMarcadas.set(no.contentUrl, rel)
+      }
+      Object.values(no).forEach(visitar)
+    }
+    visitar(dado)
     const existentes = ids(dado)
     for (const ref of referencias(dado))
       if (!existentes.has(ref)) falha(`JSON-LD aponta para ${ref}, que não existe nesta página`)
@@ -145,6 +186,8 @@ for (const [, loc] of sitemap.matchAll(/<loc>https:\/\/barbeariasilverado\.com\.
   const caminho = loc || '/'
   if (!recebe.get(caminho)?.size) erros.push(`${caminho}: no sitemap, mas nenhuma página linka para ela`)
 }
+for (const [url, pagina] of imagensMarcadas)
+  if (!sitemap.includes(`<image:loc>${url}</image:loc>`)) erros.push(`${pagina}: ImageObject ${url} fora do sitemap de imagens`)
 if (/<lastmod>(?!\d{4}-\d{2}-\d{2}<)/.test(sitemap)) erros.push('sitemap com lastmod fora do formato AAAA-MM-DD')
 
 for (const a of avisos) console.warn(`aviso: ${a}`)

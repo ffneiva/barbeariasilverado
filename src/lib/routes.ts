@@ -121,8 +121,9 @@ export const ROUTES: Route[] = [
   {
     path: '/cortes',
     title: 'Tipos de corte masculino: nomes e fotos · Silverado, Goiânia',
-    description:
-      'Degradê, low fade, mid fade, skin fade, militar, social, americano e mullet: o que é cada corte, para quem combina e onde fazer em Goiânia.',
+    // Rodada 17: "com nome e foto", o degradê com V e o preço (a busca é
+    // "tipos de corte masculino nomes e fotos"). Sem número de cortes.
+    description: `Tipos de corte masculino com nome e foto: degradê, low, mid e skin fade, degradê com V, militar, social, americano e mullet. Corte ${precoTexto(SERVICES[0])} em Goiânia.`,
   },
   ...PAGINAS_CORTE.map((p) => ({
     path: p.path,

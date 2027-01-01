@@ -63,6 +63,8 @@ const produto = (id: string) => PRODUCTS.find((p) => p.id === id)!
 const precoProduto = (id: string) => `R$\u00a0${produto(id).price}`
 /** O grupo de /produtos para quem está fazendo a barba preencher (minoxidil, derma roller e óleo). */
 const grupoBarba = PRODUCT_GROUPS.find((g) => g.items.some((p) => p.id === 'minoxidil'))!
+/** As pomadas à venda (faixa de preço no lead do guia de pomada). */
+const POMADAS = PRODUCTS.filter((p) => p.id.startsWith('pomada-'))
 const ENDERECO = `${BUSINESS.address.street}, ${BUSINESS.address.district}, ${BUSINESS.address.city}/${BUSINESS.address.state}`
 const HORARIO = 'de segunda a sábado, das 9h às 12h e das 13h às 19h'
 const ONDE = `Na Barbearia Silverado: ${ENDERECO}, na divisa com o Setor Bueno. A casa abre ${HORARIO}.`
@@ -471,7 +473,7 @@ export const GUIAS: Guia[] = [
     h1: 'Low taper',
     descricao:
       'Low taper é o degradê só na costeleta e na nuca. Veja a diferença para low fade, para quem combina, quanto dura e onde fazer em Goiânia.',
-    lead: 'O taper é o degradê mais discreto que existe: some só na costeleta e na nuca, e o resto da lateral fica.',
+    lead: `Low taper é o degradê que aparece só na costeleta e na nuca, baixo e curto, sem dar a volta por cima da orelha como o low fade. Fica nítido por 2 a 3 semanas, e na Silverado sai pelo preço do corte: ${precoTexto(corte)}.`,
     secoes: [
       {
         titulo: 'O que é',
@@ -608,7 +610,7 @@ export const GUIAS: Guia[] = [
     h1: 'Tendências de cortes masculinos para 2027',
     descricao:
       'Os cortes masculinos em alta para 2027, dos mais novos a quem passou dos 30: textura, flow, mullet, side part, shag e tesoura. Onde fazer em Goiânia.',
-    lead: `A virada de 2027 é o cabelo crescendo de novo: mais comprimento, textura e movimento, e menos lateral raspada na pele. É a volta da tesoura. Na Silverado, em Goiânia, os cortes desta lista saem pelo preço do corte: ${precoTexto(corte)}.`,
+    lead: `Em alta para 2027: cortes de comprimento médio, com textura e movimento, como flow, shag, mod cut, mullet moderno, curto com textura e side part, e o jit fade entre os mais novos. O degradê desce para o taper baixo. Na Silverado, em Goiânia, todos saem pelo preço do corte: ${precoTexto(corte)}.`,
     secoes: [
       {
         titulo: 'O que muda',
@@ -667,7 +669,7 @@ export const GUIAS: Guia[] = [
     perguntas: [
       {
         q: 'Qual corte masculino vai estar em alta em 2027?',
-        a: 'Os de comprimento médio, com textura e movimento: flow, shag, mod cut, mullet moderno, curto com textura e side part. Entre os mais novos, o jit fade. O degradê continua, mas mais baixo, como o taper.',
+        a: 'Os que deixam o cabelo crescer, com camadas, fios soltos e caimento natural: o flow, o shag, o mod cut, o mullet moderno, o curto com textura e o side part. Quem é mais novo pede também o jit fade. O degradê não some, mas fica baixo, no taper da costeleta e da nuca.',
       },
       {
         q: 'O degradê vai sair de moda?',
@@ -1654,7 +1656,7 @@ export const GUIAS: Guia[] = [
     h1: 'Tipos de degradê masculino',
     descricao:
       'A diferença entre low fade, mid fade, high fade, skin fade e taper: onde começa cada degradê, para quem combina e quanto tempo dura. Onde fazer em Goiânia.',
-    lead: 'Todo degradê é a mesma ideia: o cabelo vai ficando mais curto de cima para baixo, sem degrau. O que muda de um para outro é a altura onde a transição termina e o quanto chega na pele.',
+    lead: 'Os tipos de degradê se separam pela altura e pelo acabamento: o low fade termina baixo, acima da orelha; o mid fade, na altura das têmporas; o high fade, perto do alto da cabeça; o skin fade leva a parte de baixo até a pele; e o taper encurta só a costeleta e a nuca.',
     secoes: [
       {
         titulo: 'Pela altura',
@@ -1811,7 +1813,7 @@ export const GUIAS: Guia[] = [
     h1: 'Qual pomada usar no cabelo masculino',
     descricao:
       'Pomada com brilho ou sem brilho, pasta, pó e óleo para barba: o que cada um faz, para qual corte serve e quanto usar. Produtos à venda em Goiânia.',
-    lead: 'A pomada certa depende de duas coisas: o acabamento que você quer, com ou sem brilho, e quanto o cabelo precisa ficar preso no lugar.',
+    lead: `Para penteado alinhado, como o side part, a pomada com brilho; para curto com textura, french crop ou flow com cara natural, a pomada sem brilho (matte); para cabelo fino que deita, o pó modelador. Na Silverado as pomadas vão de R$ ${Math.min(...POMADAS.map((p) => p.price))} a R$ ${Math.max(...POMADAS.map((p) => p.price))}.`,
     secoes: [
       {
         titulo: 'Os tipos',

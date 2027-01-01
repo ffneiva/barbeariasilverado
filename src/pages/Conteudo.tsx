@@ -212,7 +212,7 @@ export function Servico({ path }: { path: string }) {
   return (
     <main id="conteudo">
       <Trilha itens={[['Início', '/'], ['Serviços', '/servicos'], [s.name]]} />
-      <PageHero compacto eyebrow={`${BUSINESS.shortName} · ${BUSINESS.address.district}, Goiânia`} title={p.h1} lead={precoSemQuebra(s.description)}>
+      <PageHero compacto eyebrow={`${BUSINESS.shortName} · ${BUSINESS.address.district}, Goiânia`} title={p.h1} lead={precoSemQuebra(p.lead)}>
         <dl className="mb-8 flex flex-wrap gap-x-10 gap-y-4">
           <div>
             <dt className="label-mono">Preço</dt>
@@ -309,7 +309,7 @@ export function Cortes() {
         compacto
         eyebrow="Barbearia Silverado · Jardim América, Goiânia"
         title="Tipos de corte masculino"
-        lead={`O que é cada corte, para quem combina e de quanto em quanto tempo retocar. Na Silverado, em Goiânia, qualquer um deles sai pelo preço do corte, ${precoTexto(SERVICES[0])}, com o contorno terminado na navalha.`}
+        lead={precoSemQuebra(`Os tipos de corte masculino, com nome e foto de corte feito na casa: o que é cada um, para quem combina e de quanto em quanto tempo retocar. Na Silverado, em Goiânia, qualquer um deles sai pelo preço do corte, ${precoTexto(SERVICES[0])}, com o contorno terminado na navalha.`)}
       >
         <Chamada mensagem="Olá! Queria agendar um corte na Silverado." />
       </PageHero>

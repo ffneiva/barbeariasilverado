@@ -55,7 +55,7 @@ const DETALHE: Record<string, string> = {
   botox:
     'É para o fio opaco e áspero de quem quer manter o volume, a onda ou o cacho: o botox trata o fio sem mudar o formato do cabelo. Cabelo mais comprido pede mais tempo na cadeira, por isso vale avisar o comprimento quando for marcar. Depois, sol forte, piscina e água do mar ressecam o fio e encurtam o efeito; boné no sol ajuda.',
   depilacao:
-    'Depilação de nariz e orelha com cera quente, feita no fim do atendimento. É rápida e entra junto com o corte ou a barba.',
+    'A cera quente vai no fim do atendimento, depois do corte ou da barba, na mesma cadeira. É um serviço rápido, que não pede outra visita.',
 }
 
 /**
@@ -107,12 +107,60 @@ const DESCRICAO: Record<string, (s: Service) => string> = {
     `Hidratação capilar masculina: repõe o que o sol, o boné e a máquina tiram e deixa o fio mais macio. Na ${BUSINESS.shortName}, Goiânia: ${precoTexto(s)}, cerca de ${s.minutes} min.`,
 }
 
+/**
+ * Onde, preço e tempo no fim do lead: "Na Silverado, no Jardim América, em
+ * Goiânia, sai por R$ 47, cerca de 40 min." `verbo` troca o "sai por" quando a
+ * frase pede outro ("saem", na selagem, ou "qualquer modelo sai por").
+ */
+const naCasa = (s: Service, verbo = s.fromPrice ? 'sai' : 'sai por') =>
+  `Na ${BUSINESS.shortName}, no ${BUSINESS.address.district}, em ${BUSINESS.address.city}, ${verbo} ${precoTexto(s)}, cerca de ${s.minutes} min.`
+
+/**
+ * Primeiro parágrafo de cada página de serviço (rodada 17 de SEO, 01/01/2027):
+ * o que é, no termo da busca, e depois preço, tempo e cidade. Antes o lead era
+ * o `description` de business.ts, o texto curto da tabela da home, que não
+ * trazia preço, tempo nem Goiânia, e na pintura de cabelo (2 s de leitura,
+ * 0% de rolagem) não desfazia a confusão com micropigmentação e clareamento.
+ * O `description` continua na tabela da home, em /servicos e no OfferCatalog.
+ * Não pode repetir o "Como é feito" (DETALHE) nem as perguntas próprias:
+ * scripts/validar-seo.mjs avisa semelhança acima de 0,5 e lead sem "R$".
+ */
+const LEAD_SERVICO: Record<string, (s: Service) => string> = {
+  corte: (s) =>
+    `Corte de cabelo masculino na máquina e na tesoura: degradê, fade, social ou o modelo da sua foto, sempre com acabamento na navalha. ${naCasa(s, 'qualquer modelo sai por')}`,
+  barba: (s) => `Barba na navalha: aparo, desenho e o contorno fechado com a lâmina aberta. ${naCasa(s)}`,
+  'corte-barba': (s) => {
+    const separados = servico('corte').price! + servico('barba').price!
+    return `Corte e barba na mesma sessão, com R$ ${separados - s.price!} de desconto sobre os dois separados. ${naCasa(s)}`
+  },
+  pezinho: (s) =>
+    `Pezinho, ou acabamento, é o retoque que segura o degradê e o militar com cara de recém-feitos até o próximo corte. ${naCasa(s)}`,
+  sobrancelha: (s) => `Sobrancelha masculina feita na barbearia, só no excesso e sem afinar. ${naCasa(s)}`,
+  'pintura-barba': (s) =>
+    `Pintura de barba, que muita gente chama de pigmentação, é tinta no fio: cobre o branco e disfarça as falhas. ${naCasa(s)}`,
+  'pintura-cabelo': (s) =>
+    `Pintura de cabelo masculino é a tinta que cobre o branco e iguala a cor sem mexer no corte. Não clareia e não é micropigmentação capilar. ${naCasa(s)}`,
+  'pintura-barba-cabelo': (s) => {
+    const separadas = servico('pintura-barba').price! + servico('pintura-cabelo').price!
+    return `Pintura de barba e cabelo juntas, para cobrir o branco dos dois com o mesmo tom: separadas somam R$ ${separadas}. ${naCasa(s, 'juntas saem por')}`
+  },
+  hidratacao: (s) =>
+    `Hidratação capilar masculina é o tratamento do fio ressecado: devolve maciez e brilho ao cabelo que o sol, o boné e a máquina ressecam. ${naCasa(s)}`,
+  selagem: (s) =>
+    `Selagem e progressiva masculina reduzem o volume e alinham o fio. ${naCasa(s, 'saem')} O valor final depende do comprimento e é combinado antes de começar.`,
+  botox: (s) =>
+    `Botox capilar masculino preenche o fio danificado e devolve o brilho sem alisar, e não tem toxina botulínica. ${naCasa(s)}`,
+  depilacao: (s) => `Depilação de nariz e orelha com cera quente, para fazer junto com o corte ou a barba. ${naCasa(s)}`,
+}
+
 export type PaginaServico = {
   servico: Service
   path: string
   titulo: string
   h1: string
   descricao: string
+  /** Primeiro parágrafo da página (LEAD_SERVICO), com preço, tempo e cidade. */
+  lead: string
   detalhe: string
   perguntas: Pergunta[]
   /** Só as perguntas do assunto do serviço (sem preço, tempo e endereço): vão também no llms-full.txt. */
@@ -436,6 +484,7 @@ export const PAGINAS_SERVICO: PaginaServico[] = SERVICES.map((s) => {
         `${termo} na ${BUSINESS.shortName}, Jardim América, Goiânia: ${precoTexto(s)}, cerca de ${s.minutes} min.`,
         frases(s.description),
       ),
+    lead: LEAD_SERVICO[s.id]?.(s) ?? `${s.description} ${naCasa(s)}`,
     detalhe: DETALHE[s.id] ?? s.description,
     perguntas: perguntasDoServico(s),
     perguntasProprias: perguntasProprias(s.id),

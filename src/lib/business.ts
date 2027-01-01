@@ -131,7 +131,7 @@ export const SERVICES: Service[] = [
   {
     id: 'pezinho',
     name: 'Acabamento pezinho',
-    description: 'Manutenção do contorno entre um corte e outro. Entra e sai.',
+    description: 'Manutenção do contorno entre um corte e outro.',
     price: 15,
     minutes: 15,
   },
@@ -198,7 +198,7 @@ export const SERVICES: Service[] = [
   {
     id: 'depilacao',
     name: 'Depilação nariz e orelha',
-    description: 'Cera quente, rápido e no fim do atendimento. Detalhe que ninguém elogia, mas todo mundo nota.',
+    description: 'Cera quente, rápido e no fim do atendimento.',
     price: 25,
     minutes: 10,
   },

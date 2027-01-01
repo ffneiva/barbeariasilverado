@@ -519,6 +519,9 @@ export function buildJsonLd(caminho = '/') {
         '@id': `${BUSINESS.url}/#site`,
         url: BUSINESS.url,
         name: BUSINESS.name,
+        // Rodada 17: o Google monta o nome do site no resultado pelo WebSite
+        // (name e alternateName). Os mesmos nomes do HairSalon, sem nome novo.
+        alternateName: [BUSINESS.shortName, BUSINESS.nomeNoGoogle],
         inLanguage: 'pt-BR',
         publisher: { '@id': ID_NEGOCIO },
       },

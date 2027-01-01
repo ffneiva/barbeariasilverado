@@ -169,6 +169,24 @@ for (const arquivo of htmls(DIST)) {
     if (!/\d/.test(lead) && (palavras.length - faltam.length) * 2 < palavras.length) avisos.push(`${rel}: lead sem número e sem "${faltam.join('", "')}" do h1 (responde a busca logo de cara?)`)
   }
 
+  // Rodada 17: o lead de /servicos/<id> (LEAD_SERVICO em paginas.ts) diz o
+  // que é, no termo da busca, com preço, tempo e cidade. Aviso (não falha)
+  // quando falta o "R$" ou metade das palavras do termo do h1 (o h1 sem o
+  // "no Jardim América"), como no texto curto da tabela da home que era o lead.
+  if (/^\/servicos\/[^/]+$/.test(origem)) {
+    const semAcento = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    const h1Texto = (corpo.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+    const depois = corpo.slice(corpo.indexOf('</h1>'))
+    const lead = (depois.match(/<p[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;|\u00a0/g, ' ')
+    const termo = semAcento(h1Texto.replace(/\s+no\s+.*$/, ''))
+    const FORA = new Set(['masculino', 'masculina'])
+    const palavras = termo.split(/[^a-z0-9]+/).filter((p) => p.length >= 4 && !FORA.has(p))
+    const leadNorm = semAcento(lead)
+    const faltam = palavras.filter((p) => !leadNorm.includes(p))
+    if (!/R\$ \d/.test(lead)) avisos.push(`${rel}: lead do serviço sem preço ("R$")`)
+    if ((palavras.length - faltam.length) * 2 < palavras.length) avisos.push(`${rel}: lead do serviço sem "${faltam.join('", "')}" do h1`)
+  }
+
   // Rodada 14: /cortes lista só os guias de corte (GUIAS_DE_CORTE). Antes
   // listava os 35 com o lead, 85% das palavras da página, o mesmo texto de /guias.
   if (origem === '/cortes') {
@@ -285,6 +303,15 @@ for (const arquivo of htmls(DIST)) {
       }
       if (!/<meta property="og:type" content="article" \/>/.test(cabeca)) falha('guia sem og:type article')
       if (!/<meta property="article:modified_time" content="\d{4}-\d{2}-\d{2}" \/>/.test(cabeca)) falha('guia sem article:modified_time')
+    }
+    // Rodada 17: o nome do site no resultado do Google sai do WebSite
+    // (name e alternateName), que tem de trazer os mesmos nomes do HairSalon.
+    if (origem === '/') {
+      const site = grafo.find((n) => n['@type'] === 'WebSite')
+      const negocio = grafo.find((n) => n['@type'] === 'HairSalon')
+      if (!site?.name || !Array.isArray(site.alternateName) || !site.alternateName.length) falha('WebSite da home sem name ou alternateName')
+      else if (site.name !== negocio?.name || JSON.stringify(site.alternateName) !== JSON.stringify(negocio?.alternateName))
+        falha('WebSite da home com name ou alternateName diferente do HairSalon')
     }
     const existentes = ids(dado)
     for (const ref of referencias(dado))

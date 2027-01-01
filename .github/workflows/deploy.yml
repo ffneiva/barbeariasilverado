@@ -70,6 +70,13 @@ jobs:
         env:
           PRERENDER_OBRIGATORIO: '1'
 
+      # IndexNow só com o que mudou (rodada 11 de SEO): ANTES de subir, compara
+      # cada página do sitemap novo com a que está no ar (scripts/indexnow-mudadas.py).
+      # Se este passo falhar, o aviso do fim manda todas as URLs, como antes.
+      - name: 🔎 Páginas novas ou mudadas (para o IndexNow)
+        continue-on-error: true
+        run: python3 scripts/indexnow-mudadas.py dist https://barbeariasilverado.com.br /tmp/indexnow-urls.json
+
       # As credenciais são temporárias (1h) e emitidas na hora pelo STS a partir
       # do token OIDC do GitHub. Não existe access key guardada em lugar nenhum.
       - name: 🔐 Assumir a role na AWS (OIDC)
@@ -178,20 +185,30 @@ jobs:
             --distribution-id "${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }}" \
             --id "$ID"
 
-      # IndexNow: com o site já no ar, avisa Bing, Yandex e cia. das URLs do
-      # sitemap (o Bing alimenta o ChatGPT e o Copilot). A chave é pública por
-      # desenho (public/<chave>.txt). Falhar aqui não derruba o deploy.
+      # IndexNow: com o site já no ar, avisa Bing, Yandex e cia. das URLs novas,
+      # mudadas ou tiradas do sitemap (o Bing alimenta o ChatGPT e o Copilot).
+      # Sem a lista do passo de antes do upload, vão todas as do sitemap. Lista
+      # vazia: não chama a API. A chave é pública por desenho
+      # (public/<chave>.txt). Falhar aqui não derruba o deploy.
       - name: 📣 Avisar buscadores (IndexNow)
         continue-on-error: true
         run: |
           HOST=barbeariasilverado.com.br
           CHAVE=e85b8f0df860ea9d95cebf836dd9472b
           JSON=$(python3 - <<EOF
-          import json, re
-          urls = re.findall(r'<loc>([^<]+)</loc>', open('dist/sitemap.xml').read())
-          print(json.dumps({'host': '$HOST', 'key': '$CHAVE', 'keyLocation': 'https://$HOST/$CHAVE.txt', 'urlList': urls}))
+          import json, os, re
+          if os.path.exists('/tmp/indexnow-urls.json'):
+              urls = json.load(open('/tmp/indexnow-urls.json'))
+          else:
+              urls = re.findall(r'<loc>([^<]+)</loc>', open('dist/sitemap.xml').read())
+          print(json.dumps({'host': '$HOST', 'key': '$CHAVE', 'keyLocation': 'https://$HOST/$CHAVE.txt', 'urlList': urls}) if urls else '')
           EOF
           )
+          if [ -z "$JSON" ]; then
+            echo "IndexNow: nada mudou, a API não foi chamada"
+            exit 0
+          fi
+          echo "IndexNow: $(echo "$JSON" | python3 -c 'import json,sys; print(len(json.load(sys.stdin)["urlList"]))') URLs"
           COD=$(curl -s -o /dev/null -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
             -H 'Content-Type: application/json; charset=utf-8' -d "$JSON")
           echo "IndexNow respondeu $COD"

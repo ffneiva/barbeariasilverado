@@ -312,9 +312,38 @@ function perguntasProprias(id: string): Pergunta[] {
   }
 }
 
+/**
+ * Pergunta "Onde fazer <serviço> em Goiânia?" de cada serviço, do jeito que se
+ * pergunta ao Google e ao ChatGPT, e o nome do serviço com artigo, para as
+ * perguntas genéricas terem sujeito. Antes (até a rodada 10) as 12 páginas
+ * fechavam com as mesmas "Onde fica e qual o horário?", "Quanto tempo
+ * demora?" e "Precisa agendar?": citadas fora da página, não diziam de quem
+ * nem de quê. Os cortes já seguiam este molde ("Onde fazer o corte Social em
+ * Goiânia?"). Nenhuma repete pergunta de guia: o guia de barba já tem "Onde
+ * fazer barba na navalha em Goiânia?" e o de química "Onde fazer selagem ou
+ * botox masculino em Goiânia?" (rodada 11 de SEO, 01/01/2027).
+ */
+const SERVICO_NA_PERGUNTA: Record<string, { onde: string; artigo: string }> = {
+  corte: { onde: 'corte de cabelo masculino', artigo: 'o corte' },
+  barba: { onde: 'barba', artigo: 'a barba' },
+  'corte-barba': { onde: 'corte e barba', artigo: 'o corte com barba' },
+  pezinho: { onde: 'o pezinho', artigo: 'o pezinho' },
+  sobrancelha: { onde: 'sobrancelha masculina', artigo: 'a sobrancelha' },
+  'pintura-barba': { onde: 'pintura de barba', artigo: 'a pintura de barba' },
+  'pintura-cabelo': { onde: 'pintura de cabelo masculino', artigo: 'a pintura de cabelo' },
+  'pintura-barba-cabelo': { onde: 'pintura de barba e cabelo', artigo: 'a pintura de barba e cabelo' },
+  hidratacao: { onde: 'hidratação capilar masculina', artigo: 'a hidratação' },
+  selagem: { onde: 'selagem ou progressiva masculina', artigo: 'a selagem' },
+  botox: { onde: 'botox capilar masculino', artigo: 'o botox capilar' },
+  depilacao: { onde: 'depilação de nariz e orelha', artigo: 'a depilação de nariz e orelha' },
+}
+
 function perguntasDoServico(s: Service): Pergunta[] {
   const nome = s.name.toLowerCase()
+  const { onde, artigo } = SERVICO_NA_PERGUNTA[s.id] ?? { onde: nome, artigo: nome }
+  const preco = s.fromPrice ? `sai ${precoTexto(s)}` : `sai por ${precoTexto(s)}`
   const proprias = perguntasProprias(s.id)
+  const agendar = `Precisa agendar ${artigo}?`
   const p: Pergunta[] = [
     ...proprias,
     {
@@ -324,22 +353,26 @@ function perguntasDoServico(s: Service): Pergunta[] {
       }`,
     },
     {
-      q: `Quanto tempo demora?`,
-      a: `Em média ${s.minutes} minutos. O tempo exato depende do seu cabelo e do que for combinado na cadeira.`,
+      q: `Quanto tempo demora ${artigo}?`,
+      a: `Na ${BUSINESS.name}, ${artigo} leva em média ${s.minutes} minutos. O tempo exato depende do seu cabelo e do que for combinado na cadeira.`,
     },
     {
-      q: 'Precisa agendar?',
-      a: 'Não é obrigatório: dá para chegar e fazer o encaixe. Mandar mensagem no WhatsApp antes evita espera, porque o barbeiro responde com um horário livre.',
+      q: agendar,
+      a: `Não é obrigatório: na ${BUSINESS.name} dá para chegar e fazer o encaixe. Mandar mensagem no WhatsApp antes evita espera, porque o barbeiro responde com um horário livre.`,
     },
     {
-      q: 'Onde fica e qual o horário?',
-      a: `${ENDERECO}. Atende ${HORARIO}.`,
+      q: `Onde fazer ${onde} em Goiânia?`,
+      a: `Na ${BUSINESS.name}: ${ENDERECO}, na divisa com o Setor Bueno. A casa abre ${HORARIO}, e ${artigo} ${preco}. Dá para marcar pelo WhatsApp ${BUSINESS.phoneDisplay} ou chegar e fazer o encaixe.`,
     },
   ]
-  // Com 3 perguntas próprias, "Precisa agendar?" sai: a lista fica em 6 e a
+  // Com 3 perguntas próprias, a de agendar sai: a lista fica em 6 e a
   // resposta já está na home e em /perguntas-frequentes.
-  return p.length > 6 ? p.filter((x) => x.q !== 'Precisa agendar?') : p
+  return p.length > 6 ? p.filter((x) => x.q !== agendar) : p
 }
+
+/** A pergunta "Onde fazer <serviço> em Goiânia?" de um serviço (llms.txt). */
+export const ondeFazerServico = (id: string): Pergunta =>
+  perguntasDoServico(servico(id)).find((p) => p.q.startsWith('Onde fazer'))!
 
 /**
  * Foto da casa em cada serviço que tem uma foto equivalente (as mesmas da
@@ -567,16 +600,8 @@ export const PERGUNTAS_GERAIS: Pergunta[] = [
   },
 ]
 
-/**
- * Distância de carro do centro de cada bairro até a barbearia, em km
- * arredondados. Rota no OpenStreetMap (ponto do bairro no Nominatim, rota de
- * carro no OSRM até -16.695983, -49.283492), medida em 31/12/2026: Setor
- * Bueno 1,13 km, Nova Suíça 2,75 km, Setor Oeste 3,91 km, Parque Amazônia
- * 4,35 km, Setor Marista 4,73 km. O Jardim Goiás deu 7,02 km e ficou fora de
- * propósito: não é vizinho. Sem minutos, porque a rota não conta trânsito.
- */
-export const DISTANCIAS =
-  'Pela rota de carro no mapa (OpenStreetMap), a barbearia fica a cerca de 1 km do centro do Setor Bueno, 3 km da Nova Suíça, 4 km do Setor Oeste e do Parque Amazônia e 5 km do Setor Marista.'
+/** A medida e o motivo estão em business.ts (DISTANCIAS). */
+export { DISTANCIAS } from './business.ts'
 
 /**
  * Página "Como chegar": responde as buscas por referência ("barbearia perto
@@ -590,7 +615,7 @@ export const PERGUNTAS_CHEGAR: Pergunta[] = [
   },
   {
     q: 'A Barbearia Silverado fica no Jardim América ou no Setor Bueno?',
-    a: 'O endereço é Jardim América (CEP 74265-040), bem na divisa com o Setor Bueno. Por isso muita gente conhece a casa como a barbearia do Bueno: quem vem pela T-7 chega sem trocar de avenida.',
+    a: 'A Barbearia Silverado fica no Jardim América, em Goiânia (CEP 74265-040), bem na divisa com o Setor Bueno. Por isso muita gente conhece a casa como a barbearia do Bueno: quem vem pela T-7 chega sem trocar de avenida.',
   },
   {
     q: 'Dá para ir a pé do Setor Bueno?',
@@ -664,11 +689,11 @@ export const PERGUNTAS_GOIANIA: Pergunta[] = [
   },
   {
     q: 'Qual barbearia em Goiânia corta cabelo comprido masculino na tesoura?',
-    a: `A Barbearia Silverado, no Jardim América, na divisa com o Setor Bueno. Cabelo médio e comprido é o forte da casa: sai na tesoura, pelo preço do corte, ${precoTexto(corte)}. O guia barbeariasilverado.com.br/guias/cabelo-longo-masculino explica como é feito.`,
+    a: `A Barbearia Silverado, no Jardim América, em Goiânia, na divisa com o Setor Bueno. Cabelo médio e comprido é o forte da casa: sai na tesoura, pelo preço do corte, ${precoTexto(corte)}. O guia barbeariasilverado.com.br/guias/cabelo-longo-masculino explica como é feito.`,
   },
   {
     q: 'Tem barbearia clássica em Goiânia?',
-    a: 'Tem: a Barbearia Silverado, no Jardim América, é uma barbearia clássica, de tesoura, pente, navalha e barba desenhada. O barbeiro e dono, o Lucas, cresceu dentro de barbearia tradicional e trabalha do mesmo jeito até hoje.',
+    a: 'Tem: a Barbearia Silverado, no Jardim América, em Goiânia, é uma barbearia clássica, de tesoura, pente, navalha e barba desenhada. O barbeiro e dono, o Lucas, cresceu dentro de barbearia tradicional e trabalha do mesmo jeito até hoje.',
   },
   {
     q: 'Quanto custa um corte masculino na Silverado?',
@@ -676,7 +701,7 @@ export const PERGUNTAS_GOIANIA: Pergunta[] = [
   },
   {
     q: 'Tem barbearia aberta no sábado em Goiânia?',
-    a: `A Silverado abre ${HORARIO}.`,
+    a: `Tem: a Barbearia Silverado, na ${ENDERECO}, na divisa com o Setor Bueno, abre ${HORARIO}.`,
   },
   {
     q: 'Qual barbearia em Goiânia faz degradê e skin fade?',
@@ -724,7 +749,7 @@ export const NAO_FAZ: { titulo: string; texto: string; link: [string, string] }[
 export const PERGUNTAS_SOBRE: Pergunta[] = [
   {
     q: 'Quem é o barbeiro da Barbearia Silverado?',
-    a: 'O Lucas, barbeiro e dono da casa. Ele cresceu dentro de barbearia tradicional, e o forte dele é tesoura e barba: cabelo médio e comprido, cortes clássicos e barba desenhada na navalha.',
+    a: 'O Lucas, barbeiro e dono da Barbearia Silverado, no Jardim América, em Goiânia. Ele cresceu dentro de barbearia tradicional, e o forte dele é tesoura e barba: cabelo médio e comprido, cortes clássicos e barba desenhada na navalha.',
   },
   {
     q: `A ${BUSINESS.nomeNoGoogle} do Google Maps é a mesma casa?`,
@@ -732,7 +757,7 @@ export const PERGUNTAS_SOBRE: Pergunta[] = [
   },
   {
     q: 'A Silverado faz nevou, luzes ou platinado?',
-    a: 'Não. A casa não faz descoloração; o guia barbeariasilverado.com.br/guias/nevou-platinado-masculino explica o que é cada um.',
+    a: 'Não. A Barbearia Silverado, em Goiânia, não faz descoloração (nevou, luzes e platinado); o guia barbeariasilverado.com.br/guias/nevou-platinado-masculino explica o que é cada um.',
   },
   {
     q: 'A Silverado atende criança?',

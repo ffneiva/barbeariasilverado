@@ -481,10 +481,25 @@ export const GOOGLE_PROFILE = 'https://share.google/wN91cRZ1BJSv56FWj'
  */
 export const GOOGLE_PERFIL_KG = 'https://www.google.com/search?kgmid=/g/11zc0mcwr4'
 
+/**
+ * Distância de carro do centro de cada bairro até a barbearia, em km
+ * arredondados. Rota no OpenStreetMap (ponto do bairro no Nominatim, rota de
+ * carro no OSRM até -16.695983, -49.283492), medida em 31/12/2026: Setor
+ * Bueno 1,13 km, Nova Suíça 2,75 km, Setor Oeste 3,91 km, Parque Amazônia
+ * 4,35 km, Setor Marista 4,73 km. O Jardim Goiás deu 7,02 km e ficou fora de
+ * propósito: não é vizinho. Sem minutos, porque a rota não conta trânsito.
+ *
+ * Fica aqui (e não em paginas.ts) para a resposta "Onde fica a barbearia?"
+ * do FAQ usar o mesmo texto: até a rodada 10 ela ainda dizia "a poucos
+ * minutos do Marista, do Setor Oeste e do Jardim Goiás" (rodada 11).
+ */
+export const DISTANCIAS =
+  'Pela rota de carro no mapa (OpenStreetMap), a barbearia fica a cerca de 1 km do centro do Setor Bueno, 3 km da Nova Suíça, 4 km do Setor Oeste e do Parque Amazônia e 5 km do Setor Marista.'
+
 export const FAQ = [
   {
     q: 'Preciso agendar ou posso chegar sem hora marcada?',
-    a: 'Pode chegar e fazer o encaixe. Mandar mensagem antes só evita que você espere: o barbeiro responde com um horário livre e você chega na hora certa.',
+    a: 'Não precisa: na Barbearia Silverado dá para chegar e fazer o encaixe. Mandar mensagem antes só evita que você espere: o barbeiro responde com um horário livre e você chega na hora certa.',
   },
   {
     q: 'Quais formas de pagamento vocês aceitam?',
@@ -500,7 +515,7 @@ export const FAQ = [
   },
   {
     q: 'Vocês atendem criança?',
-    a: 'Sim. Avise ao agendar para reservarmos um horário mais tranquilo, normalmente logo na abertura ou no começo da tarde.',
+    a: 'Sim, a Barbearia Silverado atende criança. Avise ao agendar para a casa reservar um horário mais tranquilo, normalmente logo na abertura ou no começo da tarde.',
   },
   {
     q: 'E se eu precisar remarcar?',
@@ -516,7 +531,7 @@ export const FAQ = [
   },
   {
     q: 'Onde fica a barbearia?',
-    a: 'Na Avenida C-4, nº 73, no Jardim América, em Goiânia, na divisa com o Setor Bueno: a C-4 é a continuação da Avenida T-7. Fica a cerca de 300 metros da Igreja Videira do Setor Bueno e a poucos minutos do Marista, do Setor Oeste e do Jardim Goiás. O mapa e o caminho estão em barbeariasilverado.com.br/como-chegar.',
+    a: `A Barbearia Silverado fica na Avenida C-4, nº 73, no Jardim América, em Goiânia, na divisa com o Setor Bueno: a C-4 é a continuação da Avenida T-7. Fica a cerca de 300 metros da Igreja Videira do Setor Bueno. ${DISTANCIAS} O mapa e o caminho estão em barbeariasilverado.com.br/como-chegar.`,
   },
   {
     q: 'Tem barbearia perto da Igreja Videira do Setor Bueno?',
@@ -524,7 +539,7 @@ export const FAQ = [
   },
   {
     q: 'Que horas vocês abrem? Abre no domingo?',
-    a: 'De segunda a sábado, das 9h às 12h e das 13h às 19h. Domingo não abrimos.',
+    a: 'A Barbearia Silverado abre de segunda a sábado, das 9h às 12h e das 13h às 19h. Domingo fica fechada.',
   },
   {
     q: 'Quanto custa o corte?',

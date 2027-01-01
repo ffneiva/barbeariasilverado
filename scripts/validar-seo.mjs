@@ -23,6 +23,11 @@
  * AboutPage/CollectionPage); guia com WebPage.mainEntity no Article, Article
  * com url e isPartOf, og:type article e article:modified_time; e toda URL do
  * sitemap (menos a privacidade) com link no llms.txt.
+ *
+ * Rodada 11: nenhum "a poucos minutos de..." (as distâncias medidas estão em
+ * DISTANCIAS, em business.ts) nas páginas nem nos llms, e toda resposta de
+ * "Perguntas frequentes a assistentes" do llms.txt com "Silverado" e
+ * "Goiânia", para ser citada sem contexto.
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import path from 'node:path'
@@ -73,6 +78,9 @@ for (const arquivo of htmls(DIST)) {
   const falha = (msg) => erros.push(`${rel}: ${msg}`)
   // O replace com string do prerender já colou o #root vazio no meio de "R$&nbsp;47".
   if ((html.match(/id="root"/g) ?? []).length !== 1) falha('mais de um id="root" no HTML (replace do prerender?)')
+  // A rodada 7 mediu o Jardim Goiás a 7 km: "poucos minutos" não é verdade, e
+  // uma IA cita qualquer uma das versões (texto, FAQPage ou JSON-LD).
+  if (/poucos minutos d/i.test(html)) falha('"a poucos minutos de..." no HTML (use as distâncias de DISTANCIAS)')
 
   const titulo = cabeca.match(/<title>([^<]*)<\/title>/)?.[1] ?? ''
   const descricao = cabeca.match(/<meta\s+name="description"\s+content="([^"]*)"/)?.[1] ?? ''
@@ -255,6 +263,17 @@ for (const arquivo of htmls(DIST)) {
 if (!existsSync(path.join(DIST, 'llms-full.txt'))) erros.push('llms-full.txt não foi gerado')
 const llms = existsSync(path.join(DIST, 'llms.txt')) ? readFileSync(path.join(DIST, 'llms.txt'), 'utf8') : ''
 if (!llms) erros.push('llms.txt não foi gerado')
+for (const f of ['llms.txt', 'llms-full.txt'])
+  if (existsSync(path.join(DIST, f)) && /poucos minutos d/i.test(readFileSync(path.join(DIST, f), 'utf8')))
+    erros.push(`${f}: "a poucos minutos de..." (use as distâncias de DISTANCIAS)`)
+const assistentes = llms.split('## Perguntas frequentes a assistentes')[1]?.split('\n## ')[0] ?? ''
+if (llms && !assistentes) erros.push('llms.txt sem a seção "Perguntas frequentes a assistentes"')
+for (const bloco of assistentes.split('\n### ').slice(1)) {
+  const [pergunta, ...resto] = bloco.split('\n')
+  const resposta = resto.join(' ')
+  if (!resposta.includes('Silverado') || !resposta.includes('Goiânia'))
+    erros.push(`llms.txt: a resposta de "${pergunta}" não diz "Silverado" e "Goiânia" (precisa ser citável sem contexto)`)
+}
 
 // Página órfã: está no sitemap, mas nenhuma outra página tem <a href> para ela.
 const sitemap = readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8')

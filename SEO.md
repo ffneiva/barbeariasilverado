@@ -24,6 +24,9 @@ Perplexity, Claude, Copilot) por uma barbearia em Goiânia.
 - **Prévias.** Título, descrição e imagem próprios em cada página: WhatsApp, Instagram e Google.
 - **Sitemap** gerado das rotas, com `lastmod` do último commit.
 - **IndexNow.** Chave em `public/e85b8f0df860ea9d95cebf836dd9472b.txt`. Script em `D:\dev\LP\_infra-sites\indexnow-silverado.sh`.
+  - No deploy (desde a rodada 11, 01/01/2027) o CI avisa só as URLs novas, mudadas ou tiradas do sitemap: antes do upload, `scripts/indexnow-mudadas.py` compara cada página do `dist/` com a que está no ar (o `<head>` e do `<main>` ao fim do rodapé, sem os nomes com hash de `/assets/`; o menu fica de fora porque o item aceso varia entre pré-renders). Lista vazia: a API não é chamada. Sem o sitemap no ar, ou se o passo falhar, vão todas, como antes.
+  - Testado em 01/01/2027: build local do mesmo commit contra o site no ar deu 0 de 65; uma cópia com uma página mudada, uma URL nova e uma tirada deu 3; o build da rodada 11 (endereço do JSON-LD em todas) deu 65 de 65.
+  - Para testar: `python scripts/indexnow-mudadas.py dist https://barbeariasilverado.com.br saida.json` depois do build.
 
 ## Como manter
 
@@ -35,7 +38,7 @@ bash ../_infra-sites/indexnow-silverado.sh   # avisa Bing/IndexNow das páginas
 
 - **Mudou preço, horário ou texto?** Edite só `src/lib/business.ts`: a página, o JSON-LD, o `llms.txt` e as perguntas acompanham.
 - **Serviço novo?** Entre em `SERVICES` e acrescente um texto em `DETALHE` (`src/lib/paginas.ts`). A página nova nasce sozinha.
-- **O que `scripts/validar-seo.mjs` barra:** mais de um `h1`, título acima de 60 caracteres, descrição fora de 50 a 160, canonical ausente, `og:image` inexistente, imagem sem `alt`, JSON-LD quebrado e travessão. Desde a rodada 8: Product sem `image`, página indexável sem nó WebPage, guia sem `og:type` article ou sem o Article ligado à página, e URL do sitemap sem link no `llms.txt`.
+- **O que `scripts/validar-seo.mjs` barra:** mais de um `h1`, título acima de 60 caracteres, descrição fora de 50 a 160, canonical ausente, `og:image` inexistente, imagem sem `alt`, JSON-LD quebrado e travessão. Desde a rodada 8: Product sem `image`, página indexável sem nó WebPage, guia sem `og:type` article ou sem o Article ligado à página, e URL do sitemap sem link no `llms.txt`. Desde a rodada 11: "a poucos minutos de..." em qualquer HTML ou nos llms (as distâncias medidas ficam em `DISTANCIAS`, `src/lib/business.ts`) e resposta de "Perguntas frequentes a assistentes" do `llms.txt` sem "Silverado" e "Goiânia".
 - **Velocidade (CLS e LCP):** `node scripts/medir-cls.mjs` mede no ar (celular com CPU 4x e 4G lento, e computador); `node scripts/medir-cls.mjs http://localhost:4173` mede o build local (`npx vite preview --port 4173`). No Git Bash, rode com `MSYS_NO_PATHCONV=1` quando passar caminhos (`/cortes`). Meta: CLS abaixo de 0,05 e LCP abaixo de 2,5 s nas internas. As páginas internas esperam o arquivo da página (`src/pages/carregar.ts`) antes da primeira montagem; montar sem ele deixava o rodapé no topo e dava CLS de ~1,0.
 
 ## O que só a barbearia pode fazer (pesa mais que o site)

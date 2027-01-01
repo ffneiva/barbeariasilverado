@@ -438,7 +438,9 @@ export function buildJsonLd(caminho = '/') {
         paymentAccepted: 'Pix, Dinheiro, Cartão de débito, Cartão de crédito',
         address: {
           '@type': 'PostalAddress',
-          streetAddress: BUSINESS.address.street,
+          // Com o bairro, como no rodapé, no llms.txt e na ficha do Maps: sem
+          // ele, o JSON-LD era o único lugar com o endereço sem o Jardim América.
+          streetAddress: `${BUSINESS.address.street}, ${BUSINESS.address.district}`,
           addressLocality: BUSINESS.address.city,
           addressRegion: BUSINESS.address.state,
           postalCode: BUSINESS.address.zip,

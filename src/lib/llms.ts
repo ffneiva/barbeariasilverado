@@ -1,6 +1,6 @@
-import { BUSINESS, CUTS, GOOGLE_PERFIL_KG, PRODUCTS, SCHEDULE_SUMMARY, SERVICES } from './business.ts'
+import { BUSINESS, CUTS, DISTANCIAS, GOOGLE_PERFIL_KG, PRODUCTS, SCHEDULE_SUMMARY, SERVICES } from './business.ts'
 import { GUIAS } from './guias.ts'
-import { DISTANCIAS, NAO_FAZ, PAGINAS_CORTE, PAGINAS_SERVICO, PERGUNTAS_CHEGAR, PERGUNTAS_CORTES, PERGUNTAS_GERAIS, PERGUNTAS_GOIANIA, PERGUNTAS_SOBRE, type Pergunta, precoTexto } from './paginas.ts'
+import { HORARIO, NAO_FAZ, ondeFazerServico, PAGINAS_CORTE, PAGINAS_SERVICO, PERGUNTAS_CHEGAR, PERGUNTAS_CORTES, PERGUNTAS_GERAIS, PERGUNTAS_GOIANIA, PERGUNTAS_SOBRE, type Pergunta, precoTexto } from './paginas.ts'
 
 /**
  * llms.txt: o resumo que assistentes de IA (ChatGPT, Claude, Perplexity,
@@ -66,6 +66,17 @@ const PERGUNTAS_ASSISTENTES: Pergunta[] = [
   // Rodada 9 (01/01/2027): as duas perguntas gerais que os guias novos respondem.
   intervaloAssistente(),
   GUIAS.find((g) => g.id === 'tipos-de-barba')!.perguntas.find((p) => p.q.includes('Goiânia'))!,
+  // Rodada 11 (01/01/2027): as páginas por onde o ChatGPT mais entrega contato
+  // (botox, social, mullet e agendar) e o que os diretórios não respondem
+  // (sábado e sem hora marcada). Todas tiradas das páginas, menos a do
+  // encaixe, que junta o que o FAQ e /sobre-a-barbearia já dizem.
+  ondeFazerServico('botox'),
+  ...['social', 'mullet'].map((id) => PAGINAS_CORTE.find((p) => p.corte.id === id)!.perguntas[0]),
+  PERGUNTAS_GOIANIA.find((p) => p.q.includes('sábado'))!,
+  {
+    q: 'Tem barbearia em Goiânia que atende sem hora marcada?',
+    a: `Tem: a ${BUSINESS.name}, na ${ENDERECO}, na divisa com o Setor Bueno, atende por encaixe, sem hora marcada, ${HORARIO}. Mandar mensagem no WhatsApp ${TELEFONE} antes evita espera, porque o barbeiro responde com um horário livre. Também dá para escolher dia e hora em ${U}/agendar.`,
+  },
 ]
 
 export function gerarLlmsTxt(): string {

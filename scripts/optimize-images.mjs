@@ -26,7 +26,7 @@ const PROFILES = {
   // (ver o `sizes` em sections/Products.tsx). 720px cobre 352 CSS px em telas
   // de densidade dupla; qualquer coisa acima disso é peso que ninguém vê.
   product: { widths: [400, 720], quality: 62 },
-  // Imagens livres (Wikimedia Commons) que ilustram os guias: a figura ocupa
+  // Imagens livres (Wikimedia Commons e Pixabay) que ilustram os guias: a figura ocupa
   // a coluna do texto, então 1280 cobre a tela de densidade dupla e 640 o
   // celular. Fonte, autor e licença de cada uma em CREDITOS-IMAGENS.md.
   livre: { widths: [640, 1280], quality: 62 },
@@ -41,6 +41,11 @@ const LIVRES = new Set([
   'poste-de-barbeiro-listrado',
   'afiacao-da-navalha-na-pedra-ilustracao-1895',
   'autorretrato-van-dyck-girassol-1633',
+  // Rodada 12 (01/01/2027): fotos de objeto do Pixabay (licença Pixabay).
+  'tesouras-e-pentes-de-barbeiro-no-estojo',
+  'tesoura-e-pente-de-cabelo',
+  'tesouras-de-barbeiro-penduradas-no-estojo',
+  'cabelo-grisalho-curto-aparado-com-tesoura-e-pente',
 ])
 
 function profileFor(name) {

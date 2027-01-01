@@ -1,4 +1,4 @@
-import { BUSINESS, SERVICES } from './business.ts'
+import { BUSINESS, PRODUCTS, SERVICES } from './business.ts'
 import { daCasa, type Figura, LIVRES } from './figuras.ts'
 import { type Pergunta, precoTexto } from './paginas.ts'
 
@@ -58,6 +58,9 @@ const pinturaAmbas = servico('pintura-barba-cabelo')
 const barba = servico('barba')
 const corteBarba = servico('corte-barba')
 const pezinho = servico('pezinho')
+const produto = (id: string) => PRODUCTS.find((p) => p.id === id)!
+/** Preço de produto na legenda da figura, com espaço fixo depois do R$ (como precoNaLegenda dos serviços). */
+const precoProduto = (id: string) => `R$\u00a0${produto(id).price}`
 const ENDERECO = `${BUSINESS.address.street}, ${BUSINESS.address.district}, ${BUSINESS.address.city}/${BUSINESS.address.state}`
 const HORARIO = 'de segunda a sábado, das 9h às 12h e das 13h às 19h'
 const ONDE = `Na Barbearia Silverado: ${ENDERECO}, na divisa com o Setor Bueno. A casa abre ${HORARIO}.`
@@ -725,6 +728,7 @@ export const GUIAS: Guia[] = [
       },
       {
         titulo: 'Como chegar lá',
+        figuras: [LIVRES.tesouraPente],
         paragrafos: [
           'Saindo do curto, são alguns meses de crescimento, e no meio existe a fase em que o cabelo não tem forma nenhuma. Quem desiste costuma desistir ali.',
           'O que resolve é aparar na tesoura a cada 6 a 8 semanas: tira o volume que estufa em cima da orelha e na nuca e mantém um desenho enquanto o comprimento chega. Aparar não é cortar curto: sai o mínimo.',
@@ -1039,7 +1043,7 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'shag-masculino',
     publicado: '2026-12-08',
-    atualizado: '2026-12-31',
+    atualizado: '2027-01-01',
     titulo: 'Shag masculino: corte em camadas · Silverado',
     h1: 'Shag masculino',
     descricao:
@@ -1073,6 +1077,13 @@ export const GUIAS: Guia[] = [
       },
       {
         titulo: 'Shag, wolf cut, mod cut e mullet',
+        figuras: [
+          daCasa(
+            'corte-mullet',
+            'Mullet de perfil, com a lateral curta, o topo com textura e a nuca mais longa, feito na Barbearia Silverado, Goiânia',
+            'Mullet feito na Barbearia Silverado, em Goiânia: a nuca mais longa se destaca e a lateral fica curta. No shag as camadas se espalham pela cabeça toda, sem uma parte que se destaque.',
+          ),
+        ],
         paragrafos: [
           'São parentes, todos de tesoura e com camadas, e os nomes se misturam nas listas de tendência. No shag as camadas estão na cabeça toda, sem uma parte que se destaque.',
           'O wolf cut junta o shag com o mullet: o volume fica no topo e a nuca é mais longa, mas as camadas descem sem degrau. No mullet a nuca se destaca do resto do cabelo. O mod cut fica do outro lado: comprimento parecido em volta da cabeça e a franja cheia como destaque.',
@@ -1202,6 +1213,13 @@ export const GUIAS: Guia[] = [
     secoes: [
       {
         titulo: 'O que é',
+        figuras: [
+          daCasa(
+            'corte-degrade-v',
+            'Cabelo masculino visto de trás, com o topo curto de fios separados e em pé e o degradê com um V na nuca, feito na Barbearia Silverado, Goiânia',
+            'Degradê com V na nuca feito na Barbearia Silverado, em Goiânia, visto de trás: o topo curto sai com os fios separados e em pé, e a lateral desce até a pele.',
+          ),
+        ],
         paragrafos: [
           'Topo de 3 a 6 centímetros, cortado na tesoura em alturas diferentes, e lateral baixa. Os fios ficam separados, com movimento, em vez de deitados todos para o mesmo lado.',
         ],
@@ -1288,6 +1306,13 @@ export const GUIAS: Guia[] = [
       },
       {
         titulo: 'Jit fade, high fade e skin fade',
+        figuras: [
+          daCasa(
+            'corte-skin-fade',
+            'Skin fade com a lateral até a pele e o topo cacheado, de perfil, feito na Barbearia Silverado, Goiânia',
+            'Skin fade feito na Barbearia Silverado, em Goiânia: a transição desce até a pele e o topo cacheado fica cheio. É esse acabamento na pele que o jit fade costuma usar, somado à altura do degradê e ao contorno reto na testa.',
+          ),
+        ],
         paragrafos: [
           'High fade é o nome da altura: o degradê que sobe até perto da curva da cabeça. Skin fade é o acabamento: a transição desce até a pele. O jit fade costuma juntar os dois, alto e com a parte de baixo quase na pele, e soma o contorno reto e o topo cheio.',
           'Para comparar: o mid fade para no meio da lateral e fica menos marcado, e o low taper, só na costeleta e na nuca, é a opção mais discreta. O guia de tipos de degradê mostra cada altura com foto.',
@@ -1361,6 +1386,7 @@ export const GUIAS: Guia[] = [
       },
       {
         titulo: 'Corte de tesoura',
+        figuras: [LIVRES.tesourasEstojo],
         paragrafos: [
           'É um corte feito quase todo na tesoura. A franja e as camadas precisam ser cortadas mecha por mecha, olhando o caimento, senão o cabelo fica em formato de cuia. É o tipo de corte em que a casa é mais forte.',
         ],
@@ -1434,7 +1460,7 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'wolf-cut-masculino',
     publicado: '2026-12-14',
-    atualizado: '2026-12-31',
+    atualizado: '2027-01-01',
     titulo: 'Wolf cut masculino: o que é e como pedir · Silverado',
     h1: 'Wolf cut masculino',
     descricao:
@@ -1443,6 +1469,13 @@ export const GUIAS: Guia[] = [
     secoes: [
       {
         titulo: 'O que é',
+        figuras: [
+          daCasa(
+            'corte-mullet',
+            'Mullet com a lateral curta, franja desfiada e a nuca mais comprida, de perfil, feito na Barbearia Silverado, Goiânia',
+            'Mullet feito na Barbearia Silverado, em Goiânia: a lateral curta e a nuca que se destaca do resto do cabelo. No wolf cut a lateral fica com cabelo e as camadas descem do topo até a nuca sem esse degrau.',
+          ),
+        ],
         paragrafos: [
           'Camadas curtas no alto da cabeça, que dão volume, e camadas mais longas caindo na nuca. A lateral fica com cabelo, mais curta que a nuca, e a franja é desfiada.',
           'A diferença para o mullet é a transição: no mullet a nuca se destaca do resto; no wolf as camadas descem sem degrau e o volume fica concentrado no topo.',
@@ -1506,6 +1539,23 @@ export const GUIAS: Guia[] = [
       },
       {
         titulo: 'Cortes que combinam',
+        figuras: [
+          daCasa(
+            'corte-low-fade',
+            'Low fade em cabelo cacheado, com os cachos do topo caindo para a frente, visto de lado, feito na Barbearia Silverado, Goiânia',
+            'Low fade em cabelo cacheado feito na Barbearia Silverado, em Goiânia: a transição baixa, atrás da orelha e na nuca, e os cachos do topo soltos para a frente.',
+          ),
+          daCasa(
+            'corte-mid-fade',
+            'Mid fade com o topo curto cacheado e barba, visto de lado, feito na Barbearia Silverado, Goiânia',
+            'Mid fade feito na Barbearia Silverado, em Goiânia: a transição termina no meio da lateral e o cacho fica curto e fechado no topo.',
+          ),
+          daCasa(
+            'corte-skin-fade',
+            'Skin fade com o topo cacheado mais volumoso, de perfil, feito na Barbearia Silverado, Goiânia',
+            'Skin fade feito na Barbearia Silverado, em Goiânia: a lateral desce até a pele e o cacho fica com volume no topo, o contraste de quem pede degradê mais marcado.',
+          ),
+        ],
         paragrafos: [
           'Topo cacheado com taper baixo: a lateral limpa só na costeleta e na nuca e o cacho livre em cima. É o mais pedido e o mais fácil de manter.',
           'Médio em camadas: o cacho cai até perto da orelha, com camadas para não armar. Fica perto do shag e do wolf cut.',
@@ -1662,6 +1712,7 @@ export const GUIAS: Guia[] = [
       },
       {
         titulo: 'O passo a passo',
+        figuras: [LIVRES.tesourasPenduradas],
         paragrafos: [
           'Primeiro mês: decida onde quer chegar e leve uma foto. O barbeiro corta já pensando no formato final.',
           'A cada 6 a 8 semanas: aparo de lateral, nuca e pontas, sem tirar comprimento do topo.',
@@ -1703,7 +1754,7 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'qual-pomada-usar',
     publicado: '2026-12-14',
-    atualizado: '2026-12-31',
+    atualizado: '2027-01-01',
     titulo: 'Qual pomada de cabelo masculino usar · Silverado',
     h1: 'Qual pomada usar no cabelo masculino',
     descricao:
@@ -1730,6 +1781,23 @@ export const GUIAS: Guia[] = [
         titulo: 'O que a casa vende',
         paragrafos: [
           'Na Silverado tem a Pomada Vision e a Pomada Infinity Classic, em pote de 80 g e de 160 g, além do óleo para barba Classe A. O barbeiro mostra no seu cabelo, depois do corte, qual funciona melhor e quanto usar.',
+        ],
+        figuras: [
+          daCasa(
+            'produto-pomada-vision',
+            'Três potes da Pomada Vision, com rótulos vermelho, amarelo e azul, pomada de cabelo masculino à venda na Barbearia Silverado, Goiânia',
+            `Pomada Vision, à venda na Barbearia Silverado, em Goiânia: fixação média com brilho, boa para o dia a dia. Pote de ${produto('pomada-vision').size}, ${precoProduto('pomada-vision')}.`,
+          ),
+          daCasa(
+            'produto-pomada-infinity',
+            'Potes da Pomada Infinity Classic, pomada modeladora de cabelo masculino à venda na Barbearia Silverado, Goiânia',
+            `Pomada Infinity Classic, à venda na Barbearia Silverado: modeladora, para o topo firme o dia inteiro. Pote de ${produto('pomada-infinity-80').size} por ${precoProduto('pomada-infinity-80')} e de ${produto('pomada-infinity-160').size} por ${precoProduto('pomada-infinity-160')}.`,
+          ),
+          daCasa(
+            'produto-oleo-classe-a',
+            'Frascos conta-gotas do óleo para barba Classe A, à venda na Barbearia Silverado, Goiânia',
+            `Óleo para barba Classe A, à venda na Barbearia Silverado: hidrata o fio e a pele por baixo. É para a barba, não para o cabelo. ${precoProduto('oleo-classe-a')}.`,
+          ),
         ],
       },
     ],
@@ -1848,11 +1916,12 @@ export const GUIAS: Guia[] = [
   guia({
     id: 'cabelo-branco-masculino',
     publicado: '2026-12-31',
+    atualizado: '2027-01-01',
     titulo: 'Cabelo e barba brancos: pintar ou deixar? · Silverado',
     h1: 'Cabelo e barba brancos: pintar, pigmentar ou assumir o grisalho',
     descricao:
       'Pintura de barba e cabelo, pigmentação e grisalho: o que cobre o branco, o que disfarça falha, por que o branco volta e preço na Silverado, em Goiânia.',
-    lead: 'Para a maioria das pessoas, pintura e pigmentação de barba são o mesmo pedido: cobrir o branco. A diferença aparece no degradê, onde "pigmentação" às vezes quer dizer outra coisa.',
+    lead: `Cabelo e barba brancos se cobrem com pintura, que escurece e iguala a cor; o fio que nasce depois vem branco de novo, e na barba isso aparece antes. Assumir o grisalho também é escolha. Na Silverado a pintura de barba sai por ${precoTexto(pinturaBarba)}, e o pó escuro no degradê a casa não faz.`,
     secoes: [
       {
         titulo: 'Pintura e pigmentação',
@@ -1877,6 +1946,7 @@ export const GUIAS: Guia[] = [
       },
       {
         titulo: 'Assumir o grisalho',
+        figuras: [LIVRES.grisalhoTesoura],
         paragrafos: [
           'Também é uma escolha, e pede o mesmo cuidado de qualquer corte: barba grisalha bem desenhada, com o contorno fechado na navalha, e cabelo cortado em dia.',
           'Os cortes clássicos, como o social e o side part, combinam bem com cabelo grisalho porque não dependem de contraste de cor nas laterais.',

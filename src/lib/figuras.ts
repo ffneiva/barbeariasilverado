@@ -12,7 +12,7 @@ import { BUSINESS } from './business.ts'
  * Duas origens, que nunca se misturam:
  * · `casa: true`: foto de trabalho feito na Silverado (as mesmas de /cortes e
  *   da home). A legenda pode dizer "feito na Barbearia Silverado".
- * · `casa: false`: imagem livre de terceiros (Wikimedia Commons). Alt e
+ * · `casa: false`: imagem livre de terceiros (Wikimedia Commons ou Pixabay). Alt e
  *   legenda descrevem a cena de forma genérica, com autor e licença, e nunca
  *   sugerem que é trabalho da casa. scripts/validar-seo.mjs barra o build se
  *   uma delas disser "Silverado", "feito na", "nosso" ou "nossa", ou se o
@@ -72,6 +72,7 @@ export function imageObject(f: Figura, id?: string): Record<string, unknown> {
 }
 
 const DOMINIO_PUBLICO = { nome: 'Domínio público', url: 'https://creativecommons.org/publicdomain/mark/1.0/' }
+const PIXABAY = { nome: 'Licença de conteúdo do Pixabay', url: 'https://pixabay.com/service/license-summary/' }
 
 /**
  * Foto de trabalho da casa. `legenda` já vem escrita por inteiro; o alt
@@ -155,5 +156,52 @@ export const LIVRES = {
     autor: 'Anthony van Dyck',
     licenca: DOMINIO_PUBLICO,
     fonte: 'https://commons.wikimedia.org/wiki/File:Anthony_van_Dyck_-_Self-portrait_with_a_Sunflower.jpg',
+  },
+  // Rodada 12 (01/01/2027): fotos de objeto do Pixabay, sem rosto, sem marca
+  // legível e sem salão identificável. Licença Pixabay: uso comercial livre,
+  // sem exigir crédito; o crédito vai na legenda assim mesmo.
+  tesourasEstojo: {
+    imagem: 'tesouras-e-pentes-de-barbeiro-no-estojo',
+    alt: 'Várias tesouras de cabelo, uma tesoura de desbaste e dois pentes num estojo de couro, sobre um fundo amarelo',
+    legenda:
+      'Tesouras de corte, uma tesoura de desbaste de dentes largos no alto e dois pentes, num estojo de barbeiro. Corte com franja e camadas sai quase todo nessas ferramentas, mecha por mecha. Foto: jackmac34, licença Pixabay, via Pixabay.',
+    casa: false,
+    autor: 'jackmac34',
+    credito: 'jackmac34, licença Pixabay, via Pixabay',
+    licenca: PIXABAY,
+    fonte: 'https://pixabay.com/photos/hairdresser-scissors-combs-1098831/',
+  },
+  tesouraPente: {
+    imagem: 'tesoura-e-pente-de-cabelo',
+    alt: 'Tesoura de cabelo aberta e um pente amarelo de dentes finos e largos, lado a lado sobre um fundo preto',
+    legenda:
+      'Tesoura e pente, as duas ferramentas do aparo de quem está deixando o cabelo crescer: o pente levanta a mecha e a tesoura tira só a ponta que passou. Foto: sille23, licença Pixabay, via Pixabay.',
+    casa: false,
+    autor: 'sille23',
+    credito: 'sille23, licença Pixabay, via Pixabay',
+    licenca: PIXABAY,
+    fonte: 'https://pixabay.com/photos/hairdresser-scissors-comb-3544037/',
+  },
+  tesourasPenduradas: {
+    imagem: 'tesouras-de-barbeiro-penduradas-no-estojo',
+    alt: 'Tesouras de cabelo de aço penduradas em alças elásticas de um estojo preto, com um pincel de barba desfocado na frente',
+    legenda:
+      'Tesouras de cabelo guardadas no estojo, uma em cada alça. São elas que entram no aparo de lateral, nuca e pontas e, do terceiro mês em diante, nas camadas. Foto: wal_172619, licença Pixabay, via Pixabay.',
+    casa: false,
+    autor: 'wal_172619',
+    credito: 'wal_172619, licença Pixabay, via Pixabay',
+    licenca: PIXABAY,
+    fonte: 'https://pixabay.com/photos/shear-hairdresser-barber-haircut-7576856/',
+  },
+  grisalhoTesoura: {
+    imagem: 'cabelo-grisalho-curto-aparado-com-tesoura-e-pente',
+    alt: 'Cabelo masculino curto e grisalho visto de trás e de cima, com um pente azul levantando os fios do topo e a tesoura cortando por cima do pente',
+    legenda:
+      'Cabelo curto e grisalho aparado com tesoura sobre o pente: o pente levanta os fios do topo e a tesoura acerta a altura. Grisalho também pede corte em dia. Foto: Engin Akyurt, licença Pixabay, via Pixabay.',
+    casa: false,
+    autor: 'Engin Akyurt',
+    credito: 'Engin Akyurt, licença Pixabay, via Pixabay',
+    licenca: PIXABAY,
+    fonte: 'https://pixabay.com/photos/male-hair-cutting-comb-scissors-4541760/',
   },
 } satisfies Record<string, Figura>

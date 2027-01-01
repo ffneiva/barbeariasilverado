@@ -38,6 +38,8 @@ const CREDITOS = existsSync(path.resolve('CREDITOS-IMAGENS.md')) ? readFileSync(
 const imagensMarcadas = new Map()
 const erros = []
 const avisos = []
+/** Rodada 12: guias e serviços sem nenhuma figura com imagem (aviso, não falha). */
+const semFigura = []
 /** caminho → páginas que linkam para ele */
 const recebe = new Map()
 /** guia → guias que o listam em "Guias relacionados" (src/lib/guias.ts, RELACIONADOS_GUIA) */
@@ -167,9 +169,11 @@ for (const arquivo of htmls(DIST)) {
     if (!/\salt=/.test(img)) falha(`imagem sem alt: ${img.slice(0, 80)}`)
 
   // Figuras com imagem: alt que descreve, legenda, e regra das imagens livres.
+  let figurasComImagem = 0
   for (const [, atributos, interior] of corpo.matchAll(/<figure([^>]*)>([\s\S]*?)<\/figure>/g)) {
     const img = interior.match(/<img\s[^>]*>/)?.[0]
     if (!img) continue
+    figurasComImagem++
     const nome = atributos.match(/data-imagem="([^"]+)"/)?.[1] ?? '?'
     const casa = atributos.match(/data-casa="(sim|nao)"/)?.[1]
     const alt = img.match(/\salt="([^"]*)"/)?.[1] ?? ''
@@ -184,6 +188,10 @@ for (const arquivo of htmls(DIST)) {
       if (!CREDITOS.includes(nome)) falha(`imagem livre ${nome} sem linha em CREDITOS-IMAGENS.md`)
     }
   }
+
+  // Cobertura de imagem (rodada 12): guia ou serviço sem figura fica fora do
+  // Google Imagens e leva o /og.jpg genérico na prévia e no Article.
+  if (/^\/(guias|servicos)\/[^/]+$/.test(origem) && !figurasComImagem) semFigura.push(origem)
 
   const perguntasMarcadas = []
   for (const bloco of cabeca.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g) ??
@@ -294,6 +302,11 @@ for (const [url, pagina] of imagensMarcadas)
   if (!sitemap.includes(`<image:loc>${url}</image:loc>`)) erros.push(`${pagina}: ImageObject ${url} fora do sitemap de imagens`)
 if (/<lastmod>(?!\d{4}-\d{2}-\d{2}<)/.test(sitemap)) erros.push('sitemap com lastmod fora do formato AAAA-MM-DD')
 
+if (semFigura.length) {
+  const guias = semFigura.filter((c) => c.startsWith('/guias/')).sort()
+  const servicos = semFigura.filter((c) => c.startsWith('/servicos/')).sort()
+  avisos.push(`${guias.length} guias e ${servicos.length} serviços sem figura (fora do Google Imagens): ${[...guias, ...servicos].join(', ')}`)
+}
 for (const a of avisos) console.warn(`aviso: ${a}`)
 if (erros.length) {
   for (const e of erros) console.error(`erro: ${e}`)

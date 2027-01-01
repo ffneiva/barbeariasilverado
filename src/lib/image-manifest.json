@@ -31,6 +31,14 @@
     "aspect": 1.5385,
     "lqip": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAwCdASoUAA0APu1iqU2ppaQiMAgBMB2JQBdgA8OmnnX7khlM4g4AAP2cceQtHnxXBnTWQmDO3nW9y0iSyJvpAZzTCkjbK6kBRGKzFBVfu8AA"
   },
+  "cabelo-grisalho-curto-aparado-com-tesoura-e-pente": {
+    "widths": [
+      640,
+      1280
+    ],
+    "aspect": 1.4988,
+    "lqip": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQBACdASoUAA0APu1yrU+pp6QiMAgBMB2JYwDE2CPso0cMQwfpKH50KAD2Vs27yOGLtnjFiVX19sM7tVH1R2uZyKsPG2HXJ3zBi1EXoI/nR13DkZR8AA=="
+  },
   "cliente-barba": {
     "widths": [
       960,
@@ -199,5 +207,29 @@
     ],
     "aspect": 0.8003,
     "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQBACdASoUABkAPu1qqlAppiOiqA1RMB2JYwDMNaAAMI9lgkfFafLFA9eUng+P6AD+7ELcZZl6r9ju9HtJz3/ntk/Q22puaAiARDFr4ZF5dIj27suHpA34ejbcsOfYBey9ll+ForgAAA=="
+  },
+  "tesoura-e-pente-de-cabelo": {
+    "widths": [
+      640,
+      1280
+    ],
+    "aspect": 1.5006,
+    "lqip": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAwCdASoUAA0APu1kqU2ppaQiMAgBMB2JQBie+ABgagNILdi6qAXQAP7i5Tb/2VUyfXWaI2/VN4d4do8mkyLmiXghC9hcY7UXmCNpPxC16wAA"
+  },
+  "tesouras-de-barbeiro-penduradas-no-estojo": {
+    "widths": [
+      640,
+      1280
+    ],
+    "aspect": 1.5059,
+    "lqip": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQAwCdASoUAA0APu1orU2ppqSiMAgBMB2JYwCdAGMwWAvRBM6Y6YAA/tIw4PpX3lZ0zMpGvWTKoqeZIFaMWok4+I0+XMwqtW6PNXaFtAAAAA=="
+  },
+  "tesouras-e-pentes-de-barbeiro-no-estojo": {
+    "widths": [
+      640,
+      1280
+    ],
+    "aspect": 1.4463,
+    "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAABQBACdASoUAA4APu1oqk6ppiQiMAgBMB2JbACdMoR2WCRnXGyDRYQcxWWSAPb8I+yJGp8ga4hDJjW0KZDVp/ukvJCp78cSu4V0IM4CiKnEseUwpQ/Dp28/bE3BPJgXAAAAAA=="
   }
 }

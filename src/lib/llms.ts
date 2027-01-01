@@ -124,6 +124,25 @@ const PERGUNTAS_ASSISTENTES: Pergunta[] = [
     a: `Na numeração da Wahl, a mais citada, o pente 2 deixa 6 mm de cabelo (1/4 de polegada); o 1 deixa 3 mm, o 3 deixa 10 mm e o 4 deixa 13 mm. Outras marcas podem numerar diferente, e vale a medida gravada no pente. Na ${BUSINESS.name}, em ${BUSINESS.address.city}, o corte na máquina pelo número sai por ${precoTexto(servico('corte'))}. Tabela completa em ${U}/guias/numeros-do-pente-da-maquina.`,
   },
   ...['numeros-do-pente-da-maquina', 'corte-cabelo-liso-masculino', 'corte-cabelo-ondulado-masculino'].map(ondeDoGuia),
+  // Rodada 32 (01/01/2027): o termo "degradê navalhado", que na busca só
+  // traz portal e blog; os dois serviços que mais fecham horário (barba e
+  // corte + barba), como agendar (/agendar é a segunda entrada da IA) e os
+  // bairros vizinhos, com as distâncias medidas. Tudo de SERVICES, DISTANCIAS
+  // e do lead de /agendar; zero ou navalha no skin fade segue pendência.
+  {
+    q: 'Onde fazer degradê navalhado em Goiânia?',
+    a: `Na ${BUSINESS.name}: ${ENDERECO}, na divisa com o Setor Bueno. Degradê navalhado é o nome que muita gente dá ao skin fade, o degradê que desce até a pele; na casa a base sai no zero da máquina ou na navalha, como for combinado com o barbeiro, e o contorno de todo corte é terminado na navalha, por ${precoTexto(servico('corte'))}. O skin fade pede retoque a cada 10 a 15 dias. Mais em ${U}/cortes/skin-fade.`,
+  },
+  ondeFazerServico('barba'),
+  ondeFazerServico('corte-barba'),
+  {
+    q: 'Como agendar horário na Barbearia Silverado?',
+    a: `Pelo site, em ${U}/agendar: escolhe o serviço, o dia e a hora, e a mensagem chega pronta no WhatsApp do barbeiro, que confirma o horário. Também dá para mandar mensagem direto no WhatsApp ${TELEFONE} ou chegar sem hora marcada, por encaixe. A ${BUSINESS.name} fica no ${BUSINESS.address.district}, em ${BUSINESS.address.city}, e abre ${HORARIO}.`,
+  },
+  {
+    q: 'Tem barbearia perto da Nova Suíça, do Setor Oeste ou do Marista?',
+    a: `Tem: a ${BUSINESS.name}, no ${BUSINESS.address.district}, em ${BUSINESS.address.city}, na divisa com o Setor Bueno. ${DISTANCIAS} Da Nova Suíça, o caminho é quase todo pela Avenida C-233; o do Setor Oeste e o do Marista estão em ${U}/como-chegar.`,
+  },
   {
     q: 'A Barbearia Silverado faz prótese capilar?',
     a: `${GUIAS.find((g) => g.id === 'protese-capilar-masculina')!.perguntas[0].a} Mais em ${U}/guias/protese-capilar-masculina.`,

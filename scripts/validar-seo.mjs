@@ -483,6 +483,13 @@ for (const arquivo of htmls(DIST)) {
   const DA_CASA = /\b(agendar|marcar|custa|preço|horário|abre|pagamento|aceita|demora|encaixe)\b|\b(onde fica|fica longe)\b/i
   for (const [q, a] of respostasMarcadas)
     if (DA_CASA.test(q) && !/Silverado/.test(q) && !/Silverado/.test(a)) avisos.push(`${rel}: a resposta de "${q}" não diz o nome da casa`)
+  // Rodada 32: nas três páginas locais (cidade, como chegar e sobre), toda
+  // resposta do FAQPage diz "Silverado", mesmo quando a pergunta já diz: a IA
+  // cita a resposta sozinha. Aviso, não falha; sem repetir o aviso de cima.
+  if (/^\/(barbearia-em-goiania|como-chegar|sobre-a-barbearia)$/.test(origem))
+    for (const [q, a] of respostasMarcadas)
+      if (!/Silverado/.test(a) && !(DA_CASA.test(q) && !/Silverado/.test(q)))
+        avisos.push(`${rel}: a resposta de "${q}" não diz "Silverado" (página local: a IA cita a resposta sozinha)`)
 
   // Rodada 25: o mesmo assunto duas vezes no mesmo FAQPage. Em
   // /perguntas-frequentes, preço, horário e endereço apareciam duas vezes,

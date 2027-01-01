@@ -1850,7 +1850,7 @@ export const GUIAS: Guia[] = [
           ),
         ],
         paragrafos: [
-          'Skin fade: a parte mais baixa chega na pele, com navalha ou lâmina. Pode ser low, mid ou high.',
+          'Skin fade: a parte mais baixa chega na pele, com navalha ou lâmina. Pode ser low, mid ou high. Quando a base é fechada na navalha, muita gente chama de degradê navalhado.',
           'Quando a base para na máquina, fica o pente mais baixo ou a lâmina sem pente, que ainda deixa menos de 1 mm de cabelo. Os milímetros de cada número estão no guia dos números do pente da máquina.',
           'Taper: só a costeleta e a nuca ficam curtas, e o resto da lateral mantém cabelo. É o degradê que acompanha a volta do cabelo médio.',
           'Degradê com desenho: a nuca em V ou uma risca feita na lâmina. Detalhe que exige mão firme.',
@@ -1885,6 +1885,12 @@ export const GUIAS: Guia[] = [
       {
         q: 'Qual degradê dura mais?',
         a: 'O taper e o low fade: ficam nítidos por 2 a 3 semanas, e quem aceita que a transição cresça estica até 4 ou 5. O skin fade alto precisa de retoque a cada 2 semanas.',
+      },
+      // Rodada 32: os nomes que as pessoas usam na busca e no ChatGPT
+      // ("disfarce", "degradê navalhado"), que o site não tinha em lugar nenhum.
+      {
+        q: 'Degradê, fade, disfarce e navalhado são a mesma coisa?',
+        a: 'Degradê e fade são o mesmo corte: um nome em português e outro em inglês. Disfarce, ou corte disfarçado, é como muita gente chama o degradê de transição suave, sem marca entre uma altura e outra. Navalhado é o degradê com a parte mais baixa raspada na navalha até a pele: é o skin fade feito na navalha.',
       },
       {
         q: 'Onde fazer degradê em Goiânia?',

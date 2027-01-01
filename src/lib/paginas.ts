@@ -659,10 +659,12 @@ export const GUIA_CORTE: Record<string, GuiaCorte> = {
     onde: `O V é desenhado na navalha sobre o degradê na altura que você escolher, pelo preço do corte, ${precoTexto(servico('corte'))}, e entre um corte e outro o acabamento pezinho, ${precoTexto(servico('pezinho'))}, segura o desenho.`,
   },
   'skin-fade': {
-    oque: 'A pele pode aparecer em qualquer altura da lateral: no low skin fade, logo acima da orelha e na nuca; no mid skin fade, no meio da lateral; no high skin fade, perto da curva da cabeça.',
+    // Rodada 32: "degradê navalhado" é como muita gente pede o skin fade.
+    // Zero ou navalha na casa segue pendência do Lucas: as duas ficam.
+    oque: 'A pele pode aparecer em qualquer altura da lateral: no low skin fade, logo acima da orelha e na nuca; no mid skin fade, no meio da lateral; no high skin fade, perto da curva da cabeça. Quando a base é raspada na navalha, muita gente chama de degradê navalhado.',
     combina: 'É o fade de maior contraste. O efeito aparece mais em cabelo escuro e cheio. Como o couro cabeludo fica à mostra, avise se tiver cicatriz ou pele sensível.',
     manutencao: 'É o que perde a nitidez mais rápido: de 10 a 15 dias.',
-    pedir: 'Diga a altura em que a pele deve aparecer (baixa, média ou alta) e quanto manter no topo.',
+    pedir: 'Diga a altura em que a pele deve aparecer (baixa, média ou alta) e quanto manter no topo. Se você chama de degradê navalhado, pode pedir assim: na Silverado a base sai no zero da máquina ou na navalha, como for combinado com o barbeiro.',
     pergunta: {
       q: 'Qual a diferença entre skin fade e degradê comum?',
       a: 'No skin fade a parte mais baixa do degradê chega na pele, raspada com navalha ou lâmina. No degradê comum ela para na máquina, e fica um pouco de cabelo. Os dois acabamentos estão em barbeariasilverado.com.br/guias/tipos-de-degrade.',
@@ -833,12 +835,13 @@ export const PERGUNTAS_CHEGAR: Pergunta[] = [
     a: 'A Barbearia Silverado fica no Jardim América, em Goiânia (CEP 74265-040), bem na divisa com o Setor Bueno. Por isso muita gente conhece a casa como a barbearia do Bueno: quem vem pela T-7 chega sem trocar de avenida.',
   },
   {
+    // Rodada 32: esta e a de baixo com o nome da casa na resposta.
     q: 'Dá para ir a pé do Setor Bueno?',
-    a: 'Dá. Da Videira Bueno são uns 4 minutos de caminhada. De outros pontos do Bueno, é seguir a Avenida T-7 no sentido do Jardim América até ela virar C-4.',
+    a: 'Dá. A Barbearia Silverado fica a uns 4 minutos a pé da Videira Bueno; de outros pontos do Bueno, é seguir a Avenida T-7 no sentido do Jardim América até ela virar Avenida C-4.',
   },
   {
     q: 'A Silverado fica perto da Nova Suíça, do Setor Oeste e do Marista?',
-    a: 'Pela rota de carro no mapa (OpenStreetMap), são cerca de 3 km do centro da Nova Suíça, 4 km do Setor Oeste e 5 km do Setor Marista. Do centro do Setor Bueno, cerca de 1 km.',
+    a: 'A Barbearia Silverado fica, pela rota de carro no mapa (OpenStreetMap), a cerca de 3 km do centro da Nova Suíça, 4 km do Setor Oeste e 5 km do Setor Marista. Do centro do Setor Bueno, cerca de 1 km.',
   },
   // Rodada 21: as duas últimas com o nome da casa na pergunta ou na resposta
   // (citadas sozinhas, não diziam de quem). As 4 primeiras ficam como estão:
@@ -914,8 +917,9 @@ export const PERGUNTAS_GOIANIA: Pergunta[] = [
     a: 'Tem: a Barbearia Silverado, no Jardim América, em Goiânia, é uma barbearia clássica, de tesoura, pente, navalha e barba desenhada. O barbeiro e dono, o Lucas, cresceu dentro de barbearia tradicional e trabalha do mesmo jeito até hoje.',
   },
   {
+    // Rodada 32: com o nome, o bairro e a cidade, para ser citada sozinha.
     q: 'Quanto custa um corte masculino na Silverado?',
-    a: `O corte custa ${precoTexto(corte)} e a barba, ${precoTexto(servico('barba'))}. Os dois juntos saem por ${precoTexto(servico('corte-barba'))}. O preço é o mesmo para qualquer modelo de corte.`,
+    a: `Na Barbearia Silverado, no Jardim América, em Goiânia, o corte custa ${precoTexto(corte)} e a barba, ${precoTexto(servico('barba'))}; os dois juntos saem por ${precoTexto(servico('corte-barba'))}. O preço é o mesmo para qualquer modelo de corte.`,
   },
   {
     q: 'Tem barbearia aberta no sábado em Goiânia?',
@@ -923,7 +927,9 @@ export const PERGUNTAS_GOIANIA: Pergunta[] = [
   },
   {
     q: 'Qual barbearia em Goiânia faz degradê e skin fade?',
-    a: 'Degradê é o corte mais pedido da Silverado, em todas as alturas e também na pele (skin fade). Cada modelo tem uma página com foto em barbeariasilverado.com.br/cortes.',
+    // Rodada 32: com o nome, o bairro e o preço; a abertura é outra que a do
+    // cabelo comprido, logo acima (as duas davam 0,56 de semelhança).
+    a: `Em Goiânia, a Barbearia Silverado faz degradê em todas as alturas, do low fade ao skin fade, que desce até a pele: é o corte mais pedido da casa, no Jardim América, na divisa com o Setor Bueno. Sai por ${precoTexto(corte)}, como qualquer corte, com o contorno terminado na navalha. Cada modelo tem uma página com foto em barbeariasilverado.com.br/cortes.`,
   },
   {
     q: 'Precisa agendar na Barbearia Silverado?',
@@ -1007,7 +1013,8 @@ export const PERGUNTAS_SOBRE: Pergunta[] = [
     a: 'Não. A Barbearia Silverado, em Goiânia, não faz descoloração (nevou, luzes e platinado); o guia barbeariasilverado.com.br/guias/nevou-platinado-masculino explica o que é cada um.',
   },
   {
+    // Rodada 32: com o nome e a cidade (é a versão que vai para o llms-full).
     q: 'A Silverado atende criança?',
-    a: 'Atende. É só avisar ao agendar, para a casa reservar um horário mais tranquilo, normalmente logo na abertura ou no começo da tarde. O guia barbeariasilverado.com.br/guias/corte-infantil-masculino explica como marcar e o primeiro corte.',
+    a: 'Atende: a Barbearia Silverado, em Goiânia, atende criança. É só avisar ao agendar, para a casa reservar um horário mais tranquilo, normalmente logo na abertura ou no começo da tarde. O guia barbeariasilverado.com.br/guias/corte-infantil-masculino explica como marcar e o primeiro corte.',
   },
 ]

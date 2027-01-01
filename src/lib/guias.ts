@@ -4184,7 +4184,7 @@ export const GUIAS: Guia[] = [
       },
       {
         q: 'Onde fazer slicked back (cabelo penteado para trás) em Goiânia?',
-        a: onde(`O slicked back sai por ${precoTexto(corte)}, com o topo cortado na tesoura para deitar para trás e a nuca e o contorno fechados na navalha, e as pomadas de brilho e sem brilho estão à venda na casa.`),
+        a: onde(`O slicked back sai por ${precoTexto(corte)}, com o topo cortado na tesoura para deitar para trás e a nuca e o contorno fechados na navalha, e a Pomada Vision, com brilho, e a Infinity Classic, modeladora, estão à venda na casa.`),
       },
     ],
     links: [

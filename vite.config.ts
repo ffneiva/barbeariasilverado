@@ -142,10 +142,19 @@ function perRouteHtmlPlugin(): Plugin {
         // Páginas internas: o app (iniciar) e o arquivo da página começam a
         // baixar junto com o HTML, e não em fila depois do site.js (ver
         // modulePreloads). A home fica como está: lá a primeira tela é o HTML.
-        const comPreload = comTipo.replace(
-          /(<link rel="modulepreload"[^>]*>|<script type="module"[^>]*><\/script>)/,
-          (tag) => `${tag}${preloads(arquivoDaRota(route.path))}`,
-        )
+        const comPreload = comTipo
+          .replace(
+            /(<link rel="modulepreload"[^>]*>|<script type="module"[^>]*><\/script>)/,
+            (tag) => `${tag}${preloads(arquivoDaRota(route.path))}`,
+          )
+          // A fonte mono (trilha, rótulo acima do título, botões) chegava
+          // depois da primeira pintura: o rótulo quebrava em 2 linhas na
+          // troca, o cabeçalho crescia 16 px e o LCP ia para a montagem do
+          // React (rodada 8). Na home ela fica como estava.
+          .replace(
+            /(<link rel="preload" href="\/fonts\/inter-latin-300_700\.woff2"[^>]*>)/,
+            (tag) => `${tag}\n    <link rel="preload" href="/fonts/jetbrains-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin />`,
+          )
 
         // O 404 fica na raiz como 404.html, que é o caminho apontado pelo
         // CustomErrorResponse da distribuição. As demais rotas viram
